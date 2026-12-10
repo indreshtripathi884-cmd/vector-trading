@@ -1,163 +1,62 @@
-# Vektor Forex AI
+# Forex Prediction Intelligence — honest working foundation
 
-Live Forex data pipeline for **EURUSD** — collects real-time market ticks from SiftingIO and stores 1-minute OHLC bars in Supabase. The collector is designed to run continuously as a background worker on Railway.
+Read-only Android Expo client + FastAPI research backend. **This is not a completed production system.** It does not trade, connect to brokers, fabricate quotes, promise returns or claim unverified accuracy. No live intraday feed, notifications, provider configuration center, six-month ingestion, multi-model ensemble, production auth, or deployment is included yet. These need licensed data, credentials, validation, and engineering work.
 
-> **Architecture — do not change**
->
-> | Layer | Platform | Purpose |
-> |-------|----------|---------|
-> | **Website** | **Vercel** (existing) | Vektor frontend — **untouched by this repo's worker** |
-> | **Tick collector** | **Railway** — service `siftingio-tick-collector` | Background worker in this repo |
-> | **Database** | **Supabase** — project `atnkvecpnljolefuvfsw` | Tables `vektor_private_tick_bars`, etc. |
+## Verified API findings
+- Xingchi's public landing page advertises an AI model gateway, not FX OHLC: https://api.xingchiapi.com/home . No documented FX contract verified.
+- Dahi supplied `/v1/chatt`: no public official documentation or validated chat endpoint found. Disabled pending credentials/docs.
+- APInex documents `https://api.apinex.bond/v1/chat/completions`, authenticated `GET /v1/models`, Bearer keys, 15–100 RPM tiers: https://apinex.bond/developers and https://apinex.bond/developers/models . This is AI inference, **not** intraday FX market data. Supplied root `apinex.bond` is not its documented API host. No authenticated call was possible without a key.
+- All three require separate authenticated integration testing. No external provider is configured here. Daily central-bank reference services are unsuitable for 1–10 minute predictions.
 
-This repository contains **only** the Railway tick collector. It does not host the Vercel website and does not contain a trained AI prediction model.
-
----
-
-## 1. What the worker does
-
-1. Opens a WebSocket to `wss://stream.sifting.io/ws/v1`.
-2. Authenticates with `SIFTINGIO_API_KEY` (query-param `?key=` by default).
-3. Subscribes to `EURUSD` ticks: `{"op":"subscribe","product":"fx","symbols":["EURUSD"]}`.
-4. Validates each tick (price present and `> 0`, timestamp present and not stale/future, subscribed symbol, price may arrive as string — coerced to float).
-5. Drops ticks older than `SIFTINGIO_MAX_TICK_AGE_MS` (default 120 s) — this also discards the stale cached snapshot the server replays on subscribe.
-6. Aggregates ticks into **1-minute OHLC bars** in memory.
-7. Persists each completed minute to Supabase via the existing RPC `vektor_merge_private_tick_bar` (one flush per minute; late ticks are sent as single-tick delta rows; the RPC upserts on `(symbol, minute_ms)`).
-8. Sends `{"op":"ping"}` every 30 s (server requires at least every 60 s, closes after 90 s idle).
-9. Reconnects forever with exponential backoff `1 s → 60 s` + jitter; flushes buffered bars on `SIGTERM`/`SIGINT`.
-
-**Supabase RPC contract** (`vektor_merge_private_tick_bar`):
-
-```
-p_minute bigint   -- minute bucket start, epoch ms, divisible by 60000
-                   -- must be within [now-180000, now+5000]
-p_first  bigint   -- first tick time in the minute  (>= p_minute, < p_minute+60000)
-p_last   bigint   -- last tick  time in the minute  (>= p_first,   < p_minute+60000)
-p_o,p_h,p_l,p_c numeric -- OHLC (> 0, h >= max(o,c,l), l <= min(o,c,h))
-p_count  integer  -- tick count (>= 1)
-```
-
-Returns `void`. On conflict `(symbol='EURUSD', minute_ms)` the row is merged (earliest `first/o`, latest `last/c`, `max(h)`, `min(l)`, summed `tick_count`).
-
-> **Scope**: this worker **collects market data only**. It does not generate AI predictions and ships no trained model.
-
----
-
-## 2. Repository layout
-
-```
-.
-├── ingestion_worker.py       # SiftingIO → Supabase collector (async, runs forever)
-├── requirements.txt          # websockets + httpx (Python 3.11+)
-├── Dockerfile.ingestion      # Railway image — must stay named exactly this
-├── .env.example              # required env var names (no real secrets)
-├── .gitignore
-├── tests/
-│   └── test_ingestion_worker.py  # 24 unit tests (no network)
-└── README.md
-```
-
----
-
-## 3. Environment variables
-
-### Required (Railway service variables — never commit real values)
-
-| Name | Value |
-|------|-------|
-| `SIFTINGIO_API_KEY` | SiftingIO API key |
-| `SUPABASE_URL` | `https://atnkvecpnljolefuvfsw.supabase.co` |
-| `SUPABASE_SERVICE_ROLE_KEY` | Supabase service-role key (server-only, never the anon key) |
-
-> Do not put these in code or in `README.md`. Use Railway's **Variables** tab or a local `.env` (gitignored) — see `.env.example`.
-
-### Optional
-
-| Name | Default | Notes |
-|------|---------|-------|
-| `SIFTINGIO_WS_URL` | `wss://stream.sifting.io/ws/v1` | WebSocket endpoint |
-| `SIFTINGIO_PRODUCT` | `fx` | SiftingIO product code (`fx`, not `forex`) |
-| `SIFTINGIO_SYMBOLS` | `EURUSD` | Comma-separated |
-| `SIFTINGIO_AUTH_MODE` | `query` | `query` = `?key=` on URL; `frame` = `{"op":"auth"}` after connect |
-| `SIFTINGIO_MAX_TICK_AGE_MS` | `120000` | Drop ticks older than this (ms) |
-| `LOG_LEVEL` | `INFO` | `DEBUG` for verbose tick logging |
-
----
-
-## 4. Run locally
-
+## Start locally
 ```bash
-# Python 3.11+ recommended
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-
-# copy env template and fill in real keys
-cp .env.example .env
-# edit .env, then:
-set -a; source .env; set +a
-
-python ingestion_worker.py
-# logs: "Connecting to SiftingIO...", "Subscribed to EURUSD", then per-minute flushes
-# Ctrl-C flushes buffered bars and exits
+cd backend
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt python-multipart
+export ADMIN_TOKEN="$(python -c 'import secrets;print(secrets.token_urlsafe(40))')"
+uvicorn app:app --host 0.0.0.0 --port 8000
 ```
+In another terminal: `cd mobile && npm install && cp .env.example .env && npm start`. Set `EXPO_PUBLIC_API_URL` to the reachable backend origin; emulator can use `http://10.0.2.2:8000`, physical Android requires reachable HTTPS. Admin token stays backend-only. Never embed it in the app.
 
-### Run tests (no network, no secrets)
-
+## Import actual licensed one-minute candles
+CSV header: `timestamp,open,high,low,close,volume`; UTC timezone required. Data must be consecutive 1-minute candles within each import. For training, current implementation requires an uninterrupted 2,000-candle window, so real market weekends/closures need segmentation before training. Example:
 ```bash
-python -m unittest discover -s tests -v
-# 24 tests: tick parsing, bar aggregation, RPC payload shape,
-#           Supabase sink (mocked), config, reconnect backoff
+curl -H "X-Admin-Token: $ADMIN_TOKEN" -F 'file=@licensed_eurusd.csv' 'http://localhost:8000/admin/candles/import?symbol=EUR%2FUSD&source=licensed-feed'
+curl -X POST -H "X-Admin-Token: $ADMIN_TOKEN" 'http://localhost:8000/admin/train/EUR/USD/5'
+curl -H 'Content-Type: application/json' -d '{"symbol":"EUR/USD","duration":5,"chart_frame":1}' http://localhost:8000/predictions
+curl -X POST -H "X-Admin-Token: $ADMIN_TOKEN" http://localhost:8000/admin/evaluate
 ```
+Evaluation must be scheduled externally at least once per minute; imported exit candles must be from the same source. Expired predictions remain unresolved until appropriate quotes arrive.
+
+## Important limitations before real use
+- Training is a chronological 60/20/20 split with held-out test and validation-only calibration, **not** complete walk-forward validation; purge overlapping label horizons near split boundaries. Logistic regression baseline only, not LSTM/GRU/XGBoost/Transformer. A six-month rolling cutoff is applied but six months are not guaranteed present.
+- Expiry comparison uses close vs entry close, without bid/ask, spread/slippage or economic significance threshold. A zero change is DRAW. NO SIGNAL is abstention; UP/DOWN probabilities are conditional on nonzero direction, not a 3-class distribution.
+- SQLite is local development only; no user identity, RBAC, encrypted secrets, production-grade ingestion, source certification, WebSockets, push, job queue, model registry, dashboards by segment or backups. Do not expose admin endpoints to the public internet. Model files are trusted server artifacts; never load user-supplied joblib files.
+- Prediction snapshots are immutable; evaluation is in separate results table. Admin import and retraining can still affect reproducibility: production needs append-only source data, immutable artifact registry, audited corrections and robust provider-specific expiry matching.
+- Android release builds are not generated in this environment. The Expo project is source code for an Android app, not a compiled APK.
+
+## Dynamic API Configuration Center (incremental implementation)
+The Android Settings screen now has **API & AI Configuration**. Admins enter a server-issued admin token for the current session, save encrypted keys, test a connection, change provider priorities, enable/disable providers, and fetch the APInex model catalog. Keys are never returned; the UI displays a mask. Admin token and entered credentials are held in React component memory only, not local storage. Do not use an untrusted device; use TLS, strong admin auth and managed secrets in production.
+
+Bootstrap infrastructure **once**, not whenever changing a provider key:
+```bash
+export ADMIN_TOKEN="$(python -c 'import secrets;print(secrets.token_urlsafe(40))')"
+export CREDENTIAL_ENCRYPTION_KEY="$(python -c 'from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())')"
+```
+Keep these two values stable in your deployment's managed secret store. Losing/changing the Fernet key makes saved API keys unreadable. Backup and rotate with a managed migration. An app-entered key cannot deploy a backend, initialize its database, or replace its vault master key.
+
+**Verified adapters:** APInex authenticates `GET /v1/models` and verifies the selected model is listed for this key. Twelve Data tests historical EUR/USD one-minute OHLC via `/time_series`. HTTP 200 with the expected payload is required for CONNECTED; provider-specific 429/auth/5xx errors are reported. A connected model catalog does **not** verify an inference call, and a five-candle sample does **not** establish six-month availability or live freshness. No client-supplied arbitrary URL is fetched: server allows only the documented exact HTTPS origins and paths. The original Dahi URL and Xingchi lack a verified public auth/endpoint contract; saving those keys shows UNVERIFIED CONTRACT instead of manufacturing a connection.
+
+**Not yet delivered:** saving keys cannot activate the engine because there is no six-month sync worker, provider-side live monitoring, or production model pipeline. The setup phase explicitly remains DATA SYNC REQUIRED even after both supported services respond. The trained local baseline does not call APInex, so APInex priority does not change existing predictions; failover is not implemented. No status claims ENGINE ACTIVE. This is intentional fail-closed behavior, not the requested final automation. Current database is SQLite for local development; production requires encrypted backups, RBAC, audit trail and a dedicated secrets manager.
+
+## HTML dashboard
+The same FastAPI server serves the mobile-friendly HTML application at `/` (for example `http://localhost:8000/`). It has Overview, Market, Predictions, History, Analytics, and API & AI Configuration screens, all backed by real API responses. The candlestick canvas draws stored OHLC only. It intentionally displays unavailable/empty states where no verified market feed, trained model or resolved predictions exist. Serve over HTTPS behind an authenticated reverse proxy for any nonlocal deployment; the initial admin token and vault key must still be bootstrapped once in backend infrastructure. The HTML file alone does not contain market data or run the server.
 
 ---
 
-## 5. Railway deployment
+## Tick Collector (Railway) — preserved
 
-Railway is **only** for the background collector. Do not create a second service.
+The SiftingIO live collector lives in `ingestion_worker.py` + `Dockerfile.ingestion` and is documented in [`TICK_COLLECTOR_README.md`](./TICK_COLLECTOR_README.md). It was not overwritten by this ZIP import (verified 2026-12-10). Railway still uses `Dockerfile.ingestion`; Vercel website (`vektor-neon-live`) is unchanged.
 
-**Pre-configured in Railway:**
-
-- **Project**: `Vektor Forex AI`
-- **Service**: `siftingio-tick-collector` (`afb13f03-8409-47cb-831f-b407a040e3d1`)
-- **Dockerfile path**: `Dockerfile.ingestion` ← must match the file in this repo
-
-**Deploy / redeploy:**
-
-1. In Railway, open project **Vektor Forex AI** → service **siftingio-tick-collector**.
-2. **Settings → Source**: connected to `indreshtripathi884-cmd/vector-trading` on branch `main` (or your deploy branch), Dockerfile path `Dockerfile.ingestion`.
-3. **Variables**: set the three required env vars above. No `PORT` needed (worker makes outbound connections only).
-4. **Deployments → Deploy** (or push to the connected branch to auto-deploy).
-5. Watch **Logs**: you should see `Connecting to SiftingIO` → `Subscribed` → periodic `Flushed minute ...` entries. A steady `ticks=...` count per minute confirms live data is flowing.
-
-**Troubleshooting Railway logs:**
-
-- `Missing required environment variable(s)` — set the three required variables.
-- `RPC rejected bar minute ... (400): invalid batch` — the RPC validates `p_minute` is within `[now-180s, now+5s]` and OHLC invariants; if the worker was paused for minutes, old bars are correctly rejected and the collector continues with fresh minutes.
-- `RPC rejected ... (401/403)` — wrong `SUPABASE_SERVICE_ROLE_KEY` or `SUPABASE_URL`; check you pasted the **service_role** key, not the anon key.
-- Frequent reconnects with `... backoff Xs ...` — normal on SiftingIO hiccups; the worker retries forever. Persistent failures: verify `SIFTINGIO_API_KEY` and `SIFTINGIO_WS_URL`.
-
----
-
-## 6. Supabase
-
-- **Project ID**: `atnkvecpnljolefuvfsw`
-- **URL**: `https://atnkvecpnljolefuvfsw.supabase.co`
-- **Target RPC**: `public.vektor_merge_private_tick_bar(p_minute, p_first, p_last, p_o, p_h, p_l, p_c, p_count)`
-- **Table**: `vektor_private_tick_bars(symbol, minute_ms, first_tick_ms, last_tick_ms, o, h, l, c, tick_count, source)`
-
-No new Supabase project is needed. Do not create a new project.
-
----
-
-## 7. Security notes
-
-- Never commit `.env` or real API keys. `.env` is gitignored; `.env.example` contains only names.
-- `SUPABASE_SERVICE_ROLE_KEY` is server-only — never expose it in the Vercel frontend.
-- All secrets are injected at runtime via Railway variables or a local `.env`.
-
----
-
-## 8. License
-
-Private — Vektor Forex AI.
+- Image: `ghcr.io/indreshtripathi884-cmd/vector-trading:latest`
+- RPC: `vektor_merge_private_tick_bar` → `vektor_private_tick_bars`
