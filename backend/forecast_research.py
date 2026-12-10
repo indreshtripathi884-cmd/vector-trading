@@ -44,12 +44,12 @@ def read_bars(path: Path) -> list[Bar]:
                 source = r['source']
             except (ValueError, KeyError) as exc:
                 raise ValueError('Invalid input row') from exc
-            if t % 60000 or min(o,h,l,c)<=0 or h<max(o,c,l) or l>min(o,c,h) or source not in ('SiftingIO historical','Twelve Data','SiftingIO tick mid'):
+            if t % 60000 or min(o,h,l,c)<=0 or h<max(o,c,l) or l>min(o,c,h) or source not in ('SiftingIO historical','Twelve Data','SiftingIO tick mid','Dukascopy'):
                 raise ValueError('Nonhistorical, unaligned or invalid bar')
             bars.append(Bar(t,o,h,l,c,source))
     bars.sort(key=lambda x:x.t)
     if len({b.t for b in bars})!=len(bars):raise ValueError('Duplicate minute')
-    if len({b.source for b in bars})>1:raise ValueError('Mixed price sources — do not mix Twelve Data and SiftingIO in one training run')
+    if len({b.source for b in bars})>1:raise ValueError('Mixed price sources — do not mix Twelve Data, Dukascopy and SiftingIO in one training run')
     return bars
 
 def samples(bars: list[Bar], horizon: int, min_move: float=0.0):
