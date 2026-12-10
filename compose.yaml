@@ -1,0 +1,37 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    environment:
+      DATA_DIR: /var/lib/forex
+    volumes:
+      - forex_data:/var/lib/forex
+    expose:
+      - "8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+  ingestion:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env.production
+    command: ["python", "-m", "live_ingestion"]
+    depends_on:
+      app:
+        condition: service_healthy
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    env_file:
+      - .env.production
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  forex_data:
