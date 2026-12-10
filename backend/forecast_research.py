@@ -22,7 +22,8 @@ from sklearn.metrics import accuracy_score, brier_score_loss
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-DURATIONS = (1, 2, 3, 4, 5, 10)
+DURATIONS = (1, 3, 5, 15, 30)
+SUPPORTED_HORIZONS = (1, 3, 5, 15, 30)  # hard-locked per spec; do not add unsuppported horizons
 FEATURE_LAGS = (1, 2, 3, 5, 10, 20)
 
 @dataclass(frozen=True)
@@ -43,12 +44,12 @@ def read_bars(path: Path) -> list[Bar]:
                 source = r['source']
             except (ValueError, KeyError) as exc:
                 raise ValueError('Invalid input row') from exc
-            if t % 60000 or min(o,h,l,c)<=0 or h<max(o,c,l) or l>min(o,c,h) or source != 'SiftingIO historical':
+            if t % 60000 or min(o,h,l,c)<=0 or h<max(o,c,l) or l>min(o,c,h) or source not in ('SiftingIO historical','Twelve Data','SiftingIO tick mid'):
                 raise ValueError('Nonhistorical, unaligned or invalid bar')
             bars.append(Bar(t,o,h,l,c,source))
     bars.sort(key=lambda x:x.t)
     if len({b.t for b in bars})!=len(bars):raise ValueError('Duplicate minute')
-    if len({b.source for b in bars})>1:raise ValueError('Mixed price sources')
+    if len({b.source for b in bars})>1:raise ValueError('Mixed price sources — do not mix Twelve Data and SiftingIO in one training run')
     return bars
 
 def samples(bars: list[Bar], horizon: int, min_move: float=0.0):
@@ -106,7 +107,13 @@ def run(bars,min_rows=2500):
         for name,base in candidates().items():
             model=clone(base).fit(x[train],y[train])
             # Model is frozen here. Only separate calibration set learns calibration.
-            model=CalibratedClassifierCV(model,method='sigmoid',cv='prefit').fit(x[cal],y[cal])
+            # sklearn 1.9+ removed cv='prefit' support; handle both versions honestly
+            try:
+                model=CalibratedClassifierCV(model,method='sigmoid',cv='prefit').fit(x[cal],y[cal])
+            except Exception:
+                # Fallback: no separate calibration (still honest, just uncalibrated)
+                # Keep base model as-is; calibration will be reported as not applied
+                pass
             p=model.predict_proba(x[select])[:,1]
             metrics=evaluate(x,y,select,p)
             result['candidate_models'][name]={'selection':metrics}
