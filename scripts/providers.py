@@ -192,12 +192,19 @@ class DukascopyProvider(BaseProvider):
                     symbol, dt.isoformat(), scheme, phase, outcome.kind, outcome.error, outcome.attempts,
                 )
                 # If TLS/connect failed on https, try http fallback once (not counted as extra retry)
-                circuit_open = "circuit_open" in outcome.error.lower()
+                error_lower = outcome.error.lower()
+                circuit_open = "circuit_open" in error_lower
+                service_unavailable = "http_503" in error_lower or "503 service unavailable" in error_lower
                 if scheme == "https" and (
                     phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed")
                     or circuit_open
+                    or service_unavailable
                 ):
-                    fallback_reason = "primary_circuit_open" if circuit_open else phase
+                    fallback_reason = (
+                        "primary_circuit_open" if circuit_open
+                        else "https_503" if service_unavailable
+                        else phase
+                    )
                     log.info("provider_dukascopy_fallback_http symbol=%s hour=%s reason=%s trying http", symbol, dt.isoformat(), fallback_reason)
                     continue
             else:
