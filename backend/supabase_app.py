@@ -78,19 +78,30 @@ MODEL_TRAINING_COOLDOWN_HOURS=max(1,int(os.getenv("MODEL_TRAINING_COOLDOWN_HOURS
 last_model_training_attempt_at=None
 
 async def periodic_jobs():
+    """Run each production job independently so one failure cannot starve the others."""
     while True:
         await asyncio.sleep(60)
-        try:
-            if AUTO_PREDICTIONS_ENABLED:
-                generated=await generate_live_predictions()
-                log.info("live EURUSD prediction cycle completed generated=%s",generated.get("generated",0))
-            await evaluate_expired_internal()
-            if AUTO_MODEL_TRAINING_ENABLED:
-                await maybe_train_models_from_new_data()
-            if ADMIN_TOKEN and os.getenv("NOTIFICATION_WEBHOOK_URL"):
-                await dispatch_notifications("Bearer "+ADMIN_TOKEN)
-        except Exception as e:
-            log.warning("background task skipped: %s",type(e).__name__)
+        jobs = []
+        if AUTO_PREDICTIONS_ENABLED:
+            jobs.append(("prediction", generate_live_predictions))
+        jobs.append(("expiry_evaluation", evaluate_expired_internal))
+        if AUTO_MODEL_TRAINING_ENABLED:
+            jobs.append(("model_training", maybe_train_models_from_new_data))
+        if ADMIN_TOKEN and os.getenv("NOTIFICATION_WEBHOOK_URL"):
+            jobs.append(("notifications", lambda: dispatch_notifications("Bearer "+ADMIN_TOKEN)))
+        for job_name, job in jobs:
+            try:
+                result = await job()
+                if job_name == "model_training":
+                    log.info("scheduled model training readiness status=%s details=%s",
+                             result.get("status"), {k:v for k,v in result.items() if k != "result"})
+                elif job_name == "prediction":
+                    log.info("live EURUSD prediction cycle completed generated=%s blocked_reason=%s",
+                             result.get("generated",0), result.get("blocked_reason"))
+                else:
+                    log.info("background job completed job=%s", job_name)
+            except Exception as exc:
+                log.exception("background job failed job=%s error=%s", job_name, type(exc).__name__)
 
 def now(): return datetime.now(timezone.utc)
 def auth(value,admin=False):
@@ -627,7 +638,7 @@ async def generate_live_predictions():
             "market_source":latest["source"],"horizons":results}
 
 @app.post("/predictions/auto/{symbol:path}")
-async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(1)):
+async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(3)):
     await auth_user(authorization); pair_ok(symbol)
     if chart_frame!=1 or duration_minutes not in DURATIONS:
         raise HTTPException(409,"Only 1-minute chart candles and validated 3/5/15/30-minute prediction horizons are supported")
