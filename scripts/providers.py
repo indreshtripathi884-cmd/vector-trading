@@ -211,7 +211,7 @@ class DukascopyProvider(BaseProvider):
                 circuit_open = "circuit_open" in error_lower
                 service_unavailable = "http_503" in error_lower or "503 service unavailable" in error_lower
                 if scheme == "https" and (
-                    phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed", "provider_unavailable")
+                    phase in ("tls_handshake_failed", "connect_timeout", "read_timeout", "tcp_connect_failed", "provider_unavailable")
                     or circuit_open
                     or service_unavailable
                 ):
