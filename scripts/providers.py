@@ -154,15 +154,20 @@ class DukascopyProvider(BaseProvider):
         url_http = url_https.replace("https://", "http://")
         # Try https first, then http fallback on TLS/connect failure
         for scheme, url, timeout in [("https", url_https, self.timeout_https), ("http", url_http, self.timeout_http)]:
-            # Use resilience http_get which handles pacing, breaker, retries, Retry-After
+            # HTTPS and HTTP fallback must not share a breaker decision. If HTTPS
+            # connect/TLS failures open the primary breaker, passing that same
+            # OPEN breaker to the HTTP probe would skip the fallback without
+            # making a single HTTP request. Keep shared pacing, but let the
+            # one-shot HTTP transport probe run independently.
             from scripts.dukascopy_resilience import http_get as resilience_get
+            scheme_breaker = breaker if scheme == "https" else None
             outcome = await resilience_get(
                 client,
                 url,
                 hour=dt,
                 symbol=symbol,
                 pacer=pacer,
-                breaker=breaker,
+                breaker=scheme_breaker,
                 max_attempts=max_retries,
                 base_delay=1.0,
                 max_delay=60.0,
