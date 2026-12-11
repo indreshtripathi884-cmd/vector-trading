@@ -1,0 +1,87 @@
+name: Railway Gist Verify
+
+on:
+  workflow_dispatch:
+    inputs:
+      railway_token:
+        description: 'Railway API token'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  gists: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      RAILWAY_TOKEN: ${{ inputs.railway_token || secrets.RAILWAY_TOKEN }}
+      PROJECT_ID: 30a1074b-3197-46a6-bb70-dc4078474ba6
+      ENVIRONMENT_ID: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4
+    steps:
+      - name: Query Railway and create gist
+        run: |
+          set -e
+          TOKEN="${RAILWAY_TOKEN}"
+          PROJECT_ID="30a1074b-3197-46a6-bb70-dc4078474ba6"
+          ENVIRONMENT_ID="bd5c2892-1892-4286-a5d8-0d2db2cc8bd4"
+          
+          echo "Querying Railway..."
+          PROJECT_JSON=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { project(id: \\\"$PROJECT_ID\\\") { id name services { edges { node { id name } } } }\"}")
+          echo "$PROJECT_JSON" | jq .
+          SERVICE_ID=$(echo "$PROJECT_JSON" | jq -r '.data.project.services.edges[] | select(.node.name=="dukascopy-historian") | .node.id')
+          echo "Service ID: $SERVICE_ID"
+          
+          SERVICE_JSON=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { service(id: \\\"$SERVICE_ID\\\") { id name serviceInstances { edges { node { id source { image } latestDeployment { id status createdAt source { image } meta } deployments(first: 5) { edges { node { id status createdAt source { image } meta } } } } } } }\"}")
+          echo "$SERVICE_JSON" | jq .
+          
+          ENV_JSON=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { environment(id: \\\"$ENVIRONMENT_ID\\\") { id name deployments(first: 10) { edges { node { id status createdAt service { id name } source { image } meta } } } } }\"}")
+          echo "$ENV_JSON" | jq .
+          
+          # Build gist content
+          cat > /tmp/gist.json <<EOF
+          {
+            "description": "Railway deployment verification 138ecc2",
+            "public": false,
+            "files": {
+              "railway_project.json": {"content": $(echo "$PROJECT_JSON" | jq -Rs .)},
+              "railway_service.json": {"content": $(echo "$SERVICE_JSON" | jq -Rs .)},
+              "railway_env.json": {"content": $(echo "$ENV_JSON" | jq -Rs .)}
+            }
+          }
+          EOF
+          
+          # Create gist via API
+          GIST_RESP=$(curl -s -X POST https://api.github.com/gists \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Content-Type: application/json" \
+            -d @/tmp/gist.json)
+          echo "$GIST_RESP" | jq .
+          GIST_URL=$(echo "$GIST_RESP" | jq -r '.html_url')
+          GIST_ID=$(echo "$GIST_RESP" | jq -r '.id')
+          echo "Gist created: $GIST_URL"
+          echo "Gist ID: $GIST_ID"
+          echo "GIST_URL=$GIST_URL" >> $GITHUB_ENV
+          echo "GIST_ID=$GIST_ID" >> $GITHUB_ENV
+          
+          # Also output summary
+          echo "## Railway Deployment Verification" >> $GITHUB_STEP_SUMMARY
+          echo "Project: $PROJECT_ID" >> $GITHUB_STEP_SUMMARY
+          echo "Service ID: $SERVICE_ID" >> $GITHUB_STEP_SUMMARY
+          echo "Required image: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405" >> $GITHUB_STEP_SUMMARY
+          echo "Gist: $GIST_URL" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "Service JSON:" >> $GITHUB_STEP_SUMMARY
+          echo '```json' >> $GITHUB_STEP_SUMMARY
+          echo "$SERVICE_JSON" | jq . >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
