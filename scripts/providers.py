@@ -136,6 +136,8 @@ class DukascopyProvider(BaseProvider):
         compact = "".join(ch for ch in combined if ch.isalnum())
         if "connecttimeout" in compact or "connect timeout" in combined:
             return "connect_timeout"
+        if "http503" in compact:
+            return "provider_unavailable"
         if any(marker in combined for marker in ("tls", "ssl", "eof")):
             return "tls_handshake_failed"
         if "connecterror" in compact:
@@ -196,7 +198,7 @@ class DukascopyProvider(BaseProvider):
                 circuit_open = "circuit_open" in error_lower
                 service_unavailable = "http_503" in error_lower or "503 service unavailable" in error_lower
                 if scheme == "https" and (
-                    phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed")
+                    phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed", "provider_unavailable")
                     or circuit_open
                     or service_unavailable
                 ):
