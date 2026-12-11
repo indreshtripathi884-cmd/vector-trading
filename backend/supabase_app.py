@@ -118,6 +118,23 @@ async def candles(symbol,limit=500):
             by_time={r["candle_time"]:r for r in fallback}
             by_time.update({r["candle_time"]:r for r in rows})
             rows=sorted(by_time.values(),key=lambda r:r["candle_time"],reverse=True)[:bounded]
+    # Prefer the live SiftingIO tick-mid minute bars when they are newer.
+    # Keep source attribution; never relabel one provider as another.
+    compact=symbol.replace("/","")
+    tick_rows=await db_get("vektor_private_tick_bars",{
+        "select":"symbol,minute_ms,o,h,l,c,tick_count,source",
+        "symbol":f"eq.{compact}","order":"minute_ms.desc","limit":str(bounded)
+    })
+    if len(tick_rows)>=20:
+        live=[]
+        for tick in tick_rows:
+            stamp=datetime.fromtimestamp(int(tick["minute_ms"])/1000.0,tz=timezone.utc)
+            live.append({"symbol":symbol,"candle_time":stamp.isoformat(),
+                "open":tick["o"],"high":tick["h"],"low":tick["l"],"close":tick["c"],
+                "volume":tick["tick_count"],"source":tick["source"]})
+        live=sorted(live,key=lambda r:r["candle_time"])
+        if not rows or live[-1]["candle_time"]>rows[-1]["candle_time"]:
+            rows=live
     rows=sorted(rows,key=lambda r:r["candle_time"])
     if not rows: raise HTTPException(409,"No candles available for this pair")
     return rows
@@ -359,10 +376,20 @@ async def evaluate_expired(authorization:str|None=Header(default=None)):
     for p in pending:
         if p["id"] in done: continue
         expiry=parse_time(p["expires_at"])
-        quotes=await db_get("fx_candles",{"select":"candle_time,close,source","symbol":f"eq.{p['symbol']}","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
-        if not quotes:
+        if p["source"]=="SiftingIO tick mid":
             compact=p["symbol"].replace("/","")
-            quotes=await db_get("fx_dukascopy_candles",{"select":"candle_time,close,source","symbol":f"eq.{compact}","timeframe":"eq.M1","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
+            minute_ms=int(expiry.timestamp()*1000)
+            tick_quotes=await db_get("vektor_private_tick_bars",{
+                "select":"minute_ms,c,source","symbol":f"eq.{compact}",
+                "minute_ms":f"gte.{minute_ms}","order":"minute_ms.asc","limit":"1"
+            })
+            quotes=[{"candle_time":datetime.fromtimestamp(int(q["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
+                     "close":q["c"],"source":q["source"]} for q in tick_quotes]
+        else:
+            quotes=await db_get("fx_candles",{"select":"candle_time,close,source","symbol":f"eq.{p['symbol']}","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
+            if not quotes:
+                compact=p["symbol"].replace("/","")
+                quotes=await db_get("fx_dukascopy_candles",{"select":"candle_time,close,source","symbol":f"eq.{compact}","timeframe":"eq.M1","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
         if not quotes: unresolved+=1; continue
         q=quotes[0]
         if q["source"]!=p["source"]: outcome="INVALID DATA"; reason="Price source changed"
