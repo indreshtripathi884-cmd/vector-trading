@@ -356,6 +356,57 @@ async def train_models(authorization:str|None=Header(default=None),
     return await _train_models_from_market_data(source)
 
 
+@app.get("/predictions/diagnostics")
+async def prediction_diagnostics():
+    """Explain each horizon's feed/model readiness without inventing a forecast."""
+    latest_rows=await db_get("vektor_private_tick_bars",{
+        "select":"minute_ms,last_tick_ms,source,o,h,l,c,tick_count",
+        "symbol":"eq.EURUSD","order":"minute_ms.desc","limit":"1"
+    })
+    if not latest_rows:
+        return {"symbol":"EUR/USD","market":{"status":"UNAVAILABLE","reason":"NO_LIVE_TICK_OBSERVED"},
+                "horizons":[{"duration_minutes":h,"status":"BLOCKED","reason":"NO_LIVE_TICK_OBSERVED"} for h in (3,5,15,30)]}
+    live=latest_rows[0]
+    observed_ms=int(live.get("last_tick_ms") or live["minute_ms"])
+    lag=max(0,int((now().timestamp()*1000-observed_ms)/1000))
+    fresh=lag<=MAX_CANDLE_AGE_SECONDS
+    source=live["source"]
+    try:
+        market_rows=await candles("EUR/USD",240)
+        feat=indicators(market_rows)
+        features_ok=all(v is not None and np.isfinite(float(v)) for v in (feat["rsi"],feat["ema9"],feat["ema21"],feat["momentum_10"]))
+    except Exception:
+        feat={}; features_ok=False
+    all_active=await db_get("fx_model_artifacts",{
+        "select":"duration_minutes,source,version,training_rows,test_samples,test_accuracy,test_brier,status",
+        "symbol":"eq.EUR/USD","status":"eq.ACTIVE","order":"duration_minutes.asc","limit":"50"
+    })
+    horizons=[]
+    for h in (3,5,15,30):
+        matching=[m for m in all_active if int(m["duration_minutes"])==h and m["source"]==source]
+        other=[m for m in all_active if int(m["duration_minutes"])==h and m["source"]!=source]
+        reason=None
+        if not fresh: reason="STALE_MARKET_DATA"
+        elif not features_ok: reason="FEATURES_UNAVAILABLE"
+        elif not matching: reason="NO_MATCHING_ACTIVE_MODEL" if not other else "MODEL_SOURCE_MISMATCH"
+        status="READY" if reason is None else "BLOCKED"
+        horizons.append({"duration_minutes":h,"status":status,"reason":reason,
+            "feed_source":source,"matching_model":bool(matching),
+            "model_version":matching[0]["version"] if matching else None,
+            "model_training_source":matching[0]["source"] if matching else (other[0]["source"] if other else None),
+            "training_rows":matching[0].get("training_rows") if matching else None,
+            "test_samples":matching[0].get("test_samples") if matching else None,
+            "test_accuracy":matching[0].get("test_accuracy") if matching else None,
+            "test_brier":matching[0].get("test_brier") if matching else None,
+            "features_available":features_ok})
+    return {"symbol":"EUR/USD","market":{"status":"FRESH" if fresh else "STALE",
+        "provider_source":source,"last_provider_observation":datetime.fromtimestamp(observed_ms/1000.0,tz=timezone.utc).isoformat(),
+        "last_bar_at":datetime.fromtimestamp(int(live["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
+        "lag_seconds":lag,"tick_count":live.get("tick_count"),"features_available":features_ok,
+        "features":feat},"model_sources_active":sorted({m["source"] for m in all_active}),
+        "horizons":horizons}
+
+
 @app.get("/predictions")
 async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
     params={"select":"*,fx_prediction_results(actual_price,outcome,evaluated_at,reason)","order":"created_at.desc","limit":str(limit)}
@@ -363,8 +414,14 @@ async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
     rows=await db_get("fx_predictions",params)
     for row in rows:
         result=row.pop("fx_prediction_results",None)
-        if isinstance(result,list) and result: row.update(result[0])
+        if isinstance(result,list) and result:
+            row.update(result[0]); row["result_status"]="EVALUATED"
+        else:
+            row["result_status"]="PENDING"
         row["duration"]=row.get("duration_minutes")
+        row["horizon_minutes"]=row.get("duration_minutes")
+        row["issue_time"]=row.get("created_at")
+        row["expiry_time"]=row.get("expires_at")
     return rows
 
 @app.get("/analytics")
@@ -403,12 +460,19 @@ async def build_prediction(symbol:str,duration_minutes:int):
         "source":f"eq.{latest['source']}","status":"eq.ACTIVE",
         "order":"created_at.desc","limit":"1"
     })
-    if not fresh: reason="STALE_MARKET_DATA"
-    elif news["blocked"]: reason="NEWS_FILTER_"+news["status"]
-    elif feat["volatility_regime"]=="HIGH": reason="HIGH_VOLATILITY"
-    elif not model_rows: reason="NO_PRODUCTION_VALIDATED_MODEL"
-    else:
-        try:
+    if not fresh:
+        return {"status":"BLOCKED","symbol":symbol,"duration_minutes":duration_minutes,
+                "reason":"STALE_MARKET_DATA","market_source":latest["source"],"candle_time":stamp.isoformat()}
+    if news["blocked"]:
+        return {"status":"BLOCKED","symbol":symbol,"duration_minutes":duration_minutes,
+                "reason":"NEWS_FILTER_"+news["status"],"market_source":latest["source"]}
+    if feat["volatility_regime"]=="HIGH":
+        return {"status":"BLOCKED","symbol":symbol,"duration_minutes":duration_minutes,
+                "reason":"HIGH_VOLATILITY","market_source":latest["source"]}
+    if not model_rows:
+        return {"status":"BLOCKED","symbol":symbol,"duration_minutes":duration_minutes,
+                "reason":"NO_MATCHING_ACTIVE_MODEL","market_source":latest["source"]}
+    try:
             from model_runtime import predict
             model=model_rows[0]; artifact=model["artifact"]
             if model.get("source") != latest["source"] or artifact.get("source") != latest["source"]:
@@ -427,10 +491,10 @@ async def build_prediction(symbol:str,duration_minutes:int):
             down_probability=1.0-up_probability
             version=model["version"]
             if direction=="NO SIGNAL": reason="MODEL_CONFIDENCE_BELOW_THRESHOLD"
-        except (ValueError,KeyError,TypeError):
-            log.error("Model inference rejected because artifact validation failed")
-            direction="NO SIGNAL"; reason="MODEL_ARTIFACT_INVALID"
-            up_probability=down_probability=0.5
+    except (ValueError,KeyError,TypeError):
+        log.error("Model inference rejected because artifact validation failed")
+        direction="NO SIGNAL"; reason="MODEL_ARTIFACT_INVALID"
+        up_probability=down_probability=0.5
     created=now(); expires=created+timedelta(minutes=duration_minutes)
     payload={"symbol":symbol,"direction":direction,"up_probability":round(up_probability,6),
         "down_probability":round(down_probability,6),"duration_minutes":duration_minutes,
@@ -448,12 +512,21 @@ async def build_prediction(symbol:str,duration_minutes:int):
     return {**prediction,"prediction":prediction,"reason":reason,"features":feat,"news":news}
 
 async def generate_live_predictions():
-    """Generate fresh EUR/USD predictions for every currently ACTIVE horizon."""
+    """Generate only when a fresh feed has an ACTIVE model trained on that exact source."""
+    rows=await candles("EUR/USD",240)
+    latest=rows[-1]
+    stamp=parse_time(latest["candle_time"])
+    if (now()-stamp).total_seconds()>MAX_CANDLE_AGE_SECONDS:
+        return {"symbol":"EUR/USD","generated":0,"blocked_reason":"STALE_MARKET_DATA","source":latest["source"]}
     active=await db_get("fx_model_artifacts",{
-        "select":"duration_minutes","symbol":"eq.EUR/USD","status":"eq.ACTIVE",
+        "select":"duration_minutes,source","symbol":"eq.EUR/USD",
+        "source":f"eq.{latest['source']}","status":"eq.ACTIVE",
         "order":"duration_minutes.asc","limit":"20"
     })
     horizons=sorted({int(row["duration_minutes"]) for row in active if int(row["duration_minutes"]) in DURATIONS})
+    if not horizons:
+        return {"symbol":"EUR/USD","generated":0,"blocked_reason":"NO_MATCHING_ACTIVE_MODEL",
+                "market_source":latest["source"],"active_model_sources":["TwelveData"]}
     results=[]
     for horizon in horizons:
         try:
@@ -462,7 +535,7 @@ async def generate_live_predictions():
             log.warning("live prediction failed horizon=%s error=%s",horizon,type(exc).__name__)
             results.append({"duration_minutes":horizon,"error":type(exc).__name__})
     return {"symbol":"EUR/USD","generated":sum(1 for row in results if not row.get("skipped") and not row.get("error")),
-            "horizons":results}
+            "market_source":latest["source"],"horizons":results}
 
 @app.post("/predictions/auto/{symbol:path}")
 async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(1)):
