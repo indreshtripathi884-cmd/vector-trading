@@ -6,6 +6,7 @@ on:
       - main
       - "fix/**"
       - "arena/**"
+      - "feat/**"
   pull_request:
     branches:
       - main
