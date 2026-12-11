@@ -479,16 +479,22 @@ class TickCollector:
         try:
             while not self._stop.is_set():
                 attempt += 1
+                ticks_before_session = self.ticks_seen
                 try:
                     await self._session()
-                    attempt = 0
                 except asyncio.CancelledError:
                     raise
                 except Exception as exc:  # noqa: BLE001 - reconnect on any failure
-                    delay = reconnect_delay(attempt)
+                    # A session that delivered real ticks proved the feed was
+                    # healthy; reset the backoff. Empty/short sessions retain
+                    # the increasing delay so provider connection limits are
+                    # not hammered during market closure or feed outages.
+                    if self.ticks_seen > ticks_before_session:
+                        attempt = 0
+                    delay = reconnect_delay(max(1, attempt))
                     log.warning(
-                        "Stream session ended (attempt %d): %s — reconnecting in %.1fs",
-                        attempt, exc, delay,
+                        "Stream session ended (attempt %d, ticks=%d): %s — reconnecting in %.1fs",
+                        attempt, self.ticks_seen - ticks_before_session, exc, delay,
                     )
                     try:
                         await asyncio.wait_for(self._stop.wait(), timeout=delay)
@@ -497,9 +503,16 @@ class TickCollector:
                         continue
                 if self._stop.is_set():
                     break
-                # Clean close by the server: reconnect promptly.
-                delay = reconnect_delay(attempt)
-                log.info("Stream closed — reconnecting in %.1fs", delay)
+                if self.ticks_seen > ticks_before_session:
+                    attempt = 0
+                # A clean close without any ticks is still a failed/empty
+                # session. Keep exponential backoff rather than reconnecting
+                # every second and exhausting the provider's connection cap.
+                delay = reconnect_delay(max(1, attempt))
+                log.info(
+                    "Stream closed without stop (ticks=%d) — reconnecting in %.1fs",
+                    self.ticks_seen - ticks_before_session, delay,
+                )
                 try:
                     await asyncio.wait_for(self._stop.wait(), timeout=delay)
                     break
