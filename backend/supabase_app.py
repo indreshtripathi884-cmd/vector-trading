@@ -538,15 +538,25 @@ async def prediction_diagnostics():
         "select":"duration_minutes,source,version,training_rows,test_samples,test_accuracy,test_brier,status",
         "symbol":"eq.EUR/USD","status":"eq.ACTIVE","order":"duration_minutes.asc","limit":"50"
     })
-    training_rows=0; offset=0
-    while offset<3500:
+    training_minutes=set(); offset=0
+    while True:
         batch=await db_get("vektor_private_tick_bars",{
             "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
             "order":"minute_ms.asc","limit":"1000","offset":str(offset)
         })
-        training_rows+=len(batch)
+        training_minutes.update(int(x["minute_ms"]) for x in batch)
         if len(batch)<1000: break
         offset+=1000
+    offset=0
+    while True:
+        batch=await db_get("vektor_private_siftingio_history_bars",{
+            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO historical mid",
+            "order":"minute_ms.asc","limit":"1000","offset":str(offset)
+        })
+        training_minutes.update(int(x["minute_ms"]) for x in batch)
+        if len(batch)<1000: break
+        offset+=1000
+    training_rows=len(training_minutes)
     horizons=[]
     for h in (3,5,15,30):
         matching=[m for m in all_active if int(m["duration_minutes"])==h and m["source"]==source]
