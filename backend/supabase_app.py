@@ -424,7 +424,14 @@ async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
     params={"select":"*,fx_prediction_results(actual_price,outcome,evaluated_at,reason)","order":"created_at.desc","limit":str(limit)}
     if symbol: pair_ok(symbol); params["symbol"]=f"eq.{symbol}"
     rows=await db_get("fx_predictions",params)
+    artifacts=await db_get("fx_model_artifacts",{
+        "select":"version,source","symbol":"eq.EUR/USD","limit":"1000"
+    })
+    model_sources={item["version"]:item["source"] for item in artifacts}
     for row in rows:
+        row["model_training_source"]=model_sources.get(row.get("model_version"))
+        row["validity_status"]=("ABSTENTION" if row.get("model_version")=="abstain-v1" else
+            "SOURCE_MATCH" if row["model_training_source"]==row.get("source") else "MODEL_SOURCE_MISMATCH")
         result=row.pop("fx_prediction_results",None)
         if isinstance(result,list) and result:
             row.update(result[0]); row["result_status"]="EVALUATED"
@@ -570,18 +577,28 @@ async def evaluate_expired_internal():
             tick_quotes=await db_get("vektor_private_tick_bars",{
                 "select":"minute_ms,c,source","symbol":f"eq.{compact}",
                 "source":f"eq.{p['source']}","minute_ms":f"gte.{minute_ms}",
+                "minute_ms":f"lte.{minute_ms+120000}",
                 "order":"minute_ms.asc","limit":"1"
             })
             quotes=[{"candle_time":datetime.fromtimestamp(int(q["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
                      "close":q["c"],"source":q["source"]} for q in tick_quotes]
         else:
-            quotes=await db_get("fx_candles",{"select":"candle_time,close,source","symbol":f"eq.{p['symbol']}","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
+            expiry_end=(expiry+timedelta(minutes=2)).isoformat()
+            quotes=await db_get("fx_candles",{"select":"candle_time,close,source","symbol":f"eq.{p['symbol']}","candle_time":f"gte.{expiry.isoformat()}","and":f"(candle_time.lte.{expiry_end})","order":"candle_time.asc","limit":"1"})
             if not quotes:
                 compact=p["symbol"].replace("/","")
-                quotes=await db_get("fx_dukascopy_candles",{"select":"candle_time,close,source","symbol":f"eq.{compact}","timeframe":"eq.M1","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
+                quotes=await db_get("fx_dukascopy_candles",{"select":"candle_time,close,source","symbol":f"eq.{compact}","timeframe":"eq.M1","candle_time":f"gte.{expiry.isoformat()}","and":f"(candle_time.lte.{expiry_end})","order":"candle_time.asc","limit":"1"})
         if not quotes: unresolved+=1; continue
         q=quotes[0]
-        if q["source"]!=p["source"]: outcome="INVALID DATA"; reason="Price source changed"
+        model_source=None
+        if p["model_version"]!="abstain-v1":
+            model_meta=await db_get("fx_model_artifacts",{
+                "select":"source","version":f"eq.{p['model_version']}","limit":"1"
+            })
+            model_source=model_meta[0]["source"] if model_meta else None
+        if p["model_version"]!="abstain-v1" and model_source!=p["source"]:
+            outcome="INVALID DATA"; reason="Model training source does not match prediction market source"
+        elif q["source"]!=p["source"]: outcome="INVALID DATA"; reason="Price source changed"
         elif p["direction"]=="NO SIGNAL": outcome="NO SIGNAL"; reason=None
         elif float(q["close"])==float(p["entry_price"]): outcome="DRAW"; reason=None
         else:
