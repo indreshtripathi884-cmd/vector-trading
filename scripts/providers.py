@@ -68,6 +68,13 @@ from scripts.dukascopy_resilience import (
 
 log = logging.getLogger("providers")
 
+# httpx/httpcore INFO logs include the fully encoded request URL. TwelveData
+# authenticates with an apikey query parameter, so those logs would disclose
+# credentials even though application-level log messages redact them.
+# Keep transport diagnostics at WARNING to prevent credential leakage.
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
+
 # ---------------------------------------------------------------------------
 # Result types
 # ---------------------------------------------------------------------------
