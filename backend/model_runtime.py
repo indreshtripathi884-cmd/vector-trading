@@ -104,7 +104,7 @@ def _walk_forward_evaluation(x: np.ndarray, y: np.ndarray, momentum: np.ndarray,
         val_end = int(n * (train_fraction + 0.15))
         test_start = val_end + horizon + 20
         test_end = int(n * (train_fraction + 0.30))
-        if min(train_end, val_end - val_start, test_end - test_start) < 500:
+        if min(train_end, val_end - val_start, test_end - test_start) < 300:
             continue
         y_train, y_val, y_test = y[:train_end], y[val_start:val_end], y[test_start:test_end]
         if len(np.unique(y_train)) < 2 or len(np.unique(y_val)) < 2 or len(np.unique(y_test)) < 2:
@@ -221,7 +221,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     val_start = train_end + horizon + 20
     val_end = int(n * 0.80)
     test_start = val_end + horizon + 20
-    if min(train_end, val_end - val_start, n - test_start) < 500:
+    if min(train_end, val_end - val_start, n - test_start) < 300:
         return {"status": "INSUFFICIENT_SPLITS", "horizon": horizon, "samples": int(n)}
     y_train, y_val, y_test = y[:train_end], y[val_start:val_end], y[test_start:]
     if len(np.unique(y_train)) < 2 or len(np.unique(y_val)) < 2:
