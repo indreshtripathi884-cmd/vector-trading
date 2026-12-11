@@ -167,6 +167,11 @@ class DukascopyProvider(BaseProvider):
             # one-shot HTTP transport probe run independently.
             from scripts.dukascopy_resilience import http_get as resilience_get
             scheme_breaker = breaker if scheme == "https" else None
+            # Connection timeouts are slow (one connect timeout per attempt).
+            # Probe HTTPS twice at most, then fall back to plain HTTP; HTTP gets
+            # exactly one independent probe so a failed HTTPS circuit cannot
+            # suppress it or burn another full retry window.
+            https_attempts = max(1, min(max_retries, int(os.getenv("DUKASCOPY_HTTPS_MAX_ATTEMPTS", "2"))))
             outcome = await resilience_get(
                 client,
                 url,
@@ -174,7 +179,7 @@ class DukascopyProvider(BaseProvider):
                 symbol=symbol,
                 pacer=pacer,
                 breaker=scheme_breaker,
-                max_attempts=max_retries if scheme == "https" else 1,
+                max_attempts=https_attempts if scheme == "https" else 1,
                 base_delay=1.0,
                 max_delay=60.0,
                 timeout=timeout,
@@ -187,8 +192,13 @@ class DukascopyProvider(BaseProvider):
                     symbol, dt.isoformat(), scheme, phase, outcome.kind, outcome.error, outcome.attempts,
                 )
                 # If TLS/connect failed on https, try http fallback once (not counted as extra retry)
-                if scheme == "https" and phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed"):
-                    log.info("provider_dukascopy_fallback_http symbol=%s hour=%s reason=%s trying http", symbol, dt.isoformat(), phase)
+                circuit_open = "circuit_open" in outcome.error.lower()
+                if scheme == "https" and (
+                    phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed")
+                    or circuit_open
+                ):
+                    fallback_reason = "primary_circuit_open" if circuit_open else phase
+                    log.info("provider_dukascopy_fallback_http symbol=%s hour=%s reason=%s trying http", symbol, dt.isoformat(), fallback_reason)
                     continue
             else:
                 log.info(
