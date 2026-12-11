@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       image:
-        description: 'GHCR image tag to deploy (e.g. sha-138ecc262bdf2b05f515ddc01981555409770405)'
+        description: 'Immutable GHCR image tag to deploy (for example sha-eb04bd564ec6ffb858cec6b6c5b70e1df3c63faa)'
         required: true
-        default: 'sha-138ecc262bdf2b05f515ddc01981555409770405'
+        default: 'sha-eb04bd564ec6ffb858cec6b6c5b70e1df3c63faa'
         type: string
 
 permissions:
@@ -18,7 +18,7 @@ jobs:
     env:
       RAILWAY_PROJECT_ID: 30a1074b-3197-46a6-bb70-dc4078474ba6
       RAILWAY_ENVIRONMENT_ID: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4
-      REQUIRED_IMAGE: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405
+      REQUIRED_IMAGE: ghcr.io/indreshtripathi884-cmd/vector-trading:${{ inputs.image }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
