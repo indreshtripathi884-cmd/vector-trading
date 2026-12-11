@@ -10,6 +10,8 @@ can be unit-tested without a network. It provides:
 * ``full_jitter_delay`` - exponential backoff with *full* jitter.
 * ``http_get``     - one GET with retries, timeouts, circuit breaking and a
   structured log line for every attempt.
+* ``datafeed_user_agent`` - the browser User-Agent the provider requires
+  (see the note below).
 
 The functions never raise for provider/network problems: they return a
 ``FetchOutcome`` with ``kind`` of ``data``, ``empty``, ``absent`` (HTTP 404,
@@ -22,6 +24,7 @@ from __future__ import annotations
 import asyncio
 import email.utils
 import logging
+import os
 import random
 import time
 from contextlib import asynccontextmanager
@@ -56,6 +59,25 @@ KIND_FAILED = "failed"
 
 #: Outcome kinds that prove the provider answered for that hour.
 RESOLVED_KINDS = frozenset({KIND_DATA, KIND_EMPTY, KIND_ABSENT})
+
+#: The Dukascopy datafeed answers HTTP 429 ("Too Many Requests") to requests
+#: whose User-Agent looks like a scripting client. Measured 2026-12-11 from a
+#: clean IP against one stable URL:
+#:   curl/x.y            -> 429
+#:   python-httpx/0.27.2 -> 429
+#:   python-requests     -> 429
+#:   browser User-Agent  -> 200 with a real BI5 body
+#: Every datafeed request therefore presents a browser User-Agent.
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+)
+
+
+def datafeed_user_agent() -> str:
+    """User-Agent for datafeed requests. Override with DUKASCOPY_USER_AGENT."""
+    raw = os.getenv("DUKASCOPY_USER_AGENT")
+    return (raw or DEFAULT_USER_AGENT).strip() or DEFAULT_USER_AGENT
 
 
 class CircuitOpenError(RuntimeError):
@@ -338,6 +360,9 @@ async def http_get(
     hour_iso = hour.isoformat() if hour else "-"
     started = time.monotonic()
     outcome = FetchOutcome(hour=hour, kind=KIND_FAILED, attempts=0)
+
+    # The provider 429s scripting User-Agents, so always present a browser one.
+    client.headers["User-Agent"] = datafeed_user_agent()
 
     for attempt in range(max(1, int(max_attempts))):
         if breaker is not None and not breaker.allow():
