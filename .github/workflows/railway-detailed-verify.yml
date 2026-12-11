@@ -1,0 +1,91 @@
+name: Railway Detailed Verify
+
+on:
+  workflow_dispatch:
+    inputs:
+      railway_token:
+        description: 'Railway API token'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      RAILWAY_TOKEN: ${{ inputs.railway_token || secrets.RAILWAY_TOKEN }}
+      PROJECT_ID: 30a1074b-3197-46a6-bb70-dc4078474ba6
+      ENVIRONMENT_ID: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install deps
+        run: |
+          npm install -g @railway/cli
+          sudo apt-get update && sudo apt-get install -y jq
+
+      - name: Query Railway and save deployment info
+        run: |
+          set -e
+          TOKEN="${RAILWAY_TOKEN}"
+          PROJECT_ID="30a1074b-3197-46a6-bb70-dc4078474ba6"
+          ENVIRONMENT_ID="bd5c2892-1892-4286-a5d8-0d2db2cc8bd4"
+          
+          echo "=== Querying Railway Project ==="
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { project(id: \\\"$PROJECT_ID\\\") { id name services { edges { node { id name } } } } }\"}" | jq . | tee railway_project.json
+          
+          SERVICE_ID=$(jq -r '.data.project.services.edges[] | select(.node.name=="dukascopy-historian") | .node.id' railway_project.json)
+          echo "Service ID: $SERVICE_ID" | tee -a railway_project.json
+          echo "SERVICE_ID=$SERVICE_ID" >> $GITHUB_ENV
+          
+          echo "=== Querying Service Deployments ==="
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { service(id: \\\"$SERVICE_ID\\\") { id name serviceInstances { edges { node { id source { image } latestDeployment { id status createdAt source { image } meta { commit } } deployments(first: 5) { edges { node { id status createdAt source { image } meta { commit } } } } } } } } }\"}" | jq . | tee railway_service.json
+          
+          echo "=== Querying Environment Deployments ==="
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { environment(id: \\\"$ENVIRONMENT_ID\\\") { id name deployments(first: 10) { edges { node { id status createdAt service { id name } source { image } meta { commit } } } } } }\"}" | jq . | tee railway_env.json
+          
+          # Extract required verification data
+          echo "=== Verification Summary ===" > verification.txt
+          echo "Required image: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405" >> verification.txt
+          echo "Required commit: 138ecc262bdf2b05f515ddc01981555409770405" >> verification.txt
+          echo "Project: $PROJECT_ID" >> verification.txt
+          echo "Environment: $ENVIRONMENT_ID" >> verification.txt
+          echo "Service ID: $SERVICE_ID" >> verification.txt
+          echo "" >> verification.txt
+          echo "Latest deployments:" >> verification.txt
+          jq -r '.data.environment.deployments.edges[] | "Deployment \(.node.id) status=\(.node.status) createdAt=\(.node.createdAt) service=\(.node.service.name) image=\(.node.source.image) commit=\(.node.meta.commit)"' railway_env.json >> verification.txt || true
+          echo "" >> verification.txt
+          echo "Service latestDeployment:" >> verification.txt
+          jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment | "Deployment \(.id) status=\(.status) createdAt=\(.createdAt) image=\(.source.image) commit=\(.meta.commit)"' railway_service.json >> verification.txt || true
+          cat verification.txt
+          
+          # Save all for artifact
+          cat railway_project.json > deployment_evidence.json
+          echo "---" >> deployment_evidence.json
+          cat railway_service.json >> deployment_evidence.json
+          echo "---" >> deployment_evidence.json
+          cat railway_env.json >> deployment_evidence.json
+          echo "---" >> deployment_evidence.json
+          cat verification.txt >> deployment_evidence.json
+
+      - name: Upload deployment evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: railway-deployment-evidence
+          path: |
+            railway_*.json
+            verification.txt
+            deployment_evidence.json
