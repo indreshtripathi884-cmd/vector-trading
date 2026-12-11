@@ -576,8 +576,8 @@ async def evaluate_expired_internal():
             minute_ms=int(expiry.timestamp()*1000)
             tick_quotes=await db_get("vektor_private_tick_bars",{
                 "select":"minute_ms,c,source","symbol":f"eq.{compact}",
-                "source":f"eq.{p['source']}","minute_ms":f"gte.{minute_ms}",
-                "minute_ms":f"lte.{minute_ms+120000}",
+                "source":f"eq.{p['source']}",
+                "and":f"(minute_ms.gte.{minute_ms},minute_ms.lte.{minute_ms+120000})",
                 "order":"minute_ms.asc","limit":"1"
             })
             quotes=[{"candle_time":datetime.fromtimestamp(int(q["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
