@@ -30,8 +30,10 @@ jobs:
           jq --version
 
       - name: Validate secrets
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
-          if [ -z "${{ secrets.RAILWAY_TOKEN }}" ]; then
+          if [ -z "$RAILWAY_TOKEN" ]; then
             echo "::error::RAILWAY_TOKEN secret is not set. Generate a new token in Railway Dashboard > Workspace > Tokens and add it as GitHub secret RAILWAY_TOKEN."
             exit 1
           fi
@@ -137,7 +139,7 @@ jobs:
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
-          set -e
+          set -euo pipefail
           # Link and trigger redeploy via CLI (creates new deployment from updated source)
           railway link --project $RAILWAY_PROJECT_ID --environment $RAILWAY_ENVIRONMENT_ID || true
           echo "Triggering redeploy for dukascopy-historian"
