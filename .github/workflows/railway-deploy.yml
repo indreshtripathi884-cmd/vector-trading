@@ -4,13 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       image:
-        description: 'GHCR image tag to deploy (e.g. sha-138ecc262bdf2b05f515ddc01981555409770405 or latest)'
+        description: 'GHCR image tag to deploy (e.g. sha-138ecc262bdf2b05f515ddc01981555409770405)'
         required: true
         default: 'sha-138ecc262bdf2b05f515ddc01981555409770405'
-        type: string
-      railway_token:
-        description: 'Railway API token (optional override for manual deploy)'
-        required: false
         type: string
 
 permissions:
@@ -20,81 +16,259 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      RAILWAY_TOKEN: ${{ inputs.railway_token || secrets.RAILWAY_TOKEN }}
-      RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
       RAILWAY_PROJECT_ID: 30a1074b-3197-46a6-bb70-dc4078474ba6
       RAILWAY_ENVIRONMENT_ID: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4
-      SERVICE_ID: dukascopy-historian
+      REQUIRED_IMAGE: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Railway CLI
-        run: npm install -g @railway/cli
-
-      - name: Check Railway token
+      - name: Install Railway CLI and jq
         run: |
-          if [ -z "$RAILWAY_TOKEN" ] && [ -z "$RAILWAY_API_TOKEN" ]; then
-            echo "::warning::RAILWAY_TOKEN not set - trying alternative deployment via GHCR webhook"
-            echo "RAILWAY_TOKEN_MISSING=true" >> $GITHUB_ENV
-          else
-            echo "RAILWAY_TOKEN present (length ${#RAILWAY_TOKEN})"
-            railway --version
-          fi
+          npm install -g @railway/cli
+          railway --version
+          jq --version
 
-      - name: Deploy via Railway CLI (if token present)
-        if: env.RAILWAY_TOKEN_MISSING != 'true'
+      - name: Validate secrets
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ]; then
+            echo "::error::RAILWAY_TOKEN secret is not set. Generate a new token in Railway Dashboard > Workspace > Tokens and add it as GitHub secret RAILWAY_TOKEN."
+            exit 1
+          fi
+          echo "RAILWAY_TOKEN is configured"
+
+      - name: Inspect Railway service configuration and deployment history (pre-deploy)
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
           set -e
-          # Link to project
-          railway link --project $RAILWAY_PROJECT_ID --environment $RAILWAY_ENVIRONMENT_ID || true
-          # Attempt to update service image via Railway GraphQL API directly
-          # Railway service uses Docker image ghcr.io/indreshtripathi884-cmd/vector-trading:sha-xxx
-          # We will trigger a redeploy which pulls latest, or set image via API
-          echo "Attempting railway service redeploy with image ghcr.io/indreshtripathi884-cmd/vector-trading:${{ inputs.image }}"
-          
-          # Try railway up with image override (if supported)
-          # Fallback: use Railway API to update service
-          TOKEN="${RAILWAY_TOKEN:-$RAILWAY_API_TOKEN}"
-          PROJECT_ID="30a1074b-3197-46a6-bb70-dc4078474ba6"
-          SERVICE_ID=$(railway service list --json 2>/dev/null | jq -r '.[] | select(.name=="dukascopy-historian") | .id' || echo "")
-          echo "Service ID from CLI: $SERVICE_ID"
-          if [ -z "$SERVICE_ID" ]; then
-            # Try via GraphQL
-            echo "Querying Railway GraphQL for service"
-            curl -s -X POST https://backboard.railway.app/graphql/v2 \
-              -H "Authorization: Bearer $TOKEN" \
-              -H "Content-Type: application/json" \
-              -d "{\"query\":\"query { project(id: \\\"$PROJECT_ID\\\") { services { edges { node { id name } } } } }\"}" | jq .
-          fi
-          # Trigger redeploy
-          railway redeploy --service dukascopy-historian --yes || railway up --service dukascopy-historian --detach || echo "redeploy command not found, trying API"
-          
-          # Direct GraphQL mutation to set image and deploy
-          IMAGE="ghcr.io/indreshtripathi884-cmd/vector-trading:${{ inputs.image }}"
-          echo "Setting image to $IMAGE via GraphQL"
-          curl -s -X POST https://backboard.railway.app/graphql/v2 \
-            -H "Authorization: Bearer $TOKEN" \
-            -H "Content-Type: application/json" \
-            -d "{\"query\":\"mutation serviceInstanceUpdate(\\$id: String!, \\$input: ServiceInstanceUpdateInput!) { serviceInstanceUpdate(id: \\$id, input: \\$input) { id } }\",\"variables\":{\"id\":\"$SERVICE_ID\",\"input\":{\"source\":{\"image\":\"$IMAGE\"}}}}" | jq .
-
-      - name: Fallback - Trigger Railway webhook via GHCR
-        if: env.RAILWAY_TOKEN_MISSING == 'true'
-        run: |
-          echo "No Railway token found in secrets. Checking alternative env names..."
-          echo "Available secrets prefix check (not values):"
-          # We cannot list secrets, but we can try common names via env
-          for var in RAILWAY_TOKEN RAILWAY_API_TOKEN RAILWAY_PROJECT_TOKEN RAILWAY_SERVICE_TOKEN; do
-            if [ -n "${!var}" ]; then echo "$var is set"; else echo "$var missing"; fi
-          done
+          echo "=== Pre-deploy inspection ==="
+          echo "Project: $RAILWAY_PROJECT_ID"
+          echo "Environment: $RAILWAY_ENVIRONMENT_ID"
+          echo "Required image: $REQUIRED_IMAGE"
           echo ""
-          echo "If Railway is linked to GitHub, pushing an empty commit can trigger redeploy"
-          echo "The correct image is already published as :latest and :sha-138ecc262bdf2b05f515ddc01981555409770405"
-          echo "Manual action required: In Railway dashboard, set service dukascopy-historian image to ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405 and Redeploy"
-          exit 0
 
-      - name: Verify Deployment
-        if: env.RAILWAY_TOKEN_MISSING != 'true'
+          # Query project and services
+          echo "--- Project services ---"
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { project(id: \\\"$RAILWAY_PROJECT_ID\\\") { id name services { edges { node { id name } } } } }\"}" | jq .
+
+          SERVICE_ID=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { project(id: \\\"$RAILWAY_PROJECT_ID\\\") { services { edges { node { id name } } } } }\"}" | jq -r '.data.project.services.edges[] | select(.node.name=="dukascopy-historian") | .node.id')
+          echo "Service ID (dukascopy-historian): $SERVICE_ID"
+          if [ -z "$SERVICE_ID" ] || [ "$SERVICE_ID" = "null" ]; then
+            echo "::error::Service dukascopy-historian not found"
+            exit 1
+          fi
+          echo "SERVICE_ID=$SERVICE_ID" >> $GITHUB_ENV
+
+          echo ""
+          echo "--- Service instances and latest deployments ---"
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { service(id: \\\"$SERVICE_ID\\\") { id name serviceInstances { edges { node { id environmentId source { image } latestDeployment { id status createdAt source { image } meta } } } } } }\"}" | jq . | tee /tmp/pre_service.json
+
+          echo ""
+          echo "--- Environment deployments (history) ---"
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { environment(id: \\\"$RAILWAY_ENVIRONMENT_ID\\\") { id name deployments(first: 10) { edges { node { id status createdAt service { id name } source { image } meta } } } } }\"}" | jq . | tee /tmp/pre_env.json
+
+          # Extract current running image
+          CURRENT_IMAGE=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.source.image // empty' /tmp/pre_service.json)
+          echo ""
+          echo "Current running image (pre-deploy): $CURRENT_IMAGE"
+          echo "Required image: $REQUIRED_IMAGE"
+          if [ "$CURRENT_IMAGE" = "$REQUIRED_IMAGE" ]; then
+            echo "Already on required image, but proceeding to ensure deployment is fresh"
+          fi
+
+      - name: Set exact immutable GHCR image on service
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
-          sleep 10
-          railway status --service dukascopy-historian || railway deployment list --service dukascopy-historian --json | head -20
+          set -e
+          SERVICE_ID="${{ env.SERVICE_ID }}"
+          # Get serviceInstance ID for the production environment
+          INSTANCE_ID=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { service(id: \\\"$SERVICE_ID\\\") { serviceInstances { edges { node { id environmentId source { image } } } } } }\"}" | jq -r ".data.service.serviceInstances.edges[] | select(.node.environmentId==\"$RAILWAY_ENVIRONMENT_ID\") | .node.id")
+
+          if [ -z "$INSTANCE_ID" ] || [ "$INSTANCE_ID" = "null" ]; then
+            # Fallback: try first instance
+            INSTANCE_ID=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+              -H "Authorization: Bearer $RAILWAY_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d "{\"query\":\"query { service(id: \\\"$SERVICE_ID\\\") { serviceInstances { edges { node { id } } } } }\"}" | jq -r '.data.service.serviceInstances.edges[0].node.id')
+          fi
+          echo "ServiceInstance ID: $INSTANCE_ID"
+          echo "INSTANCE_ID=$INSTANCE_ID" >> $GITHUB_ENV
+          if [ -z "$INSTANCE_ID" ] || [ "$INSTANCE_ID" = "null" ]; then
+            echo "::error::Could not resolve serviceInstance ID"
+            exit 1
+          fi
+
+          echo "Setting source.image to $REQUIRED_IMAGE via serviceInstanceUpdate"
+          # Correct mutation uses environmentId + serviceId + input
+          RESULT=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"mutation serviceInstanceUpdate(\$environmentId: String!, \$serviceId: String!, \$input: ServiceInstanceUpdateInput!) { serviceInstanceUpdate(environmentId: \$environmentId, serviceId: \$serviceId, input: \$input) { id source { image } } }\",\"variables\":{\"environmentId\":\"$RAILWAY_ENVIRONMENT_ID\",\"serviceId\":\"$SERVICE_ID\",\"input\":{\"source\":{\"image\":\"$REQUIRED_IMAGE\"}}}}")
+          echo "$RESULT" | jq .
+          if echo "$RESULT" | jq -e '.errors' > /dev/null; then
+            echo "::error::serviceInstanceUpdate failed"
+            echo "$RESULT" | jq '.errors'
+            exit 1
+          fi
+          UPDATED_IMAGE=$(echo "$RESULT" | jq -r '.data.serviceInstanceUpdate.source.image // empty')
+          echo "Updated image: $UPDATED_IMAGE"
+          if [ "$UPDATED_IMAGE" != "$REQUIRED_IMAGE" ]; then
+            echo "::warning::Update response image mismatch, will verify via redeploy"
+          fi
+
+      - name: Trigger new Railway deployment
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          set -euo pipefail
+          # Link and trigger redeploy via CLI (creates new deployment from updated source)
+          railway link --project $RAILWAY_PROJECT_ID --environment $RAILWAY_ENVIRONMENT_ID || true
+          echo "Triggering redeploy for dukascopy-historian"
+          # Try CLI redeploy; if it fails, try GraphQL deploymentCreate
+          if railway redeploy --service dukascopy-historian --yes 2>&1 | tee /tmp/redeploy.log; then
+            echo "Redeploy triggered via CLI"
+            cat /tmp/redeploy.log
+          else
+            echo "CLI redeploy not available, trying deploymentCreate via GraphQL"
+            cat /tmp/redeploy.log
+            DEPLOY_RESULT=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+              -H "Authorization: Bearer $RAILWAY_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d "{\"query\":\"mutation deploymentCreate(\$input: DeploymentCreateInput!) { deploymentCreate(input: \$input) { id status } }\",\"variables\":{\"input\":{\"serviceId\":\"${{ env.SERVICE_ID }}\",\"environmentId\":\"$RAILWAY_ENVIRONMENT_ID\"}}}")
+            echo "$DEPLOY_RESULT" | jq .
+          fi
+          sleep 5
+
+      - name: Wait for deployment SUCCESS
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          set -e
+          SERVICE_ID="${{ env.SERVICE_ID }}"
+          echo "Polling for deployment SUCCESS (up to 5 minutes)"
+          for i in $(seq 1 30); do
+            sleep 10
+            ENV_DATA=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
+              -H "Authorization: Bearer $RAILWAY_TOKEN" \
+              -H "Content-Type: application/json" \
+              -d "{\"query\":\"query { environment(id: \\\"$RAILWAY_ENVIRONMENT_ID\\\") { deployments(first: 5) { edges { node { id status createdAt source { image } service { name } } } } } }\"}")
+            echo "Attempt $i:"
+            echo "$ENV_DATA" | jq -r '.data.environment.deployments.edges[] | "  \(.node.id) \(.node.status) \(.node.createdAt) \(.node.service.name) \(.node.source.image)"'
+            LATEST_STATUS=$(echo "$ENV_DATA" | jq -r '.data.environment.deployments.edges[0].node.status')
+            LATEST_IMAGE=$(echo "$ENV_DATA" | jq -r '.data.environment.deployments.edges[0].node.source.image')
+            LATEST_ID=$(echo "$ENV_DATA" | jq -r '.data.environment.deployments.edges[0].node.id')
+            if [ "$LATEST_STATUS" = "SUCCESS" ] && [ "$LATEST_IMAGE" = "$REQUIRED_IMAGE" ]; then
+              echo "Deployment SUCCESS with correct image"
+              echo "DEPLOYMENT_ID=$LATEST_ID" >> $GITHUB_ENV
+              echo "DEPLOYMENT_CREATED_AT=$(echo "$ENV_DATA" | jq -r '.data.environment.deployments.edges[0].node.createdAt')" >> $GITHUB_ENV
+              break
+            fi
+            if [ "$LATEST_STATUS" = "FAILED" ] || [ "$LATEST_STATUS" = "CRASHED" ]; then
+              echo "::error::Latest deployment failed with status $LATEST_STATUS"
+              exit 1
+            fi
+            if [ $i -eq 30 ]; then
+              echo "::error::Timed out waiting for SUCCESS"
+              exit 1
+            fi
+          done
+
+      - name: Independently query Railway environment again
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          set -e
+          echo "=== Independent verification (fresh query) ==="
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { service(id: \\\"${{ env.SERVICE_ID }}\\\") { id name serviceInstances { edges { node { id environmentId source { image } latestDeployment { id status createdAt source { image } meta } } } } } }\"}" | jq . | tee /tmp/post_service.json
+
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { environment(id: \\\"$RAILWAY_ENVIRONMENT_ID\\\") { deployments(first: 10) { edges { node { id status createdAt service { name } source { image } meta } } } } }\"}" | jq . | tee /tmp/post_env.json
+
+          LATEST_IMAGE=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.source.image // .data.service.serviceInstances.edges[0].node.source.image' /tmp/post_service.json)
+          LATEST_ID=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.id' /tmp/post_service.json)
+          LATEST_CREATED=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.createdAt' /tmp/post_service.json)
+          LATEST_STATUS=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.status' /tmp/post_service.json)
+
+          echo ""
+          echo "Verification:"
+          echo "  source.image: $LATEST_IMAGE"
+          echo "  deployment ID: $LATEST_ID"
+          echo "  createdAt: $LATEST_CREATED"
+          echo "  status: $LATEST_STATUS"
+          echo ""
+
+          if [ "$LATEST_IMAGE" != "$REQUIRED_IMAGE" ]; then
+            echo "::error::source.image mismatch: expected $REQUIRED_IMAGE, got $LATEST_IMAGE"
+            exit 1
+          fi
+          if [ "$LATEST_STATUS" != "SUCCESS" ] && [ "$LATEST_STATUS" != "DEPLOYING" ]; then
+            # Allow DEPLOYING for a moment but require SUCCESS in previous step, so fail if not SUCCESS
+            if [ "$LATEST_STATUS" != "SUCCESS" ]; then
+              echo "::error::Deployment not SUCCESS: $LATEST_STATUS"
+              exit 1
+            fi
+          fi
+          echo "✓ Railway environment confirms immutable image $REQUIRED_IMAGE is running"
+          echo "  Deployment ID: $LATEST_ID"
+          echo "  Created: $LATEST_CREATED"
+          echo "DEPLOYMENT_ID=$LATEST_ID" >> $GITHUB_ENV
+          echo "DEPLOYMENT_CREATED_AT=$LATEST_CREATED" >> $GITHUB_ENV
+
+      - name: Inspect fresh runtime logs and confirm new code is running
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+        run: |
+          set -e
+          # Try to fetch logs via Railway CLI
+          railway logs --service dukascopy-historian --lines 100 2>&1 | tee /tmp/railway.log || echo "CLI logs not available, trying GraphQL"
+          # Also query via GraphQL logs if available
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"query { deployment(id: \\\"${{ env.DEPLOYMENT_ID }}\\\") { id status createdAt } }\"}" | jq . || true
+
+          echo ""
+          echo "Checking for new code markers in logs (if available)"
+          if grep -q "dukascopy" /tmp/railway.log 2>/dev/null; then
+            echo "Logs contain dukascopy worker output"
+            head -50 /tmp/railway.log
+          else
+            echo "No log content yet (new deployment may still be starting)"
+            cat /tmp/railway.log 2>&1 | head -50 || true
+          fi
+
+          # Final summary
+          echo ""
+          echo "====== DEPLOYMENT VERIFIED ======"
+          echo "Project: $RAILWAY_PROJECT_ID"
+          echo "Environment: $RAILWAY_ENVIRONMENT_ID"
+          echo "Service: dukascopy-historian"
+          echo "Image: $REQUIRED_IMAGE"
+          echo "Commit: 138ecc262bdf2b05f515ddc01981555409770405"
+          echo "Deployment: ${{ env.DEPLOYMENT_ID }}"
+          echo "Created: ${{ env.DEPLOYMENT_CREATED_AT }}"
+          echo "================================"
