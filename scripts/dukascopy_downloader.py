@@ -349,8 +349,12 @@ async def download_and_import(
         if valid and not dry_run:
             try:
                 stored, _ = await upsert_candles(valid)
+                log.info("dukascopy_persist symbol=%s timeframe=%s stored=%d attempted=%d valid=%d duplicates=%d invalid=%d",
+                         symbol, timeframe, stored, attempted, len(valid), duplicates, invalid)
             except Exception as e:
                 log.error("DB persist failed for %s %s: %s - cursor NOT advanced", symbol, timeframe, e)
+                log.warning("dukascopy_persistence_result symbol=%s timeframe=%s status=FAILED error=%s cursor_stayed=%s",
+                            symbol, timeframe, str(e)[:200], _iso(fetch_start))
                 await log_import(
                     symbol, timeframe, fetch_start, window_end, attempted, 0, duplicates,
                     missing, invalid, "FAILED", error_detail=f"DB persist failed: {e}",
@@ -359,6 +363,8 @@ async def download_and_import(
                 await update_backfill_state(
                     symbol, timeframe, fetch_start, error=f"DB persist failed: {e}"
                 )
+                log.warning("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=persist_failed",
+                            symbol, timeframe, _iso(fetch_start), _iso(fetch_start))
                 return {
                     "symbol": symbol, "timeframe": timeframe,
                     "window_start": _iso(fetch_start), "window_end": _iso(window_end),
@@ -367,6 +373,7 @@ async def download_and_import(
                     "status": "FAILED", "failed_hours": len(failed_hours),
                     "empty_hours": len(empty_outcomes),
                     "elapsed_s": round(time.time() - started, 1), "error": str(e),
+                    "cursor_after": _iso(fetch_start),
                 }
 
         # Decide how far the cursor may move.
@@ -375,32 +382,55 @@ async def download_and_import(
         if not report and status == "FAILED":
             # No provider evidence and nothing stored: never advance.
             advance_to = fetch_start
+            log.warning("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=no_report_and_failed cursor_blocked",
+                        symbol, timeframe, _iso(fetch_start), _iso(advance_to))
         if failed_hours and not dry_run:
-            known = await get_failed_hours(symbol, timeframe, failed_hours)
-            permanently_dead = []
-            blocked = []
-            for hour in failed_hours:
-                row = known.get(str(hour)) or {}
-                attempts = int(row.get("attempts") or 0)
-                if row.get("status") == "DEAD" or attempts + 1 >= max_attempts:
-                    permanently_dead.append(hour)
+            real_failed_hours = []
+            circuit_skipped = []
+            for fh, out in zip(failed_hours, failed_outcomes):
+                if out.error and "circuit_open" in out.error:
+                    circuit_skipped.append(fh)
                 else:
-                    blocked.append(hour)
-            for hour in permanently_dead:
-                await mark_failed_hour(symbol, timeframe, hour, "DEAD", "max attempts reached")
-                await mark_gap_permanent(symbol, timeframe, hour, "max attempts reached")
-            if blocked:
-                advance_to = min(blocked)
-                unresolved = blocked
+                    real_failed_hours.append(fh)
+            if real_failed_hours:
+                known = await get_failed_hours(symbol, timeframe, real_failed_hours)
+                permanently_dead = []
+                blocked_real = []
+                for hour in real_failed_hours:
+                    row = known.get(str(hour)) or {}
+                    attempts = int(row.get("attempts") or 0)
+                    if row.get("status") == "DEAD" or attempts + 1 >= max_attempts:
+                        permanently_dead.append(hour)
+                    else:
+                        blocked_real.append(hour)
+                for hour in permanently_dead:
+                    await mark_failed_hour(symbol, timeframe, hour, "DEAD", "max attempts reached")
+                    await mark_gap_permanent(symbol, timeframe, hour, "max attempts reached")
+                if blocked_real:
+                    advance_to = min(blocked_real + circuit_skipped) if circuit_skipped else min(blocked_real)
+                    unresolved = blocked_real + circuit_skipped
+                    log.warning("dukascopy_cursor_blocked symbol=%s timeframe=%s blocked_hours=%d real_failed=%d circuit_skipped=%d cursor=%s",
+                                symbol, timeframe, len(unresolved), len(blocked_real), len(circuit_skipped), _iso(advance_to))
+                else:
+                    if circuit_skipped:
+                        advance_to = min(circuit_skipped)
+                        unresolved = circuit_skipped
+                        log.warning("dukascopy_cursor_blocked symbol=%s timeframe=%s reason=circuit_open_skipped hours=%d cursor=%s",
+                                    symbol, timeframe, len(circuit_skipped), _iso(advance_to))
+                    else:
+                        unresolved = []
+                        log.warning(
+                            "dukascopy_permanent_gaps symbol=%s timeframe=%s hours=%d (recorded as gaps)",
+                            symbol, timeframe, len(permanently_dead),
+                        )
             else:
-                # All failures are dead letters: the cursor may pass them.
-                # They remain recorded as permanent gaps (and keep provider
-                # health out of HEALTHY), but they no longer block progress.
-                unresolved = []
-                log.warning(
-                    "dukascopy_permanent_gaps symbol=%s timeframe=%s hours=%d (recorded as gaps)",
-                    symbol, timeframe, len(permanently_dead),
-                )
+                if circuit_skipped:
+                    advance_to = min(circuit_skipped)
+                    unresolved = circuit_skipped
+                    log.warning("dukascopy_cursor_blocked symbol=%s timeframe=%s reason=circuit_open_skipped hours=%d cursor=%s",
+                                symbol, timeframe, len(circuit_skipped), _iso(advance_to))
+                else:
+                    unresolved = failed_hours
 
         error_detail = None
         if failed_hours:
@@ -426,13 +456,28 @@ async def download_and_import(
             await update_backfill_state(
                 symbol, timeframe, advance_to, error=error_detail, extra=extra
             )
+            if unresolved:
+                log.warning("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=failed_hours_blocked failed=%d",
+                            symbol, timeframe, _iso(fetch_start), _iso(advance_to), len(unresolved))
+            elif status in ("STORED","EMPTY") and advance_to == window_end:
+                log.info("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=persisted_and_verified status=%s",
+                         symbol, timeframe, _iso(fetch_start), _iso(advance_to), status)
+            else:
+                log.info("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=%s",
+                         symbol, timeframe, _iso(fetch_start), _iso(advance_to), status)
             for outcome in failed_outcomes:
                 if outcome.hour:
+                    if outcome.error and "circuit_open" in outcome.error:
+                        log.info("dukascopy_retry_skipped symbol=%s timeframe=%s hour=%s reason=circuit_open (retryable without increment)",
+                                 symbol, timeframe, _iso(_floor_hour(outcome.hour)))
+                        continue
                     hour = _floor_hour(outcome.hour)
                     await record_failed_hour(
                         symbol, timeframe, hour, outcome.error or "unknown", max_attempts
                     )
                     await record_gap(symbol, timeframe, hour, "MISSING", outcome.error)
+                    log.warning("dukascopy_failed_hour_recorded symbol=%s timeframe=%s hour=%s error=%s",
+                                symbol, timeframe, _iso(hour), (outcome.error or "unknown")[:200])
 
         elapsed = round(time.time() - started, 1)
         stats = {
@@ -495,12 +540,23 @@ async def process_retry_queue(
             ticks, outcome = await fetch_hour_outcome(
                 client, symbol, hour, point, rate_ms=rate_ms, max_retries=max_retries
             )
+            # Circuit-open skips are retryable without consuming an attempt
+            if outcome.error and "circuit_open" in outcome.error:
+                log.warning("dukascopy_retry_skipped_circuit_open symbol=%s timeframe=%s hour=%s reason=%s attempts_stayed=%s",
+                            symbol, timeframe, _iso(hour), outcome.error, row.get("attempts"))
+                if get_breaker().state != CircuitBreaker.CLOSED:
+                    log.error("dukascopy_breaker_open: stopping retry drain for %s %s", symbol, timeframe)
+                    break
+                continue
             attempts = int(row.get("attempts") or 0) + 1
+            log.info("dukascopy_retry_attempt symbol=%s timeframe=%s hour=%s outcome=%s attempts=%d/%d error=%s",
+                     symbol, timeframe, _iso(hour), outcome.kind, attempts, max_attempts, outcome.error or "-" )
             if outcome.resolved:
                 candles = build_candles(symbol, timeframe, ticks)
                 if candles:
                     try:
                         await upsert_candles(candles)
+                        log.info("dukascopy_retry_persisted symbol=%s timeframe=%s hour=%s candles=%d", symbol, timeframe, _iso(hour), len(candles))
                     except Exception as e:
                         log.error("Retry persist failed %s %s %s: %s", symbol, timeframe, hour, e)
                         await record_failed_hour(symbol, timeframe, hour, f"db: {e}", max_attempts)
@@ -696,10 +752,22 @@ async def download_and_import_symbol(
     if os.getenv("DUKASCOPY_MOCK") == "1":
         # Mock path still needs per-timeframe generation (cheap, no network)
         ticks = []
+        log.info("dukascopy_fetch_summary symbol=%s window=%s->%s hours=%d ticks=%d mode=mock",
+                 symbol, _iso(fetch_start), _iso(window_end), 0, 0)
     else:
         ticks = await fetch_range(
             symbol, fetch_start, window_end, rate_ms=rate_ms, max_retries=max_retries, report=report
         )
+        # Structured per-hour fetch result logs
+        for outcome in report:
+            hour_iso = outcome.hour.isoformat() if outcome.hour else "?"
+            if outcome.kind == KIND_FAILED:
+                reason = outcome.error or "unknown"
+                log.warning("dukascopy_fetch_hour symbol=%s hour=%s kind=%s attempts=%d error=%s retry_after=%s",
+                            symbol, hour_iso, outcome.kind, outcome.attempts, reason, outcome.retry_after_s)
+            else:
+                log.info("dukascopy_fetch_hour symbol=%s hour=%s kind=%s attempts=%d status=%s bytes=%d",
+                         symbol, hour_iso, outcome.kind, outcome.attempts, outcome.status_code, len(outcome.content or b""))
 
     results: List[dict] = []
     for timeframe in timeframes:
@@ -714,6 +782,8 @@ async def download_and_import_symbol(
                 candles = build_candles(symbol, timeframe, ticks)
                 tf_report = report
                 tf_ticks = ticks
+            log.info("dukascopy_fanout symbol=%s timeframe=%s window=%s->%s ticks_in=%d candles_out=%d fetch_start=%s window_end=%s",
+                     symbol, timeframe, _iso(window_start), _iso(window_end), len(tf_ticks), len(candles), _iso(fetch_start), _iso(window_end))
 
             # Reuse existing per-timeframe logic by delegating to a helper
             # that operates on already-fetched data (no second fetch).
@@ -791,14 +861,21 @@ async def _process_timeframe_window(
     if valid and not dry_run:
         try:
             stored, _ = await upsert_candles(valid)
+            log.info("dukascopy_persist symbol=%s timeframe=%s stored=%d attempted=%d valid=%d duplicates=%d invalid=%d",
+                     symbol, timeframe, stored, attempted, len(valid), duplicates, invalid)
         except Exception as e:
-            log.error("DB persist failed for %s %s: %s - cursor NOT advanced", symbol, timeframe, e)
+            log.error("DB persist failed for %s %s: %s - cursor NOT advanced",
+                      symbol, timeframe, e)
+            log.warning("dukascopy_persistence_result symbol=%s timeframe=%s status=FAILED error=%s cursor_stayed=%s",
+                        symbol, timeframe, str(e)[:200], _iso(fetch_start))
             await log_import(
                 symbol, timeframe, fetch_start, window_end, attempted, 0, duplicates,
                 missing, invalid, "FAILED", error_detail=f"DB persist failed: {e}",
                 failed_hours=len(failed_hours), empty_hours=len(empty_outcomes),
             )
             await update_backfill_state(symbol, timeframe, fetch_start, error=f"DB persist failed: {e}")
+            log.warning("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=persist_failed",
+                        symbol, timeframe, _iso(fetch_start), _iso(fetch_start))
             return {
                 "symbol": symbol, "timeframe": timeframe,
                 "window_start": _iso(fetch_start), "window_end": _iso(window_end),
@@ -807,32 +884,70 @@ async def _process_timeframe_window(
                 "status": "FAILED", "failed_hours": len(failed_hours),
                 "empty_hours": len(empty_outcomes),
                 "elapsed_s": round(time.time() - started, 1), "error": str(e),
+                "cursor_after": _iso(fetch_start),
             }
+    else:
+        if valid:
+            log.info("dukascopy_persistence_skipped symbol=%s timeframe=%s reason=dry_run_or_no_valid valid=%d",
+                     symbol, timeframe, len(valid))
+        else:
+            log.info("dukascopy_persistence_result symbol=%s timeframe=%s status=%s stored=0 valid=0 reason=no_candles",
+                     symbol, timeframe, status)
 
     advance_to = window_end
     unresolved = failed_hours
     if not report and status == "FAILED":
         advance_to = fetch_start
+        log.warning("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=no_report_and_failed cursor_blocked",
+                    symbol, timeframe, _iso(fetch_start), _iso(advance_to))
     if failed_hours and not dry_run:
-        known = await get_failed_hours(symbol, timeframe, failed_hours)
-        permanently_dead = []
-        blocked = []
-        for hour in failed_hours:
-            row = known.get(str(hour)) or {}
-            attempts = int(row.get("attempts") or 0)
-            if row.get("status") == "DEAD" or attempts + 1 >= max_attempts:
-                permanently_dead.append(hour)
+        # Circuit-open skips remain retryable without consuming a real attempt
+        real_failed_hours = []
+        circuit_skipped = []
+        for fh, out in zip(failed_hours, failed_outcomes):
+            if out.error and "circuit_open" in out.error:
+                circuit_skipped.append(fh)
             else:
-                blocked.append(hour)
-        for hour in permanently_dead:
-            await mark_failed_hour(symbol, timeframe, hour, "DEAD", "max attempts reached")
-            await mark_gap_permanent(symbol, timeframe, hour, "max attempts reached")
-        if blocked:
-            advance_to = min(blocked)
-            unresolved = blocked
+                real_failed_hours.append(fh)
+        # Cursor must block on any failed hour, including circuit skips
+        # but DB retry count only increments for real failures
+        if real_failed_hours:
+            known = await get_failed_hours(symbol, timeframe, real_failed_hours)
+            permanently_dead = []
+            blocked_real = []
+            for hour in real_failed_hours:
+                row = known.get(str(hour)) or {}
+                attempts = int(row.get("attempts") or 0)
+                if row.get("status") == "DEAD" or attempts + 1 >= max_attempts:
+                    permanently_dead.append(hour)
+                else:
+                    blocked_real.append(hour)
+            for hour in permanently_dead:
+                await mark_failed_hour(symbol, timeframe, hour, "DEAD", "max attempts reached")
+                await mark_gap_permanent(symbol, timeframe, hour, "max attempts reached")
+            if blocked_real:
+                advance_to = min(blocked_real + circuit_skipped) if circuit_skipped else min(blocked_real)
+                unresolved = blocked_real + circuit_skipped
+                log.warning("dukascopy_cursor_blocked symbol=%s timeframe=%s blocked_hours=%d real_failed=%d circuit_skipped=%d cursor=%s",
+                            symbol, timeframe, len(unresolved), len(blocked_real), len(circuit_skipped), _iso(advance_to))
+            else:
+                if circuit_skipped:
+                    advance_to = min(circuit_skipped)
+                    unresolved = circuit_skipped
+                    log.warning("dukascopy_cursor_blocked symbol=%s timeframe=%s reason=circuit_open_skipped hours=%d cursor=%s",
+                                symbol, timeframe, len(circuit_skipped), _iso(advance_to))
+                else:
+                    unresolved = []
+                    log.warning("dukascopy_permanent_gaps symbol=%s timeframe=%s hours=%d", symbol, timeframe, len(permanently_dead))
         else:
-            unresolved = []
-            log.warning("dukascopy_permanent_gaps symbol=%s timeframe=%s hours=%d", symbol, timeframe, len(permanently_dead))
+            # Only circuit skips
+            if circuit_skipped:
+                advance_to = min(circuit_skipped)
+                unresolved = circuit_skipped
+                log.warning("dukascopy_cursor_blocked symbol=%s timeframe=%s reason=circuit_open_skipped hours=%d cursor=%s",
+                            symbol, timeframe, len(circuit_skipped), _iso(advance_to))
+            else:
+                unresolved = failed_hours
 
     error_detail = None
     if failed_hours:
@@ -850,11 +965,28 @@ async def _process_timeframe_window(
         if stored or status == "EMPTY":
             extra["last_success_at"] = _iso(_utc_now())
         await update_backfill_state(symbol, timeframe, advance_to, error=error_detail, extra=extra)
+        # Structured cursor decision log
+        if unresolved:
+            log.warning("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=failed_hours_blocked failed=%d",
+                        symbol, timeframe, _iso(fetch_start), _iso(advance_to), len(unresolved))
+        elif status in ("STORED","EMPTY") and advance_to == window_end:
+            log.info("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=persisted_and_verified status=%s",
+                     symbol, timeframe, _iso(fetch_start), _iso(advance_to), status)
+        else:
+            log.info("dukascopy_cursor_decision symbol=%s timeframe=%s from=%s to=%s reason=%s",
+                     symbol, timeframe, _iso(fetch_start), _iso(advance_to), status)
         for outcome in failed_outcomes:
             if outcome.hour:
+                # Do not increment DB attempt count for circuit-open skips
+                if outcome.error and "circuit_open" in outcome.error:
+                    log.info("dukascopy_retry_skipped symbol=%s timeframe=%s hour=%s reason=circuit_open (retryable without increment)",
+                             symbol, timeframe, _iso(_floor_hour(outcome.hour)))
+                    continue
                 hour = _floor_hour(outcome.hour)
                 await record_failed_hour(symbol, timeframe, hour, outcome.error or "unknown", max_attempts)
                 await record_gap(symbol, timeframe, hour, "MISSING", outcome.error)
+                log.warning("dukascopy_failed_hour_recorded symbol=%s timeframe=%s hour=%s error=%s",
+                            symbol, timeframe, _iso(hour), (outcome.error or "unknown")[:200])
 
     elapsed = round(time.time() - started, 1)
     stats = {
@@ -923,41 +1055,84 @@ async def run_incremental(
         if not active_tfs:
             continue
 
-        # Determine shared window: earliest cursor → window_end, but never beyond now
-        # Use per-timeframe windows if cursors diverge significantly; for single-fetch
-        # we use the minimum cursor so no hour is skipped for the lagging timeframe.
+        # Determine per-timeframe windows and a single union fetch (one symbol-hour once)
+        # Common safe window: union of all pending windows, then per-TF slicing ensures
+        # each cursor advances only on its own verified persistance, failed hours block
+        # only their own cursor, and no hour is fetched separately per timeframe.
         try:
-            common_start = min(tf_cursors[tf] for tf in active_tfs)
-            # Check if any timeframe is already complete
-            complete_tfs = []
-            pending_tfs = []
+            tf_windows: dict[str, tuple[datetime, datetime]] = {}
+            pending_tfs: list[str] = []
             for tf in active_tfs:
-                window_end = min(tf_cursors[tf] + timedelta(hours=window_hours), _utc_now())
-                if window_end <= tf_cursors[tf]:
+                w_end = min(tf_cursors[tf] + timedelta(hours=window_hours), _utc_now())
+                if w_end <= tf_cursors[tf]:
                     all_stats.append({"symbol": symbol, "timeframe": tf, "status": "COMPLETE", "attempted": 0, "stored": 0, "valid": 0})
-                    complete_tfs.append(tf)
+                    log.info("dukascopy_tf_complete symbol=%s timeframe=%s cursor=%s", symbol, tf, _iso(tf_cursors[tf]))
                 else:
+                    tf_windows[tf] = (tf_cursors[tf], w_end)
                     pending_tfs.append(tf)
             if not pending_tfs:
-                # All complete for this symbol
                 for tf in locked_tfs:
                     await release_lock(symbol, tf, owner)
                 continue
-
-            # Single window for all pending timeframes: from common_start to min window_end
-            # This ensures we never mark a failed hour as successful for a timeframe
-            # that needed a later window. Cursors advance per-timeframe after processing.
-            common_end = min(tf_cursors[tf] + timedelta(hours=window_hours) for tf in pending_tfs)
-            common_end = min(common_end, _utc_now())
-            if common_end <= common_start:
+            # Union fetch: one network round-trip per symbol covers all its timeframes
+            overall_start = min(s for s, _ in tf_windows.values())
+            overall_end = max(e for _, e in tf_windows.values())
+            if overall_end <= overall_start:
                 for tf in pending_tfs:
                     all_stats.append({"symbol": symbol, "timeframe": tf, "status": "COMPLETE", "attempted": 0, "stored": 0, "valid": 0})
                 continue
+            log.info("dukascopy_symbol_batch symbol=%s overall_window=%s->%s pending_tfs=%s cursors=%s",
+                     symbol, _iso(overall_start), _iso(overall_end), pending_tfs,
+                     {tf: _iso(c) for tf, c in tf_cursors.items() if tf in pending_tfs})
 
-            # Single network fetch for all pending timeframes
-            multi_results = await download_and_import_symbol(
-                symbol, pending_tfs, common_start, common_end, dry_run=dry_run, rate_ms=rate_ms
-            )
+            # Single network fetch for this symbol (all hours once)
+            if os.getenv("DUKASCOPY_MOCK") == "1":
+                # Mock: no network, will generate per-TF below
+                overall_report: list[FetchOutcome] = []
+                overall_ticks: list[dict] = []
+                log.info("dukascopy_fetch_summary symbol=%s window=%s->%s mode=mock tfs=%s",
+                         symbol, _iso(overall_start), _iso(overall_end), pending_tfs)
+            else:
+                overall_report: list[FetchOutcome] = []
+                overall_ticks = await fetch_range(symbol, overall_start, overall_end, rate_ms=rate_ms, max_retries=5, report=overall_report)
+                for outcome in overall_report:
+                    hour_iso = outcome.hour.isoformat() if outcome.hour else "?"
+                    if outcome.kind == KIND_FAILED:
+                        log.warning("dukascopy_fetch_hour symbol=%s hour=%s kind=%s attempts=%d error=%s",
+                                    symbol, hour_iso, outcome.kind, outcome.attempts, outcome.error or "unknown")
+                    else:
+                        log.info("dukascopy_fetch_hour symbol=%s hour=%s kind=%s attempts=%d status=%s",
+                                 symbol, hour_iso, outcome.kind, outcome.attempts, outcome.status_code)
+            # Fan-out per timeframe with slicing to its own safe window
+            multi_results: list[dict] = []
+            for tf in pending_tfs:
+                tf_start, tf_end = tf_windows[tf]
+                tf_start_ms = int(tf_start.timestamp() * 1000)
+                tf_end_ms = int(tf_end.timestamp() * 1000)
+                if os.getenv("DUKASCOPY_MOCK") == "1":
+                    candles = _mock_candles(symbol, tf, tf_start, tf_end)
+                    tf_report: list[FetchOutcome] = []
+                    tf_ticks: list[dict] = []
+                else:
+                    # Slice ticks and report to this TF's window only
+                    tf_ticks = [tt for tt in overall_ticks if tf_start_ms <= int(tt["ts_ms"]) < tf_end_ms]
+                    tf_report = [o for o in overall_report if o.hour and tf_start <= _floor_hour(o.hour) < tf_end]
+                    candles = build_candles(symbol, tf, tf_ticks)
+                log.info("dukascopy_fanout symbol=%s timeframe=%s window=%s->%s ticks_in=%d candles_out=%d raw_hours=%d filtered_hours=%d",
+                         symbol, tf, _iso(tf_start), _iso(tf_end), len(tf_ticks), len(candles), len(overall_report), len(tf_report))
+                stats = await _process_timeframe_window(
+                    symbol=symbol,
+                    timeframe=tf,
+                    fetch_start=tf_start,
+                    window_end=tf_end,
+                    candles=candles,
+                    report=tf_report,
+                    ticks=tf_ticks,
+                    started=time.time(),
+                    dry_run=dry_run,
+                    overall_report=overall_report,
+                )
+                multi_results.append(stats)
             for stats in multi_results:
                 all_stats.append(stats)
                 if stats.get("failed_hours"):
