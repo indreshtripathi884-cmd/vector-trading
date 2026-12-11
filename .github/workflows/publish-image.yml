@@ -19,6 +19,8 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -38,6 +40,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push image
+        id: build
         uses: docker/build-push-action@v5
         with:
           context: .
@@ -49,6 +52,39 @@ jobs:
           platforms: linux/amd64
           cache-from: type=gha
           cache-to: type=gha,mode=max
+          provenance: false
+
+      - name: Verify GHCR manifests exist
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Verifying GHCR manifests for sha-${{ github.sha }} and latest..."
+          for tag in "sha-${{ github.sha }}" "latest"; do
+            echo "Inspecting ghcr.io/indreshtripathi884-cmd/vector-trading:$tag"
+            for attempt in 1 2 3 4 5; do
+              if docker buildx imagetools inspect "ghcr.io/indreshtripathi884-cmd/vector-trading:$tag" --raw > /tmp/manifest.json 2>&1; then
+                echo "✓ Manifest verified for $tag"
+                cat /tmp/manifest.json | head -20
+                break
+              else
+                echo "Attempt $attempt failed for $tag, retrying in 5s..."
+                cat /tmp/manifest.json || true
+                sleep 5
+                if [ $attempt -eq 5 ]; then
+                  echo "MANIFEST_UNKNOWN for $tag after 5 attempts"
+                  exit 1
+                fi
+              fi
+            done
+          done
+          echo "All manifests verified, digest=${{ steps.build.outputs.digest }}"
+          echo "Image digest: ${{ steps.build.outputs.digest }}"
+
+      - name: Output image digest
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Published image digest: ${{ steps.build.outputs.digest }}"
+          echo "Tags: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-${{ github.sha }}"
+          echo "Tags: ghcr.io/indreshtripathi884-cmd/vector-trading:latest"
 
       # Best-effort: try to mark the package Public so Railway can pull unauthenticated.
       - name: Attempt to set package visibility to public

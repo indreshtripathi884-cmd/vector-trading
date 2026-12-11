@@ -684,31 +684,40 @@ async def process_retry_queue(
             log.info("dukascopy_retry_attempt symbol=%s timeframe=%s hour=%s outcome=%s attempts=%d/%d error=%s",
                      symbol, timeframe, _iso(hour), outcome.kind, attempts, max_attempts, outcome.error or "-" )
             if outcome.resolved:
+                # Never mark RESOLVED without actual stored candle evidence
                 # Determine candles: fallback provides directly, Dukascopy via ticks
                 fallback_candles = getattr(outcome, "_fallback_candles", None)
                 if fallback_candles:
                     candles = fallback_candles
-                    # If timeframe higher than M1, aggregate fallback M1 to target
                     if timeframe != "M1":
-                        # Fallback M1 needs aggregation; we have only this hour's M1s, need to handle via aggregate
-                        # For single hour, M5/M15/H1 aggregation may be partial — only emit complete buckets
                         candles = aggregate_candles(fallback_candles, timeframe)
                 else:
                     candles = build_candles(symbol, timeframe, ticks)
+                # For KIND_DATA, require actual candles; for EMPTY/ABSENT, 0 candles is valid (weekend)
+                has_evidence = bool(candles) or outcome.kind in (KIND_EMPTY, KIND_ABSENT)
+                if not has_evidence:
+                    log.warning("dukascopy_retry_no_evidence symbol=%s timeframe=%s hour=%s kind=%s - not marking RESOLVED", symbol, timeframe, _iso(hour), outcome.kind)
+                    await record_failed_hour(symbol, timeframe, hour, f"no_evidence: {outcome.error or outcome.kind}", max_attempts)
+                    continue
                 if candles:
                     try:
-                        await upsert_candles(candles)
-                        log.info("dukascopy_retry_persisted symbol=%s timeframe=%s hour=%s candles=%d source=%s", symbol, timeframe, _iso(hour), len(candles), candles[0].source if candles else "none")
+                        stored, _ = await upsert_candles(candles)
+                        if stored == 0:
+                            log.warning("dukascopy_retry_upsert_zero symbol=%s timeframe=%s hour=%s - not marking RESOLVED without stored evidence", symbol, timeframe, _iso(hour))
+                            await record_failed_hour(symbol, timeframe, hour, "upsert_zero", max_attempts)
+                            continue
+                        log.info("dukascopy_retry_persisted symbol=%s timeframe=%s hour=%s candles=%d stored=%d source=%s", symbol, timeframe, _iso(hour), len(candles), stored, candles[0].source if candles else "none")
                     except Exception as e:
                         log.error("Retry persist failed %s %s %s: %s", symbol, timeframe, hour, e)
                         await record_failed_hour(symbol, timeframe, hour, f"db: {e}", max_attempts)
                         continue
+                # Only mark RESOLVED after verified persistence or definitive empty
                 await mark_failed_hour(symbol, timeframe, hour, "RESOLVED")
                 await resolve_gap(symbol, timeframe, hour)
                 resolved += 1
                 log.info(
-                    "dukascopy_retry_resolved symbol=%s timeframe=%s hour=%s kind=%s",
-                    symbol, timeframe, _iso(hour), outcome.kind,
+                    "dukascopy_retry_resolved symbol=%s timeframe=%s hour=%s kind=%s candles=%d",
+                    symbol, timeframe, _iso(hour), outcome.kind, len(candles) if candles else 0,
                 )
             elif attempts >= max_attempts:
                 await mark_failed_hour(symbol, timeframe, hour, "DEAD", outcome.error)
