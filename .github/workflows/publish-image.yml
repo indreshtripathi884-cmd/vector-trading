@@ -1,7 +1,8 @@
 name: Publish image to GHCR
 
-# Builds Dockerfile.ingestion and publishes to ghcr.io/indreshtripathi884-cmd/vector-trading:latest.
-# Railway can then pull that image (see README.md). The Vercel website is untouched.
+# Builds Dockerfile.ingestion and publishes to ghcr.io/indreshtripathi884-cmd/vector-trading.
+# Railway pulls :latest, so only main may publish that tag. Feature branches
+# build without pushing; this prevents an unreviewed branch from deploying.
 
 on:
   push:
@@ -29,6 +30,7 @@ jobs:
         uses: docker/setup-buildx-action@v3
 
       - name: Log in to GitHub Container Registry
+        if: github.ref == 'refs/heads/main'
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -40,25 +42,20 @@ jobs:
         with:
           context: .
           file: ./Dockerfile.ingestion
-          push: true
-          tags: ghcr.io/indreshtripathi884-cmd/vector-trading:latest
+          push: ${{ github.ref == 'refs/heads/main' }}
+          tags: |
+            ghcr.io/indreshtripathi884-cmd/vector-trading:${{ github.ref == 'refs/heads/main' && 'latest' || format('sha-{0}', github.sha) }}
           platforms: linux/amd64
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
       # Best-effort: try to mark the package Public so Railway can pull unauthenticated.
-      # The token used here (GITHUB_TOKEN) may not have admin scope for this endpoint;
-      # if it fails the workflow still succeeds and the owner can toggle visibility
-      # manually at https://github.com/users/indreshtripathi884-cmd/packages/container/package/vector-trading/settings
       - name: Attempt to set package visibility to public
+        if: github.ref == 'refs/heads/main'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "Attempting to set GHCR package visibility to public (non-fatal if denied)..."
-          # User-owned container package visibility endpoint
-          gh api --method PATCH "/users/indreshtripathi884-cmd/packages/container/vector-trading/visibility" -f visibility=public 2>&1 && echo "Visibility set via /users endpoint." || echo "User endpoint denied or package not yet visible — will retry after propagation."
-          # Fallback: org endpoint (in case repo is under an org in future)
+          gh api --method PATCH "/users/indreshtripathi884-cmd/packages/container/vector-trading/visibility" -f visibility=public 2>&1 && echo "Visibility set via /users endpoint." || echo "User endpoint denied or package not yet visible - will retry after propagation."
           gh api --method PATCH "/orgs/indreshtripathi884-cmd/packages/container/vector-trading/visibility" -f visibility=public 2>&1 || true
-          echo "If automatic visibility failed, set it manually:"
-          echo "  https://github.com/users/indreshtripathi884-cmd/packages/container/package/vector-trading/settings  -> Change visibility -> Public"

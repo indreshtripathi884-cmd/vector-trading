@@ -1,29 +1,41 @@
 #!/usr/bin/env python3
 """
-Dukascopy Historical Worker — Permanent Fix
+Dukascopy Historical Worker - Vektor Trading
 
-Runs alongside ingestion_worker.py (SiftingIO live ticks).
-Incrementally backfills Dukascopy M1/M5/M15/H1 to Supabase.
+Backfills Dukascopy M1/M5/M15/H1 candles to Supabase for EURUSD, GBPUSD and
+USDJPY. Runs alongside ingestion_worker.py (SiftingIO live ticks).
 
-Fixes:
-- UnboundLocalError: corrected list comprehension variable shadowing
-- No concurrency: sequential processing, one symbol/timeframe at a time
-- Global sequential request queue in downloader (rate_ms 500 default)
-- Exponential backoff with jitter + Retry-After
-- Only advances cursor after successful DB persist
-- Graceful shutdown, resume after restart
+Design
+------
+* One symbol/timeframe at a time; one HTTP request in flight (sequential).
+* Bounded windows (``DUKASCOPY_WINDOW_HOURS``, default 24) so a Railway
+  restart can only lose the current window, never the whole backfill.
+* Cursor is durable in ``fx_dukascopy_backfill_state`` and is only advanced
+  after candles are persisted. A failed hour blocks the cursor until it is
+  resolved or declared permanent in the retry queue.
+* Failed hours are retried from ``fx_dukascopy_failed_hours`` after a cooldown.
+* A circuit breaker pauses all traffic during a provider outage and resumes
+  automatically after the cooldown.
 
 Env:
   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (required)
-  DUKASCOPY_SYMBOLS (default EURUSD)
-  DUKASCOPY_TIMEFRAMES (default M1)
-  DUKASCOPY_WINDOW_DAYS (default 1 for small test, 7 for production)
-  DUKASCOPY_RATE_MS (default 800 for 503 safety)
-  DUKASCOPY_POLL_INTERVAL_S (default 3600)
+  DUKASCOPY_SYMBOLS (default EURUSD,GBPUSD,USDJPY)
+  DUKASCOPY_TIMEFRAMES (default M1,M5,M15,H1)
+  DUKASCOPY_BACKFILL_START (default 2021-12-01T00:00:00Z)
+  DUKASCOPY_WINDOW_HOURS (default 24)
+  DUKASCOPY_RATE_MS (default 800, sequential pacing)
+  DUKASCOPY_MAX_ATTEMPTS (default 4 per hour)
+  DUKASCOPY_MAX_ATTEMPTS_PER_HOUR (default 8 before a gap is permanent)
+  DUKASCOPY_BREAKER_THRESHOLD (default 5)
+  DUKASCOPY_BREAKER_COOLDOWN_S (default 900)
+  DUKASCOPY_POLL_INTERVAL_S (default 300)
+  DUKASCOPY_ONCE (default 0; 1 = one cycle then exit)
   LOG_LEVEL (default INFO)
 """
 from __future__ import annotations
+
 import asyncio
+import fcntl
 import logging
 import os
 import signal
@@ -35,109 +47,155 @@ logging.basicConfig(
 )
 log = logging.getLogger("dukascopy-worker")
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
 
-from scripts.dukascopy_downloader import run_incremental, INSTRUMENTS, TIMEFRAMES  # noqa: E402
+from scripts.dukascopy_downloader import (  # noqa: E402
+    INSTRUMENTS,
+    TIMEFRAMES,
+    _env_int,
+    get_breaker,
+    reconcile_symbol,
+    run_incremental,
+)
 
 RUNNING = True
-WORKER_LOCK_FILE = "/tmp/dukascopy-worker.lock"
+WORKER_LOCK_FILE = os.getenv("DUKASCOPY_LOCK_FILE", "/tmp/dukascopy-worker.lock")
+_LOCK_HANDLE = None
+
 
 def handle_signal(signum, frame):  # noqa: ARG001
     global RUNNING
-    log.info("Received signal %s, shutting down gracefully...", signum)
+    log.info("signal_received signum=%s action=graceful_shutdown", signum)
     RUNNING = False
 
-async def main():
-    # --- Fixed: was `if s.strip() for s in [t]` causing UnboundLocalError ---
-    symbols = [item.strip().upper() for item in os.getenv("DUKASCOPY_SYMBOLS", "EURUSD").split(",") if item.strip()]
-    timeframes = [item.strip().upper() for item in os.getenv("DUKASCOPY_TIMEFRAMES", "M1").split(",") if item.strip()]
 
-    # Fallback if env parsing produced empty list
-    if not symbols:
-        symbols = ["EURUSD"]
-    if not timeframes:
-        timeframes = ["M1"]
+def acquire_process_lock():
+    """Advisory lock so two worker processes cannot double-process cursors."""
+    global _LOCK_HANDLE
+    try:
+        handle = open(WORKER_LOCK_FILE, "w")
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        handle.write(str(os.getpid()))
+        handle.flush()
+        _LOCK_HANDLE = handle
+        return True
+    except (OSError, IOError) as exc:
+        log.error("dukascopy_worker_lock_failed file=%s error=%s", WORKER_LOCK_FILE, exc)
+        return False
 
-    # Validate
-    symbols = [s for s in symbols if s in INSTRUMENTS]
-    timeframes = [t for t in timeframes if t in TIMEFRAMES]
-    if not symbols:
-        log.error("No valid symbols after validation (allowed: %s)", INSTRUMENTS)
-        symbols = ["EURUSD"]
-    if not timeframes:
-        log.error("No valid timeframes after validation (allowed: %s)", TIMEFRAMES)
-        timeframes = ["M1"]
 
-    window_days = int(os.getenv("DUKASCOPY_WINDOW_DAYS", "1"))
-    rate_ms = int(os.getenv("DUKASCOPY_RATE_MS", "800"))
-    poll_interval = int(os.getenv("DUKASCOPY_POLL_INTERVAL_S", "3600"))
+def release_process_lock():
+    global _LOCK_HANDLE
+    if _LOCK_HANDLE is None:
+        return
+    try:
+        fcntl.flock(_LOCK_HANDLE.fileno(), fcntl.LOCK_UN)
+        _LOCK_HANDLE.close()
+        os.remove(WORKER_LOCK_FILE)
+    except OSError:
+        pass
+    finally:
+        _LOCK_HANDLE = None
 
-    log.info("=" * 60)
-    log.info("Dukascopy worker starting (permanent fix)")
-    log.info("  symbols=%s timeframes=%s window_days=%d rate_ms=%d poll=%ds",
-             symbols, timeframes, window_days, rate_ms, poll_interval)
-    log.info("  sequential queue: enabled, backoff+jitter: enabled, Retry-After: respected")
-    log.info("=" * 60)
+
+def parse_list(value: str, allowed) -> list:
+    items = [item.strip().upper() for item in value.split(",") if item.strip()]
+    valid = [i for i in items if i in allowed]
+    if not valid:
+        log.error("No valid values in %r (allowed: %s); using defaults", value, allowed)
+        return list(allowed)
+    return valid
+
+
+async def _interruptible_sleep(seconds: float) -> None:
+    waited = 0.0
+    while RUNNING and waited < seconds:
+        step = min(1.0, seconds - waited)
+        await asyncio.sleep(step)
+        waited += step
+
+
+async def main(once: bool = False) -> int:
+    symbols = parse_list(os.getenv("DUKASCOPY_SYMBOLS", ",".join(INSTRUMENTS)), INSTRUMENTS)
+    timeframes = parse_list(os.getenv("DUKASCOPY_TIMEFRAMES", ",".join(TIMEFRAMES)), TIMEFRAMES)
+    window_hours = _env_int("DUKASCOPY_WINDOW_HOURS", _env_int("DUKASCOPY_WINDOW_DAYS", 1) * 24)
+    rate_ms = _env_int("DUKASCOPY_RATE_MS", 800)
+    poll_interval = _env_int("DUKASCOPY_POLL_INTERVAL_S", 300)
+    max_attempts = _env_int("DUKASCOPY_MAX_ATTEMPTS", 4)
+    once = once or os.getenv("DUKASCOPY_ONCE", "0").strip() == "1"
+
+    log.info("dukascopy_worker_start symbols=%s timeframes=%s window_hours=%d",
+             symbols, timeframes, window_hours)
+    log.info("dukascopy_worker_config rate_ms=%d max_attempts=%d poll_s=%d once=%s",
+             rate_ms, max_attempts, poll_interval, once)
+    log.info("dukascopy_worker_features sequential=true pacing=adaptive backoff=full_jitter "
+             "retry_after=true circuit_breaker=true retry_queue=true cursor_lock=true")
 
     supabase_url = os.getenv("SUPABASE_URL", "").strip()
     supabase_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
     if not supabase_url or not supabase_key:
-        log.error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY required; worker idle (will retry on next poll)")
-        while RUNNING:
-            await asyncio.sleep(poll_interval)
-        return
+        log.error("dukascopy_worker_missing_env SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY")
+        return 2
 
-    # Prevent duplicate workers via file lock (best-effort)
-    if os.path.exists(WORKER_LOCK_FILE):
-        log.warning("Lock file %s exists — another worker may be running; continuing anyway (Railway ensures single replica)", WORKER_LOCK_FILE)
-    try:
-        with open(WORKER_LOCK_FILE, "w") as f:
-            f.write(str(os.getpid()))
-    except OSError:
-        pass
+    if not acquire_process_lock():
+        log.error("dukascopy_worker_exit duplicate_process")
+        return 3
 
-    # Main loop: process one symbol/timeframe at a time, small test first
     iteration = 0
-    while RUNNING:
-        iteration += 1
-        log.info("--- Iteration %d: checking backfill state ---", iteration)
-        try:
-            # Process sequentially — run_incremental already does one at a time
-            stats = await run_incremental(symbols, timeframes, window_days=window_days, dry_run=False, rate_ms=rate_ms)
-            for stat in stats:
-                log.info("Result %s %s: status=%s attempted=%s stored=%s valid=%s error=%s",
-                         stat.get("symbol"), stat.get("timeframe"),
-                         stat.get("status"), stat.get("attempted"),
-                         stat.get("stored"), stat.get("valid"),
-                         stat.get("error", "")[:200] if stat.get("error") else "")
-            # Detect completion
-            if not stats:
-                log.info("No stats returned — all backfills complete or no cursor")
-            elif all(s.get("status") in ("STORED",) for s in stats):
-                log.info("All windows stored successfully; sleeping %ds", poll_interval)
-            elif all(s.get("status") == "FAILED" for s in stats):
-                log.warning("All windows FAILED — likely 503 rate limit; will retry after poll interval with backoff")
-        except Exception as e:
-            log.exception("Iteration %d failed: %s", iteration, e)
-
-        # Interruptible sleep
-        for _ in range(poll_interval):
-            if not RUNNING:
-                break
-            await asyncio.sleep(1)
-
-    # Cleanup
     try:
-        if os.path.exists(WORKER_LOCK_FILE):
-            os.remove(WORKER_LOCK_FILE)
-    except OSError:
-        pass
-    log.info("Dukascopy worker stopped cleanly")
+        while RUNNING:
+            iteration += 1
+            log.info("dukascopy_cycle_start iteration=%d", iteration)
+            try:
+                stats = await run_incremental(
+                    symbols, timeframes,
+                    dry_run=False,
+                    rate_ms=rate_ms,
+                    window_hours=window_hours,
+                )
+                stored = sum(int(s.get("stored") or 0) for s in stats)
+                failed = sum(int(s.get("failed_hours") or 0) for s in stats)
+                statuses = {}
+                for stat in stats:
+                    key = stat.get("status") or "UNKNOWN"
+                    statuses[key] = statuses.get(key, 0) + 1
+                    log.info(
+                        "dukascopy_result symbol=%s timeframe=%s status=%s stored=%d "
+                        "valid=%d failed_hours=%d cursor=%s",
+                        stat.get("symbol"), stat.get("timeframe"), stat.get("status"),
+                        int(stat.get("stored") or 0), int(stat.get("valid") or 0),
+                        int(stat.get("failed_hours") or 0),
+                        (stat.get("reconcile") or {}).get("cursor"),
+                    )
+                log.info("dukascopy_cycle_done iteration=%d stored=%d failed_hours=%d statuses=%s",
+                         iteration, stored, failed, statuses)
+            except Exception as exc:  # never die because of one bad cycle
+                log.exception("dukascopy_cycle_failed iteration=%d error=%s", iteration, exc)
+
+            if once:
+                break
+
+            breaker = get_breaker()
+            if breaker.state == breaker.OPEN:
+                cooldown = breaker.cooldown_remaining()
+                log.warning(
+                    "dukascopy_provider_cooldown seconds=%.0f consecutive_failures=%d "
+                    "open_count=%d action=sleep_then_resume",
+                    cooldown, breaker.consecutive_failures, breaker.open_count,
+                )
+                await _interruptible_sleep(max(1.0, cooldown))
+                continue
+
+            await _interruptible_sleep(max(1, poll_interval))
+    finally:
+        release_process_lock()
+        log.info("dukascopy_worker_stopped iterations=%d", iteration)
+    return 0
+
 
 if __name__ == "__main__":
     signal.signal(signal.SIGTERM, handle_signal)
     signal.signal(signal.SIGINT, handle_signal)
-    try:
-        asyncio.run(main())
-    except KeyboardInterrupt:
-        log.info("KeyboardInterrupt, exiting")
+    raise SystemExit(asyncio.run(main(once="--once" in sys.argv)))
