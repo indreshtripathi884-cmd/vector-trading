@@ -39,7 +39,10 @@ def test_train_returns_safe_json_artifact_or_quality_rejection():
         assert artifact["format"] == "vektor-logistic-v1"
         assert len(artifact["coefficients"]) == 13
         direction, probability = predict(artifact, {
-            "rsi": 0.5, "ema_spread": 0.0, "momentum_10": 0.0, "volatility_20": 0.1
+            "rsi": 0.5, "ema_spread": 0.0, "momentum_10": 0.0, "volatility_20": 0.1,
+            "return_1": 0.0, "return_5": 0.0, "return_15": 0.0,
+            "candle_body": 0.0, "candle_range": 0.1, "upper_wick": 0.05,
+            "lower_wick": 0.05, "hour_sin": 0.0, "hour_cos": 1.0
         })
         assert direction in {"UP", "DOWN", "NO SIGNAL"}
         assert 0.0 <= probability <= 1.0
