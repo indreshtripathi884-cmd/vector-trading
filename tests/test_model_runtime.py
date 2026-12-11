@@ -126,3 +126,12 @@ def test_training_output_exposes_walk_forward_and_reliability_report():
         assert "walk_forward_pass" in result
         assert "reliability_bins" in result
         assert "walk_forward_stability" in result["promotion_checks"]
+
+
+
+def test_training_reports_feature_ablation_and_block_uncertainty():
+    result = train_horizon(make_rows(9000), 5, min_training_rows=1000)
+    if result["status"] in {"ACTIVE", "REJECTED"}:
+        assert len(result["feature_ablation"]) == 4
+        assert all("removed_feature" in item for item in result["feature_ablation"])
+        assert "test_accuracy_95ci_day_block" in result
