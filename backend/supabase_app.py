@@ -223,7 +223,7 @@ async def health():
 async def market_chart(symbol:str,limit:int=Query(300,ge=20,le=1000)):
     rows=await candles(symbol,limit)
     last=parse_time(rows[-1]["candle_time"])
-    return {"symbol":symbol,"candles":rows,"latest_at":rows[-1]["candle_time"],"stale":(now()-last).total_seconds()>MAX_CANDLE_AGE_SECONDS,"source":rows[-1]["source"]}
+    # Frontend chart contract: expose a numeric epoch-ms `time` alongside canonical candle_time.\n    chart_rows=[{**row,"time":int(parse_time(row["candle_time"]).timestamp()*1000)} for row in rows]\n    return {"symbol":symbol,"candles":chart_rows,"latest_at":rows[-1]["candle_time"],"stale":(now()-last).total_seconds()>MAX_CANDLE_AGE_SECONDS,"source":rows[-1]["source"]}
 
 @app.get("/market/{symbol:path}/analysis")
 async def market_analysis(symbol:str):
