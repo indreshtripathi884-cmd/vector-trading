@@ -562,11 +562,48 @@ async def test_cursor_resumes_from_saved_checkpoint_after_restart():
         return {"symbol": symbol, "timeframe": timeframe, "status": "STORED",
                 "attempted": 1, "stored": 1, "valid": 1}
 
+    async def fake_download_symbol(symbol, timeframes, start, end, dry_run=False, rate_ms=500):
+        # run_incremental now batches by symbol; support both signatures
+        recorded["start"] = start
+        recorded["end"] = end
+        # Return one stat per timeframe to match new API
+        if isinstance(timeframes, list):
+            return [{"symbol": symbol, "timeframe": tf, "status": "STORED",
+                     "attempted": 1, "stored": 1, "valid": 1, "failed_hours": 0} for tf in timeframes]
+        recorded["timeframe"] = timeframes
+        return {"symbol": symbol, "timeframe": timeframes, "status": "STORED",
+                "attempted": 1, "stored": 1, "valid": 1}
+
+    async def fake_fetch_range(symbol, start, end, rate_ms=3000, max_retries=5, report=None):
+        recorded["start"] = start
+        recorded["end"] = end
+        if report is not None:
+            cur = start
+            while cur < end:
+                report.append(dd.FetchOutcome(hour=cur, kind=dd.KIND_DATA, content=b"x"))
+                cur += datetime.timedelta(hours=1)
+        return []
+
+    async def fake_process_window(symbol, timeframe, fetch_start, window_end, candles, report, ticks, started, dry_run, overall_report):
+        recorded["start"] = fetch_start
+        recorded["end"] = window_end
+        return {"symbol": symbol, "timeframe": timeframe, "status": "STORED",
+                "attempted": 1, "stored": 1, "valid": 1, "failed_hours": 0, "cursor_after": window_end.isoformat()}
+
     with patch.object(dd, "ensure_backfill_state", new_callable=AsyncMock), \
          patch.object(dd, "try_lock", new_callable=AsyncMock, return_value=True), \
          patch.object(dd, "release_lock", new_callable=AsyncMock), \
          patch.object(dd, "get_backfill_state", new_callable=AsyncMock, return_value=cursor), \
          patch.object(dd, "download_and_import", side_effect=fake_download), \
+         patch.object(dd, "download_and_import_symbol", side_effect=fake_download_symbol), \
+         patch.object(dd, "fetch_range", side_effect=fake_fetch_range), \
+         patch.object(dd, "_process_timeframe_window", side_effect=fake_process_window), \
+         patch.object(dd, "upsert_candles", new_callable=AsyncMock, return_value=(1,1)), \
+         patch.object(dd, "log_import", new_callable=AsyncMock), \
+         patch.object(dd, "update_backfill_state", new_callable=AsyncMock), \
+         patch.object(dd, "get_failed_hours", new_callable=AsyncMock, return_value={}), \
+         patch.object(dd, "record_failed_hour", new_callable=AsyncMock), \
+         patch.object(dd, "record_gap", new_callable=AsyncMock), \
          patch.object(dd, "process_retry_queue", new_callable=AsyncMock, return_value={}), \
          patch.object(dd, "reconcile_symbol", new_callable=AsyncMock, return_value={}), \
          patch.object(dd, "publish_health", new_callable=AsyncMock):
