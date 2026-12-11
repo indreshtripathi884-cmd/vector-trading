@@ -53,7 +53,8 @@ async def startup():
             try:
                 from model_runtime import HORIZONS
                 active=await db_get("fx_model_artifacts",{
-                    "select":"duration_minutes","symbol":"eq.EUR/USD","status":"eq.ACTIVE","limit":"20"
+                    "select":"duration_minutes","symbol":"eq.EUR/USD","source":"eq.SiftingIO tick mid",
+                    "status":"eq.ACTIVE","limit":"20"
                 })
                 active_horizons={int(x["duration_minutes"]) for x in active}
                 if len(active_horizons)<len(HORIZONS):
@@ -110,7 +111,10 @@ async def db_write(table,payload,prefer="return=representation"):
     try:
         r=await client.post(table,json=payload,headers={"Prefer":prefer}); r.raise_for_status(); return r.json()
     except httpx.HTTPError as e:
-        log.error("Supabase write failed table=%s error=%s",table,type(e).__name__)
+        response = e.response if isinstance(e, httpx.HTTPStatusError) else None
+        log.error("Supabase write failed table=%s error=%s status=%s body=%s",
+                  table,type(e).__name__,response.status_code if response else None,
+                  (response.text[:500] if response is not None else ""))
         raise HTTPException(503,"Database write failed")
 def pair_ok(symbol):
     if symbol not in PAIRS: raise HTTPException(422,"Vektor currently supports EUR/USD only")
@@ -267,60 +271,87 @@ async def ingest_event(event:Event,authorization:str|None=Header(default=None)):
         except httpx.HTTPError: raise HTTPException(503,"News event update failed")
     return await db_write("fx_economic_events",payload)
 
-async def _train_models_from_market_data():
-    """Internal training pipeline; callers enforce authorization or startup policy."""
+async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
+    """Train EUR/USD models on one explicitly selected and source-pure M1 feed."""
     from model_runtime import HORIZONS, train_horizon
+    if source not in ("SiftingIO tick mid", "TwelveData"):
+        raise HTTPException(422, "Unsupported model training source")
+
     rows=[]; offset=0; page=1000
     while True:
-        batch=await db_get("fx_dukascopy_candles",{
-            "select":"candle_time,open,high,low,close,source",
-            "symbol":"eq.EURUSD","timeframe":"eq.M1","source":"eq.TwelveData",
-            "order":"candle_time.asc","limit":str(page),"offset":str(offset)
-        })
-        rows.extend(batch)
+        if source == "SiftingIO tick mid":
+            batch=await db_get("vektor_private_tick_bars",{
+                "select":"minute_ms,o,h,l,c,source",
+                "symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+                "order":"minute_ms.asc","limit":str(page),"offset":str(offset)
+            })
+            rows.extend([{
+                "candle_time":datetime.fromtimestamp(int(row["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
+                "open":row["o"],"high":row["h"],"low":row["l"],"close":row["c"],
+                "source":row["source"]
+            } for row in batch])
+        else:
+            batch=await db_get("fx_dukascopy_candles",{
+                "select":"candle_time,open,high,low,close,source",
+                "symbol":"eq.EURUSD","timeframe":"eq.M1","source":"eq.TwelveData",
+                "order":"candle_time.asc","limit":str(page),"offset":str(offset)
+            })
+            rows.extend(batch)
         if len(batch)<page: break
         offset+=page
         if offset>=100000: break
-    if len(rows)<3000:
-        raise HTTPException(409,"Insufficient recent TwelveData EUR/USD M1 history for model training")
+
+    # A 65/15/20 chronological split plus horizon embargo must leave >=500
+    # samples in validation and untouched test partitions.
+    min_samples=3500
+    if len(rows)<min_samples:
+        raise HTTPException(409,
+            f"Insufficient {source} EUR/USD M1 bars: {len(rows)} available; at least {min_samples} required")
+
     results=[]
     for horizon in HORIZONS:
-        result=train_horizon(rows,horizon)
+        result=train_horizon(rows,horizon,min_training_rows=min_samples,source=source)
         status=result.get("status")
         if status in ("ACTIVE","REJECTED"):
-            version=f"eurusd-{horizon}-{now().strftime('%Y%m%d%H%M%S')}"
+            source_tag="siftingio" if source=="SiftingIO tick mid" else "twelvedata"
+            version=f"eurusd-{source_tag}-{horizon}-{now().strftime('%Y%m%d%H%M%S')}"
             payload={
                 "symbol":"EUR/USD","duration_minutes":horizon,"version":version,
                 "artifact":result["artifact"],"artifact_sha256":result["artifact_sha256"],
-                "source":"TwelveData","training_rows":result["training_rows"],
+                "source":source,"training_rows":result["training_rows"],
                 "test_samples":result["test_samples"],"test_accuracy":result["test_accuracy"],
                 "test_brier":result["test_brier"],"status":status
             }
             try:
                 saved=await client.post("fx_model_artifacts",json=payload,headers={"Prefer":"return=representation"})
                 saved.raise_for_status()
-            except httpx.HTTPError:
-                log.exception("Model artifact persistence failed horizon=%s",horizon)
+            except httpx.HTTPError as exc:
+                response=exc.response if isinstance(exc,httpx.HTTPStatusError) else None
+                log.error("Model artifact persistence failed horizon=%s status=%s body=%s",
+                          horizon,response.status_code if response else None,
+                          response.text[:500] if response is not None else "")
                 raise HTTPException(503,"Model artifact persistence failed")
             if status=="ACTIVE":
                 try:
-                    await client.patch("fx_model_artifacts",params={
+                    retired=await client.patch("fx_model_artifacts",params={
                         "symbol":"eq.EUR/USD","duration_minutes":f"eq.{horizon}",
-                        "status":"eq.ACTIVE","version":f"neq.{version}"
+                        "source":f"eq.{source}","status":"eq.ACTIVE","version":f"neq.{version}"
                     },json={"status":"RETIRED"},headers={"Prefer":"return=minimal"})
+                    retired.raise_for_status()
                 except httpx.HTTPError:
-                    log.exception("Old model retirement failed horizon=%s",horizon)
-                    raise HTTPException(503,"New model saved but previous version retirement failed")
+                    log.exception("Previous same-source model retirement failed horizon=%s",horizon)
+                    raise HTTPException(503,"New model saved but previous same-source model retirement failed")
         results.append({k:v for k,v in result.items() if k not in ("artifact","artifact_sha256")})
-    return {"symbol":"EUR/USD","source":"TwelveData","candles":len(rows),"models":results,
+    return {"symbol":"EUR/USD","source":source,"candles":len(rows),"models":results,
             "active_models":sum(x.get("status")=="ACTIVE" for x in results)}
 
 
 @app.post("/admin/models/train")
-async def train_models(authorization:str|None=Header(default=None)):
-    """Admin-only trigger for recent EUR/USD model training."""
+async def train_models(authorization:str|None=Header(default=None),
+                       source:str=Query("SiftingIO tick mid")):
+    """Admin-only trigger; defaults to the live SiftingIO source."""
     auth(authorization,True)
-    return await _train_models_from_market_data()
+    return await _train_models_from_market_data(source)
 
 
 @app.get("/predictions")
@@ -365,9 +396,10 @@ async def build_prediction(symbol:str,duration_minutes:int):
     direction="NO SIGNAL"; reason=None
     up_probability=0.5; down_probability=0.5; version="abstain-v1"
     model_rows=await db_get("fx_model_artifacts",{
-        "select":"version,artifact,artifact_sha256,test_samples,test_accuracy,test_brier,status",
+        "select":"version,source,artifact,artifact_sha256,test_samples,test_accuracy,test_brier,status",
         "symbol":"eq.EUR/USD","duration_minutes":f"eq.{duration_minutes}",
-        "status":"eq.ACTIVE","order":"created_at.desc","limit":"1"
+        "source":f"eq.{latest['source']}","status":"eq.ACTIVE",
+        "order":"created_at.desc","limit":"1"
     })
     if not fresh: reason="STALE_MARKET_DATA"
     elif news["blocked"]: reason="NEWS_FILTER_"+news["status"]
@@ -377,6 +409,8 @@ async def build_prediction(symbol:str,duration_minutes:int):
         try:
             from model_runtime import predict
             model=model_rows[0]; artifact=model["artifact"]
+            if model.get("source") != latest["source"] or artifact.get("source") != latest["source"]:
+                raise ValueError("Model and market-data source mismatch")
             canonical=json.dumps(artifact,sort_keys=True,separators=(",",":"),allow_nan=False)
             digest=hashlib.sha256(canonical.encode("utf-8")).hexdigest()
             if not hmac.compare_digest(digest,model["artifact_sha256"]):
@@ -448,7 +482,8 @@ async def evaluate_expired_internal():
             minute_ms=int(expiry.timestamp()*1000)
             tick_quotes=await db_get("vektor_private_tick_bars",{
                 "select":"minute_ms,c,source","symbol":f"eq.{compact}",
-                "minute_ms":f"gte.{minute_ms}","order":"minute_ms.asc","limit":"1"
+                "source":f"eq.{p['source']}","minute_ms":f"gte.{minute_ms}",
+                "order":"minute_ms.asc","limit":"1"
             })
             quotes=[{"candle_time":datetime.fromtimestamp(int(q["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
                      "close":q["c"],"source":q["source"]} for q in tick_quotes]
