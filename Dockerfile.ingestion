@@ -26,6 +26,10 @@ COPY ingestion_worker.py .
 COPY scripts/ ./scripts/
 COPY backend/ ./backend/
 
+# Fail the image build if the scheduled TwelveData entrypoint cannot import
+# the shared scripts package from the same filesystem layout used on Railway.
+RUN python -m scripts.twelvedata_backfill --help >/dev/null
+
 # Run as a non-root user.
 RUN useradd --create-home --uid 10001 appuser \
     && chown appuser:appuser /app
