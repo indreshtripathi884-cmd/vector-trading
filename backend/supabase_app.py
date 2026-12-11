@@ -107,7 +107,8 @@ async def news_gate(symbol):
 async def health():
     try:
         rows=await db_get("fx_provider_health",{"select":"provider,status,checked_at,detail","order":"checked_at.desc","limit":"10"})
-        return {"status":"ok","database":"connected","providers":rows}
+        latest=await db_get("fx_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
+        return {"status":"ok","database":"connected","market_candles":len(latest),"last_candle_at":latest[0]["candle_time"] if latest else None,"providers":rows}
     except HTTPException: raise
 
 @app.get("/market/{symbol:path}/candles")
@@ -160,7 +161,7 @@ async def analytics():
     rows=await db_get("fx_prediction_results",{"select":"outcome","limit":"1000"})
     counts={k:sum(x["outcome"]==k for x in rows) for k in ["CORRECT","INCORRECT","DRAW","INVALID DATA","NO SIGNAL"]}
     n=counts["CORRECT"]+counts["INCORRECT"]
-    return {"total_resolved":len(rows),**counts,"accuracy":counts["CORRECT"]/n if n else None}
+    return {"total":len(rows),"resolved_directional":n,"correct":counts["CORRECT"],"incorrect":counts["INCORRECT"],"invalid":counts["INVALID DATA"],"no_signal":counts["NO SIGNAL"],"pending":0,"total_resolved":len(rows),**counts,"accuracy":counts["CORRECT"]/n if n else None}
 
 @app.get("/models/monitoring")
 async def model_monitoring():
