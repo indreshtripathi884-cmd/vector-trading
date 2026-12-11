@@ -72,11 +72,12 @@ def test_aggregate_m5():
     m1 = []
     for i in range(10):
         dt = start + timedelta(minutes=i)
-        m1.append(Candle("EURUSD", "M1", dt, 1.08 + i*0.0001, 1.0805 + i*0.0001, 1.0795 + i*0.0001, 1.08 + i*0.0001))
+        m1.append(Candle("EURUSD", "M1", dt, 1.08 + i*0.0001, 1.0805 + i*0.0001, 1.0795 + i*0.0001, 1.08 + i*0.0001, source="Twelve Data"))
     m5 = aggregate_candles(m1, "M5")
     assert len(m5) == 2
     assert m5[0].candle_time == start
     assert m5[0].timeframe == "M5"
+    assert m5[0].source == "Twelve Data"  # aggregation must preserve provider attribution
 
 def test_aggregate_h1():
     start = datetime(2024, 6, 3, 12, 0, tzinfo=timezone.utc)
