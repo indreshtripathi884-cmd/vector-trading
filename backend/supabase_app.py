@@ -109,7 +109,6 @@ def indicators(rows):
 
 async def news_gate(symbol):
     currencies=symbol.split("/")
-    since=(now()-timedelta(hours=NEWS_MAX_AGE_HOURS)).isoformat()
     events=await db_get("fx_economic_events",{"select":"currency,title,impact,event_at,ingested_at,source_url","currency":f"in.({','.join(currencies)})","event_at":f"gte.{(now()-timedelta(minutes=NEWS_BLACKOUT_MINUTES)).isoformat()}","order":"event_at.asc","limit":"100"})
     latest=await db_get("fx_economic_events",{"select":"ingested_at","order":"ingested_at.desc","limit":"1"})
     fresh=bool(latest and parse_time(latest[0]["ingested_at"])>=now()-timedelta(hours=NEWS_MAX_AGE_HOURS))
@@ -194,7 +193,7 @@ async def analytics():
     all_predictions=await db_get("fx_predictions",{"select":"id","limit":"1000"})
     counts={k:sum(x["outcome"]==k for x in rows) for k in ["CORRECT","INCORRECT","DRAW","INVALID DATA","NO SIGNAL"]}
     n=counts["CORRECT"]+counts["INCORRECT"]
-    return {"total":len(rows),"resolved_directional":n,"correct":counts["CORRECT"],"incorrect":counts["INCORRECT"],"invalid":counts["INVALID DATA"],"no_signal":counts["NO SIGNAL"],"pending":max(0,len(all_predictions)-len(rows)),"total_resolved":len(rows),**counts,"accuracy":counts["CORRECT"]/n if n else None}
+    return {"total":len(all_predictions),"resolved_directional":n,"correct":counts["CORRECT"],"incorrect":counts["INCORRECT"],"invalid":counts["INVALID DATA"],"no_signal":counts["NO SIGNAL"],"pending":max(0,len(all_predictions)-len(rows)),"total_resolved":len(rows),**counts,"accuracy":counts["CORRECT"]/n if n else None}
 
 @app.get("/models/monitoring")
 async def model_monitoring():
@@ -237,8 +236,8 @@ async def evaluate_expired(authorization:str|None=Header(default=None)):
         if not quotes: unresolved+=1; continue
         q=quotes[0]
         if q["source"]!=p["source"]: outcome="INVALID DATA"; reason="Price source changed"
-        elif float(q["close"])==float(p["entry_price"]): outcome="DRAW"; reason=None
         elif p["direction"]=="NO SIGNAL": outcome="NO SIGNAL"; reason=None
+        elif float(q["close"])==float(p["entry_price"]): outcome="DRAW"; reason=None
         else:
             actual="UP" if float(q["close"])>float(p["entry_price"]) else "DOWN"
             outcome="CORRECT" if actual==p["direction"] else "INCORRECT"; reason=None
@@ -280,4 +279,4 @@ async def dispatch_notifications(authorization:str|None=Header(default=None)):
 async def metrics():
     predictions=await db_get("fx_predictions",{"select":"id,direction,created_at,expires_at","order":"created_at.desc","limit":"500"})
     models=await model_monitoring()
-    return {"prediction_count_window":len(predictions),"active_models":sum(m["status"]=="HEALTHY" for m in models),"model_monitoring":models,"api_time":now().isoformat()}
+    return {"prediction_count_window":len(predictions),"models_under_monitoring":len(models),"paused_models":sum(m["drift_status"]=="PAUSED" for m in models),"model_monitoring":models,"api_time":now().isoformat()}
