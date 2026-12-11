@@ -22,7 +22,7 @@ NEWS_MAX_AGE_HOURS=int(os.getenv("NEWS_MAX_AGE_HOURS","6"))
 NEWS_BLACKOUT_MINUTES=int(os.getenv("NEWS_BLACKOUT_MINUTES","30"))
 MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
 ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
-PAIRS={"EUR/USD","GBP/USD","USD/JPY","USD/CHF","AUD/USD","NZD/USD","USD/CAD","EUR/GBP","EUR/JPY","GBP/JPY","EUR/AUD","GBP/AUD","AUD/JPY","CAD/JPY","CHF/JPY"}
+PAIRS={"EUR/USD"}
 DURATIONS={1,3,5,15,30}
 app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
 app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
@@ -81,7 +81,7 @@ async def db_write(table,payload,prefer="return=representation"):
         log.error("Supabase write failed table=%s error=%s",table,type(e).__name__)
         raise HTTPException(503,"Database write failed")
 def pair_ok(symbol):
-    if symbol not in PAIRS: raise HTTPException(422,"Unsupported currency pair")
+    if symbol not in PAIRS: raise HTTPException(422,"Vektor currently supports EUR/USD only")
 def parse_time(v): return datetime.fromisoformat(v.replace("Z","+00:00"))
 
 async def candles(symbol,limit=500):
