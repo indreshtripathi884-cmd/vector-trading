@@ -1,7 +1,8 @@
 """Safe JSON-only EUR/USD model training and inference runtime.
 
-Features and labels are computed from a single TwelveData M1 series. No pickle/joblib
-artifacts are loaded in production. Training is chronological and embargoed.
+Each artifact is trained and evaluated on one explicitly selected market-data
+source. No pickle/joblib artifacts are loaded in production. Training is
+chronological and embargoed.
 """
 from __future__ import annotations
 import hashlib
@@ -61,9 +62,14 @@ def _dataset(frame: pd.DataFrame, horizon: int):
     return np.asarray(x, dtype=float), np.asarray(y, dtype=int), np.asarray(indices, dtype=int)
 
 
-def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: int = 2500):
+def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: int = 2500, source: str = "TwelveData"):
     if horizon not in HORIZONS:
         raise ValueError("Unsupported prediction horizon")
+    if source not in ("TwelveData", "SiftingIO tick mid"):
+        raise ValueError("Unsupported model training source")
+    observed_sources = {str(row["source"]) for row in rows if row.get("source") is not None}
+    if observed_sources and observed_sources != {source}:
+        raise ValueError("Training data must contain exactly one matching market source")
     frame = _feature_frame(rows)
     x, y, idx = _dataset(frame, horizon)
     if len(y) < min_training_rows:
@@ -90,7 +96,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     artifact = {
         "format": "vektor-logistic-v1",
         "symbol": "EUR/USD",
-        "source": "TwelveData",
+        "source": source,
         "timeframe": "M1",
         "duration_minutes": horizon,
         "feature_names": FEATURE_NAMES,
@@ -107,6 +113,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     canonical = json.dumps(artifact, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return {
         "status": "ACTIVE" if active else "REJECTED",
+        "source": source,
         "horizon": horizon,
         "training_rows": int(train_end),
         "validation_samples": int(len(val_prob)),
