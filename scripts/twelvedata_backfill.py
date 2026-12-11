@@ -52,6 +52,12 @@ from scripts.providers import TwelveDataProvider
 
 log = logging.getLogger("twelvedata_backfill")
 
+# TwelveData's free tier is tightly rate limited. Share one pacer and breaker
+# across every symbol/timeframe in this process; creating one per window would
+# reset the timer and burst requests at each window boundary.
+_TWELVEDATA_PACER = Pacer(min_interval_s=float(os.getenv("TWELVEDATA_MIN_INTERVAL_S", "8.5")))
+_TWELVEDATA_BREAKER = CircuitBreaker(failure_threshold=3, cooldown_s=300)
+
 TWELVEDATA_MIN_DATE_DEFAULT = "2023-01-01T00:00:00Z"
 
 def _redact_url(u: str) -> str:
@@ -99,9 +105,9 @@ async def fetch_twelvedata_window(
         client = httpx.AsyncClient()
         close_client = True
     if pacer is None:
-        pacer = Pacer(min_interval_s=1.0)
+        pacer = _TWELVEDATA_PACER
     if breaker is None:
-        breaker = CircuitBreaker(failure_threshold=3, cooldown_s=300)
+        breaker = _TWELVEDATA_BREAKER
     try:
         cur = floor_hour(dt_start)
         while cur < dt_end:
