@@ -11,6 +11,8 @@ async def test_candles_falls_back_to_compact_m1_ingestion_table(monkeypatch):
         calls.append((table, params))
         if table == "fx_candles":
             return []
+        if table == "vektor_private_tick_bars":
+            return []
         if table == "fx_dukascopy_candles":
             return [
                 {
@@ -69,7 +71,11 @@ async def test_candles_keeps_canonical_rows_when_sufficient(monkeypatch):
 
     async def fake_db_get(table, params):
         calls.append(table)
-        return canonical if table == "fx_candles" else []
+        if table == "fx_candles":
+            return canonical
+        if table == "vektor_private_tick_bars":
+            return []
+        return []
 
     monkeypatch.setattr(supabase_app, "db_get", fake_db_get)
     rows = await supabase_app.candles("EUR/USD", 20)
@@ -83,3 +89,33 @@ async def test_candles_rejects_non_eurusd_pair():
     with pytest.raises(supabase_app.HTTPException) as exc:
         await supabase_app.candles("GBP/USD", 20)
     assert exc.value.status_code == 422
+
+
+
+@pytest.mark.asyncio
+async def test_candles_prefers_newer_live_tick_bars(monkeypatch):
+    import pandas as pd
+    calls = []
+
+    async def fake_db_get(table, params):
+        calls.append(table)
+        if table == "fx_candles":
+            return [{
+                "symbol": "EUR/USD", "candle_time": f"2026-12-11T09:{i:02d}:00+00:00",
+                "open": 1.1, "high": 1.101, "low": 1.099, "close": 1.1,
+                "volume": 1, "source": "Twelve Data"
+            } for i in range(25)]
+        if table == "vektor_private_tick_bars":
+            return [{
+                "symbol": "EURUSD", "minute_ms": int(pd.Timestamp(f"2026-12-11T10:{i:02d}:00Z").timestamp() * 1000),
+                "o": 1.2, "h": 1.201, "l": 1.199, "c": 1.2005,
+                "tick_count": 12, "source": "SiftingIO tick mid"
+            } for i in range(25)]
+        raise AssertionError(table)
+
+    monkeypatch.setattr(supabase_app, "db_get", fake_db_get)
+    rows = await supabase_app.candles("EUR/USD", 20)
+    assert len(rows) == 25
+    assert rows[-1]["source"] == "SiftingIO tick mid"
+    assert rows[-1]["close"] == 1.2005
+    assert "vektor_private_tick_bars" in calls
