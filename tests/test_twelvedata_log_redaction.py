@@ -13,5 +13,5 @@ def test_twelvedata_worker_suppresses_httpx_url_logs():
         and node.func.attr == "setLevel"
     ]
     rendered = [ast.unparse(node) for node in calls]
-    assert any('getLogger("httpx").setLevel(logging.WARNING)' in item for item in rendered)
-    assert any('getLogger("httpcore").setLevel(logging.WARNING)' in item for item in rendered)
+    assert any("getLogger" in item and "httpx" in item and "setLevel(logging.WARNING)" in item for item in rendered)
+    assert any("getLogger" in item and "httpcore" in item and "setLevel(logging.WARNING)" in item for item in rendered)
