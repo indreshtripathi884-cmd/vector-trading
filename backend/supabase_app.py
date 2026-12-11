@@ -27,7 +27,7 @@ NEWS_FILTER_MODE=os.getenv("NEWS_FILTER_MODE","market_only").strip().lower()
 MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
 ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
 PAIRS={"EUR/USD"}
-DURATIONS={1,3,5,15,30}
+DURATIONS={3,5,15,30}
 app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
 app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
 client: Optional[httpx.AsyncClient]=None
@@ -246,7 +246,7 @@ class ManualSignal(BaseModel):
 async def manual_prediction(req:ManualSignal,authorization:str|None=Header(default=None)):
     pair_ok(req.symbol)
     if req.duration not in DURATIONS or req.chart_frame!=1:
-        raise HTTPException(409,"Only supported 1-minute chart models and 1/3/5/15/30 minute horizons are accepted")
+        raise HTTPException(409,"Only 1-minute chart candles and validated 3/5/15/30-minute prediction horizons are supported")
     return await predict_auto(req.symbol,authorization,chart_frame=req.chart_frame,duration_minutes=req.duration)
 
 class Event(BaseModel):
@@ -562,7 +562,7 @@ async def generate_live_predictions():
 async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(1)):
     await auth_user(authorization); pair_ok(symbol)
     if chart_frame!=1 or duration_minutes not in DURATIONS:
-        raise HTTPException(409,"Only validated 1-minute chart models and 1/3/5/15/30 minute horizons are supported")
+        raise HTTPException(409,"Only 1-minute chart candles and validated 3/5/15/30-minute prediction horizons are supported")
     return await build_prediction(symbol,duration_minutes)
 
 
