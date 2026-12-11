@@ -37,6 +37,23 @@ async def startup():
     client=httpx.AsyncClient(base_url=SUPABASE_URL+"/rest/v1/",timeout=httpx.Timeout(12.0,connect=5.0),headers={"apikey":SUPABASE_KEY,"Authorization":f"Bearer {SUPABASE_KEY}","Content-Type":"application/json","Accept":"application/json"})
     global worker_task
     worker_task=asyncio.create_task(periodic_jobs())
+    if os.getenv("TRAIN_MODELS_ON_STARTUP","").lower()=="true":
+        async def _initial_model_training():
+            try:
+                from model_runtime import HORIZONS
+                active=await db_get("fx_model_artifacts",{
+                    "select":"duration_minutes","symbol":"eq.EUR/USD","status":"eq.ACTIVE","limit":"20"
+                })
+                active_horizons={int(x["duration_minutes"]) for x in active}
+                if len(active_horizons)<len(HORIZONS):
+                    result=await train_models("Bearer "+ADMIN_TOKEN)
+                    log.info("Initial EURUSD model training completed active=%s/%s",
+                             result.get("active_models"),len(HORIZONS))
+                else:
+                    log.info("Initial EURUSD model training skipped; all horizons already active")
+            except Exception as exc:
+                log.exception("Initial EURUSD model training failed: %s",type(exc).__name__)
+        asyncio.create_task(_initial_model_training())
 
 @app.on_event("shutdown")
 async def shutdown():
