@@ -178,14 +178,20 @@ async def ingest_event(event:Event,authorization:str|None=Header(default=None)):
 async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
     params={"select":"*,fx_prediction_results(actual_price,outcome,evaluated_at,reason)","order":"created_at.desc","limit":str(limit)}
     if symbol: pair_ok(symbol); params["symbol"]=f"eq.{symbol}"
-    return await db_get("fx_predictions",params)
+    rows=await db_get("fx_predictions",params)
+    for row in rows:
+        result=row.pop("fx_prediction_results",None)
+        if isinstance(result,list) and result: row.update(result[0])
+        row["duration"]=row.get("duration_minutes")
+    return rows
 
 @app.get("/analytics")
 async def analytics():
     rows=await db_get("fx_prediction_results",{"select":"outcome","limit":"1000"})
+    all_predictions=await db_get("fx_predictions",{"select":"id","limit":"1000"})
     counts={k:sum(x["outcome"]==k for x in rows) for k in ["CORRECT","INCORRECT","DRAW","INVALID DATA","NO SIGNAL"]}
     n=counts["CORRECT"]+counts["INCORRECT"]
-    return {"total":len(rows),"resolved_directional":n,"correct":counts["CORRECT"],"incorrect":counts["INCORRECT"],"invalid":counts["INVALID DATA"],"no_signal":counts["NO SIGNAL"],"pending":0,"total_resolved":len(rows),**counts,"accuracy":counts["CORRECT"]/n if n else None}
+    return {"total":len(rows),"resolved_directional":n,"correct":counts["CORRECT"],"incorrect":counts["INCORRECT"],"invalid":counts["INVALID DATA"],"no_signal":counts["NO SIGNAL"],"pending":max(0,len(all_predictions)-len(rows)),"total_resolved":len(rows),**counts,"accuracy":counts["CORRECT"]/n if n else None}
 
 @app.get("/models/monitoring")
 async def model_monitoring():
@@ -213,7 +219,7 @@ async def predict_auto(symbol:str,authorization:str|None=Header(default=None),ch
     saved=await db_write("fx_predictions",payload)
     prediction=saved[0] if saved else payload
     await db_write("fx_notification_outbox",{"kind":"PREDICTION_CREATED","payload":{"prediction_id":prediction.get("id"),"symbol":symbol,"direction":direction,"duration_minutes":1,"reason":reason}})
-    return {"prediction":prediction,"reason":reason,"features":feat,"news":news}
+    return {**prediction,"prediction":prediction,"reason":reason,"features":feat,"news":news}
 
 @app.post("/admin/evaluate-expired")
 async def evaluate_expired(authorization:str|None=Header(default=None)):
