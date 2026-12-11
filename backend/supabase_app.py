@@ -86,8 +86,22 @@ def parse_time(v): return datetime.fromisoformat(v.replace("Z","+00:00"))
 
 async def candles(symbol,limit=500):
     pair_ok(symbol)
-    rows=await db_get("fx_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{symbol}","order":"candle_time.desc","limit":str(min(max(limit,20),1000))})
-    rows=list(reversed(rows))
+    bounded=min(max(limit,20),1000)
+    # The legacy market table stores slash symbols (EUR/USD); the historical
+    # ingestion table stores compact symbols (EURUSD) and an explicit M1 frame.
+    # Query the canonical API table first, then fall back to the validated
+    # ingestion table for pairs not yet copied into the legacy table.
+    rows=await db_get("fx_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{symbol}","order":"candle_time.desc","limit":str(bounded)})
+    if len(rows)<20:
+        compact=symbol.replace("/","")
+        fallback=await db_get("fx_dukascopy_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{compact}","timeframe":"eq.M1","order":"candle_time.desc","limit":str(bounded)})
+        if fallback:
+            # Prefer the canonical table on duplicate timestamps, and preserve
+            # source attribution so result evaluation can reject mixed feeds.
+            by_time={r["candle_time"]:r for r in fallback}
+            by_time.update({r["candle_time"]:r for r in rows})
+            rows=sorted(by_time.values(),key=lambda r:r["candle_time"],reverse=True)[:bounded]
+    rows=sorted(rows,key=lambda r:r["candle_time"])
     if not rows: raise HTTPException(409,"No candles available for this pair")
     return rows
 
