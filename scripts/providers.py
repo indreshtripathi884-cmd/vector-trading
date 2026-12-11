@@ -196,7 +196,7 @@ class DukascopyProvider(BaseProvider):
                 # If TLS/connect failed on https, try http fallback once (not counted as extra retry)
                 circuit_open = "circuit_open" in outcome.error.lower()
                 if scheme == "https" and (
-                    phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed")
+                    phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed", "provider_unavailable")
                     or circuit_open
                 ):
                     fallback_reason = "primary_circuit_open" if circuit_open else phase
