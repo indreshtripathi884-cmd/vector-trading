@@ -120,3 +120,20 @@ def test_twelvedata_does_not_log_apikey():
         low = line.lower()
         if "log." in low and "apikey" in low:
             assert "***" in line or "redact" in low
+
+
+def test_twelvedata_rolling_lookback_window():
+    now = datetime(2026, 12, 11, 12, 30, tzinfo=timezone.utc)
+    start, end = tb.resolve_backfill_window(
+        "2023-01-01T00:00:00Z", None, 24, now=now
+    )
+    assert end == now
+    assert start == datetime(2026, 12, 10, 12, 30, tzinfo=timezone.utc)
+
+
+def test_twelvedata_rolling_lookback_rejects_invalid_hours():
+    with pytest.raises(ValueError, match="lookback_hours"):
+        tb.resolve_backfill_window(
+            "2023-01-01T00:00:00Z", None, 0,
+            now=datetime(2026, 12, 11, tzinfo=timezone.utc),
+        )
