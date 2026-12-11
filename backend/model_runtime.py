@@ -83,6 +83,63 @@ def _apply_calibration(probabilities: np.ndarray, calibration: dict[str, float])
     return 1.0 / (1.0 + np.exp(-np.clip(z, -40, 40)))
 
 
+def _walk_forward_evaluation(x: np.ndarray, y: np.ndarray, momentum: np.ndarray, horizon: int) -> list[dict[str, float]]:
+    """Three expanding-window folds; every fold calibrates on its own prior validation slice."""
+    folds = []
+    n = len(y)
+    for train_fraction in (0.35, 0.45, 0.55):
+        train_end = int(n * train_fraction)
+        val_start = train_end + horizon + 20
+        val_end = int(n * (train_fraction + 0.15))
+        test_start = val_end + horizon + 20
+        test_end = int(n * (train_fraction + 0.30))
+        if min(train_end, val_end - val_start, test_end - test_start) < 500:
+            continue
+        y_train, y_val, y_test = y[:train_end], y[val_start:val_end], y[test_start:test_end]
+        if len(np.unique(y_train)) < 2 or len(np.unique(y_val)) < 2 or len(np.unique(y_test)) < 2:
+            continue
+        scaler = StandardScaler()
+        x_train = scaler.fit_transform(x[:train_end])
+        model = LogisticRegression(C=0.1, max_iter=2000, class_weight="balanced", random_state=17)
+        model.fit(x_train, y_train)
+        val_raw = model.predict_proba(scaler.transform(x[val_start:val_end]))[:, 1]
+        calibration = _calibrate(val_raw, y_val)
+        test_raw = model.predict_proba(scaler.transform(x[test_start:test_end]))[:, 1]
+        probabilities = _apply_calibration(test_raw, calibration)
+        majority_prob = float(np.mean(y_train))
+        majority_pred = np.full(len(y_test), int(majority_prob >= 0.5), dtype=int)
+        momentum_pred = (momentum[test_start:test_end] > 0).astype(int)
+        model_accuracy = float(accuracy_score(y_test, probabilities >= 0.5))
+        majority_accuracy = float(accuracy_score(y_test, majority_pred))
+        momentum_accuracy = float(accuracy_score(y_test, momentum_pred))
+        model_brier = float(brier_score_loss(y_test, probabilities))
+        majority_brier = float(brier_score_loss(y_test, np.full(len(y_test), majority_prob)))
+        folds.append({
+            "train_samples": int(train_end), "validation_samples": int(len(y_val)),
+            "test_samples": int(len(y_test)), "accuracy": model_accuracy,
+            "brier": model_brier, "majority_accuracy": majority_accuracy,
+            "momentum_accuracy": momentum_accuracy, "majority_brier": majority_brier,
+            "beats_best_baseline": model_accuracy >= max(majority_accuracy, momentum_accuracy) + 0.01,
+            "beats_majority_brier": model_brier < majority_brier,
+        })
+    return folds
+
+
+def _reliability_bins(y_true: np.ndarray, probabilities: np.ndarray, bins: int = 10) -> list[dict[str, float]]:
+    edges = np.linspace(0.0, 1.0, bins + 1)
+    output = []
+    for index in range(bins):
+        mask = ((probabilities >= edges[index]) &
+                (probabilities < edges[index + 1] if index < bins - 1 else probabilities <= edges[index + 1]))
+        if mask.any():
+            output.append({
+                "lower": float(edges[index]), "upper": float(edges[index + 1]),
+                "samples": int(mask.sum()), "mean_probability": float(probabilities[mask].mean()),
+                "observed_up_rate": float(y_true[mask].mean()),
+            })
+    return output
+
+
 def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: int = 2500, source: str = "TwelveData"):
     if horizon not in HORIZONS:
         raise ValueError("Unsupported prediction horizon")
@@ -133,13 +190,17 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     test_log_loss = float(log_loss(y_test, np.clip(test_prob, 1e-6, 1 - 1e-6), labels=[0, 1]))
     majority_acc = float(accuracy_score(y_test, majority_pred))
 
-    # A momentum-only comparator is deliberately simple and uses no future data.
+    # Momentum comparator and walk-forward folds use only features available at issue time.
     test_indices = np.arange(test_start, n)
-    # Dataset rows preserve their source-frame index in the fourth return value.
     _, _, dataset_indices = _dataset(frame, horizon)
-    momentum_values = frame["momentum_10"].to_numpy(dtype=float)[dataset_indices[test_indices]]
-    momentum_pred = (momentum_values > 0).astype(int)
+    momentum_values = frame["momentum_10"].to_numpy(dtype=float)[dataset_indices]
+    momentum_test = momentum_values[test_indices]
+    momentum_pred = (momentum_test > 0).astype(int)
     momentum_acc = float(accuracy_score(y_test, momentum_pred))
+    walk_forward = _walk_forward_evaluation(x, y, momentum_values, horizon)
+    stable_folds = sum(bool(fold["beats_best_baseline"] and fold["beats_majority_brier"]) for fold in walk_forward)
+    walk_forward_pass = len(walk_forward) >= 2 and stable_folds >= max(2, int(np.ceil(len(walk_forward) * 2 / 3)))
+    reliability = _reliability_bins(y_test, test_prob)
 
     coverage = float(np.mean((test_prob >= 0.55) | (test_prob <= 0.45)))
     selected = (test_prob >= 0.55) | (test_prob <= 0.45)
@@ -160,6 +221,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "decision_threshold": 0.55,
         "validation_accuracy": val_acc,
         "trained_at": pd.Timestamp.now(tz="UTC").isoformat(),
+        "walk_forward_folds": walk_forward,
     }
 
     # Promotion gate: must beat both naive baselines on untouched test data,
@@ -172,6 +234,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         and test_brier < majority_brier
         and coverage >= 0.10
         and val_acc >= 0.50
+        and walk_forward_pass
     )
     canonical = json.dumps(artifact, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return {
@@ -188,6 +251,10 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "baseline_majority_accuracy": round(majority_acc, 6),
         "baseline_momentum_accuracy": round(momentum_acc, 6),
         "baseline_majority_brier": round(majority_brier, 6),
+        "walk_forward_folds": walk_forward,
+        "walk_forward_pass": walk_forward_pass,
+        "walk_forward_passing_folds": stable_folds,
+        "reliability_bins": reliability,
         "selective_coverage": round(coverage, 6),
         "selective_accuracy": None if selective_accuracy is None else round(selective_accuracy, 6),
         "promotion_checks": {
@@ -195,6 +262,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
             "beats_majority_brier": test_brier < majority_brier,
             "minimum_coverage": coverage >= 0.10,
             "minimum_test_samples": len(test_prob) >= 500,
+            "walk_forward_stability": walk_forward_pass,
         },
         "artifact": artifact,
         "artifact_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
