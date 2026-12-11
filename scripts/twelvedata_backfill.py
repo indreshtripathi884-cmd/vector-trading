@@ -275,6 +275,42 @@ async def run_backfill(
                     await asyncio.sleep(0.2)
     return results
 
+def resolve_backfill_window(
+    start_arg: str,
+    end_arg: Optional[str],
+    lookback_hours: Optional[int],
+    now: Optional[datetime] = None,
+) -> tuple[datetime, datetime]:
+    """Resolve a fixed or rolling UTC window for scheduled incremental runs."""
+    current = now or utc_now()
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    else:
+        current = current.astimezone(timezone.utc)
+    if lookback_hours is not None:
+        if lookback_hours < 1:
+            raise ValueError("lookback_hours must be >= 1")
+        end = current
+        start = end - timedelta(hours=lookback_hours)
+    else:
+        start = datetime.fromisoformat(start_arg.replace("Z", "+00:00"))
+        if start.tzinfo is None:
+            start = start.replace(tzinfo=timezone.utc)
+        else:
+            start = start.astimezone(timezone.utc)
+        if end_arg:
+            end = datetime.fromisoformat(end_arg.replace("Z", "+00:00"))
+            if end.tzinfo is None:
+                end = end.replace(tzinfo=timezone.utc)
+            else:
+                end = end.astimezone(timezone.utc)
+        else:
+            end = current
+    if start >= end:
+        raise ValueError("backfill start must be before end")
+    return start, end
+
+
 def main():
     parser = argparse.ArgumentParser(description="TwelveData dedicated backfill (2023-01-01+)")
     parser.add_argument("--symbol", default="EURUSD", help="EURUSD or comma-separated")
@@ -282,6 +318,7 @@ def main():
     parser.add_argument("--all", action="store_true", help="All instruments/timeframes")
     parser.add_argument("--start", default="2023-01-01T00:00:00Z", help="Start UTC ISO")
     parser.add_argument("--end", default=None, help="End UTC ISO (default now)")
+    parser.add_argument("--lookback-hours", type=int, default=None, help="Rolling lookback from current UTC time; for scheduled incremental jobs")
     parser.add_argument("--window-hours", type=int, default=24, help="Window size in hours")
     parser.add_argument("--dry-run", action="store_true", help="Fetch but do not write")
     parser.add_argument("--copy-from-fx-candles", action="store_true", help="Copy from fx_candles instead of live API (safe, no key needed)")
@@ -299,15 +336,12 @@ def main():
         symbols = [s.strip().upper() for s in args.symbol.split(",") if s.strip()]
         timeframes = [t.strip().upper() for t in args.timeframe.split(",") if t.strip()]
 
-    start = datetime.fromisoformat(args.start.replace("Z", "+00:00"))
-    if start.tzinfo is None:
-        start = start.replace(tzinfo=timezone.utc)
-    if args.end:
-        end = datetime.fromisoformat(args.end.replace("Z", "+00:00"))
-        if end.tzinfo is None:
-            end = end.replace(tzinfo=timezone.utc)
-    else:
-        end = utc_now()
+    try:
+        start, end = resolve_backfill_window(
+            args.start, args.end, args.lookback_hours, now=utc_now()
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
 
     # Safety: never before 2023-01-01
     min_d = _min_date()
