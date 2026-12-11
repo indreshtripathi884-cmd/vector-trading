@@ -49,3 +49,44 @@ def test_http_fallback_runs_even_when_https_opens_breaker(monkeypatch):
     assert calls[0][1] is breaker
     assert calls[1][0].startswith("http://")
     assert calls[1][1] is None
+
+
+def test_http_fallback_runs_when_https_breaker_is_already_open(monkeypatch):
+    calls = []
+    failed = SimpleNamespace(
+        kind=providers.KIND_FAILED,
+        error="circuit_open remaining=120s state=open",
+        attempts=0,
+        content=None,
+    )
+    succeeded = SimpleNamespace(
+        kind=providers.KIND_EMPTY,
+        error=None,
+        attempts=1,
+        content=b"",
+    )
+
+    async def fake_http_get(client, url, **kwargs):
+        calls.append((url, kwargs.get("breaker"), kwargs.get("max_attempts")))
+        return failed if url.startswith("https://") else succeeded
+
+    monkeypatch.setattr("scripts.dukascopy_resilience.http_get", fake_http_get)
+
+    async def run():
+        return await providers.DukascopyProvider().fetch_hour(
+            "EURUSD",
+            datetime(2021, 12, 17, 22, tzinfo=timezone.utc),
+            100000,
+            httpx.AsyncClient(),
+            None,
+            object(),
+            max_retries=5,
+        )
+
+    outcome = asyncio.run(run())
+    assert outcome.kind == providers.KIND_EMPTY
+    assert len(calls) == 2
+    assert calls[0][0].startswith("https://")
+    assert calls[1][0].startswith("http://")
+    assert calls[1][1] is None
+    assert calls[1][2] == 1
