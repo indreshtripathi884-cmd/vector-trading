@@ -41,6 +41,13 @@ async def startup():
     client=httpx.AsyncClient(base_url=SUPABASE_URL+"/rest/v1/",timeout=httpx.Timeout(12.0,connect=5.0),headers={"apikey":SUPABASE_KEY,"Authorization":f"Bearer {SUPABASE_KEY}","Content-Type":"application/json","Accept":"application/json"})
     global worker_task
     worker_task=asyncio.create_task(periodic_jobs())
+    async def _initial_live_prediction_cycle():
+        try:
+            result=await generate_live_predictions()
+            log.info("initial live EURUSD prediction cycle generated=%s",result.get("generated",0))
+        except Exception as exc:
+            log.exception("initial live EURUSD prediction cycle failed: %s",type(exc).__name__)
+    asyncio.create_task(_initial_live_prediction_cycle())
     if os.getenv("TRAIN_MODELS_ON_STARTUP","").lower()=="true":
         async def _initial_model_training():
             try:
