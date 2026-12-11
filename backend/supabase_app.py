@@ -1,5 +1,5 @@
 """Vektor production read-only prediction API backed by Supabase PostgREST.
-No trade execution. Directional signals require an ACTIVE model artifact and a fresh news feed.
+No trade execution. Directional signals require an ACTIVE model artifact and fresh market data.
 """
 from __future__ import annotations
 import os, hmac, json, logging, asyncio, hashlib
@@ -20,6 +20,10 @@ ADMIN_TOKEN=os.getenv("PREDICTION_ADMIN_TOKEN","")
 API_TOKEN=os.getenv("PREDICTION_API_TOKEN","")
 NEWS_MAX_AGE_HOURS=int(os.getenv("NEWS_MAX_AGE_HOURS","6"))
 NEWS_BLACKOUT_MINUTES=int(os.getenv("NEWS_BLACKOUT_MINUTES","30"))
+# Default to market-only operation: do not make an unconfigured third-party
+# macro calendar a hard dependency. Set NEWS_FILTER_MODE=calendar to require
+# a fresh fx_economic_events feed and enforce its high-impact blackout.
+NEWS_FILTER_MODE=os.getenv("NEWS_FILTER_MODE","market_only").strip().lower()
 MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
 ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
 PAIRS={"EUR/USD"}
@@ -156,13 +160,25 @@ def indicators(rows):
     return {"rsi":rsi,"ema9":ema9,"ema21":ema21,"momentum_10":momentum,"volatility_20":vol,"sentiment":sentiment,"volatility_regime":volatility}
 
 async def news_gate(symbol):
+    # Trading Economics / external macro-calendar ingestion is intentionally
+    # optional. In market_only mode predictions remain protected by the live
+    # candle freshness, volatility and model-quality gates below. The response
+    # explicitly discloses that macro events were not checked.
+    if NEWS_FILTER_MODE != "calendar":
+        return {
+            "status":"NOT_CONFIGURED",
+            "mode":"market_only",
+            "blocked":False,
+            "events":[],
+            "reason":"Macro calendar check disabled; market-data and model-risk gates remain active"
+        }
     currencies=symbol.split("/")
     events=await db_get("fx_economic_events",{"select":"currency,title,impact,event_at,ingested_at,source_url","currency":f"in.({','.join(currencies)})","event_at":f"gte.{(now()-timedelta(minutes=NEWS_BLACKOUT_MINUTES)).isoformat()}","order":"event_at.asc","limit":"100"})
     latest=await db_get("fx_economic_events",{"select":"ingested_at","order":"ingested_at.desc","limit":"1"})
     fresh=bool(latest and parse_time(latest[0]["ingested_at"])>=now()-timedelta(hours=NEWS_MAX_AGE_HOURS))
-    if not fresh: return {"status":"UNAVAILABLE","blocked":True,"events":[],"reason":"Economic calendar feed missing or stale"}
+    if not fresh: return {"status":"UNAVAILABLE","mode":"calendar","blocked":True,"events":[],"reason":"Required economic calendar feed missing or stale"}
     high=[e for e in events if e["impact"]=="HIGH" and abs((parse_time(e["event_at"])-now()).total_seconds())<=NEWS_BLACKOUT_MINUTES*60]
-    return {"status":"FRESH","blocked":bool(high),"events":high,"reason":"High-impact event blackout" if high else None}
+    return {"status":"FRESH","mode":"calendar","blocked":bool(high),"events":high,"reason":"High-impact event blackout" if high else None}
 
 @app.get("/")
 async def root():
