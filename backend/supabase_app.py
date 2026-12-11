@@ -175,7 +175,17 @@ async def health():
         latest=await db_get("fx_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
         if not latest:
             latest=await db_get("fx_dukascopy_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
-        return {"status":"ok","database":"connected","market_candles":len(latest),"last_candle_at":latest[0]["candle_time"] if latest else None,"providers":providers}
+        live=await db_get("vektor_private_tick_bars",{
+            "select":"minute_ms,source","symbol":"eq.EURUSD","order":"minute_ms.desc","limit":"1"
+        })
+        if live:
+            live_at=datetime.fromtimestamp(int(live[0]["minute_ms"])/1000.0,tz=timezone.utc).isoformat()
+            if not latest or live_at>latest[0]["candle_time"]:
+                latest=[{"candle_time":live_at}]
+        return {"status":"ok","database":"connected","market_candles":len(latest),
+                "last_candle_at":latest[0]["candle_time"] if latest else None,
+                "market_source":"SiftingIO tick mid" if live and latest and latest[0]["candle_time"]==live_at else (None if not latest else "historical"),
+                "providers":providers}
     except HTTPException: raise
 
 @app.get("/market/{symbol:path}/candles")
@@ -201,7 +211,7 @@ class ManualSignal(BaseModel):
 
 @app.post("/predictions")
 async def manual_prediction(req:ManualSignal,authorization:str|None=Header(default=None)):
-    await auth_user(authorization); pair_ok(req.symbol)
+    pair_ok(req.symbol)
     if req.duration not in DURATIONS or req.chart_frame!=1:
         raise HTTPException(409,"Only supported 1-minute chart models and 1/3/5/15/30 minute horizons are accepted")
     return await predict_auto(req.symbol,authorization,chart_frame=req.chart_frame,duration_minutes=req.duration)
