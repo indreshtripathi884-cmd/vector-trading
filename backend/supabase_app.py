@@ -26,14 +26,17 @@ PAIRS={"EUR/USD","GBP/USD","USD/JPY","USD/CHF","AUD/USD","NZD/USD","USD/CAD","EU
 DURATIONS={1,3,5,15,30}
 app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
 app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
-client: Optional[httpx.AsyncClient]=None\nworker_task=None
+client: Optional[httpx.AsyncClient]=None
+worker_task=None
 
 @app.on_event("startup")
 async def startup():
     global client
     if not SUPABASE_URL or not SUPABASE_KEY:
         raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required")
-    client=httpx.AsyncClient(base_url=SUPABASE_URL+"/rest/v1/",timeout=httpx.Timeout(12.0,connect=5.0),headers={"apikey":SUPABASE_KEY,"Authorization":f"Bearer {SUPABASE_KEY}","Content-Type":"application/json","Accept":"application/json"})\n    global worker_task\n    worker_task=asyncio.create_task(periodic_jobs())
+    client=httpx.AsyncClient(base_url=SUPABASE_URL+"/rest/v1/",timeout=httpx.Timeout(12.0,connect=5.0),headers={"apikey":SUPABASE_KEY,"Authorization":f"Bearer {SUPABASE_KEY}","Content-Type":"application/json","Accept":"application/json"})
+    global worker_task
+    worker_task=asyncio.create_task(periodic_jobs())
 
 @app.on_event("shutdown")
 async def shutdown():
