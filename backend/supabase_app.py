@@ -72,6 +72,10 @@ async def shutdown():
     if client: await client.aclose()
 
 AUTO_PREDICTIONS_ENABLED=os.getenv("AUTO_PREDICTIONS_ENABLED","true").strip().lower() not in ("0","false","no","off")
+AUTO_MODEL_TRAINING_ENABLED=os.getenv("AUTO_MODEL_TRAINING_ENABLED","true").strip().lower() not in ("0","false","no","off")
+MODEL_RETRAIN_MIN_NEW_BARS=max(100,int(os.getenv("MODEL_RETRAIN_MIN_NEW_BARS","500")))
+MODEL_TRAINING_COOLDOWN_HOURS=max(1,int(os.getenv("MODEL_TRAINING_COOLDOWN_HOURS","6")))
+last_model_training_attempt_at=None
 
 async def periodic_jobs():
     while True:
@@ -81,6 +85,8 @@ async def periodic_jobs():
                 generated=await generate_live_predictions()
                 log.info("live EURUSD prediction cycle completed generated=%s",generated.get("generated",0))
             await evaluate_expired_internal()
+            if AUTO_MODEL_TRAINING_ENABLED:
+                await maybe_train_models_from_new_data()
             if ADMIN_TOKEN and os.getenv("NOTIFICATION_WEBHOOK_URL"):
                 await dispatch_notifications("Bearer "+ADMIN_TOKEN)
         except Exception as e:
@@ -272,6 +278,45 @@ async def ingest_event(event:Event,authorization:str|None=Header(default=None)):
             r=await client.patch("fx_economic_events",params={"event_key":f"eq.{event.event_key}"},json=payload,headers={"Prefer":"return=representation"}); r.raise_for_status(); return r.json()
         except httpx.HTTPError: raise HTTPException(503,"News event update failed")
     return await db_write("fx_economic_events",payload)
+
+async def maybe_train_models_from_new_data():
+    """Train/retrain SiftingIO models only after enough source-pure data has accumulated."""
+    global last_model_training_attempt_at
+    if last_model_training_attempt_at and now()-last_model_training_attempt_at < timedelta(hours=MODEL_TRAINING_COOLDOWN_HOURS):
+        return {"status":"COOLDOWN"}
+
+    available=0; offset=0
+    while available < 3500:
+        batch=await db_get("vektor_private_tick_bars",{
+            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+            "order":"minute_ms.asc","limit":"1000","offset":str(offset)
+        })
+        available += len(batch)
+        if len(batch)<1000: break
+        offset += 1000
+    if available < 3500:
+        return {"status":"WAITING_FOR_DATA","available":available,"required":3500}
+
+    latest_model=await db_get("fx_model_artifacts",{
+        "select":"created_at,version,status","symbol":"eq.EUR/USD",
+        "source":"eq.SiftingIO tick mid","order":"created_at.desc","limit":"1"
+    })
+    if latest_model:
+        trained_at=parse_time(latest_model[0]["created_at"])
+        new_rows=await db_get("vektor_private_tick_bars",{
+            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+            "minute_ms":f"gt.{int(trained_at.timestamp()*1000)}",
+            "order":"minute_ms.asc","limit":str(MODEL_RETRAIN_MIN_NEW_BARS+1)
+        })
+        if len(new_rows)<MODEL_RETRAIN_MIN_NEW_BARS:
+            return {"status":"WAITING_FOR_NEW_DATA","available":available,
+                    "new_bars":len(new_rows),"required_new_bars":MODEL_RETRAIN_MIN_NEW_BARS}
+    last_model_training_attempt_at=now()
+    log.info("Starting scheduled source-pure EURUSD model training bars=%s",available)
+    result=await _train_models_from_market_data("SiftingIO tick mid")
+    log.info("Scheduled EURUSD model training finished active=%s",result.get("active_models"))
+    return {"status":"COMPLETED","result":result}
+
 
 async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
     """Train EUR/USD models on one explicitly selected and source-pure M1 feed."""
