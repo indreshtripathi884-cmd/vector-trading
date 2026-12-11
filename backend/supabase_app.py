@@ -381,6 +381,15 @@ async def prediction_diagnostics():
         "select":"duration_minutes,source,version,training_rows,test_samples,test_accuracy,test_brier,status",
         "symbol":"eq.EUR/USD","status":"eq.ACTIVE","order":"duration_minutes.asc","limit":"50"
     })
+    training_rows=0; offset=0
+    while offset<3500:
+        batch=await db_get("vektor_private_tick_bars",{
+            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+            "order":"minute_ms.asc","limit":"1000","offset":str(offset)
+        })
+        training_rows+=len(batch)
+        if len(batch)<1000: break
+        offset+=1000
     horizons=[]
     for h in (3,5,15,30):
         matching=[m for m in all_active if int(m["duration_minutes"])==h and m["source"]==source]
@@ -388,10 +397,13 @@ async def prediction_diagnostics():
         reason=None
         if not fresh: reason="STALE_MARKET_DATA"
         elif not features_ok: reason="FEATURES_UNAVAILABLE"
-        elif not matching: reason="NO_MATCHING_ACTIVE_MODEL" if not other else "MODEL_SOURCE_MISMATCH"
+        elif not matching: reason="MODEL_SOURCE_MISMATCH" if other else "MODEL_NOT_TRAINED"
         status="READY" if reason is None else "BLOCKED"
         horizons.append({"duration_minutes":h,"status":status,"reason":reason,
             "feed_source":source,"matching_model":bool(matching),
+            "training_rows_available":training_rows if source=="SiftingIO tick mid" else None,
+            "training_rows_required":3500 if source=="SiftingIO tick mid" else None,
+            "training_data_ready":training_rows>=3500 if source=="SiftingIO tick mid" else None,
             "model_version":matching[0]["version"] if matching else None,
             "model_training_source":matching[0]["source"] if matching else (other[0]["source"] if other else None),
             "training_rows":matching[0].get("training_rows") if matching else None,
@@ -526,7 +538,7 @@ async def generate_live_predictions():
     horizons=sorted({int(row["duration_minutes"]) for row in active if int(row["duration_minutes"]) in DURATIONS})
     if not horizons:
         return {"symbol":"EUR/USD","generated":0,"blocked_reason":"NO_MATCHING_ACTIVE_MODEL",
-                "market_source":latest["source"],"active_model_sources":["TwelveData"]}
+                "market_source":latest["source"],"active_model_sources":sorted({m["source"] for m in await db_get("fx_model_artifacts",{"select":"source","symbol":"eq.EUR/USD","status":"eq.ACTIVE","limit":"50"})})}
     results=[]
     for horizon in horizons:
         try:
