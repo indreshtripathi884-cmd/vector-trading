@@ -31,7 +31,7 @@ import numpy as np
 from sklearn.base import clone
 from sklearn.calibration import CalibratedClassifierCV
 
-SUPPORTED_SYMBOLS = ("EURUSD", "GBPUSD", "USDJPY")
+SUPPORTED_SYMBOLS = ("EURUSD",)
 TIMEFRAME = "M1"  # training always on M1, horizons are prediction durations
 
 def fetch_dukascopy_candles(symbol: str, mock: bool = False, limit: int = 50000) -> list[Bar]:
@@ -63,7 +63,7 @@ def fetch_dukascopy_candles(symbol: str, mock: bool = False, limit: int = 50000)
     offset = 0
     page = 2000
     while True:
-        q = f"/rest/v1/fx_dukascopy_candles?symbol=eq.{symbol}&timeframe=eq.M1&order=candle_time.asc&limit={page}&offset={offset}&select=candle_time,open,high,low,close"
+        q = f"/rest/v1/fx_dukascopy_candles?symbol=eq.{symbol}&timeframe=eq.M1&order=candle_time.asc&limit={page}&offset={offset}&select=candle_time,open,high,low,close,source&source=eq.TwelveData"
         resp = httpx.get(url + q, headers=headers, timeout=30.0)
         resp.raise_for_status()
         rows = resp.json()
@@ -79,7 +79,7 @@ def fetch_dukascopy_candles(symbol: str, mock: bool = False, limit: int = 50000)
     for r in all_rows:
         dt = datetime.fromisoformat(r["candle_time"].replace("Z", "+00:00"))
         t_ms = int(dt.timestamp() * 1000)
-        bars.append(Bar(t=t_ms, o=float(r["open"]), h=float(r["high"]), l=float(r["low"]), c=float(r["close"]), source="SiftingIO historical"))
+        bars.append(Bar(t=t_ms, o=float(r["open"]), h=float(r["high"]), l=float(r["low"]), c=float(r["close"]), source=r["source"]))
     # Deduplicate and sort
     bars = sorted({b.t: b for b in bars}.values(), key=lambda x: x.t)
     return bars
@@ -90,12 +90,12 @@ def run_training(symbol: str, mock: bool = False, min_rows: int = 2500, out: Pat
     assert DURATIONS == (1, 3, 5, 15, 30), f"DURATIONS drift: {DURATIONS}"
     assert SUPPORTED_HORIZONS == (1, 3, 5, 15, 30), f"SUPPORTED_HORIZONS drift: {SUPPORTED_HORIZONS}"
 
-    bars = fetch_dukascopy_candles(symbol, mock=mock)
+    if symbol != "EURUSD":\n        raise ValueError("Only EURUSD is approved for the Vektor prediction scope")\n    bars = fetch_dukascopy_candles(symbol, mock=mock)
     print(f"Fetched {len(bars)} M1 bars for {symbol} (source=Dukascopy, mock={mock})", file=sys.stderr)
     if len(bars) < min_rows:
         return {
             "symbol": symbol,
-            "source": "Dukascopy",
+            "source": "TwelveData",
             "readiness": "NO SIGNAL",
             "reason": f"Only {len(bars)} candles available; need {min_rows} for training",
             "durations": {str(h): {"rows": 0, "reason": "insufficient candles"} for h in DURATIONS},
@@ -105,7 +105,7 @@ def run_training(symbol: str, mock: bool = False, min_rows: int = 2500, out: Pat
     from forecast_research import run as fr_run
     report = fr_run(bars, min_rows=min_rows)
     report["symbol"] = symbol
-    report["source"] = "Dukascopy"
+    report["source"] = "TwelveData"
     report["timeframe"] = "M1"
     report["fetched_candles"] = len(bars)
     report["earliest"] = datetime.fromtimestamp(bars[0].t / 1000, tz=timezone.utc).isoformat()
@@ -152,7 +152,7 @@ def run_training(symbol: str, mock: bool = False, min_rows: int = 2500, out: Pat
 
 def main():
     p = argparse.ArgumentParser(description="Train from Dukascopy storage")
-    p.add_argument("--symbol", default="EURUSD", help="EURUSD,GBPUSD,USDJPY")
+    p.add_argument("--symbol", choices=SUPPORTED_SYMBOLS, default="EURUSD", help="Only EURUSD is enabled for production research")
     p.add_argument("--mock", action="store_true", help="Use synthetic data (offline test)")
     p.add_argument("--out", type=Path, default=None)
     p.add_argument("--min-rows", type=int, default=2500)
