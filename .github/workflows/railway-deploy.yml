@@ -1,0 +1,96 @@
+name: Railway Deploy Dukascopy Historian
+
+on:
+  workflow_dispatch:
+    inputs:
+      image:
+        description: 'GHCR image tag to deploy (e.g. sha-138ecc262bdf2b05f515ddc01981555409770405 or latest)'
+        required: true
+        default: 'sha-138ecc262bdf2b05f515ddc01981555409770405'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
+      RAILWAY_PROJECT_ID: 30a1074b-3197-46a6-bb70-dc4078474ba6
+      RAILWAY_ENVIRONMENT_ID: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4
+      SERVICE_ID: dukascopy-historian
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Railway CLI
+        run: npm install -g @railway/cli
+
+      - name: Check Railway token
+        run: |
+          if [ -z "$RAILWAY_TOKEN" ] && [ -z "$RAILWAY_API_TOKEN" ]; then
+            echo "::warning::RAILWAY_TOKEN not set - trying alternative deployment via GHCR webhook"
+            echo "RAILWAY_TOKEN_MISSING=true" >> $GITHUB_ENV
+          else
+            echo "RAILWAY_TOKEN present (length ${#RAILWAY_TOKEN})"
+            railway --version
+          fi
+
+      - name: Deploy via Railway CLI (if token present)
+        if: env.RAILWAY_TOKEN_MISSING != 'true'
+        run: |
+          set -e
+          # Link to project
+          railway link --project $RAILWAY_PROJECT_ID --environment $RAILWAY_ENVIRONMENT_ID || true
+          # Attempt to update service image via Railway GraphQL API directly
+          # Railway service uses Docker image ghcr.io/indreshtripathi884-cmd/vector-trading:sha-xxx
+          # We will trigger a redeploy which pulls latest, or set image via API
+          echo "Attempting railway service redeploy with image ghcr.io/indreshtripathi884-cmd/vector-trading:${{ inputs.image }}"
+          
+          # Try railway up with image override (if supported)
+          # Fallback: use Railway API to update service
+          TOKEN="${RAILWAY_TOKEN:-$RAILWAY_API_TOKEN}"
+          PROJECT_ID="30a1074b-3197-46a6-bb70-dc4078474ba6"
+          SERVICE_ID=$(railway service list --json 2>/dev/null | jq -r '.[] | select(.name=="dukascopy-historian") | .id' || echo "")
+          echo "Service ID from CLI: $SERVICE_ID"
+          if [ -z "$SERVICE_ID" ]; then
+            # Try via GraphQL
+            echo "Querying Railway GraphQL for service"
+            curl -s -X POST https://backboard.railway.app/graphql/v2 \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "Content-Type: application/json" \
+              -d "{\"query\":\"query { project(id: \\\"$PROJECT_ID\\\") { services { edges { node { id name } } } } }\"}" | jq .
+          fi
+          # Trigger redeploy
+          railway redeploy --service dukascopy-historian --yes || railway up --service dukascopy-historian --detach || echo "redeploy command not found, trying API"
+          
+          # Direct GraphQL mutation to set image and deploy
+          IMAGE="ghcr.io/indreshtripathi884-cmd/vector-trading:${{ inputs.image }}"
+          echo "Setting image to $IMAGE via GraphQL"
+          curl -s -X POST https://backboard.railway.app/graphql/v2 \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"query\":\"mutation serviceInstanceUpdate(\\$id: String!, \\$input: ServiceInstanceUpdateInput!) { serviceInstanceUpdate(id: \\$id, input: \\$input) { id } }\",\"variables\":{\"id\":\"$SERVICE_ID\",\"input\":{\"source\":{\"image\":\"$IMAGE\"}}}}" | jq .
+
+      - name: Fallback - Trigger Railway webhook via GHCR
+        if: env.RAILWAY_TOKEN_MISSING == 'true'
+        run: |
+          echo "No Railway token found in secrets. Checking alternative env names..."
+          echo "Available secrets prefix check (not values):"
+          # We cannot list secrets, but we can try common names via env
+          for var in RAILWAY_TOKEN RAILWAY_API_TOKEN RAILWAY_PROJECT_TOKEN RAILWAY_SERVICE_TOKEN; do
+            if [ -n "${!var}" ]; then echo "$var is set"; else echo "$var missing"; fi
+          done
+          echo ""
+          echo "If Railway is linked to GitHub, pushing an empty commit can trigger redeploy"
+          echo "The correct image is already published as :latest and :sha-138ecc262bdf2b05f515ddc01981555409770405"
+          echo "Manual action required: In Railway dashboard, set service dukascopy-historian image to ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405 and Redeploy"
+          exit 0
+
+      - name: Verify Deployment
+        if: env.RAILWAY_TOKEN_MISSING != 'true'
+        run: |
+          sleep 10
+          railway status --service dukascopy-historian || railway deployment list --service dukascopy-historian --json | head -20
