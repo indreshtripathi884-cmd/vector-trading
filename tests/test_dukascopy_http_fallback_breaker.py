@@ -4,16 +4,18 @@ from datetime import datetime, timezone
 from types import SimpleNamespace
 
 import httpx
+import pytest
 
 from scripts import providers
 
 
-def test_http_fallback_runs_even_when_https_opens_breaker(monkeypatch):
+@pytest.mark.parametrize("failure_error", ["ConnectTimeout: ", "http_503"])
+def test_http_fallback_runs_for_connect_failure_and_503(monkeypatch, failure_error):
     calls = []
     breaker = object()
     failed = SimpleNamespace(
         kind=providers.KIND_FAILED,
-        error="ConnectTimeout: ",
+        error=failure_error,
         attempts=5,
         content=None,
     )
