@@ -187,7 +187,7 @@ async def manual_prediction(req:ManualSignal,authorization:str|None=Header(defau
     await auth_user(authorization); pair_ok(req.symbol)
     if req.duration not in DURATIONS or req.chart_frame!=1:
         raise HTTPException(409,"Only supported 1-minute chart models and 1/3/5/15/30 minute horizons are accepted")
-    raise HTTPException(409,"NO SIGNAL: production model artifacts have not passed validation and been loaded")
+    return await predict_auto(req.symbol,authorization,chart_frame=req.chart_frame,duration_minutes=req.duration)
 
 class Event(BaseModel):
     model_config=ConfigDict(extra="forbid")
