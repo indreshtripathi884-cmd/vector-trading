@@ -567,7 +567,8 @@ async def predict_auto(symbol:str,authorization:str|None=Header(default=None),ch
 
 
 async def evaluate_expired_internal():
-    pending=await db_get("fx_predictions",{"select":"id,symbol,direction,up_probability,down_probability,duration_minutes,model_version,entry_price,expires_at,source","expires_at":f"lte.{now().isoformat()}","order":"expires_at.asc","limit":"200"})
+    # Newest expired forecasts first: old missing-quote records must not starve current evaluations.
+    pending=await db_get("fx_predictions",{"select":"id,symbol,direction,up_probability,down_probability,duration_minutes,model_version,entry_price,expires_at,source","expires_at":f"lte.{now().isoformat()}","order":"expires_at.desc","limit":"200"})
     completed=await db_get("fx_prediction_results",{"select":"prediction_id","limit":"10000"})
     done={r["prediction_id"] for r in completed}; count=0; unresolved=0
     for p in pending:
