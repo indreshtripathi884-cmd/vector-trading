@@ -1,0 +1,222 @@
+"""Vektor production read-only prediction API backed by Supabase PostgREST.
+No trade execution. Directional signals require an ACTIVE model artifact and a fresh news feed.
+"""
+from __future__ import annotations
+import os, hmac, json, logging
+from datetime import datetime, timedelta, timezone
+from typing import Optional
+from uuid import uuid4
+import httpx
+import numpy as np
+import pandas as pd
+from fastapi import FastAPI, HTTPException, Header, Query
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field, ConfigDict
+
+log=logging.getLogger("vektor.prediction")
+SUPABASE_URL=os.getenv("SUPABASE_URL","").rstrip("/")
+SUPABASE_KEY=os.getenv("SUPABASE_SERVICE_ROLE_KEY","")
+ADMIN_TOKEN=os.getenv("PREDICTION_ADMIN_TOKEN","")
+API_TOKEN=os.getenv("PREDICTION_API_TOKEN","")
+NEWS_MAX_AGE_HOURS=int(os.getenv("NEWS_MAX_AGE_HOURS","6"))
+NEWS_BLACKOUT_MINUTES=int(os.getenv("NEWS_BLACKOUT_MINUTES","30"))
+MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
+ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
+PAIRS={"EUR/USD","GBP/USD","USD/JPY","USD/CHF","AUD/USD","NZD/USD","USD/CAD","EUR/GBP","EUR/JPY","GBP/JPY","EUR/AUD","GBP/AUD","AUD/JPY","CAD/JPY","CHF/JPY"}
+DURATIONS={1,3,5,15,30}
+app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
+app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
+client: Optional[httpx.AsyncClient]=None
+
+@app.on_event("startup")
+async def startup():
+    global client
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required")
+    client=httpx.AsyncClient(base_url=SUPABASE_URL+"/rest/v1/",timeout=httpx.Timeout(12.0,connect=5.0),headers={"apikey":SUPABASE_KEY,"Authorization":f"Bearer {SUPABASE_KEY}","Content-Type":"application/json","Accept":"application/json"})
+
+@app.on_event("shutdown")
+async def shutdown():
+    if client: await client.aclose()
+
+def now(): return datetime.now(timezone.utc)
+def auth(value,admin=False):
+    expected=ADMIN_TOKEN if admin else API_TOKEN
+    if not expected or not value or not value.startswith("Bearer ") or not hmac.compare_digest(value[7:],expected):
+        raise HTTPException(401,"Valid bearer token required")
+async def db_get(table,params):
+    try:
+        r=await client.get(table,params=params); r.raise_for_status(); return r.json()
+    except httpx.HTTPError as e:
+        log.error("Supabase read failed table=%s error=%s",table,type(e).__name__)
+        raise HTTPException(503,"Database temporarily unavailable")
+async def db_write(table,payload,prefer="return=representation"):
+    try:
+        r=await client.post(table,json=payload,headers={"Prefer":prefer}); r.raise_for_status(); return r.json()
+    except httpx.HTTPError as e:
+        log.error("Supabase write failed table=%s error=%s",table,type(e).__name__)
+        raise HTTPException(503,"Database write failed")
+def pair_ok(symbol):
+    if symbol not in PAIRS: raise HTTPException(422,"Unsupported currency pair")
+def parse_time(v): return datetime.fromisoformat(v.replace("Z","+00:00"))
+
+async def candles(symbol,limit=500):
+    pair_ok(symbol)
+    rows=await db_get("fx_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{symbol}","order":"candle_time.desc","limit":str(min(max(limit,20),1000))})
+    rows=list(reversed(rows))
+    if not rows: raise HTTPException(409,"No candles available for this pair")
+    return rows
+
+def indicators(rows):
+    f=pd.DataFrame(rows)
+    for c in ["open","high","low","close"]: f[c]=pd.to_numeric(f[c])
+    close=f.close
+    ret=close.pct_change()
+    delta=close.diff()
+    gain=delta.clip(lower=0).ewm(alpha=1/14,adjust=False).mean()
+    loss=(-delta.clip(upper=0)).ewm(alpha=1/14,adjust=False).mean()
+    rsi=float((100-100/(1+gain/(loss+1e-12))).iloc[-1])
+    ema9=float(close.ewm(span=9,adjust=False).mean().iloc[-1]); ema21=float(close.ewm(span=21,adjust=False).mean().iloc[-1])
+    vol=float(ret.rolling(20).std().iloc[-1]) if len(ret)>=20 else None
+    momentum=float(close.pct_change(10).iloc[-1]) if len(close)>10 else 0.0
+    sentiment="BULLISH" if ema9>ema21 and momentum>0 else "BEARISH" if ema9<ema21 and momentum<0 else "SIDEWAYS"
+    volatility="HIGH" if vol is not None and vol>0.0025 else "NORMAL" if vol is not None else "UNKNOWN"
+    return {"rsi":rsi,"ema9":ema9,"ema21":ema21,"momentum_10":momentum,"volatility_20":vol,"sentiment":sentiment,"volatility_regime":volatility}
+
+async def news_gate(symbol):
+    currencies=symbol.split("/")
+    since=(now()-timedelta(hours=NEWS_MAX_AGE_HOURS)).isoformat()
+    events=await db_get("fx_economic_events",{"select":"currency,title,impact,event_at,ingested_at,source_url","currency":f"in.({','.join(currencies)})","event_at":f"gte.{(now()-timedelta(minutes=NEWS_BLACKOUT_MINUTES)).isoformat()}","order":"event_at.asc","limit":"100"})
+    latest=await db_get("fx_economic_events",{"select":"ingested_at","order":"ingested_at.desc","limit":"1"})
+    fresh=bool(latest and parse_time(latest[0]["ingested_at"])>=now()-timedelta(hours=NEWS_MAX_AGE_HOURS))
+    if not fresh: return {"status":"UNAVAILABLE","blocked":True,"events":[],"reason":"Economic calendar feed missing or stale"}
+    high=[e for e in events if e["impact"]=="HIGH" and abs((parse_time(e["event_at"])-now()).total_seconds())<=NEWS_BLACKOUT_MINUTES*60]
+    return {"status":"FRESH","blocked":bool(high),"events":high,"reason":"High-impact event blackout" if high else None}
+
+@app.get("/health")
+async def health():
+    try:
+        rows=await db_get("fx_provider_health",{"select":"provider,status,checked_at,detail","order":"checked_at.desc","limit":"10"})
+        return {"status":"ok","database":"connected","providers":rows}
+    except HTTPException: raise
+
+@app.get("/market/{symbol:path}/candles")
+async def market_chart(symbol:str,limit:int=Query(300,ge=20,le=1000)):
+    rows=await candles(symbol,limit)
+    last=parse_time(rows[-1]["candle_time"])
+    return {"symbol":symbol,"candles":rows,"latest_at":rows[-1]["candle_time"],"stale":(now()-last).total_seconds()>MAX_CANDLE_AGE_SECONDS,"source":rows[-1]["source"]}
+
+@app.get("/market/{symbol:path}/analysis")
+async def market_analysis(symbol:str):
+    rows=await candles(symbol,240); last=rows[-1]; stale=(now()-parse_time(last["candle_time"])).total_seconds()>MAX_CANDLE_AGE_SECONDS
+    return {"symbol":symbol,"price":float(last["close"]),"timestamp":last["candle_time"],"source":last["source"],"stale":stale,**indicators(rows)}
+
+@app.get("/news/status")
+async def news_status(symbol:str="EUR/USD"):
+    pair_ok(symbol); return await news_gate(symbol)
+
+class Event(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    provider:str=Field(min_length=2,max_length=80)
+    event_key:str=Field(min_length=3,max_length=180)
+    currency:str=Field(pattern="^(USD|EUR|GBP|JPY|CHF|AUD|NZD|CAD)$")
+    title:str=Field(min_length=3,max_length=250)
+    impact:str=Field(pattern="^(LOW|MEDIUM|HIGH)$")
+    event_at:datetime
+    actual:Optional[str]=None
+    forecast:Optional[str]=None
+    previous:Optional[str]=None
+    source_url:Optional[str]=None
+
+@app.post("/admin/news/events")
+async def ingest_event(event:Event,authorization:str|None=Header(default=None)):
+    auth(authorization,True)
+    payload=event.model_dump(mode="json")
+    rows=await db_get("fx_economic_events",{"select":"id","event_key":f"eq.{event.event_key}","limit":"1"})
+    if rows:
+        try:
+            r=await client.patch("fx_economic_events",params={"event_key":f"eq.{event.event_key}"},json=payload,headers={"Prefer":"return=representation"}); r.raise_for_status(); return r.json()
+        except httpx.HTTPError: raise HTTPException(503,"News event update failed")
+    return await db_write("fx_economic_events",payload)
+
+@app.get("/predictions")
+async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
+    params={"select":"*,fx_prediction_results(actual_price,outcome,evaluated_at,reason)","order":"created_at.desc","limit":str(limit)}
+    if symbol: pair_ok(symbol); params["symbol"]=f"eq.{symbol}"
+    return await db_get("fx_predictions",params)
+
+@app.get("/analytics")
+async def analytics():
+    rows=await db_get("fx_prediction_results",{"select":"outcome","limit":"1000"})
+    counts={k:sum(x["outcome"]==k for x in rows) for k in ["CORRECT","INCORRECT","DRAW","INVALID DATA","NO SIGNAL"]}
+    n=counts["CORRECT"]+counts["INCORRECT"]
+    return {"total_resolved":len(rows),**counts,"accuracy":counts["CORRECT"]/n if n else None}
+
+@app.get("/models/monitoring")
+async def model_monitoring():
+    return await db_get("fx_model_monitoring",{"select":"*","order":"updated_at.desc","limit":"200"})
+
+@app.post("/predictions/auto/{symbol:path}")
+async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1):
+    auth(authorization); pair_ok(symbol)
+    if chart_frame!=1: raise HTTPException(409,"Only validated 1-minute candle models are supported")
+    rows=await candles(symbol,240); latest=rows[-1]; stamp=parse_time(latest["candle_time"])
+    feat=indicators(rows); fresh=(now()-stamp).total_seconds()<=MAX_CANDLE_AGE_SECONDS
+    news=await news_gate(symbol)
+    models=await db_get("fx_model_versions",{"select":"version,duration_minutes,test_samples,test_accuracy,test_brier,status","symbol":f"eq.{symbol}","status":"eq.ACTIVE","order":"trained_at.desc","limit":"20"})
+    direction="NO SIGNAL"; reason=None; duration=None; confidence=None
+    if not fresh: reason="STALE_MARKET_DATA"
+    elif news["blocked"]: reason="NEWS_FILTER_"+news["status"]
+    elif feat["volatility_regime"]=="HIGH": reason="HIGH_VOLATILITY"
+    elif not models: reason="NO_PRODUCTION_VALIDATED_MODEL"
+    else:
+        # Model artifacts are deliberately not inferred from registry metadata.
+        # A secure artifact loader must be wired before a registry entry can emit directional signals.
+        reason="MODEL_ARTIFACT_NOT_LOADED"
+    created=now(); expires=created+timedelta(minutes=1)
+    payload={"symbol":symbol,"direction":direction,"up_probability":0.5,"down_probability":0.5,"duration_minutes":1,"chart_frame_minutes":1,"entry_price":float(latest["close"]),"created_at":created.isoformat(),"expires_at":expires.isoformat(),"model_version":"abstain-v1","source":latest["source"],"explanation":json.dumps({"reason":reason,"features":feat,"news":news},separators=(",",":"))}
+    saved=await db_write("fx_predictions",payload)
+    return {"prediction":saved[0] if saved else payload,"reason":reason,"features":feat,"news":news}
+
+@app.post("/admin/evaluate-expired")
+async def evaluate_expired(authorization:str|None=Header(default=None)):
+    auth(authorization,True)
+    pending=await db_get("fx_predictions",{"select":"id,symbol,direction,entry_price,expires_at,source","expires_at":f"lte.{now().isoformat()}","order":"expires_at.asc","limit":"200"})
+    completed=await db_get("fx_prediction_results",{"select":"prediction_id","limit":"10000"})
+    done={r["prediction_id"] for r in completed}; count=0; unresolved=0
+    for p in pending:
+        if p["id"] in done: continue
+        expiry=parse_time(p["expires_at"])
+        quotes=await db_get("fx_candles",{"select":"candle_time,close,source","symbol":f"eq.{p['symbol']}","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
+        if not quotes: unresolved+=1; continue
+        q=quotes[0]
+        if q["source"]!=p["source"]: outcome="INVALID DATA"; reason="Price source changed"
+        elif float(q["close"])==float(p["entry_price"]): outcome="DRAW"; reason=None
+        elif p["direction"]=="NO SIGNAL": outcome="NO SIGNAL"; reason=None
+        else:
+            actual="UP" if float(q["close"])>float(p["entry_price"]) else "DOWN"
+            outcome="CORRECT" if actual==p["direction"] else "INCORRECT"; reason=None
+        await db_write("fx_prediction_results",{"prediction_id":p["id"],"actual_price":q["close"],"outcome":outcome,"evaluated_at":now().isoformat(),"reason":reason})
+        count+=1
+    return {"evaluated":count,"unresolved_missing_quote":unresolved}
+
+@app.post("/admin/notifications/dispatch")
+async def dispatch_notifications(authorization:str|None=Header(default=None)):
+    auth(authorization,True)
+    webhook=os.getenv("NOTIFICATION_WEBHOOK_URL","")
+    if not webhook: raise HTTPException(503,"NOTIFICATION_WEBHOOK_URL is not configured")
+    pending=await db_get("fx_notification_outbox",{"select":"id,kind,payload,attempts","status":"eq.PENDING","order":"created_at.asc","limit":"50"})
+    sent=0
+    for item in pending:
+        try:
+            r=await client.post(webhook,json={"type":item["kind"],"data":item["payload"]},timeout=8); r.raise_for_status()
+            await client.patch("fx_notification_outbox",params={"id":f"eq.{item['id']}"},json={"status":"SENT","sent_at":now().isoformat(),"attempts":item["attempts"]+1},headers={"Prefer":"return=minimal"}); sent+=1
+        except httpx.HTTPError as e:
+            await client.patch("fx_notification_outbox",params={"id":f"eq.{item['id']}"},json={"status":"FAILED","last_error":type(e).__name__,"attempts":item["attempts"]+1},headers={"Prefer":"return=minimal"})
+    return {"sent":sent,"attempted":len(pending)}
+
+@app.get("/metrics")
+async def metrics():
+    predictions=await db_get("fx_predictions",{"select":"id,direction,created_at,expires_at","order":"created_at.desc","limit":"500"})
+    models=await model_monitoring()
+    return {"prediction_count_window":len(predictions),"active_models":sum(m["status"]=="HEALTHY" for m in models),"model_monitoring":models,"api_time":now().isoformat()}
