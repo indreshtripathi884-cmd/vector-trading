@@ -178,7 +178,24 @@ def indicators(rows):
     momentum=float(close.pct_change(10).iloc[-1]) if len(close)>10 else 0.0
     sentiment="BULLISH" if ema9>ema21 and momentum>0 else "BEARISH" if ema9<ema21 and momentum<0 else "SIDEWAYS"
     volatility="HIGH" if vol is not None and vol>0.0025 else "NORMAL" if vol is not None else "UNKNOWN"
-    return {"rsi":rsi,"ema9":ema9,"ema21":ema21,"momentum_10":momentum,"volatility_20":vol,"sentiment":sentiment,"volatility_regime":volatility}
+    latest=f.iloc[-1]
+    latest_close=float(latest["close"]); latest_open=float(latest["open"])
+    latest_high=float(latest["high"]); latest_low=float(latest["low"])
+    candle_time=parse_time(str(latest["candle_time"]))
+    utc_hour=candle_time.hour+candle_time.minute/60.0
+    return {
+        "rsi":rsi,"ema9":ema9,"ema21":ema21,"momentum_10":momentum,
+        "volatility_20":vol,"sentiment":sentiment,"volatility_regime":volatility,
+        "return_1":float(close.pct_change(1).iloc[-1]*1000.0),
+        "return_5":float(close.pct_change(5).iloc[-1]*1000.0),
+        "return_15":float(close.pct_change(15).iloc[-1]*1000.0),
+        "candle_body":(latest_close-latest_open)/latest_close*1000.0,
+        "candle_range":(latest_high-latest_low)/latest_close*1000.0,
+        "upper_wick":(latest_high-max(latest_open,latest_close))/latest_close*1000.0,
+        "lower_wick":(min(latest_open,latest_close)-latest_low)/latest_close*1000.0,
+        "hour_sin":float(np.sin(2*np.pi*utc_hour/24.0)),
+        "hour_cos":float(np.cos(2*np.pi*utc_hour/24.0))
+    }
 
 async def news_gate(symbol):
     # Trading Economics / external macro-calendar ingestion is intentionally
@@ -551,7 +568,12 @@ async def build_prediction(symbol:str,duration_minutes:int):
                 "rsi":feat["rsi"]/100.0,
                 "ema_spread":(feat["ema9"]/feat["ema21"]-1.0)*1000.0,
                 "momentum_10":feat["momentum_10"]*1000.0,
-                "volatility_20":(feat["volatility_20"] or 0.0)*1000.0
+                "volatility_20":(feat["volatility_20"] or 0.0)*1000.0,
+                "return_1":feat["return_1"],"return_5":feat["return_5"],
+                "return_15":feat["return_15"],"candle_body":feat["candle_body"],
+                "candle_range":feat["candle_range"],"upper_wick":feat["upper_wick"],
+                "lower_wick":feat["lower_wick"],"hour_sin":feat["hour_sin"],
+                "hour_cos":feat["hour_cos"]
             }
             direction,up_probability=predict(artifact,model_features)
             down_probability=1.0-up_probability
