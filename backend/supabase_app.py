@@ -307,10 +307,32 @@ async def ingest_event(event:Event,authorization:str|None=Header(default=None)):
         except httpx.HTTPError: raise HTTPException(503,"News event update failed")
     return await db_write("fx_economic_events",payload)
 
+async def record_model_training_run(status: str, **values):
+    """Persist training readiness/state without exposing model artifacts or secrets."""
+    payload={"symbol":"EUR/USD","source":"SiftingIO tick mid","status":status,
+             "required_bars":3500,"details":{}}
+    payload.update(values)
+    try:
+        latest=await db_get("vektor_model_training_runs",{
+            "select":"status,available_bars,new_bars,details",
+            "source":"eq.SiftingIO tick mid","order":"created_at.desc","limit":"1"})
+        if latest:
+            prev=latest[0]
+            if (prev.get("status")==payload["status"]
+                and prev.get("available_bars")==payload.get("available_bars")
+                and prev.get("new_bars")==payload.get("new_bars")
+                and prev.get("details")==payload.get("details")):
+                return
+        await db_write("vektor_model_training_runs",payload)
+    except Exception:
+        log.exception("Could not persist model training status=%s",status)
+
+
 async def maybe_train_models_from_new_data():
     """Train/retrain SiftingIO models only after enough source-pure data has accumulated."""
     global last_model_training_attempt_at
     if last_model_training_attempt_at and now()-last_model_training_attempt_at < timedelta(hours=MODEL_TRAINING_COOLDOWN_HOURS):
+        await record_model_training_run("COOLDOWN",details={"cooldown_hours":MODEL_TRAINING_COOLDOWN_HOURS})
         return {"status":"COOLDOWN"}
 
     available=0; offset=0
@@ -323,6 +345,8 @@ async def maybe_train_models_from_new_data():
         if len(batch)<1000: break
         offset += 1000
     if available < 3500:
+        await record_model_training_run("WAITING_FOR_DATA",available_bars=available,
+                                        details={"remaining_bars":3500-available})
         return {"status":"WAITING_FOR_DATA","available":available,"required":3500}
 
     latest_model=await db_get("fx_model_artifacts",{
@@ -337,13 +361,25 @@ async def maybe_train_models_from_new_data():
             "order":"minute_ms.asc","limit":str(MODEL_RETRAIN_MIN_NEW_BARS+1)
         })
         if len(new_rows)<MODEL_RETRAIN_MIN_NEW_BARS:
+            await record_model_training_run("WAITING_FOR_NEW_DATA",available_bars=available,
+                new_bars=len(new_rows),required_new_bars=MODEL_RETRAIN_MIN_NEW_BARS)
             return {"status":"WAITING_FOR_NEW_DATA","available":available,
                     "new_bars":len(new_rows),"required_new_bars":MODEL_RETRAIN_MIN_NEW_BARS}
     last_model_training_attempt_at=now()
+    await record_model_training_run("RUNNING",available_bars=available,started_at=now().isoformat())
     log.info("Starting scheduled source-pure EURUSD model training bars=%s",available)
-    result=await _train_models_from_market_data("SiftingIO tick mid")
-    log.info("Scheduled EURUSD model training finished active=%s",result.get("active_models"))
-    return {"status":"COMPLETED","result":result}
+    try:
+        result=await _train_models_from_market_data("SiftingIO tick mid")
+        active=result.get("active_models",0)
+        await record_model_training_run("COMPLETED",available_bars=available,active_models=active,
+            completed_at=now().isoformat(),details={"models":result.get("models",[])})
+        log.info("Scheduled EURUSD model training finished active=%s",active)
+        return {"status":"COMPLETED","result":result}
+    except Exception as exc:
+        await record_model_training_run("FAILED",available_bars=available,
+            completed_at=now().isoformat(),error_code=type(exc).__name__,
+            details={"message":str(exc)[:500]})
+        raise
 
 
 async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
