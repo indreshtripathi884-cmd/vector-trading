@@ -98,7 +98,7 @@ async def test_400_historical_out_of_range_not_retryable():
     await client.aclose()
     # 2024 date should attempt HTTP
     new_hour = _hour("2024-06-03T10:00:00Z")
-    async def fake_get(url, timeout=None):
+    async def fake_get(url, timeout=None, params=None, **kw):
         return DummyResp(status_code=400, json_data={"status":"error","message":"Invalid date range exceeds limit"}, text="400")
     client2 = httpx.AsyncClient()
     client2.get = fake_get  # type: ignore
@@ -111,7 +111,7 @@ async def test_400_historical_out_of_range_not_retryable():
 async def test_400_no_data_treated_as_absent():
     prov = TwelveDataProvider(api_key="test-key")
     hour = _hour("2024-06-03T10:00:00Z")
-    async def fake_get(url, timeout=None):
+    async def fake_get(url, timeout=None, params=None, **kw):
         return DummyResp(status_code=200, json_data={"status":"error","message":"No data available for this period"}, text="no data")
     client = httpx.AsyncClient()
     client.get = fake_get  # type: ignore
@@ -223,11 +223,109 @@ def test_api_keys_never_logged():
     # Check providers.py does not log API key in URL
     with open("scripts/providers.py") as f:
         content = f.read()
-        assert "apikey" not in content.lower() or "apikey={self.api_key}" in content  # construction is ok but not logging
-        # Ensure no log statement contains url with apikey
-        assert 'log.*apikey' not in content.lower()
-        # Verify no print of key
+        # apikey may appear only in params dict construction, never in log statements
+        # Verify no log line leaks apikey param value
+        for line in content.splitlines():
+            low = line.lower()
+            if "log." in low and "apikey" in low:
+                assert "***" in line or "redact" in low, f"logging apikey found: {line}"
+        # Verify no print of key prefix
         assert "key_prefix" not in content
+        # Verify exception redaction exists
+        assert "_redact_url" in content or "apikey=***" in content
+
+def test_api_key_redacted_in_exception():
+    # Verify exception messages never contain raw api key
+    prov = TwelveDataProvider(api_key="secret-redact-me-999")
+    hour = _hour("2024-06-03T10:00:00Z")
+    async def fake_get_raise(url, timeout=None, params=None, **kw):
+        # Simulate exception that includes URL with api key
+        raise httpx.ConnectError(f"Failed to connect to {url}?apikey=secret-redact-me-999")
+    client = httpx.AsyncClient()
+    client.get = fake_get_raise  # type: ignore
+    import asyncio
+    async def run():
+        out = await prov.fetch_hour("EURUSD", hour, 100000, client, Pacer(min_interval_s=0), CircuitBreaker(), max_retries=1)
+        assert out.kind == KIND_FAILED
+        assert "secret-redact-me-999" not in (out.error or "")
+        assert "apikey=***" in (out.error or "") or "secret" not in (out.error or "").lower()
+    asyncio.run(run())
+    # sync close
+    import asyncio as _asyncio
+    _asyncio.run(client.aclose()) if hasattr(client, 'aclose') else None
+
+def test_circuit_breaker_triggers_fallback():
+    # Verify after threshold primary failures, fallback is tried
+    primary = DukascopyProvider()
+    fallback = TwelveDataProvider(api_key="test-key")
+    fails = {"n": 0}
+    async def fail_primary(*a, **kw):
+        fails["n"] += 1
+        from scripts.providers import ProviderOutcome
+        return ProviderOutcome(provider="dukascopy", kind=KIND_FAILED, error="http_503", attempts=1, source="Dukascopy")
+    async def succeed_fallback(self, symbol, dt, point, client, pacer, breaker, rate_ms=3000, max_retries=3, **kw):
+        from scripts.providers import ProviderOutcome
+        c = Candle(symbol=symbol, timeframe="M1", candle_time=dt, open=1.08, high=1.081, low=1.079, close=1.0805, volume=100, source="TwelveData")
+        return ProviderOutcome(provider="twelvedata", kind=KIND_DATA, candles=[c], source="TwelveData", is_fallback=True)
+    primary.fetch_hour = fail_primary
+    fallback.fetch_hour = succeed_fallback.__get__(fallback, TwelveDataProvider)
+    registry = ProviderRegistry(primary=primary, fallback=fallback, primary_threshold=2)
+    client = httpx.AsyncClient()
+    pacer = Pacer(min_interval_s=0)
+    breaker = CircuitBreaker(failure_threshold=5, cooldown_s=60)
+    hour = _hour("2024-06-03T10:00:00Z")
+    import asyncio as _aio
+    async def run():
+        # First failure should not yet fallback (threshold 2)
+        out1 = await registry.fetch_hour("EURUSD", hour, 100000, client, pacer, breaker)
+        assert out1.kind == KIND_FAILED
+        assert registry._consecutive_primary_failures == 1
+        # Second failure reaches threshold and triggers fallback
+        out2 = await registry.fetch_hour("EURUSD", hour, 100000, client, pacer, breaker)
+        assert out2.kind == KIND_DATA
+        assert out2.source == "TwelveData"
+        assert registry._in_fallback is True
+        await client.aclose()
+    _aio.run(run())
+
+def test_utc_normalization_and_ohlc_validation():
+    # TwelveData parser should normalize to UTC and validate OHLC
+    prov = TwelveDataProvider(api_key="test-key")
+    hour = _hour("2024-06-03T10:00:00Z")
+    async def fake_get(url, timeout=None, params=None, **kw):
+        # Return 2 candles: one valid UTC, one naive, one invalid OHLC
+        return DummyResp(status_code=200, json_data={
+            "status": "ok",
+            "values": [
+                {"datetime": "2024-06-03 10:00:00", "open": "1.08", "high": "1.081", "low": "1.079", "close": "1.0805", "volume": "100"},
+                {"datetime": "2024-06-03 10:01:00", "open": "0", "high": "0", "low": "0", "close": "0", "volume": "0"},  # invalid, should be filtered
+                {"datetime": "2024-06-03 10:02:00", "open": "1.08", "high": "1.07", "low": "1.079", "close": "1.08", "volume": "50"},  # high < open, invalid
+            ]
+        }, text="ok")
+    client = httpx.AsyncClient()
+    client.get = fake_get  # type: ignore
+    import asyncio
+    async def run():
+        out = await prov.fetch_hour("EURUSD", hour, 100000, client, Pacer(min_interval_s=0), CircuitBreaker())
+        assert out.kind == KIND_DATA
+        assert len(out.candles) == 1
+        assert out.candles[0].candle_time.tzinfo is not None
+        assert out.candles[0].candle_time.tzinfo == timezone.utc
+        assert out.candles[0].is_valid()
+        await client.aclose()
+    asyncio.run(run())
+
+def test_interval_mapping():
+    prov = TwelveDataProvider(api_key="test-key")
+    assert prov._interval_for_timeframe("M1") == "1min"
+    assert prov._interval_for_timeframe("M5") == "5min"
+    assert prov._interval_for_timeframe("M15") == "15min"
+    assert prov._interval_for_timeframe("H1") == "1h"
+    assert prov._interval_for_timeframe("UNKNOWN") == "1min"
+    # Symbol mapping
+    assert prov._symbol_to_twelvedata("EURUSD") == "EUR/USD"
+    assert prov._symbol_to_twelvedata("EUR/USD") == "EUR/USD"
+    assert prov._symbol_to_twelvedata("USDJPY") == "USD/JPY"
 
 def test_bi5_parsing_and_aggregation():
     import lzma, struct

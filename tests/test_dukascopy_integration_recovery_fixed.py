@@ -124,15 +124,27 @@ async def test_twelvedata_real_request_validation(monkeypatch):
     assert prov._interval_for_timeframe("H1") == "1h"
     # Mock HTTP to simulate real TwelveData response
     called_urls = []
-    async def fake_get(url, timeout=None):
+    called_params = []
+    async def fake_get(url, timeout=None, params=None, **kw):
         called_urls.append(url)
+        called_params.append(params)
         # Validate URL structure
         assert "api.twelvedata.com/time_series" in url
-        assert "symbol=EUR%2FUSD" in url or "symbol=EUR/USD" in url
-        assert "interval=1min" in url
-        assert "start_date=2024-06-03" in url
-        assert "apikey=test-key" in url
-        assert "timezone=UTC" in url
+        symbol_in_url = "symbol=EUR" in url
+        symbol_in_params = params and "EUR" in str(params.get("symbol", ""))
+        assert symbol_in_url or symbol_in_params
+        interval_in_url = "interval=1min" in url
+        interval_in_params = params and params.get("interval") == "1min"
+        assert interval_in_url or interval_in_params
+        start_in_url = "2024-06-03" in url
+        start_in_params = params and "2024-06-03" in str(params.get("start_date", ""))
+        assert start_in_url or start_in_params
+        apikey_in_url = "apikey=test-key" in url
+        apikey_in_params = params and params.get("apikey") == "test-key"
+        assert apikey_in_url or apikey_in_params
+        tz_in_url = "timezone=UTC" in url
+        tz_in_params = params and params.get("timezone") == "UTC"
+        assert tz_in_url or tz_in_params
         return DummyResp(status_code=200, json_data={
             "meta": {"symbol": "EUR/USD", "interval": "1min"},
             "values": [
@@ -157,14 +169,14 @@ async def test_twelvedata_real_request_validation(monkeypatch):
         assert c.low <= c.open and c.low <= c.close
     # Validate actual request made
     assert len(called_urls) == 1
-    assert "EUR" in called_urls[0]
+    assert "EUR" in called_urls[0] or (called_params[0] and "EUR" in str(called_params[0].get("symbol","")))
     await client.aclose()
 
 @pytest.mark.asyncio
 async def test_twelvedata_api_error_handling():
     prov = TwelveDataProvider(api_key="bad-key")
     hour = _hour()
-    async def fake_get(url, timeout=None):
+    async def fake_get(url, timeout=None, params=None, **kw):
         return DummyResp(status_code=200, json_data={"status": "error", "message": "Invalid API key"})
     client = httpx.AsyncClient()
     client.get = fake_get  # type: ignore
@@ -174,7 +186,7 @@ async def test_twelvedata_api_error_handling():
     await client.aclose()
 
     # Out of credits
-    async def fake_get2(url, timeout=None):
+    async def fake_get2(url, timeout=None, params=None, **kw):
         return DummyResp(status_code=429, headers={"retry-after": "60"}, text="rate limit")
     client2 = httpx.AsyncClient()
     client2.get = fake_get2  # type: ignore

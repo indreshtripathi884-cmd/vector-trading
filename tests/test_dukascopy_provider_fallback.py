@@ -174,7 +174,7 @@ async def test_twelvedata_429_retry_then_success(monkeypatch):
     hour = _hour()
     call = {"n": 0}
 
-    async def fake_get(url, timeout=None):
+    async def fake_get(url, timeout=None, params=None, **kw):
         call["n"] += 1
         if call["n"] == 1:
             return DummyResp(status_code=429, headers={"retry-after": "0"})
@@ -205,7 +205,7 @@ async def test_twelvedata_503_retryable(monkeypatch):
     prov = TwelveDataProvider(api_key="test-key")
     hour = _hour()
 
-    async def fake_get(url, timeout=None):
+    async def fake_get(url, timeout=None, params=None, **kw):
         return DummyResp(status_code=503, text="Service Unavailable")
 
     client = httpx.AsyncClient()
@@ -221,7 +221,7 @@ async def test_twelvedata_empty_is_absent():
     prov = TwelveDataProvider(api_key="test-key")
     hour = _hour("2024-06-08T10:00:00Z")  # Saturday
 
-    async def fake_get(url, timeout=None):
+    async def fake_get(url, timeout=None, params=None, **kw):
         return DummyResp(status_code=200, json_data={"values": [], "status": "ok"})
 
     client = httpx.AsyncClient()
@@ -236,7 +236,7 @@ async def test_twelvedata_invalid_response_is_failed():
     prov = TwelveDataProvider(api_key="invalid")
     hour = _hour()
 
-    async def fake_get(url, timeout=None):
+    async def fake_get(url, timeout=None, params=None, **kw):
         return DummyResp(status_code=200, json_data={"status": "error", "message": "Invalid API key"})
 
     client = httpx.AsyncClient()

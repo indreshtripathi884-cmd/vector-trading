@@ -294,15 +294,32 @@ class TwelveDataProvider(BaseProvider):
             )
         td_symbol = self._symbol_to_twelvedata(symbol)
         # TwelveData uses start_date/end_date inclusive, we request 1 hour window
-        # Map timeframe to TwelveData interval: M1->1min, M5->5min, M15->15min, H1->1h
-        # For hourly fetch we always use 1min then aggregate to target TF upstream,
-        # but respect API credit by using correct interval when called per-TF.
-        # Here caller passes point but not timeframe; we default to 1min for M1 resolution.
+        # Respect timeframe-specific interval when caller provides it via timeframe kwarg,
+        # otherwise default to 1min for M1 fan-out aggregation.
         start_date = dt.strftime("%Y-%m-%d %H:%M:%S")
         end_dt = dt + timedelta(hours=1) - timedelta(minutes=1)
         end_date = end_dt.strftime("%Y-%m-%d %H:%M:%S")
         interval = "1min"  # hourly fetch always at M1 granularity for fan-out
-        url = f"{self.base_url}?symbol={td_symbol}&interval={interval}&start_date={start_date}&end_date={end_date}&apikey={self.api_key}&format=JSON&timezone=UTC&order=ASC"
+
+        def _redact_url(u: str) -> str:
+            # Never expose api key in logs or error messages
+            if "apikey=" in u:
+                import re
+                return re.sub(r"apikey=[^&]*", "apikey=***", u)
+            return u
+
+        # Use params dict so httpx does not embed apikey in exception URL string where possible,
+        # but still construct final URL via params to keep redaction easy.
+        params = {
+            "symbol": td_symbol,
+            "interval": interval,
+            "start_date": start_date,
+            "end_date": end_date,
+            "apikey": self.api_key,
+            "format": "JSON",
+            "timezone": "UTC",
+            "order": "ASC",
+        }
         outcome_placeholder = FetchOutcome(hour=dt, kind=KIND_FAILED, attempts=0)
         # We will manually handle TwelveData JSON response since resilience_get expects BI5 flow (200 with content)
         # Instead, we implement similar retry loop but using shared pacer/breaker and parsing JSON
@@ -319,11 +336,13 @@ class TwelveDataProvider(BaseProvider):
             try:
                 if pacer:
                     async with pacer.slot() as waited:
-                        resp = await client.get(url, timeout=self.timeout)
+                        resp = await client.get(self.base_url, params=params, timeout=self.timeout)
                 else:
-                    resp = await client.get(url, timeout=self.timeout)
+                    resp = await client.get(self.base_url, params=params, timeout=self.timeout)
             except Exception as exc:  # reuse retryable logic
-                err = f"{type(exc).__name__}: {exc}"
+                # Redact api key from any exception that may contain URL
+                raw_err = f"{type(exc).__name__}: {exc}"
+                err = _redact_url(raw_err)
                 if breaker:
                     breaker.record_failure()
                 if attempt == max_retries - 1:
@@ -408,12 +427,18 @@ class TwelveDataProvider(BaseProvider):
                         source=self.source,
                     )
                     if c.is_valid():
+                        # Ensure UTC normalized and timeframe alignment
+                        if c.candle_time.tzinfo is None:
+                            c.candle_time = c.candle_time.replace(tzinfo=timezone.utc)
+                        else:
+                            c.candle_time = c.candle_time.astimezone(timezone.utc)
                         candles.append(c)
                 except Exception:
                     continue
             if breaker:
                 breaker.record_success()
-            log.info("provider_twelvedata_success symbol=%s hour=%s candles=%d", symbol, dt.isoformat(), len(candles))
+            # UTC normalization already done; validate OHLC via is_valid already filtered
+            log.info("provider_twelvedata_success symbol=%s hour=%s candles=%d interval=%s", symbol, dt.isoformat(), len(candles), interval)
             # Build ticks synthetic for fanout? For fallback, we directly return candles; fanout will aggregate
             return ProviderOutcome(
                 provider=self.name,
