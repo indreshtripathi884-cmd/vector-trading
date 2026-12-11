@@ -432,6 +432,8 @@ async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
         row["model_training_source"]=model_sources.get(row.get("model_version"))
         row["validity_status"]=("ABSTENTION" if row.get("model_version")=="abstain-v1" else
             "SOURCE_MATCH" if row["model_training_source"]==row.get("source") else "MODEL_SOURCE_MISMATCH")
+        if row["validity_status"]=="MODEL_SOURCE_MISMATCH":
+            row["direction"]="INVALID SOURCE"
         result=row.pop("fx_prediction_results",None)
         if isinstance(result,list) and result:
             row.update(result[0]); row["result_status"]="EVALUATED"
