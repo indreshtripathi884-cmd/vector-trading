@@ -44,7 +44,8 @@ jobs:
           file: ./Dockerfile.ingestion
           push: ${{ github.ref == 'refs/heads/main' }}
           tags: |
-            ghcr.io/indreshtripathi884-cmd/vector-trading:${{ github.ref == 'refs/heads/main' && 'latest' || format('sha-{0}', github.sha) }}
+            ghcr.io/indreshtripathi884-cmd/vector-trading:latest
+            ghcr.io/indreshtripathi884-cmd/vector-trading:sha-${{ github.sha }}
           platforms: linux/amd64
           cache-from: type=gha
           cache-to: type=gha,mode=max
