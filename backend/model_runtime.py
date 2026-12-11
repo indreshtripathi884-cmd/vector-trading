@@ -15,7 +15,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss
 
 FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
-HORIZONS = (1, 3, 5, 15, 30)
+HORIZONS = (3, 5, 15, 30)
 
 
 def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
