@@ -37,7 +37,7 @@ def test_train_returns_safe_json_artifact_or_quality_rejection():
     if result["status"] in {"ACTIVE", "REJECTED"}:
         artifact = result["artifact"]
         assert artifact["format"] == "vektor-logistic-v1"
-        assert len(artifact["coefficients"]) == 4
+        assert len(artifact["coefficients"]) == 13
         direction, probability = predict(artifact, {
             "rsi": 0.5, "ema_spread": 0.0, "momentum_10": 0.0, "volatility_20": 0.1
         })
@@ -132,6 +132,33 @@ def test_training_output_exposes_walk_forward_and_reliability_report():
 def test_training_reports_feature_ablation_and_block_uncertainty():
     result = train_horizon(make_rows(9000), 5, min_training_rows=1000)
     if result["status"] in {"ACTIVE", "REJECTED"}:
-        assert len(result["feature_ablation"]) == 4
+        assert len(result["feature_ablation"]) == 13
         assert all("removed_feature" in item for item in result["feature_ablation"])
         assert "test_accuracy_95ci_day_block" in result
+
+
+
+def test_feature_frame_contains_expanded_live_compatible_features():
+    frame = _feature_frame(make_rows(100))
+    expected = {
+        "return_1", "return_5", "return_15", "candle_body", "candle_range",
+        "upper_wick", "lower_wick", "hour_sin", "hour_cos"
+    }
+    assert expected.issubset(frame.columns)
+    assert np.isfinite(frame.iloc[-1][list(expected)].to_numpy(dtype=float)).all()
+
+
+def test_legacy_four_feature_artifacts_remain_readable():
+    artifact = {
+        "format": "vektor-logistic-v1", "symbol": "EUR/USD",
+        "feature_names": ["rsi", "ema_spread", "momentum_10", "volatility_20"],
+        "mean": [0, 0, 0, 0], "scale": [1, 1, 1, 1],
+        "coefficients": [0, 0, 0, 0], "intercept": 0,
+        "calibration": {"slope": 1, "intercept": 0},
+        "decision_threshold": 0.55,
+    }
+    direction, probability = predict(artifact, {
+        "rsi": 0.5, "ema_spread": 0, "momentum_10": 0, "volatility_20": 0
+    })
+    assert direction == "NO SIGNAL"
+    assert probability == 0.5
