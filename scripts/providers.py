@@ -248,6 +248,22 @@ class TwelveDataProvider(BaseProvider):
         mapping = {"M1": "1min", "M5": "5min", "M15": "15min", "H1": "1h"}
         return mapping.get(timeframe, "1min")
 
+    def _is_date_in_supported_range(self, dt: datetime) -> bool:
+        """Check if TwelveData supports this historical date.
+        
+        Dukascopy is used for deep history; TwelveData only for recent overlapping history.
+        Default earliest is 2023-01-01, configurable via TWELVEDATA_MIN_DATE.
+        This prevents repeated 400s for 2021 dates.
+        """
+        min_date_str = os.getenv("TWELVEDATA_MIN_DATE", "2023-01-01T00:00:00Z").strip()
+        try:
+            min_date = datetime.fromisoformat(min_date_str.replace("Z", "+00:00"))
+            if min_date.tzinfo is None:
+                min_date = min_date.replace(tzinfo=timezone.utc)
+        except ValueError:
+            min_date = datetime(2023, 1, 1, tzinfo=timezone.utc)
+        return dt >= min_date
+
     async def fetch_hour(
         self,
         symbol: str,
@@ -264,6 +280,15 @@ class TwelveDataProvider(BaseProvider):
                 provider=self.name,
                 kind=KIND_FAILED,
                 error="twelvedata_api_key_missing",
+                source=self.source,
+                is_fallback=True,
+            )
+        # Never repeatedly request dates outside provider's range
+        if not self._is_date_in_supported_range(dt):
+            return ProviderOutcome(
+                provider=self.name,
+                kind=KIND_FAILED,
+                error="historical_out_of_range_not_retryable",
                 source=self.source,
                 is_fallback=True,
             )
@@ -325,6 +350,16 @@ class TwelveDataProvider(BaseProvider):
                     return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=f"http_{status}", source=self.source, is_fallback=True, attempts=attempt+1)
                 await asyncio.sleep(delay)
                 continue
+            if status == 400:
+                # Historical date outside provider's supported range - never retry repeatedly
+                # Use Dukascopy for deep history, TwelveData only for overlapping recent history
+                try:
+                    data = resp.json()
+                    msg = data.get("message", "") or resp.text[:200]
+                except Exception:
+                    msg = resp.text[:200]
+                # Do not treat as retryable, return special error for registry to handle
+                return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=f"historical_out_of_range_400: {msg[:100]}", source=self.source, is_fallback=True, attempts=attempt+1)
             if status != 200:
                 return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=f"http_{status}: {resp.text[:200]}", source=self.source, is_fallback=True, attempts=attempt+1)
             # 200 → parse JSON
@@ -337,6 +372,9 @@ class TwelveDataProvider(BaseProvider):
                 # TwelveData error for missing hour: e.g., weekend – treat as absent
                 if "no data" in msg.lower() or "not found" in msg.lower():
                     return ProviderOutcome(provider=self.name, kind=KIND_ABSENT, error=msg, source=self.source, is_fallback=True, attempts=attempt+1)
+                # Historical range errors should not be retried repeatedly
+                if "not available" in msg.lower() or "unsupported" in msg.lower() or "historical" in msg.lower() or "out of range" in msg.lower():
+                    return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=f"historical_out_of_range: {msg[:100]}", source=self.source, is_fallback=True, attempts=attempt+1)
                 return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=msg, source=self.source, is_fallback=True, attempts=attempt+1)
             values = data.get("values") or []
             if not values:
@@ -464,18 +502,28 @@ class ProviderRegistry:
         # Decide whether to try primary or go straight to fallback
         in_fallback_mode = self._in_fallback and not self._should_probe_primary()
         if in_fallback_mode and self.fallback and self.fallback.is_configured():
-            log.info("provider_registry_fallback_mode symbol=%s hour=%s primary_failures=%d", symbol, dt.isoformat(), self._consecutive_primary_failures)
-            fallback_breaker = breaker_fallback or CircuitBreaker(failure_threshold=3, cooldown_s=300)
-            outcome = await self.fallback.fetch_hour(symbol, dt, point, client, pacer, fallback_breaker, rate_ms, max_retries)
-            if outcome.kind in (KIND_DATA, KIND_EMPTY, KIND_ABSENT):
-                self._health[self.fallback.name]["success"] += 1
-                self._health[self.fallback.name]["last_success"] = time.monotonic()
-                # Do not reset primary failures on fallback success; probe will check primary later
-                return outcome
+            # Check if fallback supports this date (Dukascopy for deep history, TwelveData only for overlapping recent)
+            if hasattr(self.fallback, '_is_date_in_supported_range') and not self.fallback._is_date_in_supported_range(dt):
+                log.info("provider_fallback_skip_out_of_range symbol=%s hour=%s fallback=%s", symbol, dt.isoformat(), self.fallback.name)
+                # Fall through to primary
             else:
-                self._health[self.fallback.name]["fail"] += 1
-                # Also try primary as last resort if fallback also failed? No, return fallback failure
-                return outcome
+                log.info("provider_registry_fallback_mode symbol=%s hour=%s primary_failures=%d", symbol, dt.isoformat(), self._consecutive_primary_failures)
+                fallback_breaker = breaker_fallback or CircuitBreaker(failure_threshold=3, cooldown_s=300)
+                outcome = await self.fallback.fetch_hour(symbol, dt, point, client, pacer, fallback_breaker, rate_ms, max_retries)
+                if outcome.kind in (KIND_DATA, KIND_EMPTY, KIND_ABSENT):
+                    self._health[self.fallback.name]["success"] += 1
+                    self._health[self.fallback.name]["last_success"] = time.monotonic()
+                    # Do not reset primary failures on fallback success; probe will check primary later
+                    return outcome
+                else:
+                    # Historical out of range should not be counted as fallback failure nor block future fallback
+                    if outcome.error and "historical_out_of_range" in outcome.error:
+                        log.info("provider_fallback_out_of_range symbol=%s hour=%s fallback=%s error=%s - using primary only", symbol, dt.isoformat(), self.fallback.name, outcome.error)
+                        # Return primary failure path, not fallback failure
+                        pass
+                    else:
+                        self._health[self.fallback.name]["fail"] += 1
+                        return outcome
 
         # Try primary first
         outcome = await self.primary.fetch_hour(symbol, dt, point, client, pacer, breaker_primary, rate_ms, max_retries)
@@ -497,18 +545,27 @@ class ProviderRegistry:
             )
             # If threshold reached, try fallback immediately for this hour (failover)
             if self._should_try_fallback():
-                self._in_fallback = True
-                log.warning("provider_failover symbol=%s hour=%s primary_threshold_reached, trying fallback %s", symbol, dt.isoformat(), self.fallback.name if self.fallback else "none")
-                if self.fallback and self.fallback.is_configured():
-                    fallback_breaker = breaker_fallback or CircuitBreaker(failure_threshold=3, cooldown_s=300)
-                    fb_outcome = await self.fallback.fetch_hour(symbol, dt, point, client, pacer, fallback_breaker, rate_ms, max_retries)
-                    if fb_outcome.kind in (KIND_DATA, KIND_EMPTY, KIND_ABSENT):
-                        log.info("provider_failover_success symbol=%s hour=%s via %s", symbol, dt.isoformat(), self.fallback.name)
-                        self._health[self.fallback.name]["success"] += 1
-                        return fb_outcome
-                    else:
-                        log.warning("provider_failover_failed symbol=%s hour=%s fallback_error=%s", symbol, dt.isoformat(), fb_outcome.error)
-                        return fb_outcome
+                # Check date range before failover attempt
+                if hasattr(self.fallback, '_is_date_in_supported_range') and not self.fallback._is_date_in_supported_range(dt):
+                    log.info("provider_failover_skip_out_of_range symbol=%s hour=%s fallback=%s threshold=%d - using Dukascopy for deep history", symbol, dt.isoformat(), self.fallback.name if self.fallback else "none", self.primary_threshold)
+                else:
+                    self._in_fallback = True
+                    log.warning("provider_failover symbol=%s hour=%s primary_threshold_reached, trying fallback %s", symbol, dt.isoformat(), self.fallback.name if self.fallback else "none")
+                    if self.fallback and self.fallback.is_configured():
+                        fallback_breaker = breaker_fallback or CircuitBreaker(failure_threshold=3, cooldown_s=300)
+                        fb_outcome = await self.fallback.fetch_hour(symbol, dt, point, client, pacer, fallback_breaker, rate_ms, max_retries)
+                        if fb_outcome.kind in (KIND_DATA, KIND_EMPTY, KIND_ABSENT):
+                            log.info("provider_failover_success symbol=%s hour=%s via %s", symbol, dt.isoformat(), self.fallback.name)
+                            self._health[self.fallback.name]["success"] += 1
+                            return fb_outcome
+                        else:
+                            if fb_outcome.error and "historical_out_of_range" in fb_outcome.error:
+                                log.info("provider_failover_out_of_range symbol=%s hour=%s fallback=%s - using Dukascopy for deep history", symbol, dt.isoformat(), self.fallback.name, fb_outcome.error[:80])
+                                # Do not count as fallback failure, return primary failure for Dukascopy retry
+                            else:
+                                log.warning("provider_failover_failed symbol=%s hour=%s fallback_error=%s", symbol, dt.isoformat(), fb_outcome.error)
+                                self._health[self.fallback.name]["fail"] += 1
+                                return fb_outcome
             return outcome
 
 # Singleton for global use
