@@ -2,7 +2,7 @@
 No trade execution. Directional signals require an ACTIVE model artifact and a fresh news feed.
 """
 from __future__ import annotations
-import os, hmac, json, logging
+import os, hmac, json, logging, asyncio
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from uuid import uuid4
@@ -26,18 +26,29 @@ PAIRS={"EUR/USD","GBP/USD","USD/JPY","USD/CHF","AUD/USD","NZD/USD","USD/CAD","EU
 DURATIONS={1,3,5,15,30}
 app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
 app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
-client: Optional[httpx.AsyncClient]=None
+client: Optional[httpx.AsyncClient]=None\nworker_task=None
 
 @app.on_event("startup")
 async def startup():
     global client
     if not SUPABASE_URL or not SUPABASE_KEY:
         raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required")
-    client=httpx.AsyncClient(base_url=SUPABASE_URL+"/rest/v1/",timeout=httpx.Timeout(12.0,connect=5.0),headers={"apikey":SUPABASE_KEY,"Authorization":f"Bearer {SUPABASE_KEY}","Content-Type":"application/json","Accept":"application/json"})
+    client=httpx.AsyncClient(base_url=SUPABASE_URL+"/rest/v1/",timeout=httpx.Timeout(12.0,connect=5.0),headers={"apikey":SUPABASE_KEY,"Authorization":f"Bearer {SUPABASE_KEY}","Content-Type":"application/json","Accept":"application/json"})\n    global worker_task\n    worker_task=asyncio.create_task(periodic_jobs())
 
 @app.on_event("shutdown")
 async def shutdown():
     if client: await client.aclose()
+
+async def periodic_jobs():
+    while True:
+        await asyncio.sleep(60)
+        if not ADMIN_TOKEN: continue
+        try:
+            await evaluate_expired("Bearer "+ADMIN_TOKEN)
+            if os.getenv("NOTIFICATION_WEBHOOK_URL"):
+                await dispatch_notifications("Bearer "+ADMIN_TOKEN)
+        except Exception as e:
+            log.warning("background task skipped: %s",type(e).__name__)
 
 def now(): return datetime.now(timezone.utc)
 def auth(value,admin=False):
@@ -125,6 +136,19 @@ async def market_analysis(symbol:str):
 @app.get("/news/status")
 async def news_status(symbol:str="EUR/USD"):
     pair_ok(symbol); return await news_gate(symbol)
+
+class ManualSignal(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    symbol:str
+    duration:int
+    chart_frame:int=1
+
+@app.post("/predictions")
+async def manual_prediction(req:ManualSignal,authorization:str|None=Header(default=None)):
+    await auth_user(authorization); pair_ok(req.symbol)
+    if req.duration not in DURATIONS or req.chart_frame!=1:
+        raise HTTPException(409,"Only supported 1-minute chart models and 1/3/5/15/30 minute horizons are accepted")
+    raise HTTPException(409,"NO SIGNAL: production model artifacts have not passed validation and been loaded")
 
 class Event(BaseModel):
     model_config=ConfigDict(extra="forbid")
