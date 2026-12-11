@@ -32,8 +32,8 @@ def test_dataset_skips_missing_minutes():
 
 
 def test_train_returns_safe_json_artifact_or_quality_rejection():
-    result = train_horizon(make_rows(), 1, min_training_rows=1000)
-    assert result["status"] in {"ACTIVE", "REJECTED", "INSUFFICIENT_SPLITS", "ONE_CLASS_TRAINING"}
+    result = train_horizon(make_rows(), 3, min_training_rows=1000)
+    assert result["status"] in {"ACTIVE", "REJECTED", "INSUFFICIENT_SPLITS", "ONE_CLASS_PARTITION"}
     if result["status"] in {"ACTIVE", "REJECTED"}:
         artifact = result["artifact"]
         assert artifact["format"] == "vektor-logistic-v1"
@@ -76,3 +76,22 @@ def test_training_rejects_mixed_market_sources():
         assert "exactly one matching market source" in str(exc)
     else:
         raise AssertionError("mixed-source training data must be rejected")
+
+
+def test_one_minute_prediction_horizon_is_not_supported():
+    try:
+        train_horizon(make_rows(100), 1, min_training_rows=20)
+    except ValueError as exc:
+        assert "Unsupported prediction horizon" in str(exc)
+    else:
+        raise AssertionError("1-minute horizon must remain disabled")
+
+
+def test_calibrated_artifact_has_baseline_and_coverage_metrics():
+    result = train_horizon(make_rows(), 3, min_training_rows=1000)
+    if result["status"] in {"ACTIVE", "REJECTED"}:
+        assert "calibration" in result["artifact"]
+        assert "baseline_majority_accuracy" in result
+        assert "baseline_momentum_accuracy" in result
+        assert "selective_coverage" in result
+        assert "promotion_checks" in result
