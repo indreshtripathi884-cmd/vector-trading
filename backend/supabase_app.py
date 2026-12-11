@@ -219,13 +219,6 @@ async def train_models(authorization:str|None=Header(default=None)):
         result=train_horizon(rows,horizon)
         status=result.get("status")
         if status in ("ACTIVE","REJECTED"):
-            if status=="ACTIVE":
-                try:
-                    await client.patch("fx_model_artifacts",params={
-                        "symbol":"eq.EUR/USD","duration_minutes":f"eq.{horizon}","status":"eq.ACTIVE"
-                    },json={"status":"RETIRED"},headers={"Prefer":"return=minimal"})
-                except httpx.HTTPError:
-                    raise HTTPException(503,"Could not retire previous model version safely")
             version=f"eurusd-{horizon}-{now().strftime('%Y%m%d%H%M%S')}"
             payload={
                 "symbol":"EUR/USD","duration_minutes":horizon,"version":version,
@@ -240,6 +233,15 @@ async def train_models(authorization:str|None=Header(default=None)):
             except httpx.HTTPError:
                 log.exception("Model artifact persistence failed horizon=%s",horizon)
                 raise HTTPException(503,"Model artifact persistence failed")
+            if status=="ACTIVE":
+                try:
+                    await client.patch("fx_model_artifacts",params={
+                        "symbol":"eq.EUR/USD","duration_minutes":f"eq.{horizon}",
+                        "status":"eq.ACTIVE","version":f"neq.{version}"
+                    },json={"status":"RETIRED"},headers={"Prefer":"return=minimal"})
+                except httpx.HTTPError:
+                    log.exception("Old model retirement failed horizon=%s",horizon)
+                    raise HTTPException(503,"New model saved but previous version retirement failed")
         results.append({k:v for k,v in result.items() if k not in ("artifact","artifact_sha256")})
     return {"symbol":"EUR/USD","source":"TwelveData","candles":len(rows),"models":results,
             "active_models":sum(x.get("status")=="ACTIVE" for x in results)}
