@@ -562,11 +562,24 @@ async def test_cursor_resumes_from_saved_checkpoint_after_restart():
         return {"symbol": symbol, "timeframe": timeframe, "status": "STORED",
                 "attempted": 1, "stored": 1, "valid": 1}
 
+    async def fake_download_symbol(symbol, timeframes, start, end, dry_run=False, rate_ms=500):
+        # run_incremental now batches by symbol; support both signatures
+        recorded["start"] = start
+        recorded["end"] = end
+        # Return one stat per timeframe to match new API
+        if isinstance(timeframes, list):
+            return [{"symbol": symbol, "timeframe": tf, "status": "STORED",
+                     "attempted": 1, "stored": 1, "valid": 1, "failed_hours": 0} for tf in timeframes]
+        recorded["timeframe"] = timeframes
+        return {"symbol": symbol, "timeframe": timeframes, "status": "STORED",
+                "attempted": 1, "stored": 1, "valid": 1}
+
     with patch.object(dd, "ensure_backfill_state", new_callable=AsyncMock), \
          patch.object(dd, "try_lock", new_callable=AsyncMock, return_value=True), \
          patch.object(dd, "release_lock", new_callable=AsyncMock), \
          patch.object(dd, "get_backfill_state", new_callable=AsyncMock, return_value=cursor), \
          patch.object(dd, "download_and_import", side_effect=fake_download), \
+         patch.object(dd, "download_and_import_symbol", side_effect=fake_download_symbol), \
          patch.object(dd, "process_retry_queue", new_callable=AsyncMock, return_value={}), \
          patch.object(dd, "reconcile_symbol", new_callable=AsyncMock, return_value={}), \
          patch.object(dd, "publish_health", new_callable=AsyncMock):

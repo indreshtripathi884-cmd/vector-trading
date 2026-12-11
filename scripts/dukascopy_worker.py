@@ -23,7 +23,7 @@ Env:
   DUKASCOPY_TIMEFRAMES (default M1,M5,M15,H1)
   DUKASCOPY_BACKFILL_START (default 2021-12-01T00:00:00Z)
   DUKASCOPY_WINDOW_HOURS (default 24)
-  DUKASCOPY_RATE_MS (default 800, sequential pacing)
+  DUKASCOPY_RATE_MS (default 3000, sequential pacing)
   DUKASCOPY_MAX_ATTEMPTS (default 4 per hour)
   DUKASCOPY_MAX_ATTEMPTS_PER_HOUR (default 8 before a gap is permanent)
   DUKASCOPY_BREAKER_THRESHOLD (default 5)
@@ -121,7 +121,7 @@ async def main(once: bool = False) -> int:
     symbols = parse_list(os.getenv("DUKASCOPY_SYMBOLS", ",".join(INSTRUMENTS)), INSTRUMENTS)
     timeframes = parse_list(os.getenv("DUKASCOPY_TIMEFRAMES", ",".join(TIMEFRAMES)), TIMEFRAMES)
     window_hours = _env_int("DUKASCOPY_WINDOW_HOURS", _env_int("DUKASCOPY_WINDOW_DAYS", 1) * 24)
-    rate_ms = _env_int("DUKASCOPY_RATE_MS", 800)
+    rate_ms = _env_int("DUKASCOPY_RATE_MS", 3000)
     poll_interval = _env_int("DUKASCOPY_POLL_INTERVAL_S", 300)
     max_attempts = _env_int("DUKASCOPY_MAX_ATTEMPTS", 4)
     once = once or os.getenv("DUKASCOPY_ONCE", "0").strip() == "1"

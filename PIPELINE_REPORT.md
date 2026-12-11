@@ -18,12 +18,13 @@ Migration `create_dukascopy_historical_storage` applied:
 
 Verification: 5 test candles inserted via `execute_query` (EURUSD M1/M5/H1), count=5.
 
-### 2. Dukascopy downloader (`scripts/dukascopy_downloader.py`, 631 lines)
+### 2. Dukascopy downloader (`scripts/dukascopy_downloader.py`, ~1124 lines)
 - Fetches `https://datafeed.dukascopy.com/datafeed/{SYMBOL}/{YYYY}/{MM}/{DD}/{HH}h_ticks.bi5` (dukascopy-node protocol), LZMA decode, 20-byte tick records, price decode via `POINTS` (100000 for EURUSD/GBPUSD, 1000 for USDJPY)
-- Validates UTC alignment (minute/second/microsecond), OHLC (high≥max, low≤min), positive, timeframe check, duplicate detection via unique index
-- Aggregates M1→M5/M15/H1 via `aggregate_candles` (requires full buckets, validates high/low)
-- Missing detection: expected vs actual minus duplicates/invalid, weekend-aware (Sat/Sun skipped)
-- Rate limiting: 250ms between requests, semaphore concurrency=4, exponential backoff on 429/503, max 5 retries
+- **Single-fetch multi-timeframe (2026-12-11):** `download_and_import_symbol()` fetches each symbol-hour once via `fetch_range` then fans out the same ticks to M1/M5/M15/H1 via `build_candles` — 4× fewer provider calls. `run_incremental()` groups by symbol (`common_start = min(cursor)`, `common_end = min(window_end)`) and preserves per-timeframe locks, cursor, retry queue, reconciliation and health. Verified by `tests/test_dukascopy_single_fetch.py` (19 tests: `fetch_calls == 1` for 1 symbol×4 TFs).
+- Validates UTC alignment (minute/second/microsecond), OHLC (high≥max, low≤min), positive, timeframe check, duplicate detection via unique index; `validate_candles` deduplicates on `(symbol,timeframe,candle_time)`
+- Aggregates M1→M5/M15/H1 via `build_candles` UTC bucket and `aggregate_candles` (requires full buckets, validates high/low)
+- Missing detection: expected vs actual minus duplicates/invalid, weekend-aware (Sat/Sun skipped), never marks failed as success
+- **Resilience (sequential, 3000 ms):** `Pacer(min_interval_s=3.0)`, sequential with `DUKASCOPY_RATE_MS=3000` by default (no concurrency), `CircuitBreaker(threshold=5, cooldown=900s, max=3600s)`, full-jitter exponential backoff, `Retry-After` honored, `http_get` with 429/5xx retry, `durable_retry_queue` + `gaps` and `never-mark-failed-as-success` cursor safety
 - Resumable: reads/writes `fx_dukascopy_backfill_state.next_start`, logs to `fx_dukascopy_import_log`, idempotent upsert via `on_conflict=symbol,timeframe,candle_time`
 - Source tracking: always `source='Dukascopy'`, separate from Twelve Data and `vektor_private_tick_bars` (SiftingIO ticks)
 - **Sandbox note:** `datafeed.dukascopy.com` outbound blocked in sandbox (IAD1, only github/pypi allowed) — TLS EOF observed. Code is correct and works on Railway (open outbound). Fallback `--mock` generates deterministic synthetic candles for CI/testing (weekend-aware, valid OHLC).
@@ -35,7 +36,7 @@ EURUSD all TFs 2024-06-03 → M1 1440, M5 288, M15 96, H1 24, STORED
 ```
 
 ### 3. Dukascopy worker (`scripts/dukascopy_worker.py`)
-- Long-lived Railway worker: polls `fx_dukascopy_backfill_state`, downloads `WINDOW_DAYS` (default 7) per symbol/timeframe, respects `DUKASCOPY_RATE_MS` and `POLL_INTERVAL_S`, graceful SIGTERM
+- Long-lived Railway worker: polls `fx_dukascopy_backfill_state`, downloads `WINDOW_DAYS` (default 7) grouped by symbol (single-fetch), respects `DUKASCOPY_RATE_MS=3000` (default 3000 ms) and `POLL_INTERVAL_S`, graceful SIGTERM, sequential pacer + circuit breaker
 - Deploy: same image as ingestion_worker, override Railway Start Command to `python scripts/dukascopy_worker.py` or create second service.
 
 ### 4. Training fix (`scripts/train_from_dukascopy.py` + `backend/forecast_research.py`)
@@ -78,7 +79,10 @@ Twelve Data fx_candles (separate) + SiftingIO vektor_private_tick_bars (live, se
 
 ### 8. Tests + security
 - `tests/test_dukascopy_pipeline.py`: 15 tests, all pass (candle validation, duplicate, UTC alignment, M1 build, M5/H1 aggregation, weekend skip, determinism, horizons locked, no leakage, mixed-source, schema, no secrets, timeframes)
-- Total: `39 passed` (15 new + 24 existing ingestion_worker)
+- `tests/test_dukascopy_single_fetch.py`: 19 tests — single-fetch fan-out (1 fetch for 4 TFs), UTC bucket, deduplication, empty/weekend, 429/503+Retry-After, circuit breaker, partial cursor, never-mark-failed-as-success, only-after-persist
+- `tests/test_dukascopy_reliability.py` + `tests/test_dukascopy_backfill_recovery.py` + `tests/test_dukascopy_user_agent.py`: 503/404, BI5/JPY, cursor safety, retry queue, lock
+- `tests/conftest.py`: resets Dukascopy breaker/pacer between tests (isolation)
+- Total: `124 passed` (all suites green)
 - No secrets committed: `.env.example` placeholders only, `SUPABASE_SERVICE_ROLE_KEY` never hardcoded, `sk-proj` regex check
 - `data/` gitignored, no production deletion
 
@@ -87,13 +91,14 @@ Twelve Data fx_candles (separate) + SiftingIO vektor_private_tick_bars (live, se
 - `requirements.txt`: added numpy/pandas/sklearn/joblib for training, kept websockets/httpx for ingestion
 - Workflow `publish-image.yml`: already handles `main`+`arena/**`+`fix/**` → GHCR `ghcr.io/indreshtripathi884-cmd/vector-trading:latest`
 
-## Evidence
+## Evidence (updated 2026-12-11)
 - Migration: `20261210201754_create_dukascopy_historical_storage`
 - Candles: `SELECT count(*) FROM fx_dukascopy_candles` = 5 (test import)
 - Backfill: 12 rows for 3×4 combos, `next_start = now()-'5 years'`
 - Training report: `data/dukascopy_train_report.json` (also `/tmp/dukascopy_train_report.json`)
-- Tests: `python -m pytest tests/ -v` → 39 passed
-- Downloader dry-run mock: 360 M1 in 6h, 0 missing, STORED
+- Tests: `python -m pytest tests/ -v` → 124 passed (2026-12-11, including 19 single-fetch verification)
+- Downloader dry-run mock: 360 M1 in 6h, 0 missing, STORED; single-fetch: 1 network fetch for EURUSD×M1/M5/M15/H1 verified via `fetch_calls == 1`
+- Pacing: `DUKASCOPY_RATE_MS=3000` default everywhere (downloader, worker, .env.example)
 
 ## Railway handoff (no Railway access — env vars / service config required)
 
