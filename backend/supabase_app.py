@@ -133,9 +133,11 @@ async def news_gate(symbol):
 @app.get("/health")
 async def health():
     try:
-        rows=await db_get("fx_provider_health",{"select":"provider,status,checked_at,detail","order":"checked_at.desc","limit":"10"})
+        providers=await db_get("fx_provider_health",{"select":"provider,status,checked_at,detail","order":"checked_at.desc","limit":"10"})
         latest=await db_get("fx_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
-        return {"status":"ok","database":"connected","market_candles":len(latest),"last_candle_at":latest[0]["candle_time"] if latest else None,"providers":rows}
+        if not latest:
+            latest=await db_get("fx_dukascopy_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
+        return {"status":"ok","database":"connected","market_candles":len(latest),"last_candle_at":latest[0]["candle_time"] if latest else None,"providers":providers}
     except HTTPException: raise
 
 @app.get("/market/{symbol:path}/candles")
@@ -247,6 +249,9 @@ async def evaluate_expired(authorization:str|None=Header(default=None)):
         if p["id"] in done: continue
         expiry=parse_time(p["expires_at"])
         quotes=await db_get("fx_candles",{"select":"candle_time,close,source","symbol":f"eq.{p['symbol']}","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
+        if not quotes:
+            compact=p["symbol"].replace("/","")
+            quotes=await db_get("fx_dukascopy_candles",{"select":"candle_time,close,source","symbol":f"eq.{compact}","timeframe":"eq.M1","candle_time":f"gte.{expiry.isoformat()}","order":"candle_time.asc","limit":"1"})
         if not quotes: unresolved+=1; continue
         q=quotes[0]
         if q["source"]!=p["source"]: outcome="INVALID DATA"; reason="Price source changed"
