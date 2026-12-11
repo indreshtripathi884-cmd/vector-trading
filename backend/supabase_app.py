@@ -130,6 +130,10 @@ async def news_gate(symbol):
     high=[e for e in events if e["impact"]=="HIGH" and abs((parse_time(e["event_at"])-now()).total_seconds())<=NEWS_BLACKOUT_MINUTES*60]
     return {"status":"FRESH","blocked":bool(high),"events":high,"reason":"High-impact event blackout" if high else None}
 
+@app.get("/")
+async def root():
+    return {"service":"Vektor Forex Intelligence API","status":"online","health":"/health","docs":"/docs"}
+
 @app.get("/health")
 async def health():
     try:
