@@ -132,6 +132,23 @@ async def main(once: bool = False) -> int:
              rate_ms, max_attempts, poll_interval, once)
     log.info("dukascopy_worker_features sequential=true pacing=adaptive backoff=full_jitter "
              "retry_after=true circuit_breaker=true retry_queue=true cursor_lock=true")
+    # Verify TwelveData API key without logging its value
+    has_twelvedata = bool(os.getenv("TWELVEDATA_API_KEY") or os.getenv("TWELVE_DATA_API_KEY"))
+    log.info("dukascopy_provider_startup dukascopy_primary=enabled twelvedata_configured=%s", has_twelvedata)
+    try:
+        from scripts.providers import get_registry, reset_registry
+        # Reset to pick up env changes, then initialize
+        reset_registry()
+        registry = get_registry()
+        fb = registry.fallback
+        if fb and fb.is_configured():
+            log.info("dukascopy_provider_registry primary=%s fallback=%s threshold=%d twelvedata_configured=true",
+                     registry.primary.name, fb.name, registry.primary_threshold)
+        else:
+            log.warning("dukascopy_provider_registry primary=%s fallback=none twelvedata_configured=%s threshold=%d reason=TWELVEDATA_API_KEY missing or fallback disabled",
+                        registry.primary.name, has_twelvedata, registry.primary_threshold)
+    except Exception as e:
+        log.error("dukascopy_provider_registry_init_failed error=%s", e)
 
     supabase_url = os.getenv("SUPABASE_URL", "").strip()
     supabase_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()

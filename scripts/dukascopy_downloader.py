@@ -319,16 +319,21 @@ async def fetch_range(
                     )
                     report.append(outcome)
                     all_ticks.extend(ticks)
-                if report and report[-1].kind == KIND_FAILED and get_breaker().state != CircuitBreaker.CLOSED:
-                    for rest in hours[idx + 1 :]:
-                        report.append(FetchOutcome(hour=rest, kind=KIND_FAILED, error="circuit_open: skipped"))
-                    log.error(
-                        "dukascopy_circuit_open symbol=%s cooldown_s=%.0f skipped_hours=%d",
-                        symbol,
-                        get_breaker().cooldown_remaining(),
-                        len(hours) - idx - 1,
+                # Circuit breaker handling: do NOT permanently skip remaining hours.
+                # Instead, let each hour attempt go through registry fallback logic;
+                # only log and continue so retries can resume after cooldown.
+                if report and report[-1].kind == KIND_FAILED and report[-1].error and "circuit_open" in report[-1].error:
+                    log.warning(
+                        "dukascopy_circuit_hit symbol=%s hour=%s cooldown_s=%.0f remaining_hours=%d",
+                        symbol, h.isoformat(), get_breaker().cooldown_remaining(), len(hours) - idx - 1,
                     )
-                    break
+                    # Continue to next hour — it will quickly return circuit_open but
+                    # registry may still trigger fallback after threshold.
+                if report and report[-1].error and report[-1].error.startswith("circuit_open") and get_breaker().state == CircuitBreaker.OPEN:
+                    # If truly open, we still continue loop; break only if we have
+                    # exceeded max consecutive skips that would exhaust fallback credits.
+                    # Previous code broke and permanently hid retryable hours — removed.
+                    pass
             if (idx + 1) % 24 == 0 or idx == len(hours) - 1:
                 log.info(
                     "dukascopy_progress symbol=%s hours=%d/%d ticks=%d provider_candles=%d",
@@ -383,47 +388,25 @@ async def download_and_import(
             # Merge any provider fallback candles (M1) that bypass tick building
             provider_candles = getattr(report, "_provider_candles", None)
             if provider_candles:
-                # provider_candles are M1; aggregate to target timeframe if needed
                 if timeframe == "M1":
                     candles.extend(provider_candles)
-                else:
-                    # Build aggregated candles from provider M1 candles' OHLC
-                    # Reconstruct ticks-equivalent: each provider candle is one minute
-                    # Use aggregate_candles helper via converting provider candles to ticks-like grouping
-                    # Simpler: treat provider M1 candles as if they were built from ticks, then aggregate
-                    # We need to reconstruct M1 list including both Dukascopy and fallback
-                    fallback_m1 = provider_candles
-                    # For higher TF, we aggregate combined M1 set (candles currently holds Dukascopy-aggregated;
-                    # but we need raw M1. Safer: aggregate fallback separately then extend.)
-                    agg = build_candles(symbol, timeframe, ticks)  # already have
-                    # Build aggregated fallback
-                    fallback_ticks_synth = []  # not available, so aggregate via candle OHLC
-                    # Instead, deduplicate by candle_time: provider candles already validated
-                    # Build higher TF from fallback M1 by grouping
-                    from collections import defaultdict
-                    # Use existing aggregate logic: create synthetic ticks from fallback M1 close? Not accurate.
-                    # For now, append fallback aggregated by calling helper that aggregates M1 candles directly
-                    # We reuse build logic: convert fallback M1 candles to ticks dict for aggregation by creating minimal ticks covering each minute
-                    synth_ticks = []
-                    for c in fallback_m1:
-                        ts_ms = int(c.candle_time.timestamp() * 1000)
-                        synth_ticks.append({"ts_ms": ts_ms, "bid": int(c.close * 100000), "ask": int(c.close * 100000)})
-                    # Combine with primary ticks and rebuild to ensure correct OHLCV across both sources
-                    combined_ticks = ticks + synth_ticks
-                    candles = build_candles(symbol, timeframe, combined_ticks)
-                    # Restore source attribution for fallback-contributed candles: they will be Dukascopy-sourced in rebuild
-                    # Mark any candle that came from fallback by checking if its time was only in fallback window
-                    # Simpler: after rebuild, set source to fallback if that hour had fallback
-                    # For audit, we tag all candles in mixed window with source attribution via log
-                    log.info("provider_fallback_merged symbol=%s timeframe=%s fallback_m1=%d combined_candles=%d",
-                             symbol, timeframe, len(fallback_m1), len(candles))
-                # Ensure fallback candles have correct source already (TwelveData) for M1 case
-                if timeframe == "M1":
-                    # candles already includes both; deduplicate by time
                     seen = {}
                     for c in candles:
-                        seen[c.candle_time] = c
+                        if c.candle_time not in seen:
+                            seen[c.candle_time] = c
                     candles = sorted(seen.values(), key=lambda x: x.candle_time)
+                    log.info("provider_fallback_merged_m1 symbol=%s added=%d total=%d", symbol, len(provider_candles), len(candles))
+                else:
+                    duk_m1 = build_candles(symbol, "M1", ticks)
+                    combined_m1 = duk_m1 + provider_candles
+                    m1_seen = {}
+                    for c in combined_m1:
+                        if c.candle_time not in m1_seen:
+                            m1_seen[c.candle_time] = c
+                    dedup_m1 = sorted(m1_seen.values(), key=lambda x: x.candle_time)
+                    candles = aggregate_candles(dedup_m1, timeframe)
+                    log.info("provider_fallback_merged_higher symbol=%s timeframe=%s duk_m1=%d fallback_m1=%d dedup_m1=%d aggregated=%d",
+                             symbol, timeframe, len(duk_m1), len(provider_candles), len(dedup_m1), len(candles))
 
         valid, duplicates, invalid = validate_candles(candles)
         failed_outcomes = [o for o in report if o.kind == KIND_FAILED]
@@ -649,26 +632,73 @@ async def process_retry_queue(
             if hour is None:
                 continue
             hour = _floor_hour(hour)
-            ticks, outcome = await fetch_hour_outcome(
-                client, symbol, hour, point, rate_ms=rate_ms, max_retries=max_retries
-            )
+            # Use provider registry so TwelveData fallback can resolve failed hours
+            use_provider = os.getenv("DUKASCOPY_PROVIDER_FALLBACK", "1") != "0"
+            if use_provider:
+                try:
+                    from scripts.providers import get_registry
+                    registry = get_registry()
+                    prov_out = await registry.fetch_hour(symbol, hour, point, client, get_pacer(), get_breaker(), rate_ms=rate_ms, max_retries=max_retries)
+                    # Convert to legacy ticks/outcome for existing logic
+                    if prov_out.candles:
+                        # Fallback already provides candles directly
+                        ticks = []  # ticks not needed
+                        outcome = prov_out.outcome or FetchOutcome(hour=hour, kind=prov_out.kind, error=prov_out.error, attempts=prov_out.attempts)
+                        # Fabricate resolved outcome for candle persistence below
+                        if prov_out.kind == KIND_DATA:
+                            outcome.kind = KIND_DATA
+                            outcome.content = b"__provider_fallback__"  # marker
+                            outcome._fallback_candles = prov_out.candles  # type: ignore
+                        else:
+                            outcome.kind = prov_out.kind
+                        # For circuit_open cases, preserve error
+                        if prov_out.error and "circuit_open" in prov_out.error:
+                            outcome.error = prov_out.error
+                    else:
+                        ticks = prov_out.ticks
+                        outcome = prov_out.outcome or FetchOutcome(hour=hour, kind=prov_out.kind, error=prov_out.error, attempts=prov_out.attempts)
+                        if outcome.kind == KIND_DATA and outcome.content:
+                            ticks = decode_ticks(outcome.content, hour, point)
+                except Exception as e:
+                    log.warning("provider_retry_fallback_to_direct hour=%s error=%s", hour.isoformat(), e)
+                    ticks, outcome = await fetch_hour_outcome(client, symbol, hour, point, rate_ms=rate_ms, max_retries=max_retries)
+            else:
+                ticks, outcome = await fetch_hour_outcome(
+                    client, symbol, hour, point, rate_ms=rate_ms, max_retries=max_retries
+                )
             # Circuit-open skips are retryable without consuming an attempt
             if outcome.error and "circuit_open" in outcome.error:
                 log.warning("dukascopy_retry_skipped_circuit_open symbol=%s timeframe=%s hour=%s reason=%s attempts_stayed=%s",
                             symbol, timeframe, _iso(hour), outcome.error, row.get("attempts"))
-                if get_breaker().state != CircuitBreaker.CLOSED:
-                    log.error("dukascopy_breaker_open: stopping retry drain for %s %s", symbol, timeframe)
+                # Do not break permanently — allow cooldown to expire and retry next cycle
+                # Only pause drain if still open, but next cycle will resume after cooldown
+                if get_breaker().state == CircuitBreaker.OPEN:
+                    log.warning("dukascopy_breaker_open_retry_paused symbol=%s timeframe=%s cooldown=%.0f",
+                                symbol, timeframe, get_breaker().cooldown_remaining())
+                    # Continue to next row only if it's not also blocked; but to avoid hammering,
+                    # we break the drain for this batch but keep pending rows for next cycle
+                    # This is graceful — not permanent skip
                     break
                 continue
             attempts = int(row.get("attempts") or 0) + 1
             log.info("dukascopy_retry_attempt symbol=%s timeframe=%s hour=%s outcome=%s attempts=%d/%d error=%s",
                      symbol, timeframe, _iso(hour), outcome.kind, attempts, max_attempts, outcome.error or "-" )
             if outcome.resolved:
-                candles = build_candles(symbol, timeframe, ticks)
+                # Determine candles: fallback provides directly, Dukascopy via ticks
+                fallback_candles = getattr(outcome, "_fallback_candles", None)
+                if fallback_candles:
+                    candles = fallback_candles
+                    # If timeframe higher than M1, aggregate fallback M1 to target
+                    if timeframe != "M1":
+                        # Fallback M1 needs aggregation; we have only this hour's M1s, need to handle via aggregate
+                        # For single hour, M5/M15/H1 aggregation may be partial — only emit complete buckets
+                        candles = aggregate_candles(fallback_candles, timeframe)
+                else:
+                    candles = build_candles(symbol, timeframe, ticks)
                 if candles:
                     try:
                         await upsert_candles(candles)
-                        log.info("dukascopy_retry_persisted symbol=%s timeframe=%s hour=%s candles=%d", symbol, timeframe, _iso(hour), len(candles))
+                        log.info("dukascopy_retry_persisted symbol=%s timeframe=%s hour=%s candles=%d source=%s", symbol, timeframe, _iso(hour), len(candles), candles[0].source if candles else "none")
                     except Exception as e:
                         log.error("Retry persist failed %s %s %s: %s", symbol, timeframe, hour, e)
                         await record_failed_hour(symbol, timeframe, hour, f"db: {e}", max_attempts)

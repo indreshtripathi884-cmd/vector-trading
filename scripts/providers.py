@@ -229,11 +229,11 @@ class TwelveDataProvider(BaseProvider):
         return bool(self.api_key)
 
     def health(self) -> Dict:
+        # Never log key value or prefix — only boolean presence
         return {
             "provider": self.name,
             "configured": self.is_configured(),
             "has_key": bool(self.api_key),
-            "key_prefix": self.api_key[:4] + "..." if self.api_key else None,
         }
 
     def _symbol_to_twelvedata(self, symbol: str) -> str:
@@ -243,6 +243,10 @@ class TwelveDataProvider(BaseProvider):
         if len(symbol) == 6:
             return f"{symbol[:3]}/{symbol[3:]}"
         return symbol
+
+    def _interval_for_timeframe(self, timeframe: str) -> str:
+        mapping = {"M1": "1min", "M5": "5min", "M15": "15min", "H1": "1h"}
+        return mapping.get(timeframe, "1min")
 
     async def fetch_hour(
         self,
@@ -265,26 +269,15 @@ class TwelveDataProvider(BaseProvider):
             )
         td_symbol = self._symbol_to_twelvedata(symbol)
         # TwelveData uses start_date/end_date inclusive, we request 1 hour window
+        # Map timeframe to TwelveData interval: M1->1min, M5->5min, M15->15min, H1->1h
+        # For hourly fetch we always use 1min then aggregate to target TF upstream,
+        # but respect API credit by using correct interval when called per-TF.
+        # Here caller passes point but not timeframe; we default to 1min for M1 resolution.
         start_date = dt.strftime("%Y-%m-%d %H:%M:%S")
         end_dt = dt + timedelta(hours=1) - timedelta(minutes=1)
         end_date = end_dt.strftime("%Y-%m-%d %H:%M:%S")
-        params = {
-            "symbol": td_symbol,
-            "interval": "1min",
-            "start_date": start_date,
-            "end_date": end_date,
-            "apikey": self.api_key,
-            "format": "JSON",
-            "timezone": "UTC",
-            "order": "ASC",
-        }
-        # TwelveData has its own rate limit: 8 req/min on free tier, 800/day
-        # We respect shared pacer (3000ms) which is 20 req/min → safe for Dukascopy but
-        # for TwelveData we need extra backoff on 429. Use http_get wrapper for retries.
-        from scripts.dukascopy_resilience import http_get as resilience_get
-        # We need to construct full URL with params for resilience_get (it does client.get with url)
-        url = f"{self.base_url}?symbol={td_symbol}&interval=1min&start_date={start_date}&end_date={end_date}&apikey={self.api_key}&format=JSON&timezone=UTC&order=ASC"
-        # Use separate client with TwelveData timeout/limits? But we reuse passed client for pooling; override timeout via param
+        interval = "1min"  # hourly fetch always at M1 granularity for fan-out
+        url = f"{self.base_url}?symbol={td_symbol}&interval={interval}&start_date={start_date}&end_date={end_date}&apikey={self.api_key}&format=JSON&timezone=UTC&order=ASC"
         outcome_placeholder = FetchOutcome(hour=dt, kind=KIND_FAILED, attempts=0)
         # We will manually handle TwelveData JSON response since resilience_get expects BI5 flow (200 with content)
         # Instead, we implement similar retry loop but using shared pacer/breaker and parsing JSON

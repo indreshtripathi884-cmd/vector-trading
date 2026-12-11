@@ -185,7 +185,8 @@ async def test_retry_queue_drains_after_provider_recovery():
         return [{"hour_start": failed_hour.isoformat(), "attempts":1, "status":"RETRY"}]
     async def fake_outcome(client, symbol, dt, point, rate_ms=3000, max_retries=5):
         return ticks, FetchOutcome(hour=dt, kind=dr.KIND_DATA, content=b"x")
-    with patch.object(dd, "due_failed_hours", side_effect=fake_due), \
+    with patch.dict(os.environ, {"DUKASCOPY_PROVIDER_FALLBACK": "0"}), \
+         patch.object(dd, "due_failed_hours", side_effect=fake_due), \
          patch.object(dd, "fetch_hour_outcome", side_effect=fake_outcome), \
          patch.object(dd, "upsert_candles", new_callable=AsyncMock, return_value=(60,1)), \
          patch.object(dd, "mark_failed_hour", new_callable=AsyncMock) as mark, \
@@ -204,7 +205,8 @@ async def test_retry_queue_not_resolved_on_persistent_failure():
         return [{"hour_start": failed_hour.isoformat(), "attempts":1, "status":"RETRY"}]
     async def fake_outcome(client, symbol, dt, point, rate_ms=3000, max_retries=5):
         return [], FetchOutcome(hour=dt, kind=dr.KIND_FAILED, error="http_503")
-    with patch.object(dd, "due_failed_hours", side_effect=fake_due), \
+    with patch.dict(os.environ, {"DUKASCOPY_PROVIDER_FALLBACK": "0"}), \
+         patch.object(dd, "due_failed_hours", side_effect=fake_due), \
          patch.object(dd, "fetch_hour_outcome", side_effect=fake_outcome), \
          patch.object(dd, "mark_failed_hour", new_callable=AsyncMock) as mark, \
          patch.object(dd, "record_failed_hour", new_callable=AsyncMock) as record:
