@@ -14,7 +14,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss
 
-FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
+FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20", "return_1", "return_5", "return_15", "candle_body", "candle_range", "upper_wick", "lower_wick", "hour_sin", "hour_cos"]
+LEGACY_FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
 HORIZONS = (3, 5, 15, 30)
 
 
@@ -36,6 +37,16 @@ def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
     frame["ema_spread"] = (ema9 / ema21 - 1.0) * 1000.0
     frame["momentum_10"] = close.pct_change(10) * 1000.0
     frame["volatility_20"] = close.pct_change().rolling(20).std() * 1000.0
+    frame["return_1"] = close.pct_change(1) * 1000.0
+    frame["return_5"] = close.pct_change(5) * 1000.0
+    frame["return_15"] = close.pct_change(15) * 1000.0
+    frame["candle_body"] = (frame["close"] - frame["open"]) / close * 1000.0
+    frame["candle_range"] = (frame["high"] - frame["low"]) / close * 1000.0
+    frame["upper_wick"] = (frame["high"] - frame[["open", "close"]].max(axis=1)) / close * 1000.0
+    frame["lower_wick"] = (frame[["open", "close"]].min(axis=1) - frame["low"]) / close * 1000.0
+    utc_hour = frame["candle_time"].dt.hour + frame["candle_time"].dt.minute / 60.0
+    frame["hour_sin"] = np.sin(2 * np.pi * utc_hour / 24.0)
+    frame["hour_cos"] = np.cos(2 * np.pi * utc_hour / 24.0)
     frame["minute_ms"] = (frame["candle_time"].astype("int64") // 1_000_000).astype("int64")
     return frame
 
@@ -43,7 +54,7 @@ def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
 def _dataset(frame: pd.DataFrame, horizon: int):
     x, y, indices = [], [], []
     if len(frame) <= 30 + horizon:
-        return np.empty((0, 4)), np.empty(0, dtype=int), np.empty(0, dtype=int)
+        return np.empty((0, len(FEATURE_NAMES))), np.empty(0, dtype=int), np.empty(0, dtype=int)
     times = frame["minute_ms"].to_numpy()
     closes = frame["close"].to_numpy(dtype=float)
     features = frame[FEATURE_NAMES].to_numpy(dtype=float)
@@ -327,13 +338,14 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
 def predict(artifact: dict[str, Any], features: dict[str, float]):
     if artifact.get("format") != "vektor-logistic-v1" or artifact.get("symbol") != "EUR/USD":
         raise ValueError("Unsupported model artifact")
-    if artifact.get("feature_names") != FEATURE_NAMES:
+    feature_names = artifact.get("feature_names")
+    if feature_names not in (FEATURE_NAMES, LEGACY_FEATURE_NAMES):
         raise ValueError("Model feature schema mismatch")
-    values = np.asarray([features[k] for k in FEATURE_NAMES], dtype=float)
+    values = np.asarray([features[k] for k in feature_names], dtype=float)
     mean = np.asarray(artifact["mean"], dtype=float)
     scale = np.asarray(artifact["scale"], dtype=float)
     coef = np.asarray(artifact["coefficients"], dtype=float)
-    if any(a.shape != (4,) for a in (values, mean, scale, coef)) or not np.isfinite(values).all() or not np.isfinite(mean).all() or not np.isfinite(scale).all() or not np.isfinite(coef).all() or np.any(scale <= 0):
+    if any(a.shape != (len(feature_names),) for a in (values, mean, scale, coef)) or not np.isfinite(values).all() or not np.isfinite(mean).all() or not np.isfinite(scale).all() or not np.isfinite(coef).all() or np.any(scale <= 0):
         raise ValueError("Invalid model parameters or features")
     z = float(np.dot((values - mean) / scale, coef) + float(artifact["intercept"]))
     raw_probability = 1.0 / (1.0 + float(np.exp(-np.clip(z, -40, 40))))
