@@ -224,7 +224,7 @@ async def predict_auto(symbol:str,authorization:str|None=Header(default=None),ch
 @app.post("/admin/evaluate-expired")
 async def evaluate_expired(authorization:str|None=Header(default=None)):
     auth(authorization,True)
-    pending=await db_get("fx_predictions",{"select":"id,symbol,direction,entry_price,expires_at,source","expires_at":f"lte.{now().isoformat()}","order":"expires_at.asc","limit":"200"})
+    pending=await db_get("fx_predictions",{"select":"id,symbol,direction,up_probability,down_probability,duration_minutes,model_version,entry_price,expires_at,source","expires_at":f"lte.{now().isoformat()}","order":"expires_at.asc","limit":"200"})
     completed=await db_get("fx_prediction_results",{"select":"prediction_id","limit":"10000"})
     done={r["prediction_id"] for r in completed}; count=0; unresolved=0
     for p in pending:
@@ -240,6 +240,21 @@ async def evaluate_expired(authorization:str|None=Header(default=None)):
             actual="UP" if float(q["close"])>float(p["entry_price"]) else "DOWN"
             outcome="CORRECT" if actual==p["direction"] else "INCORRECT"; reason=None
         await db_write("fx_prediction_results",{"prediction_id":p["id"],"actual_price":q["close"],"outcome":outcome,"evaluated_at":now().isoformat(),"reason":reason})
+        if p["direction"] in ("UP","DOWN") and outcome in ("CORRECT","INCORRECT"):
+            version=p["model_version"]; duration=int(p["duration_minutes"])
+            old_rows=await db_get("fx_model_monitoring",{"select":"sample_count,correct_count,brier_sum","model_version":f"eq.{version}","symbol":f"eq.{p['symbol']}","duration_minutes":f"eq.{duration}","limit":"1"})
+            sample=(int(old_rows[0]["sample_count"]) if old_rows else 0)+1
+            correct=(int(old_rows[0]["correct_count"]) if old_rows else 0)+(1 if outcome=="CORRECT" else 0)
+            prob=float(p["up_probability"] if p["direction"]=="UP" else p["down_probability"])
+            brier=float(old_rows[0]["brier_sum"]) if old_rows else 0.0
+            brier+=(1.0-prob)**2 if outcome=="CORRECT" else prob**2
+            accuracy=correct/sample
+            drift="INSUFFICIENT_DATA" if sample<100 else "PAUSED" if accuracy<0.48 else "WATCH" if accuracy<0.52 else "HEALTHY"
+            monitor={"sample_count":sample,"correct_count":correct,"brier_sum":brier,"last_evaluated_at":now().isoformat(),"drift_status":drift,"detail":f"Observed live accuracy={accuracy:.4f}; Brier={brier/sample:.4f}.","updated_at":now().isoformat()}
+            if old_rows:
+                await client.patch("fx_model_monitoring",params={"model_version":f"eq.{version}","symbol":f"eq.{p['symbol']}","duration_minutes":f"eq.{duration}"},json=monitor,headers={"Prefer":"return=minimal"})
+            else:
+                await db_write("fx_model_monitoring",{"model_version":version,"symbol":p["symbol"],"duration_minutes":duration,**monitor})
         count+=1
     return {"evaluated":count,"unresolved_missing_quote":unresolved}
 
