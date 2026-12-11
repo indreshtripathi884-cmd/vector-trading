@@ -6,6 +6,7 @@ No pickle/joblib artifacts are loaded in production. Prediction only; no orders.
 from __future__ import annotations
 import hashlib
 import json
+import os
 from typing import Any
 
 import numpy as np
@@ -269,13 +270,20 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     selected = (test_prob >= 0.55) | (test_prob <= 0.45)
     selective_accuracy = float(accuracy_score(y_test[selected], (test_prob[selected] >= 0.55).astype(int))) if selected.any() else None
 
+    dataset_canonical = json.dumps(rows, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
+    dataset_sha256 = hashlib.sha256(dataset_canonical.encode("utf-8")).hexdigest()
     artifact = {
-        "format": "vektor-logistic-v1",
+        "format": "vektor-logistic-v2",
         "symbol": "EUR/USD",
         "source": source,
         "timeframe": "M1",
         "duration_minutes": horizon,
+        "feature_version": "eurusd-m1-feature-set-v2",
         "feature_names": FEATURE_NAMES,
+        "dataset_sha256": dataset_sha256,
+        "training_period_start": frame["candle_time"].iloc[0].isoformat(),
+        "training_period_end": frame["candle_time"].iloc[-1].isoformat(),
+        "code_revision": os.getenv("GIT_COMMIT_SHA", "unknown"),
         "mean": scaler.mean_.astype(float).tolist(),
         "scale": scaler.scale_.astype(float).tolist(),
         "coefficients": model.coef_[0].astype(float).tolist(),
@@ -336,7 +344,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
 
 
 def predict(artifact: dict[str, Any], features: dict[str, float]):
-    if artifact.get("format") != "vektor-logistic-v1" or artifact.get("symbol") != "EUR/USD":
+    if artifact.get("format") not in ("vektor-logistic-v1", "vektor-logistic-v2") or artifact.get("symbol") != "EUR/USD":
         raise ValueError("Unsupported model artifact")
     feature_names = artifact.get("feature_names")
     if feature_names not in (FEATURE_NAMES, LEGACY_FEATURE_NAMES):
