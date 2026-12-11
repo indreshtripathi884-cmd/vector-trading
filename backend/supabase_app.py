@@ -46,7 +46,7 @@ async def startup():
                 })
                 active_horizons={int(x["duration_minutes"]) for x in active}
                 if len(active_horizons)<len(HORIZONS):
-                    result=await train_models("Bearer "+ADMIN_TOKEN)
+                    result=await _train_models_from_market_data()
                     log.info("Initial EURUSD model training completed active=%s/%s",
                              result.get("active_models"),len(HORIZONS))
                 else:
@@ -213,10 +213,8 @@ async def ingest_event(event:Event,authorization:str|None=Header(default=None)):
         except httpx.HTTPError: raise HTTPException(503,"News event update failed")
     return await db_write("fx_economic_events",payload)
 
-@app.post("/admin/models/train")
-async def train_models(authorization:str|None=Header(default=None)):
-    """Train EUR/USD models from recent TwelveData M1 history; no secrets in response."""
-    auth(authorization,True)
+async def _train_models_from_market_data():
+    """Internal training pipeline; callers enforce authorization or startup policy."""
     from model_runtime import HORIZONS, train_horizon
     rows=[]; offset=0; page=1000
     while True:
@@ -262,6 +260,13 @@ async def train_models(authorization:str|None=Header(default=None)):
         results.append({k:v for k,v in result.items() if k not in ("artifact","artifact_sha256")})
     return {"symbol":"EUR/USD","source":"TwelveData","candles":len(rows),"models":results,
             "active_models":sum(x.get("status")=="ACTIVE" for x in results)}
+
+
+@app.post("/admin/models/train")
+async def train_models(authorization:str|None=Header(default=None)):
+    """Admin-only trigger for recent EUR/USD model training."""
+    auth(authorization,True)
+    return await _train_models_from_market_data()
 
 
 @app.get("/predictions")
