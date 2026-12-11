@@ -34,5 +34,8 @@ jobs:
           pip install -r requirements.txt
           pip install pytest pytest-asyncio
 
+      - name: Compile production API modules
+        run: python -m compileall -q backend
+
       - name: Run test suite
         run: python -m pytest tests -q
