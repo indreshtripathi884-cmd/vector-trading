@@ -567,11 +567,36 @@ async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
 
 @app.get("/analytics")
 async def analytics():
-    rows=await db_get("fx_prediction_results",{"select":"outcome","limit":"1000"})
-    all_predictions=await db_get("fx_predictions",{"select":"id","limit":"1000"})
+    # Lifetime counters remain available for compatibility; 24h accuracy is
+    # computed only from predictions created in the rolling window and their
+    # objectively settled directional outcomes.
+    rows=await db_get("fx_prediction_results",{"select":"outcome","limit":"10000"})
+    all_predictions=await db_get("fx_predictions",{"select":"id","limit":"10000"})
     counts={k:sum(x["outcome"]==k for x in rows) for k in ["CORRECT","INCORRECT","DRAW","INVALID DATA","NO SIGNAL"]}
     n=counts["CORRECT"]+counts["INCORRECT"]
-    return {"total":len(all_predictions),"resolved_directional":n,"correct":counts["CORRECT"],"incorrect":counts["INCORRECT"],"invalid":counts["INVALID DATA"],"no_signal":counts["NO SIGNAL"],"pending":max(0,len(all_predictions)-len(rows)),"total_resolved":len(rows),**counts,"accuracy":counts["CORRECT"]/n if n else None}
+    since=(now()-timedelta(hours=24)).isoformat()
+    recent=await db_get("fx_predictions",{
+        "select":"id,created_at,fx_prediction_results(outcome,evaluated_at)",
+        "created_at":f"gte.{since}","order":"created_at.desc","limit":"2000"})
+    recent_counts={"CORRECT":0,"INCORRECT":0,"DRAW":0,"INVALID DATA":0,"NO SIGNAL":0}
+    recent_pending=0
+    for prediction in recent:
+        result=prediction.get("fx_prediction_results")
+        if isinstance(result,list) and result:
+            outcome=result[0].get("outcome")
+            if outcome in recent_counts: recent_counts[outcome]+=1
+        else:
+            recent_pending+=1
+    recent_n=recent_counts["CORRECT"]+recent_counts["INCORRECT"]
+    return {"total":len(all_predictions),"resolved_directional":n,"correct":counts["CORRECT"],
+        "incorrect":counts["INCORRECT"],"invalid":counts["INVALID DATA"],"no_signal":counts["NO SIGNAL"],
+        "pending":max(0,len(all_predictions)-len(rows)),"total_resolved":len(rows),**counts,
+        "accuracy":counts["CORRECT"]/n if n else None,
+        "last_24h":{"total":len(recent),"correct":recent_counts["CORRECT"],
+            "incorrect":recent_counts["INCORRECT"],"draw":recent_counts["DRAW"],
+            "invalid":recent_counts["INVALID DATA"],"no_signal":recent_counts["NO SIGNAL"],
+            "pending":recent_pending,"resolved_directional":recent_n,
+            "accuracy":recent_counts["CORRECT"]/recent_n if recent_n else None}}
 
 @app.get("/models/monitoring")
 async def model_monitoring():
