@@ -60,3 +60,8 @@ The SiftingIO live collector lives in `ingestion_worker.py` + `Dockerfile.ingest
 
 - Image: `ghcr.io/indreshtripathi884-cmd/vector-trading:latest`
 - RPC: `vektor_merge_private_tick_bar` → `vektor_private_tick_bars`
+
+
+## Production market scope
+
+Vektor's production prediction API is intentionally restricted to EUR/USD (`EUR/USD`) only. Other pairs are rejected by the API. Historical gaps for GBPUSD and USDJPY are retained in the audit tables as `OUT_OF_SCOPE`; they are not marked as recovered. Directional predictions remain disabled until a source-verified model artifact passes chronological holdout and walk-forward validation.
