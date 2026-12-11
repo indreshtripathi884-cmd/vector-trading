@@ -2,6 +2,12 @@ name: Railway Verify Deployment
 
 on:
   workflow_dispatch:
+    inputs:
+      image:
+        description: 'Immutable GHCR image tag to verify'
+        required: true
+        default: 'sha-eb04bd564ec6ffb858cec6b6c5b70e1df3c63faa'
+        type: string
 
 permissions:
   contents: read
@@ -12,7 +18,7 @@ jobs:
     env:
       PROJECT_ID: 30a1074b-3197-46a6-bb70-dc4078474ba6
       ENVIRONMENT_ID: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4
-      REQUIRED_IMAGE: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405
+      REQUIRED_IMAGE: ghcr.io/indreshtripathi884-cmd/vector-trading:${{ inputs.image }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
