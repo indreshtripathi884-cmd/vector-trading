@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       image:
-        description: 'Immutable GHCR image tag to deploy (for example sha-f53261e8cd6da9394eec84a6c857eba01f124c8a)'
+        description: 'Immutable GHCR image tag to deploy (for example sha-1ae765bd231cb46fb7b65e2a58954665f67ca00c)'
         required: true
-        default: 'sha-f53261e8cd6da9394eec84a6c857eba01f124c8a'
+        default: 'sha-1ae765bd231cb46fb7b65e2a58954665f67ca00c'
         type: string
 
 permissions:
