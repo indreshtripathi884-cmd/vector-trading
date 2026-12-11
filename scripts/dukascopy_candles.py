@@ -257,6 +257,10 @@ def aggregate_candles(m1_candles: List[Candle], target_timeframe: str) -> List[C
             low=min(x.low for x in group),
             close=group[-1].close,
             volume=sum(x.volume or 0 for x in group),
+            # Keep the upstream provider label when resampling M1 candles.
+            # Without this, TwelveData fallback bars inherit the default
+            # "Dukascopy" label and contaminate source-separated history.
+            source=group[0].source,
         )
         if candle.is_valid():
             aggregated.append(candle)
