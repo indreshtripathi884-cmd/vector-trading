@@ -41,9 +41,19 @@ async def shutdown():
 
 def now(): return datetime.now(timezone.utc)
 def auth(value,admin=False):
-    expected=ADMIN_TOKEN if admin else API_TOKEN
-    if not expected or not value or not value.startswith("Bearer ") or not hmac.compare_digest(value[7:],expected):
-        raise HTTPException(401,"Valid bearer token required")
+    expected=ADMIN_TOKEN
+    if not admin or not expected or not value or not value.startswith("Bearer ") or not hmac.compare_digest(value[7:],expected):
+        raise HTTPException(401,"Valid admin bearer token required")
+
+async def auth_user(value):
+    if not value or not value.startswith("Bearer "):
+        raise HTTPException(401,"Supabase user session required")
+    try:
+        async with httpx.AsyncClient(timeout=8) as verify:
+            r=await verify.get(SUPABASE_URL+"/auth/v1/user",headers={"apikey":SUPABASE_KEY,"Authorization":value})
+            if r.status_code!=200: raise HTTPException(401,"Invalid or expired Supabase session")
+    except httpx.HTTPError:
+        raise HTTPException(503,"Authentication service unavailable")
 async def db_get(table,params):
     try:
         r=await client.get(table,params=params); r.raise_for_status(); return r.json()
@@ -158,7 +168,7 @@ async def model_monitoring():
 
 @app.post("/predictions/auto/{symbol:path}")
 async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1):
-    auth(authorization); pair_ok(symbol)
+    await auth_user(authorization); pair_ok(symbol)
     if chart_frame!=1: raise HTTPException(409,"Only validated 1-minute candle models are supported")
     rows=await candles(symbol,240); latest=rows[-1]; stamp=parse_time(latest["candle_time"])
     feat=indicators(rows); fresh=(now()-stamp).total_seconds()<=MAX_CANDLE_AGE_SECONDS
@@ -176,7 +186,9 @@ async def predict_auto(symbol:str,authorization:str|None=Header(default=None),ch
     created=now(); expires=created+timedelta(minutes=1)
     payload={"symbol":symbol,"direction":direction,"up_probability":0.5,"down_probability":0.5,"duration_minutes":1,"chart_frame_minutes":1,"entry_price":float(latest["close"]),"created_at":created.isoformat(),"expires_at":expires.isoformat(),"model_version":"abstain-v1","source":latest["source"],"explanation":json.dumps({"reason":reason,"features":feat,"news":news},separators=(",",":"))}
     saved=await db_write("fx_predictions",payload)
-    return {"prediction":saved[0] if saved else payload,"reason":reason,"features":feat,"news":news}
+    prediction=saved[0] if saved else payload
+    await db_write("fx_notification_outbox",{"kind":"PREDICTION_CREATED","payload":{"prediction_id":prediction.get("id"),"symbol":symbol,"direction":direction,"duration_minutes":1,"reason":reason}})
+    return {"prediction":prediction,"reason":reason,"features":feat,"news":news}
 
 @app.post("/admin/evaluate-expired")
 async def evaluate_expired(authorization:str|None=Header(default=None)):
