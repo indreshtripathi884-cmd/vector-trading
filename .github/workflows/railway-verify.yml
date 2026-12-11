@@ -2,11 +2,6 @@ name: Railway Verify Deployment
 
 on:
   workflow_dispatch:
-    inputs:
-      railway_token:
-        description: 'Railway API token'
-        required: false
-        type: string
 
 permissions:
   contents: read
@@ -15,66 +10,63 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     env:
-      RAILWAY_TOKEN: ${{ inputs.railway_token || secrets.RAILWAY_TOKEN }}
       PROJECT_ID: 30a1074b-3197-46a6-bb70-dc4078474ba6
       ENVIRONMENT_ID: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4
+      REQUIRED_IMAGE: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Railway CLI and jq
-        run: |
-          npm install -g @railway/cli
-          railway --version
-          jq --version
-
-      - name: Verify Railway Deployment
+      - name: Verify Railway deployment
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
         run: |
           set -e
-          TOKEN="${RAILWAY_TOKEN}"
-          if [ -z "$TOKEN" ]; then
-            echo "RAILWAY_TOKEN missing"
+          if [ -z "$RAILWAY_TOKEN" ]; then
+            echo "::error::RAILWAY_TOKEN secret not set"
             exit 1
           fi
           echo "Querying Railway project $PROJECT_ID"
-          # Get project and service info
           curl -s -X POST https://backboard.railway.app/graphql/v2 \
-            -H "Authorization: Bearer $TOKEN" \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
             -H "Content-Type: application/json" \
             -d "{\"query\":\"query { project(id: \\\"$PROJECT_ID\\\") { id name services { edges { node { id name } } } } }\"}" | jq .
 
-          # Get deployments for dukascopy-historian
-          echo "=== Deployments for dukascopy-historian ==="
           SERVICE_ID=$(curl -s -X POST https://backboard.railway.app/graphql/v2 \
-            -H "Authorization: Bearer $TOKEN" \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
             -H "Content-Type: application/json" \
             -d "{\"query\":\"query { project(id: \\\"$PROJECT_ID\\\") { services { edges { node { id name } } } } }\"}" | jq -r '.data.project.services.edges[] | select(.node.name=="dukascopy-historian") | .node.id')
           echo "Service ID: $SERVICE_ID"
-          
-          if [ -n "$SERVICE_ID" ]; then
+
+          if [ -n "$SERVICE_ID" ] && [ "$SERVICE_ID" != "null" ]; then
             curl -s -X POST https://backboard.railway.app/graphql/v2 \
-              -H "Authorization: Bearer $TOKEN" \
+              -H "Authorization: Bearer $RAILWAY_TOKEN" \
               -H "Content-Type: application/json" \
-              -d "{\"query\":\"query { service(id: \\\"$SERVICE_ID\\\") { id name serviceInstances { edges { node { id source { image } latestDeployment { id status createdAt source { image } } deployments(first: 5) { edges { node { id status createdAt source { image } } } } } } } } }\"}" | jq .
+              -d "{\"query\":\"query { service(id: \\\"$SERVICE_ID\\\") { id name serviceInstances { edges { node { id environmentId source { image } latestDeployment { id status createdAt source { image } meta { commit } } } } } } }\"}" | jq . | tee /tmp/service.json
+
+            CURRENT_IMAGE=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.source.image // .data.service.serviceInstances.edges[0].node.source.image' /tmp/service.json)
+            DEPLOY_ID=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.id' /tmp/service.json)
+            CREATED_AT=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.createdAt' /tmp/service.json)
+            STATUS=$(jq -r '.data.service.serviceInstances.edges[0].node.latestDeployment.status' /tmp/service.json)
+
+            echo ""
+            echo "Current image: $CURRENT_IMAGE"
+            echo "Required: $REQUIRED_IMAGE"
+            echo "Deployment: $DEPLOY_ID"
+            echo "Created: $CREATED_AT"
+            echo "Status: $STATUS"
+
+            if [ "$CURRENT_IMAGE" = "$REQUIRED_IMAGE" ]; then
+              echo "✓ Verified: required image is running"
+            else
+              echo "::error::Image mismatch: $CURRENT_IMAGE != $REQUIRED_IMAGE"
+              exit 1
+            fi
           fi
 
-          # Also try environment deployments
-          echo "=== Environment deployments ==="
+          echo ""
+          echo "--- Environment deployments ---"
           curl -s -X POST https://backboard.railway.app/graphql/v2 \
-            -H "Authorization: Bearer $TOKEN" \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
             -H "Content-Type: application/json" \
             -d "{\"query\":\"query { environment(id: \\\"$ENVIRONMENT_ID\\\") { id name deployments(first: 10) { edges { node { id status createdAt service { id name } source { image } } } } } }\"}" | jq .
-
-      - name: Check Supabase Health
-        run: |
-          echo "Checking Supabase provider health via curl"
-          # We cannot directly query Supabase without key, but we can show expected
-          echo "Expected: Dukascopy DOWN with circuit_open, TwelveData HEALTHY with 916 rows"
-
-      - name: Output Required Image
-        run: |
-          echo "Required production image: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-138ecc262bdf2b05f515ddc01981555409770405"
-          echo "Merged commit: 138ecc262bdf2b05f515ddc01981555409770405"
-          echo "Project: 30a1074b-3197-46a6-bb70-dc4078474ba6"
-          echo "Environment: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4"
-          echo "Service: dukascopy-historian"
