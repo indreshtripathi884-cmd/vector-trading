@@ -367,10 +367,11 @@ async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
 
     # A 65/15/20 chronological split plus horizon embargo must leave >=500
     # samples in validation and untouched test partitions.
-    min_samples=3500
-    if len(rows)<min_samples:
+    # 3,500 contiguous raw M1 bars leave fewer valid samples after feature warm-up and expiry labels.
+    min_samples=3400
+    if len(rows)<3500:
         raise HTTPException(409,
-            f"Insufficient {source} EUR/USD M1 bars: {len(rows)} available; at least {min_samples} required")
+            f"Insufficient {source} EUR/USD M1 bars: {len(rows)} available; at least 3500 raw bars required")
 
     results=[]
     for horizon in HORIZONS:
