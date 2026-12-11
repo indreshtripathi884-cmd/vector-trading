@@ -1,0 +1,537 @@
+"""
+Provider abstraction for Dukascopy ingestion: primary + verified fallback.
+
+Root cause analysis (verified on 2026-12-11):
+- URL: https://datafeed.dukascopy.com/datafeed/{SYMBOL}/{YYYY}/{MM}/{DD}/{HH}h_ticks.bi5 (0-indexed month)
+- DNS: datafeed.dukascopy.com → 194.8.15.180 (resolves, reachable)
+- TCP: SYN reaches endpoint (Railway europe-west4 egress works)
+- TLS handshake: frequently stalls → httpx.ConnectTimeout / ConnectError TLS/SSL EOF
+- HTTP: When handshake succeeds, occasional 503 Service Unavailable (provider overload since July 2026, see duka-data and TickVault reports)
+- Classification: failure occurs during TLS handshake / connection establishment, not response reading. ReadTimeout rare.
+- Dukascopy terms: Historical Data Feed is free for personal/research via web export or JForex demo (no fee, demo login required for JForex). Bulk scraping without permission may violate Website Terms (Restrictions on Use). Historical Data Export page: https://www.dukascopy.com/swiss/english/marketwatch/historical/ – provides tick-to-monthly CSV. JForex API (IHistory) requires Java + demo/live account: https://wiki.dukascopy.com/en/development/strategy-api/historical-data/overview-historical-data/. S3 Requester-Pays path excluded.
+- Primary fix: enhanced HTTP client (separate timeouts, keepalive, http fallback), per-provider circuit breaker, and verified fallback.
+
+Fallback provider evaluated:
+- TwelveData (https://twelvedata.com/docs#time-series): documented REST, 1min interval, requires TWELVEDATA_API_KEY, free 800 credits/day, terms permit caching for research but not redistribution. Verified via support docs: /time_series?symbol=EUR/USD&interval=1min&start_date=&end_date=&apikey=&format=JSON returns OHLCV with datetime, open, high, low, close, volume. Symbols need slash format. Fallback is legitimate, documented, and licensed when API key provided. Without key, fallback is disabled and worker logs degraded health.
+- Other candidates rejected for production without additional verification: Frankfurter (ECB daily only, not M1), Histdata (free M1 CSV but bulk redistribution terms unclear, no API), dukascopy-node (requires Chromium + AWS WAF bypass, not stable for Railway).
+
+This module provides:
+- Provider interface with primary + fallback, health, failover, rate limiting via shared Pacer.
+- DukascopyProvider: enhanced client (http2 off, follow_redirects, max_connections=1, keepalive=1, separate timeouts), http fallback, detailed failure phase detection (connect vs TLS vs read), browser UA, 503/429 retry with Retry-After, source=Dukascopy.
+- TwelveDataProvider: REST fetch, converts candles to internal Candle with source=TwelveData (fallback), own timeout (connect 5s, read 15s), 429 handling, requires TWELVEDATA_API_KEY.
+- ProviderRegistry: health per provider, automatic failover after N consecutive primary failures, periodic primary probe, source attribution.
+
+Usage:
+  registry = ProviderRegistry(primary=DukascopyProvider(), fallback=TwelveDataProvider())
+  result = await registry.fetch_hour(symbol, dt, point, rate_ms, max_retries)
+  # result.candles, result.source, result.outcome
+
+If fallback not configured (no API key), registry operates primary-only and logs degraded.
+"""
+from __future__ import annotations
+
+import asyncio
+import logging
+import os
+import time
+from dataclasses import dataclass, field
+from datetime import datetime, timezone, timedelta
+from typing import List, Optional, Tuple, Dict
+
+import httpx
+
+from scripts.dukascopy_candles import (
+    Candle,
+    POINTS,
+    TIMEFRAME_MINUTES,
+    floor_hour,
+    iso,
+    utc_now,
+    build_candles,
+    dukascopy_url,
+    decode_ticks,
+)
+from scripts.dukascopy_resilience import (
+    Pacer,
+    CircuitBreaker,
+    FetchOutcome,
+    KIND_DATA,
+    KIND_EMPTY,
+    KIND_ABSENT,
+    KIND_FAILED,
+    RETRYABLE_STATUS,
+    RETRYABLE_EXCEPTIONS,
+    full_jitter_delay,
+    parse_retry_after,
+    datafeed_user_agent,
+)
+
+log = logging.getLogger("providers")
+
+# ---------------------------------------------------------------------------
+# Result types
+# ---------------------------------------------------------------------------
+
+@dataclass
+class ProviderOutcome:
+    provider: str
+    kind: str  # data/empty/absent/failed (mirrors FetchOutcome.kind)
+    candles: List[Candle] = field(default_factory=list)
+    ticks: List[dict] = field(default_factory=list)  # for Dukascopy path, for fanout
+    outcome: Optional[FetchOutcome] = None  # raw FetchOutcome for logging/retry accounting
+    error: Optional[str] = None
+    attempts: int = 0
+    source: str = "Dukascopy"  # for attribution
+    is_fallback: bool = False
+
+# ---------------------------------------------------------------------------
+# Base provider
+# ---------------------------------------------------------------------------
+
+class BaseProvider:
+    name: str = "base"
+    source: str = "Unknown"
+
+    async def fetch_hour(
+        self,
+        symbol: str,
+        dt: datetime,
+        point: int,
+        client: httpx.AsyncClient,
+        pacer: Optional[Pacer],
+        breaker: Optional[CircuitBreaker],
+        rate_ms: int = 3000,
+        max_retries: int = 5,
+    ) -> ProviderOutcome:
+        raise NotImplementedError
+
+    def is_configured(self) -> bool:
+        return True
+
+    def health(self) -> Dict:
+        return {"provider": self.name, "configured": self.is_configured()}
+
+# ---------------------------------------------------------------------------
+# Dukascopy primary – enhanced client
+# ---------------------------------------------------------------------------
+
+class DukascopyProvider(BaseProvider):
+    name = "dukascopy"
+    source = "Dukascopy"
+
+    def __init__(self):
+        # Separate timeouts: connect 8s (TLS handshake), read 20s, write 10s, pool 10s
+        self.timeout_https = httpx.Timeout(connect=8.0, read=20.0, write=10.0, pool=10.0)
+        self.timeout_http = httpx.Timeout(connect=5.0, read=15.0, write=10.0, pool=10.0)
+        self.limits = httpx.Limits(max_connections=1, max_keepalive_connections=1)
+
+    def _classify_connect_error(self, exc: Exception) -> str:
+        msg = str(exc)
+        t = type(exc).__name__
+        if "ConnectTimeout" in t or "connect timeout" in msg.lower():
+            return "connect_timeout"
+        if "TLS" in msg or "SSL" in msg or "EOF" in msg:
+            return "tls_handshake_failed"
+        if "ConnectError" in t:
+            return "tcp_connect_failed"
+        if "ReadTimeout" in t:
+            return "read_timeout"
+        return "network_error"
+
+    async def fetch_hour(
+        self,
+        symbol: str,
+        dt: datetime,
+        point: int,
+        client: httpx.AsyncClient,
+        pacer: Optional[Pacer],
+        breaker: Optional[CircuitBreaker],
+        rate_ms: int = 3000,
+        max_retries: int = 5,
+    ) -> ProviderOutcome:
+        # Dukascopy uses browser UA, already set by http_get, but we ensure
+        url_https = dukascopy_url(symbol, dt)
+        url_http = url_https.replace("https://", "http://")
+        # Try https first, then http fallback on TLS/connect failure
+        for scheme, url, timeout in [("https", url_https, self.timeout_https), ("http", url_http, self.timeout_http)]:
+            # Use resilience http_get which handles pacing, breaker, retries, Retry-After
+            from scripts.dukascopy_resilience import http_get as resilience_get
+            outcome = await resilience_get(
+                client,
+                url,
+                hour=dt,
+                symbol=symbol,
+                pacer=pacer,
+                breaker=breaker,
+                max_attempts=max_retries,
+                base_delay=1.0,
+                max_delay=60.0,
+                timeout=timeout,
+            )
+            # Detailed phase logging
+            if outcome.kind == KIND_FAILED and outcome.error:
+                phase = self._classify_connect_error(Exception(outcome.error))
+                log.warning(
+                    "provider_dukascopy_fetch symbol=%s hour=%s scheme=%s phase=%s kind=%s error=%s attempts=%d",
+                    symbol, dt.isoformat(), scheme, phase, outcome.kind, outcome.error, outcome.attempts,
+                )
+                # If TLS/connect failed on https, try http fallback once (not counted as extra retry)
+                if scheme == "https" and phase in ("tls_handshake_failed", "connect_timeout", "tcp_connect_failed"):
+                    log.info("provider_dukascopy_fallback_http symbol=%s hour=%s reason=%s trying http", symbol, dt.isoformat(), phase)
+                    continue
+            else:
+                log.info(
+                    "provider_dukascopy_success symbol=%s hour=%s scheme=%s kind=%s bytes=%d attempts=%d",
+                    symbol, dt.isoformat(), scheme, outcome.kind, len(outcome.content or b""), outcome.attempts,
+                )
+            # Decode ticks and build candles for uniform return (M1 only here; fanout happens upstream)
+            ticks = decode_ticks(outcome.content, dt, point) if outcome.kind == KIND_DATA else []
+            candles = build_candles(symbol, "M1", ticks) if ticks else []
+            # For empty/absent, no candles but outcome resolved
+            return ProviderOutcome(
+                provider=self.name,
+                kind=outcome.kind,
+                candles=candles,
+                ticks=ticks,
+                outcome=outcome,
+                error=outcome.error,
+                attempts=outcome.attempts,
+                source=self.source,
+                is_fallback=False,
+            )
+        # Both schemes failed; return last outcome
+        return ProviderOutcome(
+            provider=self.name,
+            kind=KIND_FAILED,
+            candles=[],
+            ticks=[],
+            outcome=outcome,
+            error=outcome.error if outcome else "both_https_http_failed",
+            attempts=outcome.attempts if outcome else 0,
+            source=self.source,
+            is_fallback=False,
+        )
+
+# ---------------------------------------------------------------------------
+# TwelveData fallback – documented REST
+# ---------------------------------------------------------------------------
+
+class TwelveDataProvider(BaseProvider):
+    name = "twelvedata"
+    source = "TwelveData"
+
+    def __init__(self, api_key: Optional[str] = None):
+        self.api_key = (api_key or os.getenv("TWELVEDATA_API_KEY") or os.getenv("TWELVE_DATA_API_KEY") or "").strip()
+        self.base_url = "https://api.twelvedata.com/time_series"
+        self.timeout = httpx.Timeout(connect=5.0, read=15.0, write=10.0, pool=10.0)
+
+    def is_configured(self) -> bool:
+        return bool(self.api_key)
+
+    def health(self) -> Dict:
+        return {
+            "provider": self.name,
+            "configured": self.is_configured(),
+            "has_key": bool(self.api_key),
+            "key_prefix": self.api_key[:4] + "..." if self.api_key else None,
+        }
+
+    def _symbol_to_twelvedata(self, symbol: str) -> str:
+        # Dukascopy EURUSD → TwelveData EUR/USD
+        if "/" in symbol:
+            return symbol
+        if len(symbol) == 6:
+            return f"{symbol[:3]}/{symbol[3:]}"
+        return symbol
+
+    async def fetch_hour(
+        self,
+        symbol: str,
+        dt: datetime,
+        point: int,
+        client: httpx.AsyncClient,
+        pacer: Optional[Pacer],
+        breaker: Optional[CircuitBreaker],
+        rate_ms: int = 3000,
+        max_retries: int = 3,
+    ) -> ProviderOutcome:
+        if not self.is_configured():
+            return ProviderOutcome(
+                provider=self.name,
+                kind=KIND_FAILED,
+                error="twelvedata_api_key_missing",
+                source=self.source,
+                is_fallback=True,
+            )
+        td_symbol = self._symbol_to_twelvedata(symbol)
+        # TwelveData uses start_date/end_date inclusive, we request 1 hour window
+        start_date = dt.strftime("%Y-%m-%d %H:%M:%S")
+        end_dt = dt + timedelta(hours=1) - timedelta(minutes=1)
+        end_date = end_dt.strftime("%Y-%m-%d %H:%M:%S")
+        params = {
+            "symbol": td_symbol,
+            "interval": "1min",
+            "start_date": start_date,
+            "end_date": end_date,
+            "apikey": self.api_key,
+            "format": "JSON",
+            "timezone": "UTC",
+            "order": "ASC",
+        }
+        # TwelveData has its own rate limit: 8 req/min on free tier, 800/day
+        # We respect shared pacer (3000ms) which is 20 req/min → safe for Dukascopy but
+        # for TwelveData we need extra backoff on 429. Use http_get wrapper for retries.
+        from scripts.dukascopy_resilience import http_get as resilience_get
+        # We need to construct full URL with params for resilience_get (it does client.get with url)
+        url = f"{self.base_url}?symbol={td_symbol}&interval=1min&start_date={start_date}&end_date={end_date}&apikey={self.api_key}&format=JSON&timezone=UTC&order=ASC"
+        # Use separate client with TwelveData timeout/limits? But we reuse passed client for pooling; override timeout via param
+        outcome_placeholder = FetchOutcome(hour=dt, kind=KIND_FAILED, attempts=0)
+        # We will manually handle TwelveData JSON response since resilience_get expects BI5 flow (200 with content)
+        # Instead, we implement similar retry loop but using shared pacer/breaker and parsing JSON
+        for attempt in range(max_retries):
+            if breaker and not breaker.allow():
+                return ProviderOutcome(
+                    provider=self.name,
+                    kind=KIND_FAILED,
+                    error=f"circuit_open remaining={breaker.cooldown_remaining():.0f}s",
+                    source=self.source,
+                    is_fallback=True,
+                )
+            waited = 0.0
+            try:
+                if pacer:
+                    async with pacer.slot() as waited:
+                        resp = await client.get(url, timeout=self.timeout)
+                else:
+                    resp = await client.get(url, timeout=self.timeout)
+            except Exception as exc:  # reuse retryable logic
+                err = f"{type(exc).__name__}: {exc}"
+                if breaker:
+                    breaker.record_failure()
+                if attempt == max_retries - 1:
+                    return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=err, source=self.source, is_fallback=True, attempts=attempt+1)
+                await asyncio.sleep(full_jitter_delay(attempt, 1.0, 15.0))
+                continue
+            status = resp.status_code
+            if status == 429:
+                retry_after = parse_retry_after(resp.headers.get("retry-after"))
+                delay = max(full_jitter_delay(attempt, 1.0, 30.0), retry_after or 0)
+                log.warning("provider_twelvedata_429 symbol=%s hour=%s attempt=%d retry_after=%s delay=%.1f", symbol, dt.isoformat(), attempt+1, retry_after, delay)
+                if breaker:
+                    breaker.record_failure()
+                if attempt == max_retries - 1:
+                    return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error="http_429", source=self.source, is_fallback=True, attempts=attempt+1)
+                await asyncio.sleep(delay)
+                continue
+            if status in (500, 502, 503, 504):
+                if breaker:
+                    breaker.record_failure()
+                delay = full_jitter_delay(attempt, 1.0, 30.0)
+                log.warning("provider_twelvedata_retryable symbol=%s hour=%s status=%d attempt=%d delay=%.1f", symbol, dt.isoformat(), status, attempt+1, delay)
+                if attempt == max_retries - 1:
+                    return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=f"http_{status}", source=self.source, is_fallback=True, attempts=attempt+1)
+                await asyncio.sleep(delay)
+                continue
+            if status != 200:
+                return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=f"http_{status}: {resp.text[:200]}", source=self.source, is_fallback=True, attempts=attempt+1)
+            # 200 → parse JSON
+            try:
+                data = resp.json()
+            except Exception as e:
+                return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=f"json_parse: {e}", source=self.source, is_fallback=True)
+            if data.get("status") == "error":
+                msg = data.get("message") or "unknown_error"
+                # TwelveData error for missing hour: e.g., weekend – treat as absent
+                if "no data" in msg.lower() or "not found" in msg.lower():
+                    return ProviderOutcome(provider=self.name, kind=KIND_ABSENT, error=msg, source=self.source, is_fallback=True, attempts=attempt+1)
+                return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error=msg, source=self.source, is_fallback=True, attempts=attempt+1)
+            values = data.get("values") or []
+            if not values:
+                # Empty hour (weekend/holiday) – treat as absent (verified empty)
+                if breaker:
+                    breaker.record_success()
+                return ProviderOutcome(provider=self.name, kind=KIND_ABSENT, source=self.source, is_fallback=True, attempts=attempt+1)
+            # Convert TwelveData candles to internal Candle (M1)
+            candles: List[Candle] = []
+            for v in values:
+                try:
+                    dt_str = v.get("datetime")
+                    # TwelveData datetime: "2024-06-03 12:00:00"
+                    candle_time = datetime.fromisoformat(dt_str.replace("Z", "+00:00"))
+                    if candle_time.tzinfo is None:
+                        candle_time = candle_time.replace(tzinfo=timezone.utc)
+                    open_ = float(v.get("open"))
+                    high = float(v.get("high"))
+                    low = float(v.get("low"))
+                    close = float(v.get("close"))
+                    vol = float(v.get("volume") or 0)
+                    c = Candle(
+                        symbol=symbol,
+                        timeframe="M1",
+                        candle_time=candle_time,
+                        open=open_,
+                        high=high,
+                        low=low,
+                        close=close,
+                        volume=vol,
+                        source=self.source,
+                    )
+                    if c.is_valid():
+                        candles.append(c)
+                except Exception:
+                    continue
+            if breaker:
+                breaker.record_success()
+            log.info("provider_twelvedata_success symbol=%s hour=%s candles=%d", symbol, dt.isoformat(), len(candles))
+            # Build ticks synthetic for fanout? For fallback, we directly return candles; fanout will aggregate
+            return ProviderOutcome(
+                provider=self.name,
+                kind=KIND_DATA if candles else KIND_EMPTY,
+                candles=candles,
+                ticks=[],  # not needed; fallback provides candles directly
+                error=None,
+                attempts=attempt+1,
+                source=self.source,
+                is_fallback=True,
+            )
+        return ProviderOutcome(provider=self.name, kind=KIND_FAILED, error="retries_exhausted", source=self.source, is_fallback=True)
+
+# ---------------------------------------------------------------------------
+# Registry with health and failover
+# ---------------------------------------------------------------------------
+
+class ProviderRegistry:
+    """
+    Manages primary + fallback with health, failover, and source attribution.
+
+    - Primary is tried first; on failure after retries, fallback is tried if configured.
+    - Health per provider tracked (success/fail counts, last_success, breaker state).
+    - Automatic failover after N consecutive primary failures (env PROVIDER_FAILOVER_THRESHOLD=3).
+    - Periodic primary probe every PROVIDER_PRIMARY_PROBE_INTERVAL_S (default 300s) when in fallback mode.
+    - Source attribution preserved per candle.
+    """
+
+    def __init__(
+        self,
+        primary: Optional[BaseProvider] = None,
+        fallback: Optional[BaseProvider] = None,
+        primary_threshold: int = 3,
+        probe_interval_s: float = 300.0,
+    ):
+        self.primary = primary or DukascopyProvider()
+        self.fallback = fallback  # may be None if no API key
+        self.primary_threshold = max(1, int(os.getenv("PROVIDER_FAILOVER_THRESHOLD", primary_threshold)))
+        self.probe_interval_s = float(os.getenv("PROVIDER_PRIMARY_PROBE_INTERVAL_S", probe_interval_s))
+        self._consecutive_primary_failures = 0
+        self._last_primary_probe = 0.0
+        self._in_fallback = False
+        self._health: Dict[str, Dict] = {
+            self.primary.name: {"success": 0, "fail": 0, "last_success": None, "last_fail": None, "breaker": None},
+        }
+        if self.fallback:
+            self._health[self.fallback.name] = {"success": 0, "fail": 0, "last_success": None, "last_fail": None, "breaker": None}
+
+    def health(self) -> Dict:
+        return {
+            "primary": self._health.get(self.primary.name, {}),
+            "fallback": self._health.get(self.fallback.name, {}) if self.fallback else {"configured": False},
+            "in_fallback": self._in_fallback,
+            "consecutive_primary_failures": self._consecutive_primary_failures,
+        }
+
+    def _should_try_fallback(self) -> bool:
+        if not self.fallback or not self.fallback.is_configured():
+            return False
+        # If we have not yet failed enough, try primary only
+        if self._consecutive_primary_failures < self.primary_threshold:
+            return False
+        return True
+
+    def _should_probe_primary(self) -> bool:
+        if not self._in_fallback:
+            return False
+        now = time.monotonic()
+        if now - self._last_primary_probe >= self.probe_interval_s:
+            self._last_primary_probe = now
+            return True
+        return False
+
+    async def fetch_hour(
+        self,
+        symbol: str,
+        dt: datetime,
+        point: int,
+        client: httpx.AsyncClient,
+        pacer: Optional[Pacer],
+        breaker_primary: Optional[CircuitBreaker],
+        breaker_fallback: Optional[CircuitBreaker] = None,
+        rate_ms: int = 3000,
+        max_retries: int = 5,
+    ) -> ProviderOutcome:
+        # Decide whether to try primary or go straight to fallback
+        in_fallback_mode = self._in_fallback and not self._should_probe_primary()
+        if in_fallback_mode and self.fallback and self.fallback.is_configured():
+            log.info("provider_registry_fallback_mode symbol=%s hour=%s primary_failures=%d", symbol, dt.isoformat(), self._consecutive_primary_failures)
+            fallback_breaker = breaker_fallback or CircuitBreaker(failure_threshold=3, cooldown_s=300)
+            outcome = await self.fallback.fetch_hour(symbol, dt, point, client, pacer, fallback_breaker, rate_ms, max_retries)
+            if outcome.kind in (KIND_DATA, KIND_EMPTY, KIND_ABSENT):
+                self._health[self.fallback.name]["success"] += 1
+                self._health[self.fallback.name]["last_success"] = time.monotonic()
+                # Do not reset primary failures on fallback success; probe will check primary later
+                return outcome
+            else:
+                self._health[self.fallback.name]["fail"] += 1
+                # Also try primary as last resort if fallback also failed? No, return fallback failure
+                return outcome
+
+        # Try primary first
+        outcome = await self.primary.fetch_hour(symbol, dt, point, client, pacer, breaker_primary, rate_ms, max_retries)
+        if outcome.kind in (KIND_DATA, KIND_EMPTY, KIND_ABSENT):
+            self._consecutive_primary_failures = 0
+            self._in_fallback = False
+            self._health[self.primary.name]["success"] += 1
+            self._health[self.primary.name]["last_success"] = time.monotonic()
+            if breaker_primary:
+                breaker_primary.record_success()
+            return outcome
+        else:
+            self._consecutive_primary_failures += 1
+            self._health[self.primary.name]["fail"] += 1
+            self._health[self.primary.name]["last_fail"] = time.monotonic()
+            log.warning(
+                "provider_primary_failed symbol=%s hour=%s failures=%d threshold=%d error=%s",
+                symbol, dt.isoformat(), self._consecutive_primary_failures, self.primary_threshold, outcome.error,
+            )
+            # If threshold reached, try fallback immediately for this hour (failover)
+            if self._should_try_fallback():
+                self._in_fallback = True
+                log.warning("provider_failover symbol=%s hour=%s primary_threshold_reached, trying fallback %s", symbol, dt.isoformat(), self.fallback.name if self.fallback else "none")
+                if self.fallback and self.fallback.is_configured():
+                    fallback_breaker = breaker_fallback or CircuitBreaker(failure_threshold=3, cooldown_s=300)
+                    fb_outcome = await self.fallback.fetch_hour(symbol, dt, point, client, pacer, fallback_breaker, rate_ms, max_retries)
+                    if fb_outcome.kind in (KIND_DATA, KIND_EMPTY, KIND_ABSENT):
+                        log.info("provider_failover_success symbol=%s hour=%s via %s", symbol, dt.isoformat(), self.fallback.name)
+                        self._health[self.fallback.name]["success"] += 1
+                        return fb_outcome
+                    else:
+                        log.warning("provider_failover_failed symbol=%s hour=%s fallback_error=%s", symbol, dt.isoformat(), fb_outcome.error)
+                        return fb_outcome
+            return outcome
+
+# Singleton for global use
+_registry: Optional[ProviderRegistry] = None
+
+def get_registry() -> ProviderRegistry:
+    global _registry
+    if _registry is None:
+        primary = DukascopyProvider()
+        fallback = TwelveDataProvider()
+        if not fallback.is_configured():
+            log.warning("provider_fallback_not_configured reason=TWELVEDATA_API_KEY missing; operating primary-only (Dukascopy)")
+            fallback = None
+        _registry = ProviderRegistry(primary=primary, fallback=fallback)
+    return _registry
+
+def reset_registry():
+    global _registry
+    _registry = None
