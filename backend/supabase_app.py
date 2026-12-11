@@ -2,7 +2,7 @@
 No trade execution. Directional signals require an ACTIVE model artifact and a fresh news feed.
 """
 from __future__ import annotations
-import os, hmac, json, logging, asyncio
+import os, hmac, json, logging, asyncio, hashlib
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 from uuid import uuid4
@@ -196,6 +196,55 @@ async def ingest_event(event:Event,authorization:str|None=Header(default=None)):
         except httpx.HTTPError: raise HTTPException(503,"News event update failed")
     return await db_write("fx_economic_events",payload)
 
+@app.post("/admin/models/train")
+async def train_models(authorization:str|None=Header(default=None)):
+    """Train EUR/USD models from recent TwelveData M1 history; no secrets in response."""
+    auth(authorization,True)
+    from model_runtime import HORIZONS, train_horizon
+    rows=[]; offset=0; page=1000
+    while True:
+        batch=await db_get("fx_dukascopy_candles",{
+            "select":"candle_time,open,high,low,close,source",
+            "symbol":"eq.EURUSD","timeframe":"eq.M1","source":"eq.TwelveData",
+            "order":"candle_time.asc","limit":str(page),"offset":str(offset)
+        })
+        rows.extend(batch)
+        if len(batch)<page: break
+        offset+=page
+        if offset>=100000: break
+    if len(rows)<3000:
+        raise HTTPException(409,"Insufficient recent TwelveData EUR/USD M1 history for model training")
+    results=[]
+    for horizon in HORIZONS:
+        result=train_horizon(rows,horizon)
+        status=result.get("status")
+        if status in ("ACTIVE","REJECTED"):
+            if status=="ACTIVE":
+                try:
+                    await client.patch("fx_model_artifacts",params={
+                        "symbol":"eq.EUR/USD","duration_minutes":f"eq.{horizon}","status":"eq.ACTIVE"
+                    },json={"status":"RETIRED"},headers={"Prefer":"return=minimal"})
+                except httpx.HTTPError:
+                    raise HTTPException(503,"Could not retire previous model version safely")
+            version=f"eurusd-{horizon}-{now().strftime('%Y%m%d%H%M%S')}"
+            payload={
+                "symbol":"EUR/USD","duration_minutes":horizon,"version":version,
+                "artifact":result["artifact"],"artifact_sha256":result["artifact_sha256"],
+                "source":"TwelveData","training_rows":result["training_rows"],
+                "test_samples":result["test_samples"],"test_accuracy":result["test_accuracy"],
+                "test_brier":result["test_brier"],"status":status
+            }
+            try:
+                saved=await client.post("fx_model_artifacts",json=payload,headers={"Prefer":"return=representation"})
+                saved.raise_for_status()
+            except httpx.HTTPError:
+                log.exception("Model artifact persistence failed horizon=%s",horizon)
+                raise HTTPException(503,"Model artifact persistence failed")
+        results.append({k:v for k,v in result.items() if k not in ("artifact","artifact_sha256")})
+    return {"symbol":"EUR/USD","source":"TwelveData","candles":len(rows),"models":results,
+            "active_models":sum(x.get("status")=="ACTIVE" for x in results)}
+
+
 @app.get("/predictions")
 async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
     params={"select":"*,fx_prediction_results(actual_price,outcome,evaluated_at,reason)","order":"created_at.desc","limit":str(limit)}
@@ -220,28 +269,62 @@ async def model_monitoring():
     return await db_get("fx_model_monitoring",{"select":"*","order":"updated_at.desc","limit":"200"})
 
 @app.post("/predictions/auto/{symbol:path}")
-async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1):
+async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(1)):
     await auth_user(authorization); pair_ok(symbol)
-    if chart_frame!=1: raise HTTPException(409,"Only validated 1-minute candle models are supported")
+    if chart_frame!=1 or duration_minutes not in DURATIONS:
+        raise HTTPException(409,"Only validated 1-minute chart models and 1/3/5/15/30 minute horizons are supported")
     rows=await candles(symbol,240); latest=rows[-1]; stamp=parse_time(latest["candle_time"])
     feat=indicators(rows); fresh=(now()-stamp).total_seconds()<=MAX_CANDLE_AGE_SECONDS
     news=await news_gate(symbol)
-    models=await db_get("fx_model_versions",{"select":"version,duration_minutes,test_samples,test_accuracy,test_brier,status","symbol":f"eq.{symbol}","status":"eq.ACTIVE","order":"trained_at.desc","limit":"20"})
-    direction="NO SIGNAL"; reason=None; duration=None; confidence=None
+    direction="NO SIGNAL"; reason=None; confidence=None
+    up_probability=0.5; down_probability=0.5; version="abstain-v1"
+    model_rows=await db_get("fx_model_artifacts",{
+        "select":"version,artifact,artifact_sha256,test_samples,test_accuracy,test_brier,status",
+        "symbol":"eq.EUR/USD","duration_minutes":f"eq.{duration_minutes}",
+        "status":"eq.ACTIVE","order":"created_at.desc","limit":"1"
+    })
     if not fresh: reason="STALE_MARKET_DATA"
     elif news["blocked"]: reason="NEWS_FILTER_"+news["status"]
     elif feat["volatility_regime"]=="HIGH": reason="HIGH_VOLATILITY"
-    elif not models: reason="NO_PRODUCTION_VALIDATED_MODEL"
+    elif not model_rows: reason="NO_PRODUCTION_VALIDATED_MODEL"
     else:
-        # Model artifacts are deliberately not inferred from registry metadata.
-        # A secure artifact loader must be wired before a registry entry can emit directional signals.
-        reason="MODEL_ARTIFACT_NOT_LOADED"
-    created=now(); expires=created+timedelta(minutes=1)
-    payload={"symbol":symbol,"direction":direction,"up_probability":0.5,"down_probability":0.5,"duration_minutes":1,"chart_frame_minutes":1,"entry_price":float(latest["close"]),"created_at":created.isoformat(),"expires_at":expires.isoformat(),"model_version":"abstain-v1","source":latest["source"],"explanation":json.dumps({"reason":reason,"features":feat,"news":news},separators=(",",":"))}
+        try:
+            from model_runtime import predict
+            model=model_rows[0]; artifact=model["artifact"]
+            canonical=json.dumps(artifact,sort_keys=True,separators=(",",":"),allow_nan=False)
+            digest=hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+            if not hmac.compare_digest(digest,model["artifact_sha256"]):
+                raise ValueError("artifact integrity check failed")
+            model_features={
+                "rsi":feat["rsi"]/100.0,
+                "ema_spread":(feat["ema9"]/feat["ema21"]-1.0)*1000.0,
+                "momentum_10":feat["momentum_10"]*1000.0,
+                "volatility_20":(feat["volatility_20"] or 0.0)*1000.0
+            }
+            direction,up_probability=predict(artifact,model_features)
+            down_probability=1.0-up_probability
+            version=model["version"]
+            if direction=="NO SIGNAL": reason="MODEL_CONFIDENCE_BELOW_THRESHOLD"
+        except (ValueError,KeyError,TypeError) as e:
+            log.error("Model inference rejected: %s",type(e).__name__)
+            direction="NO SIGNAL"; reason="MODEL_ARTIFACT_INVALID"
+            up_probability=down_probability=0.5
+    created=now(); expires=created+timedelta(minutes=duration_minutes)
+    payload={"symbol":symbol,"direction":direction,"up_probability":round(up_probability,6),
+        "down_probability":round(down_probability,6),"duration_minutes":duration_minutes,
+        "chart_frame_minutes":1,"entry_price":float(latest["close"]),
+        "created_at":created.isoformat(),"expires_at":expires.isoformat(),
+        "model_version":version,"source":latest["source"],
+        "explanation":json.dumps({"reason":reason,"features":feat,"news":news,
+            "model_test_accuracy":model_rows[0].get("test_accuracy") if model_rows else None,
+            "model_test_samples":model_rows[0].get("test_samples") if model_rows else None},separators=(",",":"))}
     saved=await db_write("fx_predictions",payload)
     prediction=saved[0] if saved else payload
-    await db_write("fx_notification_outbox",{"kind":"PREDICTION_CREATED","payload":{"prediction_id":prediction.get("id"),"symbol":symbol,"direction":direction,"duration_minutes":1,"reason":reason}})
+    await db_write("fx_notification_outbox",{"kind":"PREDICTION_CREATED","payload":{
+        "prediction_id":prediction.get("id"),"symbol":symbol,"direction":direction,
+        "duration_minutes":duration_minutes,"reason":reason}})
     return {**prediction,"prediction":prediction,"reason":reason,"features":feat,"news":news}
+
 
 @app.post("/admin/evaluate-expired")
 async def evaluate_expired(authorization:str|None=Header(default=None)):
