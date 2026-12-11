@@ -134,7 +134,8 @@ async def upsert_candles(candles: List[Candle], batch_size: int = 500) -> Tuple[
                 "low": c.to_dict()["low"],
                 "close": c.to_dict()["close"],
                 "volume": c.volume,
-                "source": "Dukascopy",
+                # Preserve per-candle source attribution (Dukascopy primary or fallback provider).
+                "source": c.source or "Dukascopy",
             }
             for c in batch
         ]
@@ -594,11 +595,11 @@ def compute_provider_status(
     return "DEGRADED"
 
 
-async def update_provider_health(status: str, detail: dict):
+async def update_provider_health(status: str, detail: dict, provider: str = "Dukascopy"):
     if os.getenv("DRY_RUN") == "1":
         return
     payload = {
-        "provider": "Dukascopy",
+        "provider": provider,
         "status": status,
         "detail": json.dumps(detail, sort_keys=True)[:2000],
         "checked_at": iso(utc_now()),
