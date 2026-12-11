@@ -40,6 +40,12 @@ from typing import List, Optional, Tuple, Dict
 
 import httpx
 
+# httpx/httpcore INFO logs include full request URLs. TwelveData places its API
+# key in the query string, so suppress those loggers for every worker that uses
+# this shared provider module (including the Dukascopy fallback path).
+logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpcore").setLevel(logging.WARNING)
+
 from scripts.dukascopy_candles import (
     Candle,
     POINTS,
