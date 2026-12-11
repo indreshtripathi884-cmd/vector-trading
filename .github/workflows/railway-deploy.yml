@@ -8,6 +8,10 @@ on:
         required: true
         default: 'sha-138ecc262bdf2b05f515ddc01981555409770405'
         type: string
+      railway_token:
+        description: 'Railway API token (optional override for manual deploy)'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -16,7 +20,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_TOKEN: ${{ inputs.railway_token || secrets.RAILWAY_TOKEN }}
       RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
       RAILWAY_PROJECT_ID: 30a1074b-3197-46a6-bb70-dc4078474ba6
       RAILWAY_ENVIRONMENT_ID: bd5c2892-1892-4286-a5d8-0d2db2cc8bd4
