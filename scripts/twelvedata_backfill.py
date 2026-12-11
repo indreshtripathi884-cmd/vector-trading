@@ -22,9 +22,18 @@ import os
 import re
 import time
 from datetime import datetime, timezone, timedelta
+from pathlib import Path
 from typing import List, Optional
+import sys
 
 import httpx
+
+# This script is also launched directly by Railway from /app/scripts. Ensure
+# the repository root is on sys.path so the shared "scripts.*" imports resolve
+# consistently for both direct-file and module execution.
+PROJECT_ROOT = str(Path(__file__).resolve().parents[1])
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from scripts.dukascopy_candles import (
     Candle,
