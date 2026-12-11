@@ -36,7 +36,10 @@ def test_train_returns_safe_json_artifact_or_quality_rejection():
     assert result["status"] in {"ACTIVE", "REJECTED", "INSUFFICIENT_SPLITS", "ONE_CLASS_PARTITION"}
     if result["status"] in {"ACTIVE", "REJECTED"}:
         artifact = result["artifact"]
-        assert artifact["format"] == "vektor-logistic-v1"
+        assert artifact["format"] == "vektor-logistic-v2"
+        assert len(artifact["dataset_sha256"]) == 64
+        assert artifact["feature_version"] == "eurusd-m1-feature-set-v2"
+        assert artifact["training_period_start"] < artifact["training_period_end"]
         assert len(artifact["coefficients"]) == 13
         direction, probability = predict(artifact, {
             "rsi": 0.5, "ema_spread": 0.0, "momentum_10": 0.0, "volatility_20": 0.1,
