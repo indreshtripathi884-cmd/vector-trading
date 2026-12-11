@@ -91,7 +91,7 @@ def run_training(symbol: str, mock: bool = False, min_rows: int = 2500, out: Pat
     assert SUPPORTED_HORIZONS == (1, 3, 5, 15, 30), f"SUPPORTED_HORIZONS drift: {SUPPORTED_HORIZONS}"
 
     if symbol != "EURUSD":\n        raise ValueError("Only EURUSD is approved for the Vektor prediction scope")\n    bars = fetch_dukascopy_candles(symbol, mock=mock)
-    print(f"Fetched {len(bars)} M1 bars for {symbol} (source=Dukascopy, mock={mock})", file=sys.stderr)
+    print(f"Fetched {len(bars)} M1 bars for {symbol} (source={"SiftingIO historical" if mock else "TwelveData"}, mock={mock})", file=sys.stderr)
     if len(bars) < min_rows:
         return {
             "symbol": symbol,
