@@ -6,7 +6,7 @@ on:
       image:
         description: 'Immutable GHCR image tag to verify'
         required: true
-        default: 'sha-f53261e8cd6da9394eec84a6c857eba01f124c8a'
+        default: 'sha-1ae765bd231cb46fb7b65e2a58954665f67ca00c'
         type: string
 
 permissions:
