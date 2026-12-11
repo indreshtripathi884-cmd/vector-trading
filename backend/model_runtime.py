@@ -140,6 +140,54 @@ def _reliability_bins(y_true: np.ndarray, probabilities: np.ndarray, bins: int =
     return output
 
 
+def _feature_ablation(x: np.ndarray, y: np.ndarray, names: list[str],
+                      train_end: int, val_start: int, val_end: int,
+                      test_start: int) -> list[dict[str, float]]:
+    """Measure each feature's marginal value on the same chronological holdout."""
+    reports = []
+    for drop_index, name in enumerate(names):
+        keep = [i for i in range(x.shape[1]) if i != drop_index]
+        scaler = StandardScaler()
+        train_x = scaler.fit_transform(x[:train_end, keep])
+        model = LogisticRegression(C=0.1, max_iter=2000, class_weight="balanced", random_state=17)
+        model.fit(train_x, y[:train_end])
+        val_raw = model.predict_proba(scaler.transform(x[val_start:val_end, keep]))[:, 1]
+        calibration = _calibrate(val_raw, y[val_start:val_end])
+        test_raw = model.predict_proba(scaler.transform(x[test_start:, keep]))[:, 1]
+        test_prob = _apply_calibration(test_raw, calibration)
+        reports.append({
+            "removed_feature": name,
+            "test_accuracy": float(accuracy_score(y[test_start:], test_prob >= 0.5)),
+            "test_brier": float(brier_score_loss(y[test_start:], test_prob)),
+        })
+    return reports
+
+
+def _day_block_accuracy_interval(y_true: np.ndarray, predictions: np.ndarray,
+                                 days: np.ndarray, seed: int = 29,
+                                 iterations: int = 500) -> dict[str, float] | None:
+    """Bootstrap whole UTC-day blocks to avoid pretending minute rows are independent."""
+    unique_days = np.unique(days)
+    if len(unique_days) < 2:
+        return None
+    rng = np.random.default_rng(seed)
+    scores = []
+    grouped = {day: np.flatnonzero(days == day) for day in unique_days}
+    for _ in range(iterations):
+        sampled_days = rng.choice(unique_days, size=len(unique_days), replace=True)
+        indices = np.concatenate([grouped[day] for day in sampled_days])
+        if len(indices):
+            scores.append(float(np.mean(y_true[indices] == predictions[indices])))
+    if not scores:
+        return None
+    return {
+        "lower_95": float(np.quantile(scores, 0.025)),
+        "upper_95": float(np.quantile(scores, 0.975)),
+        "day_blocks": int(len(unique_days)),
+        "bootstrap_iterations": int(iterations),
+    }
+
+
 def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: int = 2500, source: str = "TwelveData"):
     if horizon not in HORIZONS:
         raise ValueError("Unsupported prediction horizon")
@@ -201,6 +249,10 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     stable_folds = sum(bool(fold["beats_best_baseline"] and fold["beats_majority_brier"]) for fold in walk_forward)
     walk_forward_pass = len(walk_forward) >= 2 and stable_folds >= max(2, int(np.ceil(len(walk_forward) * 2 / 3)))
     reliability = _reliability_bins(y_test, test_prob)
+    ablation = _feature_ablation(x, y, FEATURE_NAMES, train_end, val_start, val_end, test_start)
+    _, _, dataset_indices = _dataset(frame, horizon)
+    test_days = frame["candle_time"].dt.strftime("%Y-%m-%d").to_numpy()[dataset_indices[test_start:]]
+    accuracy_interval = _day_block_accuracy_interval(y_test, (test_prob >= 0.5).astype(int), test_days)
 
     coverage = float(np.mean((test_prob >= 0.55) | (test_prob <= 0.45)))
     selected = (test_prob >= 0.55) | (test_prob <= 0.45)
@@ -222,6 +274,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "validation_accuracy": val_acc,
         "trained_at": pd.Timestamp.now(tz="UTC").isoformat(),
         "walk_forward_folds": walk_forward,
+        "feature_ablation": ablation,
     }
 
     # Promotion gate: must beat both naive baselines on untouched test data,
@@ -253,6 +306,8 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "baseline_majority_brier": round(majority_brier, 6),
         "walk_forward_folds": walk_forward,
         "walk_forward_pass": walk_forward_pass,
+        "feature_ablation": ablation,
+        "test_accuracy_95ci_day_block": accuracy_interval,
         "walk_forward_passing_folds": stable_folds,
         "reliability_bins": reliability,
         "selective_coverage": round(coverage, 6),
