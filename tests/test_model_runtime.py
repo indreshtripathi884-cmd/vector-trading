@@ -56,3 +56,23 @@ def test_predict_rejects_wrong_symbol():
         assert "Unsupported" in str(exc)
     else:
         raise AssertionError("non-EURUSD artifact must be rejected")
+
+def test_training_artifact_preserves_siftingio_source():
+    rows = make_rows()
+    for row in rows:
+        row["source"] = "SiftingIO tick mid"
+    result = train_horizon(rows, 3, min_training_rows=1000, source="SiftingIO tick mid")
+    assert result["source"] == "SiftingIO tick mid"
+    if result["status"] in {"ACTIVE", "REJECTED"}:
+        assert result["artifact"]["source"] == "SiftingIO tick mid"
+
+
+def test_training_rejects_mixed_market_sources():
+    rows = make_rows(100)
+    rows[-1]["source"] = "SiftingIO tick mid"
+    try:
+        train_horizon(rows, 3, min_training_rows=20, source="TwelveData")
+    except ValueError as exc:
+        assert "exactly one matching market source" in str(exc)
+    else:
+        raise AssertionError("mixed-source training data must be rejected")
