@@ -63,14 +63,19 @@ async def startup():
 async def shutdown():
     if client: await client.aclose()
 
+AUTO_PREDICTIONS_ENABLED=os.getenv("AUTO_PREDICTIONS_ENABLED","true").strip().lower() not in ("0","false","no","off")
+
 async def periodic_jobs():
     while True:
         await asyncio.sleep(60)
-        if not ADMIN_TOKEN: continue
         try:
-            await evaluate_expired("Bearer "+ADMIN_TOKEN)
-            if os.getenv("NOTIFICATION_WEBHOOK_URL"):
-                await dispatch_notifications("Bearer "+ADMIN_TOKEN)
+            if AUTO_PREDICTIONS_ENABLED:
+                generated=await generate_live_predictions()
+                log.info("live EURUSD prediction cycle completed generated=%s",generated.get("generated",0))
+            if ADMIN_TOKEN:
+                await evaluate_expired("Bearer "+ADMIN_TOKEN)
+                if os.getenv("NOTIFICATION_WEBHOOK_URL"):
+                    await dispatch_notifications("Bearer "+ADMIN_TOKEN)
         except Exception as e:
             log.warning("background task skipped: %s",type(e).__name__)
 
@@ -335,15 +340,23 @@ async def analytics():
 async def model_monitoring():
     return await db_get("fx_model_monitoring",{"select":"*","order":"updated_at.desc","limit":"200"})
 
-@app.post("/predictions/auto/{symbol:path}")
-async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(1)):
-    await auth_user(authorization); pair_ok(symbol)
-    if chart_frame!=1 or duration_minutes not in DURATIONS:
-        raise HTTPException(409,"Only validated 1-minute chart models and 1/3/5/15/30 minute horizons are supported")
+async def build_prediction(symbol:str,duration_minutes:int):
+    """Trusted internal inference path shared by API requests and scheduler."""
     rows=await candles(symbol,240); latest=rows[-1]; stamp=parse_time(latest["candle_time"])
     feat=indicators(rows); fresh=(now()-stamp).total_seconds()<=MAX_CANDLE_AGE_SECONDS
+    # One prediction per newly completed source minute and horizon.
+    minute_start=stamp.replace(second=0,microsecond=0)
+    existing=await db_get("fx_predictions",{
+        "select":"id","symbol":f"eq.{symbol}",
+        "duration_minutes":f"eq.{duration_minutes}",
+        "source":f"eq.{latest['source']}",
+        "created_at":f"gte.{minute_start.isoformat()}","limit":"1"
+    })
+    if existing:
+        return {"skipped":True,"reason":"PREDICTION_ALREADY_EXISTS_FOR_LATEST_CANDLE",
+                "symbol":symbol,"duration_minutes":duration_minutes,"candle_time":stamp.isoformat()}
     news=await news_gate(symbol)
-    direction="NO SIGNAL"; reason=None; confidence=None
+    direction="NO SIGNAL"; reason=None
     up_probability=0.5; down_probability=0.5; version="abstain-v1"
     model_rows=await db_get("fx_model_artifacts",{
         "select":"version,artifact,artifact_sha256,test_samples,test_accuracy,test_brier,status",
@@ -372,8 +385,8 @@ async def predict_auto(symbol:str,authorization:str|None=Header(default=None),ch
             down_probability=1.0-up_probability
             version=model["version"]
             if direction=="NO SIGNAL": reason="MODEL_CONFIDENCE_BELOW_THRESHOLD"
-        except (ValueError,KeyError,TypeError) as e:
-            log.error("Model inference rejected: %s",type(e).__name__)
+        except (ValueError,KeyError,TypeError):
+            log.error("Model inference rejected because artifact validation failed")
             direction="NO SIGNAL"; reason="MODEL_ARTIFACT_INVALID"
             up_probability=down_probability=0.5
     created=now(); expires=created+timedelta(minutes=duration_minutes)
@@ -391,6 +404,30 @@ async def predict_auto(symbol:str,authorization:str|None=Header(default=None),ch
         "prediction_id":prediction.get("id"),"symbol":symbol,"direction":direction,
         "duration_minutes":duration_minutes,"reason":reason}})
     return {**prediction,"prediction":prediction,"reason":reason,"features":feat,"news":news}
+
+async def generate_live_predictions():
+    """Generate fresh EUR/USD predictions for every currently ACTIVE horizon."""
+    active=await db_get("fx_model_artifacts",{
+        "select":"duration_minutes","symbol":"eq.EUR/USD","status":"eq.ACTIVE",
+        "order":"duration_minutes.asc","limit":"20"
+    })
+    horizons=sorted({int(row["duration_minutes"]) for row in active if int(row["duration_minutes"]) in DURATIONS})
+    results=[]
+    for horizon in horizons:
+        try:
+            results.append(await build_prediction("EUR/USD",horizon))
+        except Exception as exc:
+            log.warning("live prediction failed horizon=%s error=%s",horizon,type(exc).__name__)
+            results.append({"duration_minutes":horizon,"error":type(exc).__name__})
+    return {"symbol":"EUR/USD","generated":sum(1 for row in results if not row.get("skipped") and not row.get("error")),
+            "horizons":results}
+
+@app.post("/predictions/auto/{symbol:path}")
+async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(1)):
+    await auth_user(authorization); pair_ok(symbol)
+    if chart_frame!=1 or duration_minutes not in DURATIONS:
+        raise HTTPException(409,"Only validated 1-minute chart models and 1/3/5/15/30 minute horizons are supported")
+    return await build_prediction(symbol,duration_minutes)
 
 
 @app.post("/admin/evaluate-expired")
