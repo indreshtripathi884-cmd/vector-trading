@@ -81,7 +81,7 @@ async def test_candles_keeps_canonical_rows_when_sufficient(monkeypatch):
     rows = await supabase_app.candles("EUR/USD", 20)
 
     assert len(rows) == 25
-    assert calls == ["fx_candles"]
+    assert calls == ["fx_candles", "vektor_private_tick_bars"]
 
 
 @pytest.mark.asyncio
