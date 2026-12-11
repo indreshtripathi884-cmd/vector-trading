@@ -466,6 +466,16 @@ async def train_models(authorization:str|None=Header(default=None),
     return await _train_models_from_market_data(source)
 
 
+@app.get("/models/training/status")
+async def model_training_status(limit:int=Query(20,ge=1,le=100)):
+    """Return persisted readiness and training execution history."""
+    rows=await db_get("vektor_model_training_runs",{
+        "select":"id,source,status,available_bars,required_bars,new_bars,required_new_bars,active_models,details,error_code,started_at,completed_at,created_at",
+        "order":"created_at.desc","limit":str(limit)})
+    latest=rows[0] if rows else None
+    return {"symbol":"EUR/USD","latest":latest,"runs":rows}
+
+
 @app.get("/predictions/diagnostics")
 async def prediction_diagnostics():
     """Explain each horizon's feed/model readiness without inventing a forecast."""
