@@ -1,8 +1,7 @@
 """Safe JSON-only EUR/USD model training and inference runtime.
 
-Each artifact is trained and evaluated on one explicitly selected market-data
-source. No pickle/joblib artifacts are loaded in production. Training is
-chronological and embargoed.
+Artifacts are source-pure, chronologically evaluated and probability-calibrated.
+No pickle/joblib artifacts are loaded in production. Prediction only; no orders.
 """
 from __future__ import annotations
 import hashlib
@@ -13,7 +12,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import accuracy_score, brier_score_loss
+from sklearn.metrics import accuracy_score, brier_score_loss, log_loss
 
 FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
 HORIZONS = (1, 3, 5, 15, 30)
@@ -49,7 +48,7 @@ def _dataset(frame: pd.DataFrame, horizon: int):
     closes = frame["close"].to_numpy(dtype=float)
     features = frame[FEATURE_NAMES].to_numpy(dtype=float)
     for i in range(21, len(frame) - horizon):
-        # No training sample may cross a missing minute.
+        # Require a contiguous feature window and an exactly observed expiry bar.
         if times[i] - times[i - 20] != 20 * 60_000:
             continue
         if times[i + horizon] - times[i] != horizon * 60_000:
@@ -62,6 +61,28 @@ def _dataset(frame: pd.DataFrame, horizon: int):
     return np.asarray(x, dtype=float), np.asarray(y, dtype=int), np.asarray(indices, dtype=int)
 
 
+def _logit(probabilities: np.ndarray) -> np.ndarray:
+    p = np.clip(np.asarray(probabilities, dtype=float), 1e-6, 1 - 1e-6)
+    return np.log(p / (1 - p)).reshape(-1, 1)
+
+
+def _calibrate(validation_prob: np.ndarray, validation_y: np.ndarray) -> dict[str, float]:
+    """Fit a one-dimensional Platt calibrator on validation data only."""
+    if len(np.unique(validation_y)) < 2:
+        return {"slope": 1.0, "intercept": 0.0}
+    calibrator = LogisticRegression(C=1e3, solver="lbfgs", max_iter=1000)
+    calibrator.fit(_logit(validation_prob), validation_y)
+    return {
+        "slope": float(calibrator.coef_[0][0]),
+        "intercept": float(calibrator.intercept_[0]),
+    }
+
+
+def _apply_calibration(probabilities: np.ndarray, calibration: dict[str, float]) -> np.ndarray:
+    z = calibration["slope"] * _logit(probabilities).ravel() + calibration["intercept"]
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -40, 40)))
+
+
 def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: int = 2500, source: str = "TwelveData"):
     if horizon not in HORIZONS:
         raise ValueError("Unsupported prediction horizon")
@@ -70,11 +91,15 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     observed_sources = {str(row["source"]) for row in rows if row.get("source") is not None}
     if observed_sources and observed_sources != {source}:
         raise ValueError("Training data must contain exactly one matching market source")
+
     frame = _feature_frame(rows)
-    x, y, idx = _dataset(frame, horizon)
+    x, y, _ = _dataset(frame, horizon)
     if len(y) < min_training_rows:
-        return {"status": "INSUFFICIENT_DATA", "horizon": horizon, "samples": int(len(y))}
-    # Chronological train / validation / untouched test with horizon embargo.
+        return {"status": "INSUFFICIENT_DATA", "horizon": horizon, "samples": int(len(y)),
+                "required_samples": int(min_training_rows)}
+
+    # Strict chronological train/validation/test. Horizon embargo prevents
+    # labels crossing partition boundaries. Scaler/model fit only on train.
     n = len(y)
     train_end = int(n * 0.65)
     val_start = train_end + horizon + 20
@@ -82,17 +107,44 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     test_start = val_end + horizon + 20
     if min(train_end, val_end - val_start, n - test_start) < 500:
         return {"status": "INSUFFICIENT_SPLITS", "horizon": horizon, "samples": int(n)}
-    if len(np.unique(y[:train_end])) < 2:
-        return {"status": "ONE_CLASS_TRAINING", "horizon": horizon, "samples": int(n)}
+    y_train, y_val, y_test = y[:train_end], y[val_start:val_end], y[test_start:]
+    if len(np.unique(y_train)) < 2 or len(np.unique(y_val)) < 2:
+        return {"status": "ONE_CLASS_PARTITION", "horizon": horizon, "samples": int(n)}
+
     scaler = StandardScaler()
     x_train = scaler.fit_transform(x[:train_end])
     model = LogisticRegression(C=0.1, max_iter=2000, class_weight="balanced", random_state=17)
-    model.fit(x_train, y[:train_end])
-    val_prob = model.predict_proba(scaler.transform(x[val_start:val_end]))[:, 1]
-    test_prob = model.predict_proba(scaler.transform(x[test_start:]))[:, 1]
-    val_acc = float(accuracy_score(y[val_start:val_end], val_prob >= 0.5))
-    test_acc = float(accuracy_score(y[test_start:], test_prob >= 0.5))
-    test_brier = float(brier_score_loss(y[test_start:], test_prob))
+    model.fit(x_train, y_train)
+
+    val_raw = model.predict_proba(scaler.transform(x[val_start:val_end]))[:, 1]
+    test_raw = model.predict_proba(scaler.transform(x[test_start:]))[:, 1]
+    calibration = _calibrate(val_raw, y_val)
+    val_prob = _apply_calibration(val_raw, calibration)
+    test_prob = _apply_calibration(test_raw, calibration)
+
+    # Compare against predeclared simple baselines on the exact same test rows.
+    majority_class = int(np.mean(y_train) >= 0.5)
+    majority_prob = float(np.mean(y_train))
+    majority_pred = np.full(len(y_test), majority_class, dtype=int)
+    majority_brier = float(brier_score_loss(y_test, np.full(len(y_test), majority_prob)))
+    model_acc = float(accuracy_score(y_test, test_prob >= 0.5))
+    val_acc = float(accuracy_score(y_val, val_prob >= 0.5))
+    test_brier = float(brier_score_loss(y_test, test_prob))
+    test_log_loss = float(log_loss(y_test, np.clip(test_prob, 1e-6, 1 - 1e-6), labels=[0, 1]))
+    majority_acc = float(accuracy_score(y_test, majority_pred))
+
+    # A momentum-only comparator is deliberately simple and uses no future data.
+    test_indices = np.arange(test_start, n)
+    # Dataset rows preserve their source-frame index in the fourth return value.
+    _, _, dataset_indices = _dataset(frame, horizon)
+    momentum_values = frame["momentum_10"].to_numpy(dtype=float)[dataset_indices[test_indices]]
+    momentum_pred = (momentum_values > 0).astype(int)
+    momentum_acc = float(accuracy_score(y_test, momentum_pred))
+
+    coverage = float(np.mean((test_prob >= 0.55) | (test_prob <= 0.45)))
+    selected = (test_prob >= 0.55) | (test_prob <= 0.45)
+    selective_accuracy = float(accuracy_score(y_test[selected], (test_prob[selected] >= 0.55).astype(int))) if selected.any() else None
+
     artifact = {
         "format": "vektor-logistic-v1",
         "symbol": "EUR/USD",
@@ -104,12 +156,23 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "scale": scaler.scale_.astype(float).tolist(),
         "coefficients": model.coef_[0].astype(float).tolist(),
         "intercept": float(model.intercept_[0]),
+        "calibration": calibration,
         "decision_threshold": 0.55,
         "validation_accuracy": val_acc,
         "trained_at": pd.Timestamp.now(tz="UTC").isoformat(),
     }
-    # Require a real holdout, reasonable calibration, and repeatable validation.
-    active = len(test_prob) >= 500 and test_acc >= 0.52 and val_acc >= 0.51 and test_brier < 0.25
+
+    # Promotion gate: must beat both naive baselines on untouched test data,
+    # improve probabilistic score over the training-prior baseline, and have
+    # adequate coverage. This intentionally favours abstention over false claims.
+    baseline_accuracy = max(majority_acc, momentum_acc)
+    active = (
+        len(test_prob) >= 500
+        and model_acc >= baseline_accuracy + 0.01
+        and test_brier < majority_brier
+        and coverage >= 0.10
+        and val_acc >= 0.50
+    )
     canonical = json.dumps(artifact, sort_keys=True, separators=(",", ":"), allow_nan=False)
     return {
         "status": "ACTIVE" if active else "REJECTED",
@@ -119,8 +182,20 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "validation_samples": int(len(val_prob)),
         "test_samples": int(len(test_prob)),
         "validation_accuracy": round(val_acc, 6),
-        "test_accuracy": round(test_acc, 6),
+        "test_accuracy": round(model_acc, 6),
         "test_brier": round(test_brier, 6),
+        "test_log_loss": round(test_log_loss, 6),
+        "baseline_majority_accuracy": round(majority_acc, 6),
+        "baseline_momentum_accuracy": round(momentum_acc, 6),
+        "baseline_majority_brier": round(majority_brier, 6),
+        "selective_coverage": round(coverage, 6),
+        "selective_accuracy": None if selective_accuracy is None else round(selective_accuracy, 6),
+        "promotion_checks": {
+            "beats_best_baseline_by_1pp": model_acc >= baseline_accuracy + 0.01,
+            "beats_majority_brier": test_brier < majority_brier,
+            "minimum_coverage": coverage >= 0.10,
+            "minimum_test_samples": len(test_prob) >= 500,
+        },
         "artifact": artifact,
         "artifact_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest(),
     }
@@ -138,7 +213,10 @@ def predict(artifact: dict[str, Any], features: dict[str, float]):
     if any(a.shape != (4,) for a in (values, mean, scale, coef)) or not np.isfinite(values).all() or not np.isfinite(mean).all() or not np.isfinite(scale).all() or not np.isfinite(coef).all() or np.any(scale <= 0):
         raise ValueError("Invalid model parameters or features")
     z = float(np.dot((values - mean) / scale, coef) + float(artifact["intercept"]))
-    probability = 1.0 / (1.0 + float(np.exp(-np.clip(z, -40, 40))))
+    raw_probability = 1.0 / (1.0 + float(np.exp(-np.clip(z, -40, 40))))
+    calibration = artifact.get("calibration", {"slope": 1.0, "intercept": 0.0})
+    calibrated_z = calibration["slope"] * float(_logit(np.asarray([raw_probability]))[0, 0]) + calibration["intercept"]
+    probability = 1.0 / (1.0 + float(np.exp(-np.clip(calibrated_z, -40, 40))))
     threshold = float(artifact.get("decision_threshold", 0.55))
     if probability >= threshold:
         direction = "UP"
