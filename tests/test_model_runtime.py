@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from backend.model_runtime import _dataset, _feature_frame, predict, train_horizon
+from backend.model_runtime import _dataset, _feature_frame, _reliability_bins, _walk_forward_evaluation, predict, train_horizon
 
 
 def make_rows(n=6000):
@@ -95,3 +95,34 @@ def test_calibrated_artifact_has_baseline_and_coverage_metrics():
         assert "baseline_momentum_accuracy" in result
         assert "selective_coverage" in result
         assert "promotion_checks" in result
+
+
+
+def test_reliability_bins_cover_only_observed_probability_groups():
+    y = np.array([0, 1, 1, 0, 1, 0])
+    p = np.array([0.05, 0.15, 0.55, 0.65, 0.85, 0.95])
+    bins = _reliability_bins(y, p, bins=5)
+    assert sum(item["samples"] for item in bins) == len(y)
+    assert all(0 <= item["mean_probability"] <= 1 for item in bins)
+
+
+def test_walk_forward_evaluation_is_chronological_and_reports_folds():
+    rng = np.random.default_rng(13)
+    n = 8000
+    x = rng.normal(size=(n, 4))
+    momentum = rng.normal(size=n)
+    y = (0.3 * x[:, 0] + 0.2 * momentum + rng.normal(size=n) > 0).astype(int)
+    folds = _walk_forward_evaluation(x, y, momentum, 5)
+    assert len(folds) >= 2
+    assert all(fold["train_samples"] < n for fold in folds)
+    assert all(fold["test_samples"] >= 500 for fold in folds)
+    assert all("beats_best_baseline" in fold for fold in folds)
+
+
+def test_training_output_exposes_walk_forward_and_reliability_report():
+    result = train_horizon(make_rows(9000), 5, min_training_rows=1000)
+    if result["status"] in {"ACTIVE", "REJECTED"}:
+        assert "walk_forward_folds" in result
+        assert "walk_forward_pass" in result
+        assert "reliability_bins" in result
+        assert "walk_forward_stability" in result["promotion_checks"]
