@@ -343,6 +343,10 @@ def main():
     args = parser.parse_args()
 
     logging.basicConfig(level=(args.log_level or os.getenv("LOG_LEVEL", "INFO")).upper(), format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    # httpx logs full request URLs at INFO, which would expose TwelveData's
+    # apikey query parameter. Keep request URLs out of Railway runtime logs.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
 
     if args.all:
         symbols = list(INSTRUMENTS)
