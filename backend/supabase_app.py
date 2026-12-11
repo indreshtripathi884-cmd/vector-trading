@@ -79,10 +79,9 @@ async def periodic_jobs():
             if AUTO_PREDICTIONS_ENABLED:
                 generated=await generate_live_predictions()
                 log.info("live EURUSD prediction cycle completed generated=%s",generated.get("generated",0))
-            if ADMIN_TOKEN:
-                await evaluate_expired("Bearer "+ADMIN_TOKEN)
-                if os.getenv("NOTIFICATION_WEBHOOK_URL"):
-                    await dispatch_notifications("Bearer "+ADMIN_TOKEN)
+            await evaluate_expired_internal()
+            if ADMIN_TOKEN and os.getenv("NOTIFICATION_WEBHOOK_URL"):
+                await dispatch_notifications("Bearer "+ADMIN_TOKEN)
         except Exception as e:
             log.warning("background task skipped: %s",type(e).__name__)
 
@@ -437,9 +436,7 @@ async def predict_auto(symbol:str,authorization:str|None=Header(default=None),ch
     return await build_prediction(symbol,duration_minutes)
 
 
-@app.post("/admin/evaluate-expired")
-async def evaluate_expired(authorization:str|None=Header(default=None)):
-    auth(authorization,True)
+async def evaluate_expired_internal():
     pending=await db_get("fx_predictions",{"select":"id,symbol,direction,up_probability,down_probability,duration_minutes,model_version,entry_price,expires_at,source","expires_at":f"lte.{now().isoformat()}","order":"expires_at.asc","limit":"200"})
     completed=await db_get("fx_prediction_results",{"select":"prediction_id","limit":"10000"})
     done={r["prediction_id"] for r in completed}; count=0; unresolved=0
@@ -486,6 +483,12 @@ async def evaluate_expired(authorization:str|None=Header(default=None)):
                 await db_write("fx_model_monitoring",{"model_version":version,"symbol":p["symbol"],"duration_minutes":duration,**monitor})
         count+=1
     return {"evaluated":count,"unresolved_missing_quote":unresolved}
+
+@app.post("/admin/evaluate-expired")
+async def evaluate_expired(authorization:str|None=Header(default=None)):
+    auth(authorization,True)
+    return await evaluate_expired_internal()
+
 
 @app.post("/admin/notifications/dispatch")
 async def dispatch_notifications(authorization:str|None=Header(default=None)):
