@@ -185,8 +185,9 @@ export function PredictionLine({ plot, endX }: { plot: PlotSize; endX: number })
   const buy = t.signal === 'BUY',
     expired = Boolean(t.outcome)
   const sideColor = buy ? '#24ec9e' : '#ff6175'
-  const tone = expired ? '#9aa9bc' : sideColor
-  const flag = expired ? '#9aa9bc' : '#b28cff'
+  // user wanted BUY green / SELL red line persisting to expiry, WIN/LOSS badge at expiry
+  const tone = sideColor
+  const flag = sideColor
   const mid = (startX + endX) / 2
   const below = entryY <= H / 2
   const cardH = compact ? 38 : 51
@@ -196,8 +197,8 @@ export function PredictionLine({ plot, endX }: { plot: PlotSize; endX: number })
   const top = below ? Math.min(H - cardH - 3, entryY + gap) : Math.max(compact ? 8 : 11, entryY - gap - cardH)
   const capH = compact ? 12 : 16
   const capW = compact ? 36 : 49
-  const label = `${expired ? 'Expired' : 'Live'} ${t.signal} · ${t.duration} min`
-  const status = expired ? t.outcome : clockText(t.remaining)
+  const label = `${expired ? t.outcome : 'Live'} ${t.signal} · ${t.duration} min`
+  const status = expired ? (t.outcome === 'WIN' ? 'WIN ✓' : t.outcome === 'LOSS' ? 'LOSS ×' : t.outcome) : clockText(t.remaining)
   const topRow = cardH * 0.38
   const bottomRow = cardH * 0.765
   const axisY = H + (compact ? 14 : 20)

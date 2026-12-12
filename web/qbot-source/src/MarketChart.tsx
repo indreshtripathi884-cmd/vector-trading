@@ -282,7 +282,8 @@ function SnapshotPlot({
   const stripWidth = live ? Math.min( W * 0.18, Math.max(compact ? 42 : 56, Math.min(compact ? 74 : 96, W * 0.14))) : 0
   const lastX = live ? finishX - stripWidth : W - (compact ? 10 : 18)
   const unit = (lastX - leftPad) / (bars.length - 0.5)
-  const body = Math.max(1.8, Math.min(unit * 0.62, expanded ? (compact ? 16 : 24) : 13))
+  // keep-theme sharpen: video-like crisp bodies (slightly slimmer) but keep existing colors
+  const body = Math.max(1.6, Math.min(unit * 0.54, expanded ? (compact ? 14 : 22) : 11))
   const high = Math.max(...bars.map((bar: any) => bar.high)),
     low = Math.min(...bars.map((bar: any) => bar.low))
   const rawPad = (high - low) * 0.12
@@ -467,11 +468,11 @@ function SnapshotPlot({
                 const color = bar.close >= bar.open ? 'var(--up-bar)' : 'var(--down-bar)'
                 const isLiveCandle = i === bars.length - 1 && isLive && latest
                 return (
-                  <g key={bar.index} data-candle={bar.index} fill={color} style={isLiveCandle ? { filter: 'brightness(1.08)' } as any : undefined}>
+                  <g key={bar.index} data-candle={bar.index} fill={color} style={isLiveCandle ? { filter: 'brightness(1.12)' } as any : undefined}>
                     <path
                       d={`M${x(i)} ${y(bar.high)}V${y(bar.low)}`}
                       stroke={color}
-                      strokeWidth={compact ? 1 : 1.35}
+                      strokeWidth={compact ? 1 : 1.25}
                     />
                     <rect
                       x={x(i) - body / 2}
