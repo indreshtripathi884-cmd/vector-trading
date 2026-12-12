@@ -22,6 +22,7 @@ import { LIVE_MODE } from './live/api'
 import { HistoryCard } from './History'
 import { Analytics, Watchlist } from './Reports'
 import profileFallback from './assets/profile.png'
+import { CloneHeader, CloneBottomBar } from './VideoCloneLayout'
 
 const pages = [
   { id: 'prediction', label: 'AI Prediction', icon: Pulse },
@@ -154,9 +155,11 @@ export default function App() {
   }
   const drawings = useDrawings(market.pair, options.interval)
   const chart = <MarketChart {...{ market, watch, openAssets, options, setOptions, drawings }} />
+  const isClonePage = page === 'prediction' || page === 'chart'
   return (
     <>
-      <header className="top-bar">
+      {isClonePage && <div className="clone-shell-top"><CloneHeader market={market} onMarketPick={openAssets} /></div>}
+      {!isClonePage && <header className="top-bar">
         <div className="shell header-inner">
           <div className="header-left">
             <button
@@ -194,7 +197,7 @@ export default function App() {
             </button>
           </div>
         </div>
-      </header>
+      </header>}
       <div className="mobile-dock" aria-label="Primary">
         <nav className="page-nav mobile-nav" aria-label="Main navigation">
           {pages.map(({ id, label, icon: Icon }) => (
@@ -218,11 +221,12 @@ export default function App() {
           <h1 className="sr-only">{pages.find((tab) => tab.id === page)?.label} · Q bot by Qpoxy</h1>
           {page === 'prediction' && (
             <>
-              <div className="trading-grid">
+              <div className="trading-grid clone-main">
                 {chart}
-                <SignalPanel />
+                <div className="clone-prediction-row"><SignalPanel /></div>
               </div>
-              <Statistics />
+              <div className="clone-stats"><Statistics /></div>
+              <CloneBottomBar market={market} />
               <HistoryCard
                 recentFor={market.pair}
                 selectMarket={viewMarket}
@@ -233,6 +237,7 @@ export default function App() {
           {page === 'chart' && (
             <>
               {chart}
+              <CloneBottomBar market={market} />
               <SignalPanel horizontal />
             </>
           )}
