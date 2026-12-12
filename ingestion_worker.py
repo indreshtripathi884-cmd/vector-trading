@@ -61,6 +61,8 @@ import random
 import signal
 import sys
 import time
+from datetime import datetime, time as dt_time
+from zoneinfo import ZoneInfo
 from dataclasses import dataclass, field
 from typing import Any, Optional
 from urllib.parse import quote, urlencode
@@ -91,6 +93,24 @@ RPC_TIMEOUT_S = 10.0
 RPC_MAX_ATTEMPTS = 3
 RECONNECT_BASE_S = 1.0
 RECONNECT_MAX_S = 60.0
+FX_MARKET_TZ = ZoneInfo("America/New_York")
+
+
+def fx_market_is_closed(now: Optional[datetime] = None) -> bool:
+    """Return the regular FX weekend closure using New York market time.
+
+    Spot FX normally closes Friday 17:00 and reopens Sunday 17:00 New York
+    time. ZoneInfo handles EST/EDT transitions. This avoids needless
+    reconnect attempts and SiftingIO max-connection churn while closed.
+    """
+    local = (now or datetime.now(FX_MARKET_TZ)).astimezone(FX_MARKET_TZ)
+    if local.weekday() == 5:  # Saturday
+        return True
+    if local.weekday() == 4:  # Friday
+        return local.time() >= dt_time(17, 0)
+    if local.weekday() == 6:  # Sunday
+        return local.time() < dt_time(17, 0)
+    return False
 
 
 # --------------------------------------------------------------------------
@@ -478,6 +498,13 @@ class TickCollector:
         attempt = 0
         try:
             while not self._stop.is_set():
+                if fx_market_is_closed():
+                    log.info("FX weekend closure: WebSocket paused; next connection check in 5 minutes")
+                    try:
+                        await asyncio.wait_for(self._stop.wait(), timeout=300)
+                    except asyncio.TimeoutError:
+                        continue
+                    break
                 attempt += 1
                 ticks_before_session = self.ticks_seen
                 try:
