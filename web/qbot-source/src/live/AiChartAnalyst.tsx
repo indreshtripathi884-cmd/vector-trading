@@ -66,12 +66,12 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
           {/* 3-day high/low channel (AI reads last 3 days) */}
           {insight.meta.threeDayHigh != null && (
             <>
-              <line x1={0} x2={plot.W} y1={plot.y(insight.meta.threeDayHigh)} y2={plot.y(insight.meta.threeDayHigh)} stroke="#a78bfa" strokeWidth={1} strokeDasharray="8 4" opacity={0.55} />
-              <line x1={0} x2={plot.W} y1={plot.y(insight.meta.threeDayLow!)} y2={plot.y(insight.meta.threeDayLow!)} stroke="#a78bfa" strokeWidth={1} strokeDasharray="8 4" opacity={0.55} />
+              <line x1={0} x2={plot.W} y1={plot.y(insight.meta.threeDayHigh)} y2={plot.y(insight.meta.threeDayHigh)} stroke="#a78bfa" strokeWidth={0.8} strokeDasharray="8 6" opacity={0.25} />
+              <line x1={0} x2={plot.W} y1={plot.y(insight.meta.threeDayLow!)} y2={plot.y(insight.meta.threeDayLow!)} stroke="#a78bfa" strokeWidth={0.8} strokeDasharray="8 6" opacity={0.25} />
             </>
           )}
           {/* trend line across AI window */}
-          <line x1={plot.x(trend.x1)} y1={plot.y(trend.y1)} x2={plot.x(trend.x2)} y2={plot.y(trend.y2)} stroke={biasColor} strokeWidth={plot.compact?1.8:2.2} strokeDasharray="7 4" opacity={0.95} />
+          <line x1={plot.x(trend.x1)} y1={plot.y(trend.y1)} x2={plot.x(trend.x2)} y2={plot.y(trend.y2)} stroke={biasColor} strokeWidth={plot.compact?1.2:1.5} strokeDasharray="7 5" opacity={0.45} />
           <circle cx={plot.x(trend.x1)} cy={plot.y(trend.y1)} r={plot.compact?2.2:3.2} fill={biasColor} stroke="#0b1321" strokeWidth={1} />
           <circle cx={plot.x(trend.x2)} cy={plot.y(trend.y2)} r={plot.compact?2.2:3.2} fill={biasColor} stroke="#0b1321" strokeWidth={1} />
           {/* support/resistance — limit to 2 strongest to avoid overlapping BUY/SELL prediction line */}
