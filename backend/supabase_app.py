@@ -116,6 +116,9 @@ async def auth_user(value):
         async with httpx.AsyncClient(timeout=8) as verify:
             r=await verify.get(SUPABASE_URL+"/auth/v1/user",headers={"apikey":SUPABASE_KEY,"Authorization":value})
             if r.status_code!=200: raise HTTPException(401,"Invalid or expired Supabase session")
+            user=r.json()
+            if not user.get("id"): raise HTTPException(401,"Authenticated user identity unavailable")
+            return user
     except httpx.HTTPError:
         raise HTTPException(503,"Authentication service unavailable")
 async def db_get(table,params):
@@ -584,6 +587,56 @@ async def prediction_diagnostics():
         "lag_seconds":lag,"tick_count":live.get("tick_count"),"features_available":features_ok,
         "features":feat},"model_sources_active":sorted({m["source"] for m in all_active}),
         "horizons":horizons}
+
+
+class ManualPredictionReview(BaseModel):
+    model_config=ConfigDict(extra="forbid")
+    outcome:str=Field(pattern="^(CORRECT|INCORRECT)$")
+    note:Optional[str]=Field(default=None,max_length=1000)
+
+
+@app.post("/predictions/{prediction_id}/manual-review")
+async def save_manual_prediction_review(prediction_id:str, review:ManualPredictionReview,
+                                        authorization:str|None=Header(default=None)):
+    user=await auth_user(authorization)
+    prediction=await db_get("fx_predictions",{
+        "select":"id,direction","id":f"eq.{prediction_id}","limit":"1"
+    })
+    if not prediction:
+        raise HTTPException(404,"Prediction not found")
+    if prediction[0]["direction"] not in ("UP","DOWN"):
+        raise HTTPException(409,"Only directional predictions can be manually reviewed")
+    existing=await db_get("fx_prediction_manual_reviews",{
+        "select":"id,reviewer_user_id","prediction_id":f"eq.{prediction_id}","limit":"1"
+    })
+    payload={"prediction_id":prediction_id,"reviewer_user_id":user["id"],
+             "outcome":review.outcome,"note":review.note,"reviewed_at":now().isoformat(),
+             "updated_at":now().isoformat()}
+    if existing and existing[0]["reviewer_user_id"]!=user["id"]:
+        raise HTTPException(409,"This prediction has already been reviewed by another account")
+    if existing:
+        response=await client.patch("fx_prediction_manual_reviews",
+            params={"prediction_id":f"eq.{prediction_id}"},
+            json=payload,headers={"Prefer":"return=representation"})
+        response.raise_for_status()
+        rows=response.json()
+    else:
+        rows=await db_write("fx_prediction_manual_reviews",payload)
+    return rows[0] if rows else payload
+
+
+@app.get("/predictions/{prediction_id}/manual-review")
+async def get_manual_prediction_review(prediction_id:str,authorization:str|None=Header(default=None)):
+    await auth_user(authorization)
+    prediction=await db_get("fx_predictions",{
+        "select":"id","id":f"eq.{prediction_id}","limit":"1"
+    })
+    if not prediction: raise HTTPException(404,"Prediction not found")
+    rows=await db_get("fx_prediction_manual_reviews",{
+        "select":"prediction_id,outcome,note,reviewer_user_id,reviewed_at,updated_at",
+        "prediction_id":f"eq.{prediction_id}","limit":"1"
+    })
+    return rows[0] if rows else {"prediction_id":prediction_id,"status":"NOT_REVIEWED"}
 
 
 @app.get("/predictions")
