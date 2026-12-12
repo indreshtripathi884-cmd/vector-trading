@@ -199,7 +199,7 @@ async def candles(symbol,limit=500):
         if not rows: raise HTTPException(409,"No verified BTC/USD CEX tick candles available yet")
         return rows
     if symbol != "EUR/USD":
-        raise HTTPException(409,"This market has no isolated verified feed configured")
+        raise HTTPException(422,"This market has no isolated verified feed configured")
     pair_ok(symbol)
     # The legacy market table stores slash symbols (EUR/USD); the historical
     # ingestion table stores compact symbols (EURUSD) and an explicit M1 frame.
