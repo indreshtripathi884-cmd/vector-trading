@@ -1,0 +1,31 @@
+name: Patch extra pairs
+
+on:
+  push:
+    paths:
+      - scripts/patch_pairs.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Run patch
+        run: python3 scripts/patch_pairs.py
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git config user.name "freebuff-bot"
+          git config user.email "freebuff-bot@users.noreply.github.com"
+          git add backend/supabase_app.py
+          git commit -m "feat(api): serve stored GBP/USD and USD/JPY candles"
+          git push
