@@ -138,11 +138,8 @@ export function Predictions({
   useLayoutEffect(() => {
     if (!showing) setDetails(false)
     if (LIVE_MODE) {
-      if (!['EUR/USD','BTC/USD'].includes(market.pair)) {
-        setLiveTicket(null)
-        setLiveClosed([])
-        return
-      }
+      // Pure live: all OTC pairs stay live, only EUR/USD may show weekend banner (handled in SignalPanel)
+      // No early return for other pairs — try live history for every market
       let dead = false
       const mapToTicket = (r: any): Ticket | null => {
         if (!r || r.direction === 'NO SIGNAL' || r.direction === 'INVALID SOURCE') return null

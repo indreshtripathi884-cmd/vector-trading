@@ -10,7 +10,8 @@ export function useLiveMarkets(pollMs = 15000) {
     let dead = false
     const tick = async () => {
       try {
-        const pairs = ['EUR/USD']
+        // Live all OTC: poll every market symbol from mock list
+        const pairs = mockMarkets.map((m) => m.pair)
         const res = await Promise.all(pairs.map((s) => (liveApi.marketCandles(s) as any).catch(() => null)))
         if (dead) return
         const map: Record<string, any> = {}

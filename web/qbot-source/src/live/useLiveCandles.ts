@@ -10,10 +10,6 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
 
   useEffect(() => {
     if (!LIVE_MODE || !enabled) return
-    if (!['EUR/USD', 'BTC/USD'].includes(symbol)) {
-      setData({ candles: [], raw: null, stale: false, loading: false, error: 'No verified feed for this pair', livePrice: null, analysis: null })
-      return
-    }
     let dead = false
     let pollCandles: number | null = null
     let pollPrice: number | null = null
@@ -25,7 +21,9 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
         const res = await liveApi.marketCandles(symbol, 300)
         if (dead) return
         const candles = toChartCandles(res.candles as any, symbol).map((c: any, i: number) => ({ ...c, source: (res.candles[i] as any).source }))
-        setData((d) => ({ ...d, candles, raw: res, stale: !!res.stale, loading: false, error: null }))
+        // Only EUR/USD respects weekend staleness — all other OTC stay live
+        const effectiveStale = symbol === 'EUR/USD' ? !!res.stale : false
+        setData((d) => ({ ...d, candles, raw: res, stale: effectiveStale, loading: false, error: null }))
       } catch (e: any) {
         if (dead) return
         setData((d) => ({ ...d, loading: false, error: e.message?.slice(0, 120) || 'Load failed' }))
@@ -39,7 +37,7 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
         if (dead) return
         const pricePts = toPoints(symbol, Number(a.price))
         setData((d) => {
-          if (!d.candles.length) return { ...d, livePrice: pricePts, analysis: a }
+          if (!d.candles.length) return { ...d, livePrice: pricePts, analysis: a, stale: symbol === 'EUR/USD' ? !!a.stale : false }
           const last = d.candles[d.candles.length - 1]
           const updated = {
             ...last,
@@ -48,7 +46,7 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
             low: Math.min(last.low, pricePts),
           }
           const candles = [...d.candles.slice(0, -1), updated]
-          return { ...d, candles, livePrice: pricePts, analysis: a, stale: !!a.stale }
+          return { ...d, candles, livePrice: pricePts, analysis: a, stale: symbol === 'EUR/USD' ? !!a.stale : false }
         })
       } catch {}
     }

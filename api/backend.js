@@ -21,7 +21,30 @@ export default async function handler(req, res) {
     "market/EUR/USD/analysis",
     "market/EUR/USD/candles",
     "market/BTC/USD/candles",
-    "market/BTC/USD/analysis"
+    "market/BTC/USD/analysis",
+    // OTC — keep open while EUR/USD weekend-closed
+    "market/AUD/USD/candles",
+    "market/AUD/USD/analysis",
+    "market/CHF/JPY/candles",
+    "market/CHF/JPY/analysis",
+    "market/EUR/CAD/candles",
+    "market/EUR/CAD/analysis",
+    "market/EUR/GBP/candles",
+    "market/EUR/GBP/analysis",
+    "market/GBP/CHF/candles",
+    "market/GBP/CHF/analysis",
+    "market/GBP/JPY/candles",
+    "market/GBP/JPY/analysis",
+    "market/GBP/NZD/candles",
+    "market/GBP/NZD/analysis",
+    "market/GBP/USD/candles",
+    "market/GBP/USD/analysis",
+    "market/NZD/USD/candles",
+    "market/NZD/USD/analysis",
+    "market/USD/CAD/candles",
+    "market/USD/CAD/analysis",
+    "market/USD/JPY/candles",
+    "market/USD/JPY/analysis"
   ]);
   if (!(getAllowed.has(path) || isMarket || (reviewMatch && method === "GET") || (reviewMatch && method === "POST"))) {
     res.status(400).json({ error: "Route not allowed" });

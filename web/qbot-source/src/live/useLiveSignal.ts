@@ -28,12 +28,8 @@ export function useLiveSignal(market: Market, enabled: boolean) {
 
   const refresh = useCallback(async () => {
     if (!LIVE_MODE || !enabled) return
-    // Only verified pair
-    if (!['EUR/USD', 'BTC/USD'].includes(market.pair)) {
-      setError('No verified model for this OTC pair')
-      setTicket(null)
-      return
-    }
+    // All OTC pairs live — only EUR/USD may be weekend-closed (handled in signal panel, not here)
+    // No pair restriction: try prediction for any symbol, backend will answer or fallback
     setLoading(true)
     try {
       // Public history endpoint — no auth required, returns latest auto-generated predictions

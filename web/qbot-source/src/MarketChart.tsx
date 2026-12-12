@@ -608,7 +608,7 @@ function ChartCard({
           <strong>{liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close) : formatPrice(m.pair, m.price)}</strong>
           <span className={liveInfo?.candles.length ? (liveInfo.candles.at(-1)!.close >= liveInfo.candles.at(-2)?.close! ? 'positive' : 'negative') : m.change > 0 ? 'positive' : 'negative'} style={{ display:'inline-flex', alignItems:'center', gap:6 }}>
             {liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close - (liveInfo.candles.at(-2)?.close ?? liveInfo.candles.at(-1)!.close)) : (m.change > 0 ? '+' : '') + formatPrice(m.pair, m.change)}
-            {liveInfo?.stale ? (
+            {liveInfo?.stale && m.pair === 'EUR/USD' ? (
               <span style={{ background:'rgba(255,200,50,0.15)', color:'#ffcc33', padding:'2px 6px', borderRadius:999, fontSize:10, fontWeight:700 }}>● STALE</span>
             ) : liveInfo?.candles.length ? (
               <span style={{ background:'rgba(32,228,154,0.18)', color:'#1de9a6', padding:'2px 7px', borderRadius:999, fontSize:10, fontWeight:800, display:'inline-flex', alignItems:'center', gap:4 }}>
@@ -638,9 +638,9 @@ function ChartCard({
           Live feed error: {liveInfo.error} — showing saved candles. Check /api/backend health.
         </div>
       )}
-      {liveInfo?.stale && (
+      {liveInfo?.stale && m.pair === 'EUR/USD' && (
         <div className="notice" style={{ margin: '8px 12px', fontSize: 11, background:'rgba(255,204,51,0.09)', border:'1px solid rgba(255,204,51,0.18)', borderLeft:'3px solid #ffcc33', lineHeight:1.5, padding:'8px 10px', borderRadius:8 }}>
-          ⏸ <b>Weekend — market closed.</b> Chart shows last verified candles from <b>{liveInfo.raw?.latest_at ? new Date(liveInfo.raw.latest_at).toUTCString() : 'Fri 22:00 UTC'}</b>. Live ticks resume at market open — not an error.
+          ⏸ <b>EUR/USD weekend — market closed.</b> Chart shows last verified candles from <b>{liveInfo.raw?.latest_at ? new Date(liveInfo.raw.latest_at).toUTCString() : 'Fri 22:00 UTC'}</b>. Other OTC pairs stay live. Live ticks resume at market open — not an error.
         </div>
       )}
       <SnapshotPlot

@@ -204,7 +204,10 @@ export function SignalPanel({ horizontal = false }: { horizontal?: boolean }) {
       const horizons = diag?.horizons || []
       const isStale = market?.status === 'STALE' || horizons.some((h:any)=> h.reason === 'STALE_MARKET_DATA')
       const isWeekend = isStale && market?.lag_seconds > 3600
-      if (isWeekend || isStale) {
+      // Only EUR/USD is weekend-closed today — keep other OTC live per user request
+      const weekendSymbol = (raw?.symbol || diag?.market?.symbol || market?.symbol || 'EUR/USD')
+      const isForexWeekendPair = weekendSymbol === 'EUR/USD'
+      if ((isWeekend || isStale) && isForexWeekendPair) {
         const lastAt = market?.last_provider_observation || market?.last_bar_at || ''
         const lastStr = lastAt ? new Date(lastAt).toUTCString() : ''
         return (
