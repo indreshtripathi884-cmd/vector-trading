@@ -164,18 +164,31 @@ async def candles(symbol,limit=500):
     compact=symbol.replace("/","")
     tick_rows=await db_get("vektor_private_tick_bars",{
         "select":"symbol,minute_ms,o,h,l,c,tick_count,source",
-        "symbol":f"eq.{compact}","order":"minute_ms.desc","limit":str(bounded)
+        "symbol":f"eq.{compact}","source":"eq.SiftingIO tick mid",
+        "order":"minute_ms.desc","limit":str(bounded)
     })
-    if len(tick_rows)>=20:
-        live=[]
-        for tick in tick_rows:
-            stamp=datetime.fromtimestamp(int(tick["minute_ms"])/1000.0,tz=timezone.utc)
-            live.append({"symbol":symbol,"candle_time":stamp.isoformat(),
-                "open":tick["o"],"high":tick["h"],"low":tick["l"],"close":tick["c"],
-                "volume":tick["tick_count"],"source":tick["source"]})
-        live=sorted(live,key=lambda r:r["candle_time"])
-        if not rows or live[-1]["candle_time"]>rows[-1]["candle_time"]:
-            rows=live
+    history_rows=await db_get("vektor_private_siftingio_history_bars",{
+        "select":"symbol,minute_ms,o,h,l,c,volume,source",
+        "symbol":f"eq.{compact}","source":"eq.SiftingIO historical mid",
+        "order":"minute_ms.desc","limit":str(bounded)
+    })
+    sifting={}
+    for item in history_rows:
+        stamp=datetime.fromtimestamp(int(item["minute_ms"])/1000.0,tz=timezone.utc)
+        sifting[stamp.isoformat()]={"symbol":symbol,"candle_time":stamp.isoformat(),
+            "open":item["o"],"high":item["h"],"low":item["l"],"close":item["c"],
+            "volume":item.get("volume"),"source":item["source"]}
+    for item in tick_rows:
+        stamp=datetime.fromtimestamp(int(item["minute_ms"])/1000.0,tz=timezone.utc)
+        sifting[stamp.isoformat()]={"symbol":symbol,"candle_time":stamp.isoformat(),
+            "open":item["o"],"high":item["h"],"low":item["l"],"close":item["c"],
+            "volume":item["tick_count"],"source":item["source"]}
+    sifting_rows=sorted(sifting.values(),key=lambda r:r["candle_time"])
+    # Use the SiftingIO series as one coherent chart only when its newest
+    # observation is at least as recent as the legacy source. Historical and
+    # websocket bars retain separate provenance; live ticks win duplicates.
+    if sifting_rows and (not rows or sifting_rows[-1]["candle_time"]>=rows[-1]["candle_time"]):
+        rows=sifting_rows
     rows=sorted(rows,key=lambda r:r["candle_time"])
     if not rows: raise HTTPException(409,"No candles available for this pair")
     return rows
