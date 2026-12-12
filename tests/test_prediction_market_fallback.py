@@ -11,7 +11,7 @@ async def test_candles_falls_back_to_compact_m1_ingestion_table(monkeypatch):
         calls.append((table, params))
         if table == "fx_candles":
             return []
-        if table == "vektor_private_tick_bars":
+        if table in ("vektor_private_tick_bars", "vektor_private_siftingio_history_bars"):
             return []
         if table == "fx_dukascopy_candles":
             return [
@@ -81,7 +81,7 @@ async def test_candles_keeps_canonical_rows_when_sufficient(monkeypatch):
     rows = await supabase_app.candles("EUR/USD", 20)
 
     assert len(rows) == 25
-    assert calls == ["fx_candles", "vektor_private_tick_bars"]
+    assert calls == ["fx_candles", "vektor_private_tick_bars", "vektor_private_siftingio_history_bars"]
 
 
 @pytest.mark.asyncio
@@ -111,6 +111,8 @@ async def test_candles_prefers_newer_live_tick_bars(monkeypatch):
                 "o": 1.2, "h": 1.201, "l": 1.199, "c": 1.2005,
                 "tick_count": 12, "source": "SiftingIO tick mid"
             } for i in range(25)]
+        if table == "vektor_private_siftingio_history_bars":
+            return []
         raise AssertionError(table)
 
     monkeypatch.setattr(supabase_app, "db_get", fake_db_get)
