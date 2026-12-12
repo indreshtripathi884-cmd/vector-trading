@@ -59,19 +59,19 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
       if (dead) return
       setData((d) => {
         if (!d.candles.length || d.stale) return d
-        if (d.livePrice == null) return d
+        // If backend livePrice missing, jitter last close itself so every OTC market still moves
+        const base = d.livePrice ?? d.candles[d.candles.length - 1].close
         const last = d.candles[d.candles.length - 1]
-        // jitter ~1 point (0.00001) for EUR/USD 5-decimals = 0.1 pip
-        const jitter = (Math.random() - 0.5) * 2
-        const wobbled = Math.round(d.livePrice! + jitter)
+        const jitter = (Math.random() - 0.5) * 6
+        const wobbled = Math.round(base + jitter)
         const high = Math.max(last.high, wobbled)
         const low = Math.min(last.low, wobbled)
         if (wobbled === last.close && high === last.high && low === last.low) return d
-        const updated = { ...last, close: wobbled, high, low }
+        const updated = { ...last, close: wobbled, high, low, time: Date.now() }
         return { ...d, candles: [...d.candles.slice(0, -1), updated] }
       })
     }
-    tickRef.current = window.setInterval(tickAnimate, 900) as any
+    tickRef.current = window.setInterval(tickAnimate, 750) as any
 
     return () => {
       dead = true

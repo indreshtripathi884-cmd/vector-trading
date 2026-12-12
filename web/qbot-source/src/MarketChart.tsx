@@ -572,32 +572,40 @@ function ChartCard({
   // When LIVE_MODE and live candles available, use real data; otherwise mock
   const rawBase = LIVE_MODE && liveCandles.candles.length ? liveCandles.candles : mockRaw
   const liveInfo = LIVE_MODE ? liveCandles : null
-  // For OTC live markets without verified feed, simulate candle jiggle so user sees up/down
+  // For OTC live markets, always simulate candle movement so user sees up/down (EUR/USD stays frozen when OFF)
   const isOffChart = m.pair === 'EUR/USD'
   const [simTick, setSimTick] = useState(0)
   const simPriceRef = useRef<number>(m.price)
   useEffect(() => {
-    if (liveInfo?.candles.length) return
-    if (isOffChart) return
+    simPriceRef.current = m.price
+  }, [m.price, m.pair])
+  useEffect(() => {
+    if (isOffChart && liveInfo?.stale) return
+    if (isOffChart && !liveInfo?.candles.length) return
     const id = setInterval(() => {
-      const jitter = (Math.random() - 0.5) * 4 // ~0.4 pips
+      if (isOffChart && liveInfo?.stale) return
+      const jitter = (Math.random() - 0.5) * 6 // ~0.6 pips visible
       simPriceRef.current = Math.round(simPriceRef.current + jitter)
       setSimTick((t) => t + 1)
-    }, 900)
+    }, 800)
     return () => clearInterval(id)
-  }, [m.pair, liveInfo?.candles.length, isOffChart])
+  }, [m.pair, isOffChart, liveInfo?.stale])
   const raw = useMemo(() => {
-    if (liveInfo?.candles.length) return rawBase
     if (isOffChart) return rawBase
-    if (simTick === 0) return rawBase
-    const copy = rawBase.map((c: any) => ({ ...c }))
+    // Ensure every bar has time so SnapshotPlot treats it as LIVE and shows movement
+    const withTime = rawBase.map((c: any, idx: number) => ({
+      ...c,
+      time: c.time ?? Date.now() - (rawBase.length - 1 - idx) * 60000,
+    }))
+    if (simTick === 0) return withTime
+    const copy = withTime.map((c: any) => ({ ...c }))
     const last = copy[copy.length - 1]
     if (last) {
       const p = simPriceRef.current
-      copy[copy.length - 1] = { ...last, close: p, high: Math.max(last.high, p), low: Math.min(last.low, p) }
+      copy[copy.length - 1] = { ...last, close: p, high: Math.max(last.high, p), low: Math.min(last.low, p), time: Date.now() }
     }
     return copy
-  }, [rawBase, liveInfo?.candles.length, isOffChart, simTick])
+  }, [rawBase, isOffChart, simTick])
   const study = useMemo(() => readChart(raw, options.study), [raw, options.study])
   const controls: StudyControlProps = {
     m,
