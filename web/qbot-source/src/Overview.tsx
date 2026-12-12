@@ -194,14 +194,53 @@ function Levels({ ticket: t }: { ticket: Ticket }) {
 }
 
 export function SignalPanel({ horizontal = false }: { horizontal?: boolean }) {
-  const { ticket: m } = useSignal()
-  if (!m)
+  const { ticket: m, raw, diag } = useSignal() as any
+  if (!m) {
+    const isLive = Boolean((raw || diag))
+    if (isLive) {
+      let reason = ''
+      try { reason = raw ? JSON.parse(raw.explanation || '{}')?.reason || raw.reason || '' : '' } catch {}
+      const market = diag?.market
+      const horizons = diag?.horizons || []
+      return (
+        <section className="panel signal-panel no-signal" role="status" style={{ textAlign:'left' }}>
+          <h2 style={{ display:'flex', gap:8, alignItems:'center' }}><span style={{ background:'#ffcc33', color:'#111', padding:'2px 6px', borderRadius:6, fontSize:10 }}>LIVE</span> Real Prediction — No Signal</h2>
+          <p style={{ fontSize:12, lineHeight:1.5, opacity:0.9 }}>
+            {reason ? `Reason: ${reason}` : 'Model abstained — waiting for validated candle.'}
+            {market ? ` Market: ${market.status} (${market.provider_source}) lag ${market.lag_seconds}s` : ''}
+          </p>
+          {!!horizons.length && (
+            <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:8 }}>
+              {horizons.map((h:any)=> (
+                <span key={h.duration_minutes} style={{ fontSize:11, padding:'4px 8px', borderRadius:999, background: h.status==='READY' ? 'rgba(32,228,154,0.15)' : 'rgba(255,90,110,0.12)', border:'1px solid rgba(255,255,255,0.06)' }}>
+                  {h.duration_minutes}m: {h.status}{h.reason ? ` · ${h.reason}`:''} {h.model_version? `· ${h.model_version}`:''}
+                </span>
+              ))}
+            </div>
+          )}
+          {raw && (
+            <div style={{ marginTop:8, fontSize:11, background:'rgba(255,255,255,0.06)', padding:'8px 10px', borderRadius:8 }}>
+              <div>Pair {raw.symbol} · Entry {Number(raw.entry_price).toFixed(5)} · {raw.source} · {raw.model_version}</div>
+              <div style={{ opacity:0.7 }}>{new Date(raw.created_at).toLocaleString()} → {new Date(raw.expires_at).toLocaleString()}</div>
+            </div>
+          )}
+          {diag?.market?.features && (
+            <div style={{ marginTop:8, fontSize:11, display:'flex', gap:6, flexWrap:'wrap' }}>
+              {Object.entries(diag.market.features).slice(0,6).map(([k,v]:any)=> (
+                <span key={k} style={{ background:'rgba(255,255,255,0.06)', padding:'4px 7px', borderRadius:6 }}>{k}: {typeof v==='number' ? v.toFixed(3) : String(v)}</span>
+              ))}
+            </div>
+          )}
+        </section>
+      )
+    }
     return (
       <section className="panel signal-panel no-signal" role="status">
         <h2>No signal</h2>
         <p>Not enough matching patterns in the saved candles.</p>
       </section>
     )
+  }
   const buy = m.signal === 'BUY'
   return (
     <section
@@ -230,7 +269,7 @@ export function SignalPanel({ horizontal = false }: { horizontal?: boolean }) {
         </div>
         <div
           className="confidence"
-          title="Share of matching chart patterns that agreed with the signal, not a probability of profit."
+          title={raw ? `Model ${raw.model_version} · ${raw.source} · UP ${Number(raw.up_probability*100).toFixed(1)}%` : "Share of matching chart patterns that agreed with the signal, not a probability of profit."}
         >
           <span>Confidence</span>
           <strong>{m.confidence}%</strong>
@@ -248,9 +287,18 @@ export function SignalPanel({ horizontal = false }: { horizontal?: boolean }) {
               </span>
             ))}
           </div>
+          {raw && <div style={{ fontSize:10, marginTop:4, opacity:0.7, textAlign:'center' }}>{raw.model_version} · {raw.source}</div>}
         </div>
       </div>
       <Levels ticket={m} />
+      {raw && (
+        <div style={{ marginTop:8, background:'rgba(120,140,255,0.08)', padding:'8px 10px', borderRadius:8, fontSize:11, border:'1px solid rgba(120,140,255,0.14)' }}>
+          <div style={{ fontWeight:700 }}>Real Prediction · {raw.symbol} {raw.direction} {raw.duration_minutes}m</div>
+          <div>Entry {Number(raw.entry_price).toFixed(5)} · UP {Number(raw.up_probability*100).toFixed(1)}% / DOWN {Number(raw.down_probability*100).toFixed(1)}%</div>
+          <div style={{ opacity:0.75 }}>Created {new Date(raw.created_at).toLocaleString()} · Expires {new Date(raw.expires_at).toLocaleString()}</div>
+          {(() => { try { const ex=JSON.parse(raw.explanation); return <div style={{ opacity:0.8, marginTop:4 }}>RSI {ex.features?.rsi?.toFixed?.(1)} · {ex.features?.sentiment} · {ex.features?.volatility_regime}</div> } catch { return null }})()}
+        </div>
+      )}
       <PredictionClock />
     </section>
   )

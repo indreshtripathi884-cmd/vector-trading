@@ -11,6 +11,8 @@ type SignalState = {
   setAuto: (v: boolean) => void
   next: () => void
   explain: () => void
+  raw?: any
+  diag?: any
 }
 const SignalContext = createContext<SignalState | null>(null)
 const RecordsContext = createContext<ClosedTicket[]>([])
@@ -131,6 +133,8 @@ export function Predictions({
   )
   const [liveTicket, setLiveTicket] = useState<Ticket | null>(null)
   const [liveClosed, setLiveClosed] = useState<ClosedTicket[]>([])
+  const [liveRaw, setLiveRaw] = useState<any>(null)
+  const [diag, setDiag] = useState<any>(null)
   useLayoutEffect(() => {
     if (!showing) setDetails(false)
     if (LIVE_MODE) {
@@ -149,6 +153,7 @@ export function Predictions({
         const remaining = Math.max(0, Math.ceil((ends - now) / 1000))
         const progress = Math.max(0, Math.min(1, 1 - (ends - now) / (ends - starts)))
         const dur = r.duration_minutes ?? r.duration ?? 3
+        try { JSON.parse(r.explanation || '{}') } catch {}
         return {
           pair: r.symbol || market.pair,
           signal: (r.direction === 'UP' ? 'BUY' : 'SELL') as any,
@@ -180,11 +185,18 @@ export function Predictions({
           }
           if (activeRow) {
             const mapped = mapToTicket(activeRow)
-            if (mapped) setLiveTicket(mapped)
-            else setLiveTicket(null)
+            if (mapped) { setLiveTicket(mapped); setLiveRaw(activeRow) }
+            else { setLiveTicket(null); setLiveRaw(activeRow) }
           } else {
             setLiveTicket(null)
+            // keep last NO SIGNAL raw for banner
+            const noSig = rows.find((r:any)=> r.direction==='NO SIGNAL')
+            if (noSig) setLiveRaw(noSig)
           }
+          try {
+            const d = await liveApi.diagnostics()
+            if (!dead) setDiag(d)
+          } catch {}
           // Map closed rows to ClosedTicket shape for History
           const mappedClosed = closedRows.slice(0, 20).map((r: any) => ({
             pair: r.symbol,
@@ -248,7 +260,7 @@ export function Predictions({
   const closed = LIVE_MODE ? liveClosed : schedule.closed
   return (
     <RecordsContext.Provider value={closed}>
-      <SignalContext.Provider value={{ ticket, auto, setAuto, next, explain: () => setDetails(true) }}>
+      <SignalContext.Provider value={{ ticket, auto, setAuto, next, explain: () => setDetails(true), raw: liveRaw, diag }}>
         {children}
         {ticket && details && showing && <TimeframeDetails ticket={ticket} close={() => setDetails(false)} />}
       </SignalContext.Provider>

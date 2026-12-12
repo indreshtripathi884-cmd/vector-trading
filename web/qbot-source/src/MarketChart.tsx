@@ -27,6 +27,8 @@ import {
 import { IconButton, Modal, PairFlags, SaveStar, type Watch } from './ui'
 import { LIVE_MODE } from './live/api'
 import { useLiveCandles } from './live/useLiveCandles'
+import { AiDrawOverlay } from './live/AiChartAnalyst'
+import { PastCandleInspector } from './live/PastCandleInspector'
 
 type ChartOptions = {
   interval: Interval
@@ -208,13 +210,16 @@ function SnapshotPlot({
   controls,
   raw,
   expanded,
+  liveAnalysis,
 }: Pick<ChartProps, 'market' | 'options'> & {
   expanded: boolean
   controls: StudyControlProps
   raw: any
+  liveAnalysis?: any
 }) {
   const { study, drawings } = controls
   const [record, setRecord] = useState<Review | null>(null)
+  const [selectedCandle, setSelectedCandle] = useState<any | null>(null)
   const calls = useMemo(() => chartHistory(raw), [raw])
   const plot = useRef<HTMLDivElement>(null)
   const [size, resize] = useState({ width: 0, height: 0 })
@@ -507,7 +512,22 @@ function SnapshotPlot({
                 <circle cx={x(cursor)} cy={y(current.close)} r={4} fill="#a987ff" stroke="white" />
               </g>
             )}
+            {isLive && !expanded && (
+              <g pointerEvents="none">
+                {/* pulsing last candle highlight */}
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={6} fill={bars[bars.length-1].close >= bars[bars.length-1].open ? '#1de9a6' : '#ff5a6e'} opacity={0.22}>
+                  <animate attributeName="r" values="5;9;5" dur="1.2s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.28;0;0.28" dur="1.2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={3} fill={bars[bars.length-1].close >= bars[bars.length-1].open ? '#1de9a6' : '#ff5a6e'} stroke="white" strokeWidth={1} />
+              </g>
+            )}
           </svg>
+        )}
+        {isLive && liveAnalysis && (
+          <div style={{ position:'absolute', left:0, top:0, width:W, height:H, pointerEvents:'none', zIndex:2 }}>
+            <AiDrawOverlay raw={bars} analysis={liveAnalysis} plot={{ W, H, x, y, compact }} pair={m.pair} variant="overlay" />
+          </div>
         )}
         {record && <CallDetails call={record} pair={m.pair} close={() => setRecord(null)} />}
         {current && !drawings.tool && (
@@ -519,9 +539,18 @@ function SnapshotPlot({
                 <span>{fmt(current[key])}</span>
               </div>
             ))}
+            <button type="button" onClick={()=> setSelectedCandle(current)} style={{ marginTop:6, background:'#1a2740', color:'#cfe0ff', border:'1px solid rgba(255,255,255,0.12)', padding:'4px 8px', borderRadius:6, fontSize:11 }}>Inspect past candle →</button>
           </div>
         )}
       </div>
+      {selectedCandle && (
+        <PastCandleInspector candle={selectedCandle} pair={m.pair} allCandles={bars} />
+      )}
+      {isLive && liveAnalysis && (
+        <div style={{ marginTop:8 }}>
+          <AiDrawOverlay raw={bars} analysis={liveAnalysis} plot={{ W, H, x, y, compact }} pair={m.pair} variant="card" />
+        </div>
+      )}
       {expanded && <ChartNavigator bars={raw} nav={nav} drawing={!!drawings.tool} />}
     </>
   )
@@ -575,8 +604,17 @@ function ChartCard({
         </div>
         <div className="quote-price">
           <strong>{liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close) : formatPrice(m.pair, m.price)}</strong>
-          <span className={liveInfo?.candles.length ? (liveInfo.candles.at(-1)!.close >= liveInfo.candles.at(-2)?.close! ? 'positive' : 'negative') : m.change > 0 ? 'positive' : 'negative'}>
-            {liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close - (liveInfo.candles.at(-2)?.close ?? liveInfo.candles.at(-1)!.close)) : (m.change > 0 ? '+' : '') + formatPrice(m.pair, m.change)} {liveInfo?.stale ? '· STALE' : liveInfo?.candles.length ? '· LIVE' : `(${changePct(m)})`}
+          <span className={liveInfo?.candles.length ? (liveInfo.candles.at(-1)!.close >= liveInfo.candles.at(-2)?.close! ? 'positive' : 'negative') : m.change > 0 ? 'positive' : 'negative'} style={{ display:'inline-flex', alignItems:'center', gap:6 }}>
+            {liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close - (liveInfo.candles.at(-2)?.close ?? liveInfo.candles.at(-1)!.close)) : (m.change > 0 ? '+' : '') + formatPrice(m.pair, m.change)}
+            {liveInfo?.stale ? (
+              <span style={{ background:'rgba(255,200,50,0.15)', color:'#ffcc33', padding:'2px 6px', borderRadius:999, fontSize:10, fontWeight:700 }}>● STALE</span>
+            ) : liveInfo?.candles.length ? (
+              <span style={{ background:'rgba(32,228,154,0.18)', color:'#1de9a6', padding:'2px 7px', borderRadius:999, fontSize:10, fontWeight:800, display:'inline-flex', alignItems:'center', gap:4 }}>
+                <span style={{ width:7, height:7, background:'#1de9a6', borderRadius:'50%', display:'inline-block', boxShadow:'0 0 6px #1de9a6' }} />
+                LIVE
+                <span style={{ opacity:0.8, fontWeight:600 }}>{liveInfo.analysis?.price ? ` ${liveInfo.analysis.price.toFixed(5)}` : ''}</span>
+              </span>
+            ) : `(${changePct(m)})`}
           </span>
         </div>
         <div className="quote-actions">
@@ -607,6 +645,7 @@ function ChartCard({
         raw={raw}
         controls={controls}
         expanded={expanded}
+        liveAnalysis={liveInfo?.analysis}
         key={`${m.pair}${options.interval}-${liveInfo?.raw?.latest_at || 'mock'}`}
         market={m}
         options={options}
