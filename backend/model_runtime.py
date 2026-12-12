@@ -367,7 +367,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     if len(np.unique(y_train)) < 2 or len(np.unique(y_val)) < 2:
         return {"status": "ONE_CLASS_PARTITION", "horizon": horizon, "samples": int(n)}
 
-    scaler, model, val_raw, model_config = _select_logistic_model(
+    scaler, model, val_raw, model_config = _select_model(
         x[:train_end], y_train, x[val_start:val_end], y_val
     )
     test_raw = model.predict_proba(scaler.transform(x[test_start:]))[:, 1]
