@@ -563,9 +563,9 @@ function SnapshotPlot({
             )}
           </svg>
         )}
-        {(isLive || true) && (
-          <div style={{ position:'absolute', left:0, top:0, width:W, height:H, pointerEvents:'none', zIndex:2 }}>
-            <AiDrawOverlay raw={bars} analysis={liveAnalysis || { rsi: 54, sentiment: 'NEUTRAL', volatility_regime: 'NORMAL', price: bars[bars.length-1]?.close ? bars[bars.length-1].close/100000 : m.price/100000, source: 'OTC-sim' }} plot={{ W, H, x, y, compact }} pair={m.pair} variant="overlay" />
+        {isLive && liveAnalysis && (
+          <div style={{ position:'absolute', left:0, top:0, width:W, height:H, pointerEvents:'none', zIndex:2, opacity:0.35 }}>
+            <AiDrawOverlay raw={bars} analysis={liveAnalysis} plot={{ W, H, x, y, compact }} pair={m.pair} variant="overlay" />
           </div>
         )}
         {record && <CallDetails call={record} pair={m.pair} close={() => setRecord(null)} />}
@@ -694,6 +694,9 @@ function ChartCard({
     drawings,
     setStudy: (study) => setOptions((o) => ({ ...o, study })),
   }
+  // price sync fix: always use live last close for header if available
+  const headerPrice = (display?.at(-1)?.close ?? liveInfo?.livePrice ?? (raw as any)?.at?.(-1)?.close ?? m.price)
+  const headerPriceStr = formatPrice(m.pair, headerPrice)
   return (
     <section className="panel chart-card" aria-label="Market chart">
       <div className="quote-row">
@@ -717,7 +720,7 @@ function ChartCard({
           </button>
         </div>
         <div className="quote-price">
-          <strong>{formatPrice(m.pair, (raw.at(-1) as any)?.close ?? m.price)}</strong>
+          <strong>{headerPriceStr}</strong>
           <span className={(() => { const a = (raw.at(-1) as any)?.close; const b = (raw.at(-2) as any)?.close; if (a != null && b != null) return a >= b ? 'positive' : 'negative'; return m.change > 0 ? 'positive' : 'negative' })()} style={{ display:'inline-flex', alignItems:'center', gap:6 }}>
             {(() => { const a = (raw.at(-1) as any)?.close; const b = (raw.at(-2) as any)?.close; if (a != null && b != null) return formatPrice(m.pair, a - b); return (m.change > 0 ? '+' : '') + formatPrice(m.pair, m.change) })()}
             {isOffChart && liveInfo?.stale ? (
