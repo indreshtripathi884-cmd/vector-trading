@@ -1,7 +1,10 @@
 import numpy as np
 import pandas as pd
 
-from backend.model_runtime import _dataset, _feature_frame, _reliability_bins, _walk_forward_evaluation, classify_settlement, predict, train_horizon
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.preprocessing import StandardScaler
+
+from backend.model_runtime import _dataset, _feature_frame, _reliability_bins, _walk_forward_evaluation, _serialize_forest, _forest_predict_proba, classify_settlement, predict, train_horizon
 
 
 def make_rows(n=6000):
@@ -36,11 +39,15 @@ def test_train_returns_safe_json_artifact_or_quality_rejection():
     assert result["status"] in {"ACTIVE", "REJECTED", "INSUFFICIENT_SPLITS", "ONE_CLASS_PARTITION"}
     if result["status"] in {"ACTIVE", "REJECTED"}:
         artifact = result["artifact"]
-        assert artifact["format"] == "vektor-logistic-v2"
+        assert artifact["format"] in {"vektor-logistic-v2", "vektor-randomforest-v1"}
         assert len(artifact["dataset_sha256"]) == 64
-        assert artifact["feature_version"] == "eurusd-m1-feature-set-v6-90d-history-validation-selected-logistic"
+        assert artifact["feature_version"] == "eurusd-m1-feature-set-v7-logistic-randomforest-validation"
         assert artifact["training_period_start"] < artifact["training_period_end"]
-        assert len(artifact["coefficients"]) == len(artifact["feature_names"])
+        if artifact["format"] == "vektor-logistic-v2":
+            assert len(artifact["coefficients"]) == len(artifact["feature_names"])
+        else:
+            assert artifact["model_type"] == "random_forest"
+            assert len(artifact["forest_trees"]) > 0
         direction, probability = predict(artifact, {
             "rsi": 0.5, "ema_spread": 0.0, "momentum_10": 0.0, "volatility_20": 0.1,
             "return_1": 0.0, "return_5": 0.0, "return_15": 0.0,
@@ -109,8 +116,13 @@ def test_calibrated_artifact_has_baseline_and_coverage_metrics():
     result = train_horizon(make_rows(), 3, min_training_rows=1000)
     if result["status"] in {"ACTIVE", "REJECTED"}:
         assert "calibration" in result["artifact"]
-        assert result["artifact"]["model_config"]["C"] in {0.01, 0.1, 1.0}
-        assert result["artifact"]["model_config"]["class_weight"] in {"balanced", None}
+        config = result["artifact"]["model_config"]
+        if config["type"] == "logistic":
+            assert config["C"] in {0.01, 0.1, 1.0}
+            assert config["class_weight"] in {"balanced", None}
+        else:
+            assert config["type"] == "random_forest"
+            assert config["n_estimators"] in {48, 64}
         assert "baseline_majority_accuracy" in result
         assert "baseline_momentum_accuracy" in result
         assert "selective_coverage" in result
@@ -217,3 +229,21 @@ def test_settlement_classifier_rejects_invalid_quotes():
     outcome, reason = classify_settlement("UP", 0, 1.08)
     assert outcome == "INVALID DATA"
     assert reason
+
+
+
+def test_random_forest_json_serialization_matches_sklearn():
+    rng = np.random.default_rng(91)
+    x = rng.normal(size=(1200, 5))
+    y = ((x[:, 0] * 0.8 - x[:, 1] * 0.4 + rng.normal(size=1200) * 0.5) > 0).astype(int)
+    scaler = StandardScaler()
+    scaled = scaler.fit_transform(x)
+    model = RandomForestClassifier(
+        n_estimators=12, max_depth=4, min_samples_leaf=15,
+        max_features=0.8, random_state=17, n_jobs=-1
+    )
+    model.fit(scaled, y)
+    serialized = _serialize_forest(model)
+    actual = model.predict_proba(scaled[:100])[:, 1]
+    restored = _forest_predict_proba(serialized, scaled[:100])
+    assert np.allclose(actual, restored, rtol=1e-7, atol=1e-9)
