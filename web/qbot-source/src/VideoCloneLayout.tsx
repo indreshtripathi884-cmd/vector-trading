@@ -11,7 +11,7 @@ export function CloneHeader({ market, onMarketPick }: { market: Market; onMarket
     const id = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(id)
   }, [])
-  const { ticket } = useSignal()
+  const { ticket } = useSignal() as any
   const liveCandles = LIVE_MODE ? useLiveCandles(market.pair, '1m', true) : null
   const livePrice = liveCandles?.livePrice ?? liveCandles?.candles?.at(-1)?.close ?? market.price
   // mimic video timers: Time to buy / Until expiration
@@ -44,7 +44,7 @@ export function CloneHeader({ market, onMarketPick }: { market: Market; onMarket
 }
 
 export function CloneBottomBar({ market: _market }: { market: Market }) {
-  const { ticket } = useSignal()
+  const { ticket } = useSignal() as any
   const upWin = ticket?.signal === 'BUY' ? '#24ec9e' : '#ff4d67'
   return (
     <div className="clone-bottom">

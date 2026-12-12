@@ -17,7 +17,9 @@ type SignalState = {
 const SignalContext = createContext<SignalState | null>(null)
 const RecordsContext = createContext<ClosedTicket[]>([])
 export function useSignal() {
-  return useContext(SignalContext)!
+  const ctx = useContext(SignalContext)
+  if(!ctx) return { ticket: null, auto: false, setAuto: ()=>{}, next: ()=>{}, explain: ()=>{} } as SignalState
+  return ctx
 }
 export function useSessionRecords() {
   return useContext(RecordsContext)

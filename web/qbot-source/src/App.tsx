@@ -157,7 +157,7 @@ export default function App() {
   const chart = <MarketChart {...{ market, watch, openAssets, options, setOptions, drawings }} />
   const isClonePage = page === 'prediction' || page === 'chart'
   return (
-    <>
+    <Predictions market={market} showing={page === 'prediction' || page === 'chart'}>
       {isClonePage && <div className="clone-shell-top"><CloneHeader market={market} onMarketPick={openAssets} /></div>}
       {!isClonePage && <header className="top-bar">
         <div className="shell header-inner">
@@ -216,7 +216,6 @@ export default function App() {
           <Plus size={20} strokeWidth={2.4} />
         </button>
       </div>
-      <Predictions market={market} showing={page === 'prediction' || page === 'chart'}>
         <main className={`shell workspace page-${page}`}>
           <h1 className="sr-only">{pages.find((tab) => tab.id === page)?.label} · Q bot by Qpoxy</h1>
           {page === 'prediction' && (
@@ -255,7 +254,6 @@ export default function App() {
           )}
           {page === 'watchlist' && <Watchlist watch={watch} selectMarket={viewMarket} />}
         </main>
-      </Predictions>
       {overlay === 'profile' && <ProfileEditor {...profileSettings} close={close} />}
       {overlay === 'assets' && (
         <AssetPicker
@@ -299,6 +297,6 @@ export default function App() {
       <footer style={{ textAlign:'center', padding:'10px 12px 28px', fontSize:10, color:'rgba(255,255,255,0.35)', letterSpacing:'0.02em' }}>
         Build <strong style={{ color:'rgba(255,255,255,0.55)' }}>54ce677</strong> • NEON OTC • {new Date().toLocaleString('en-IN', { timeZone:'Asia/Kolkata' })} IST • <span style={{ color:'#0ecb81' }}>● LIVE</span>
       </footer>
-    </>
+    </Predictions>
   )
 }
