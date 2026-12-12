@@ -17,19 +17,19 @@
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  --bg: #0e1014;
-  --panel: #191c21;
-  --surface: #1a1e27;
-  --border: #2a2f3a;
-  --line: #2a303c;
-  --rule: #2a303c;
-  --text: #f4f5f7;
-  --muted: #989da8;
-  --secondary: #b1b6c0;
-  --violet: #c0fa59;
-  --violet-solid: #c0fa59;
-  --green: #42dda8;
-  --red: #ff707e;
+  --bg: #080b12;
+  --panel: #0f141f;
+  --surface: #131a2b;
+  --border: #1e293b;
+  --line: #1c2535;
+  --rule: #232e42;
+  --text: #f4f6fc;
+  --muted: #a1acc0;
+  --secondary: #c3cada;
+  --violet: #a078ff;
+  --violet-solid: #8a56ff;
+  --green: #0ecb81;
+  --red: #f6465d;
   --up-bar: #32d6a1;
   --down-bar: #fa6778;
   --c: #c0fa59;
@@ -232,7 +232,7 @@ h2 {
 }
 /* Brand and main navigation */
 .top-bar {
-  background: #121417;
+  background: #080c14;
   border-bottom: 1px solid var(--line);
 }
 .header-inner {
