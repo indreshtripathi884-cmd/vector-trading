@@ -18,7 +18,7 @@ from sklearn.metrics import accuracy_score, brier_score_loss, log_loss
 FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20", "return_1", "return_5", "return_15", "candle_body", "candle_range", "upper_wick", "lower_wick", "hour_sin", "hour_cos", "return_30", "volatility_30", "weekday_sin", "weekday_cos", "rsi_curvature", "ema_momentum", "return_1x5", "return_5x15", "momentum_volatility", "candle_body_range"]
 LEGACY_FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
 HORIZONS = (3, 5, 15, 30)
-FEATURE_VERSION = "eurusd-m1-feature-set-v4-interactions"
+FEATURE_VERSION = "eurusd-m1-feature-set-v5-validation-selected-logistic"
 
 
 def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
@@ -131,8 +131,36 @@ def _apply_calibration(probabilities: np.ndarray, calibration: dict[str, float])
     return 1.0 / (1.0 + np.exp(-np.clip(z, -40, 40)))
 
 
-def _walk_forward_evaluation(x: np.ndarray, y: np.ndarray, momentum: np.ndarray, horizon: int) -> list[dict[str, float]]:
-    """Three expanding-window folds; every fold calibrates on its own prior validation slice."""
+def _select_logistic_model(x_train: np.ndarray, y_train: np.ndarray,
+                           x_validation: np.ndarray, y_validation: np.ndarray):
+    """Select regularization/class weighting on validation only; keep test untouched."""
+    candidates = (
+        {"C": 0.01, "class_weight": "balanced"},
+        {"C": 0.1, "class_weight": "balanced"},
+        {"C": 1.0, "class_weight": "balanced"},
+        {"C": 0.1, "class_weight": None},
+    )
+    best = None
+    for config in candidates:
+        scaler = StandardScaler()
+        scaled_train = scaler.fit_transform(x_train)
+        model = LogisticRegression(
+            C=config["C"], max_iter=2000,
+            class_weight=config["class_weight"], random_state=17
+        )
+        model.fit(scaled_train, y_train)
+        validation_raw = model.predict_proba(scaler.transform(x_validation))[:, 1]
+        score = float(brier_score_loss(y_validation, validation_raw))
+        if best is None or score < best["score"] - 1e-9:
+            best = {
+                "score": score, "scaler": scaler, "model": model,
+                "validation_raw": validation_raw, "config": dict(config)
+            }
+    return best["scaler"], best["model"], best["validation_raw"], best["config"]
+
+
+def _walk_forward_evaluation(x: np.ndarray, y: np.ndarray, momentum: np.ndarray, horizon: int) -> list[dict[str, Any]]:
+    """Expanding-window folds; model selection/calibration use only each fold's past."""
     folds = []
     n = len(y)
     for train_fraction in (0.35, 0.45, 0.55):
@@ -146,11 +174,9 @@ def _walk_forward_evaluation(x: np.ndarray, y: np.ndarray, momentum: np.ndarray,
         y_train, y_val, y_test = y[:train_end], y[val_start:val_end], y[test_start:test_end]
         if len(np.unique(y_train)) < 2 or len(np.unique(y_val)) < 2 or len(np.unique(y_test)) < 2:
             continue
-        scaler = StandardScaler()
-        x_train = scaler.fit_transform(x[:train_end])
-        model = LogisticRegression(C=0.1, max_iter=2000, class_weight="balanced", random_state=17)
-        model.fit(x_train, y_train)
-        val_raw = model.predict_proba(scaler.transform(x[val_start:val_end]))[:, 1]
+        scaler, model, val_raw, model_config = _select_logistic_model(
+            x[:train_end], y_train, x[val_start:val_end], y_val
+        )
         calibration = _calibrate(val_raw, y_val)
         test_raw = model.predict_proba(scaler.transform(x[test_start:test_end]))[:, 1]
         probabilities = _apply_calibration(test_raw, calibration)
@@ -167,11 +193,11 @@ def _walk_forward_evaluation(x: np.ndarray, y: np.ndarray, momentum: np.ndarray,
             "test_samples": int(len(y_test)), "accuracy": model_accuracy,
             "brier": model_brier, "majority_accuracy": majority_accuracy,
             "momentum_accuracy": momentum_accuracy, "majority_brier": majority_brier,
+            "model_config": model_config,
             "beats_best_baseline": model_accuracy >= max(majority_accuracy, momentum_accuracy) + 0.01,
             "beats_majority_brier": model_brier < majority_brier,
         })
     return folds
-
 
 def _reliability_bins(y_true: np.ndarray, probabilities: np.ndarray, bins: int = 10) -> list[dict[str, float]]:
     edges = np.linspace(0.0, 1.0, bins + 1)
@@ -272,12 +298,9 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     if len(np.unique(y_train)) < 2 or len(np.unique(y_val)) < 2:
         return {"status": "ONE_CLASS_PARTITION", "horizon": horizon, "samples": int(n)}
 
-    scaler = StandardScaler()
-    x_train = scaler.fit_transform(x[:train_end])
-    model = LogisticRegression(C=0.1, max_iter=2000, class_weight="balanced", random_state=17)
-    model.fit(x_train, y_train)
-
-    val_raw = model.predict_proba(scaler.transform(x[val_start:val_end]))[:, 1]
+    scaler, model, val_raw, model_config = _select_logistic_model(
+        x[:train_end], y_train, x[val_start:val_end], y_val
+    )
     test_raw = model.predict_proba(scaler.transform(x[test_start:]))[:, 1]
     calibration = _calibrate(val_raw, y_val)
     val_prob = _apply_calibration(val_raw, calibration)
@@ -324,6 +347,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "duration_minutes": horizon,
         "feature_version": FEATURE_VERSION,
         "feature_names": FEATURE_NAMES,
+        "model_config": model_config,
         "dataset_sha256": dataset_sha256,
         "training_period_start": frame["candle_time"].iloc[0].isoformat(),
         "training_period_end": frame["candle_time"].iloc[-1].isoformat(),
