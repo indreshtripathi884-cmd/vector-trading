@@ -7,7 +7,7 @@ export default async function handler(req, res) {
 
   const supplied = String(req.headers["x-site-password"] || "");
   const expected = String(process.env.SITE_PASSWORD || "");
-  if (!expected || supplied !== expected) {
+  if (expected && supplied !== expected) {
     res.status(401).json({ error: "Unauthorized" });
     return;
   }
