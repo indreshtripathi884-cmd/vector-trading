@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { BrainCircuit, ChevronDown, ChevronUp, Eye, Target, Activity, Clock3 } from 'lucide-react'
 import { analyzeChart } from './AiAnalyst'
 import { useLiveSignal } from './useLiveSignal'
+import { useLiveAnalytics } from './useLiveAnalytics'
 import { formatPrice } from '../data'
 
 type Props = {
@@ -37,6 +38,7 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
   const [open, setOpen] = useState(true)
   const market = { pair } as any
   const liveSig = useLiveSignal(market, true)
+  const liveAnalytics = useLiveAnalytics(true)
 
   const insight = useMemo(() => {
     if (!raw?.length) return null
@@ -87,6 +89,12 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
             <span style={{ background:biasColor, color:'#081018', padding:'4px 8px', borderRadius:999, fontSize:11, fontWeight:800, flexShrink:0 }}>{insight.bias}</span>
             <strong style={{ fontSize:13, display:'flex', alignItems:'center', gap:6, minWidth:0, flexWrap:'wrap' }}><BrainCircuit size={15} style={{ flexShrink:0 }}/> <span style={{ minWidth:0 }}>{insight.headline}</span></strong>
             <span style={{ fontSize:11, opacity:0.7, whiteSpace:'nowrap' }}>{insight.confidence}% AI confidence</span>
+            {(() => {
+              const acc = liveAnalytics.data?.accuracy ?? liveAnalytics.data?.last_24h?.accuracy
+              const txt = acc != null ? `${(acc*100).toFixed(1)}% accuracy` : null
+              const total = liveAnalytics.data?.resolved_directional ?? liveAnalytics.data?.total
+              return txt ? <span style={{ fontSize:11, background:'rgba(32,228,154,0.14)', color:'#7af0c0', padding:'3px 7px', borderRadius:999, fontWeight:700, whiteSpace:'nowrap' }}>{txt}{total ? ` · ${total} signals` : ''}</span> : null
+            })()}
           </div>
           <div style={{ display:'flex', gap:6, flexShrink:0 }}>
             <button type="button" onClick={()=>setOn(v=>!v)} title="Toggle AI drawings" style={{ background:on?'#1a2740':'#0f1a30', border:'1px solid rgba(255,255,255,0.1)', color:'#cfe0ff', padding:'6px 10px', borderRadius:8, display:'flex', alignItems:'center', gap:6 }}>
@@ -114,7 +122,14 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
                   {l.kind==='support'?'Support':'Resistance'} {(l.price/100000).toFixed(5)} ×{l.touchCount}
                 </span>
               ))}
-              {liveSig.ticket ? <span style={{ fontSize:11, background:'rgba(168,120,255,0.18)', padding:'4px 8px', borderRadius:999, display:'flex', alignItems:'center', gap:6 }}><Clock3 size={12}/> Live { (liveSig.ticket.direction||'').toString()} { (liveSig.ticket as any).duration|| (liveSig.ticket as any).duration_minutes}m</span> : <span style={{ fontSize:11, background:'rgba(255,255,255,0.07)', padding:'4px 8px', borderRadius:999 }}>No live model signal — abstaining</span>}
+              {liveSig.ticket ? <span style={{ fontSize:11, background:'rgba(168,120,255,0.18)', padding:'4px 8px', borderRadius:999, display:'flex', alignItems:'center', gap:6 }}><Clock3 size={12}/> Live { (liveSig.ticket.direction||'').toString()} { (liveSig.ticket as any).duration|| (liveSig.ticket as any).duration_minutes}m · {(liveSig.ticket as any).confidence ? `${(liveSig.ticket as any).confidence}% conf` : `${Math.round(((liveSig.ticket as any).up_probability||0.5)*100)}%`}</span> : <span style={{ fontSize:11, background:'rgba(255,255,255,0.07)', padding:'4px 8px', borderRadius:999 }}>No live model signal — abstaining</span>}
+              {(() => {
+                const a = liveAnalytics.data
+                if (!a) return null
+                const acc = a.accuracy ?? a.last_24h?.accuracy
+                if (acc == null) return null
+                return <span style={{ fontSize:11, background:'rgba(16,185,129,0.18)', color:'#a7f3d0', padding:'4px 8px', borderRadius:999, fontWeight:700 }}>Accuracy {(acc*100).toFixed(1)}% · {a.correct}W/{a.incorrect}L{ a.last_24h ? ` (24h ${(a.last_24h.accuracy!=null? (a.last_24h.accuracy*100).toFixed(1):'—')}%)` : ''}</span>
+              })()}
             </div>
           </>
         )}
