@@ -36,7 +36,8 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
 
     now = datetime.now(timezone.utc)
     end = now.replace(second=0, microsecond=0)
-    lookback = timedelta(days=int(os.environ.get("SIFTINGIO_HISTORY_LOOKBACK_DAYS", "7")))
+    lookback = timedelta(days=int(os.environ.get("SIFTINGIO_HISTORY_LOOKBACK_DAYS", "30")))
+    desired_start = now - lookback
     headers = {"X-API-Key": key, "Accept-Encoding": "gzip"}
     sb_headers = {
         "apikey": sb_key,
@@ -48,9 +49,16 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
     cursor: str | None = None
     pages = 0
     async with httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=10.0)) as client:
-        # First run gets a 7-day seed window. Later restarts only re-fetch a
-        # 2-hour overlap after the latest stored historical bar, avoiding
-        # repeated 7,000-row downloads while repairing the newest edge.
+        # Keep a rolling 30-day recent sample (never a 2021 backfill). If the
+        # table already has a 7-day seed, fill the older missing interval first,
+        # then refresh a small overlap at the newest edge.
+        oldest_response = await client.get(
+            f"{sb_url}/rest/v1/{TABLE}",
+            headers={"apikey": sb_key, "Authorization": f"Bearer {sb_key}"},
+            params={"select": "minute_ms", "order": "minute_ms.asc", "limit": "1"},
+        )
+        oldest_response.raise_for_status()
+        oldest = oldest_response.json()
         latest_response = await client.get(
             f"{sb_url}/rest/v1/{TABLE}",
             headers={"apikey": sb_key, "Authorization": f"Bearer {sb_key}"},
@@ -58,15 +66,23 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
         )
         latest_response.raise_for_status()
         existing = latest_response.json()
-        if existing:
-            latest_ms = int(existing[0]["minute_ms"])
-            start = max(now - lookback, datetime.fromtimestamp(latest_ms / 1000.0, tz=timezone.utc) - timedelta(hours=2))
+        ranges: list[tuple[datetime, datetime]] = []
+        if existing and oldest:
+            oldest_dt = datetime.fromtimestamp(int(oldest[0]["minute_ms"]) / 1000.0, tz=timezone.utc)
+            latest_dt = datetime.fromtimestamp(int(existing[0]["minute_ms"]) / 1000.0, tz=timezone.utc)
+            if desired_start < oldest_dt - timedelta(minutes=1):
+                ranges.append((desired_start, oldest_dt + timedelta(minutes=1)))
+            ranges.append((max(desired_start, latest_dt - timedelta(hours=2)), end))
         else:
-            start = now - lookback
-        while pages < 20:
+            ranges.append((desired_start, end))
+
+        pages = 0
+        for range_start, range_end in ranges:
+            cursor: str | None = None
+            while pages < 40:
             params: dict[str, Any] = {
-                "start": _utc_iso(start),
-                "end": _utc_iso(end),
+                "start": _utc_iso(range_start),
+                "end": _utc_iso(range_end),
                 "interval": "1m",
                 "order": "asc",
                 "limit": 1000,
@@ -104,7 +120,7 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
             log.info("SiftingIO history page=%d received=%d valid_total=%d", pages, len(data), len(rows_by_minute))
             if not cursor:
                 break
-            if len(rows_by_minute) >= 7000:
+            if pages >= 40:
                 break
 
         rows = [rows_by_minute[k] for k in sorted(rows_by_minute)]
@@ -123,7 +139,7 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
         "status": "STORED" if stored else "EMPTY",
         "bars_upserted": stored,
         "pages": pages,
-        "start": _utc_iso(start),
+        "start": _utc_iso(desired_start),
         "end": _utc_iso(end),
         "source": SOURCE,
     }
