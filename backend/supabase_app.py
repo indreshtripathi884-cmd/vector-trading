@@ -26,7 +26,7 @@ NEWS_BLACKOUT_MINUTES=int(os.getenv("NEWS_BLACKOUT_MINUTES","30"))
 NEWS_FILTER_MODE=os.getenv("NEWS_FILTER_MODE","market_only").strip().lower()
 MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
 ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
-PAIRS={"EUR/USD"}
+PAIRS={"EUR/USD","GBP/USD","USD/JPY"}
 DURATIONS={3,5,15,30}
 app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
 app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
@@ -199,7 +199,15 @@ async def candles(symbol,limit=500):
         if not rows: raise HTTPException(409,"No verified BTC/USD CEX tick candles available yet")
         return rows
     if symbol != "EUR/USD":
-        raise HTTPException(422,"This market has no isolated verified feed configured")
+        # Extra pairs are served only from stored, verified Dukascopy M1
+        # history. No live tick feed exists for them yet, so they are never
+        # labelled live.
+        pair_ok(symbol)
+        compact_extra=symbol.replace("/","")
+        duka=await db_get("fx_dukascopy_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{compact_extra}","timeframe":"eq.M1","order":"candle_time.desc","limit":str(bounded)})
+        if not duka: raise HTTPException(409,"No verified candles stored for this pair yet")
+        extra=[{"symbol":symbol,"candle_time":item["candle_time"],"open":item["open"],"high":item["high"],"low":item["low"],"close":item["close"],"volume":item.get("volume"),"source":item["source"]} for item in duka]
+        return sorted(extra,key=lambda r:r["candle_time"])
     pair_ok(symbol)
     # The legacy market table stores slash symbols (EUR/USD); the historical
     # ingestion table stores compact symbols (EURUSD) and an explicit M1 frame.
