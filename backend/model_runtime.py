@@ -215,7 +215,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         if source == "SiftingIO tick mid" else {source}
     )
     if observed_sources and not observed_sources.issubset(allowed_sources):
-        raise ValueError("Training data must contain only the selected provider and price basis")
+        raise ValueError("Training data must contain exactly one matching market source from the selected provider family")
 
     frame = _feature_frame(rows)
     x, y, _ = _dataset(frame, horizon)
