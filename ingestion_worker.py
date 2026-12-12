@@ -172,7 +172,8 @@ class Config:
         return f"{self.ws_url}{sep}{urlencode({'key': self.siftingio_api_key})}"
 
     def rpc_url(self) -> str:
-        return f"{self.supabase_url.rstrip('/')}/rest/v1/rpc/{RPC_NAME}"
+        rpc = "vektor_merge_private_crypto_tick_bar" if self.product == "cex" else RPC_NAME
+        return f"{self.supabase_url.rstrip('/')}/rest/v1/rpc/{rpc}"
 
 
 # --------------------------------------------------------------------------
@@ -366,6 +367,10 @@ class SupabaseSink:
             "Content-Type": "application/json",
         }
         payload = bar.rpc_payload()
+        if self._cfg.product == "cex":
+            if len(self._cfg.symbols) != 1:
+                raise ValueError("Crypto collector currently requires exactly one isolated symbol per worker")
+            payload["p_symbol"] = self._cfg.symbols[0]
         delay = 0.5
         for attempt in range(1, RPC_MAX_ATTEMPTS + 1):
             try:
@@ -498,7 +503,7 @@ class TickCollector:
         attempt = 0
         try:
             while not self._stop.is_set():
-                if fx_market_is_closed():
+                if self.cfg.product == "fx" and fx_market_is_closed():
                     log.info("FX weekend closure: WebSocket paused; next connection check in 5 minutes")
                     try:
                         await asyncio.wait_for(self._stop.wait(), timeout=300)
