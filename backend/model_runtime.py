@@ -15,10 +15,10 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss
 
-FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20", "return_1", "return_5", "return_15", "candle_body", "candle_range", "upper_wick", "lower_wick", "hour_sin", "hour_cos"]
+FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20", "return_1", "return_5", "return_15", "candle_body", "candle_range", "upper_wick", "lower_wick", "hour_sin", "hour_cos", "return_30", "volatility_30", "weekday_sin", "weekday_cos", "rsi_curvature", "ema_momentum", "return_1x5", "return_5x15", "momentum_volatility", "candle_body_range"]
 LEGACY_FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
 HORIZONS = (3, 5, 15, 30)
-FEATURE_VERSION = "eurusd-m1-feature-set-v3-session-aware"
+FEATURE_VERSION = "eurusd-m1-feature-set-v4-interactions"
 
 
 def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
@@ -53,6 +53,8 @@ def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
         frame.loc[idx, "return_1"] = close.pct_change(1) * 1000.0
         frame.loc[idx, "return_5"] = close.pct_change(5) * 1000.0
         frame.loc[idx, "return_15"] = close.pct_change(15) * 1000.0
+        frame.loc[idx, "return_30"] = close.pct_change(30) * 1000.0
+        frame.loc[idx, "volatility_30"] = close.pct_change().rolling(30).std() * 1000.0
         frame.loc[idx, "candle_body"] = (part["close"] - part["open"]) / close * 1000.0
         frame.loc[idx, "candle_range"] = (part["high"] - part["low"]) / close * 1000.0
         frame.loc[idx, "upper_wick"] = (part["high"] - part[["open", "close"]].max(axis=1)) / close * 1000.0
@@ -61,6 +63,15 @@ def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
     utc_hour = frame["candle_time"].dt.hour + frame["candle_time"].dt.minute / 60.0
     frame["hour_sin"] = np.sin(2 * np.pi * utc_hour / 24.0)
     frame["hour_cos"] = np.cos(2 * np.pi * utc_hour / 24.0)
+    weekday = frame["candle_time"].dt.dayofweek
+    frame["weekday_sin"] = np.sin(2 * np.pi * weekday / 7.0)
+    frame["weekday_cos"] = np.cos(2 * np.pi * weekday / 7.0)
+    frame["rsi_curvature"] = (frame["rsi"] - 0.5) ** 2
+    frame["ema_momentum"] = frame["ema_spread"] * frame["momentum_10"]
+    frame["return_1x5"] = frame["return_1"] * frame["return_5"]
+    frame["return_5x15"] = frame["return_5"] * frame["return_15"]
+    frame["momentum_volatility"] = frame["momentum_10"] * frame["volatility_20"]
+    frame["candle_body_range"] = frame["candle_body"] * frame["candle_range"]
     return frame
 
 def _dataset(frame: pd.DataFrame, horizon: int):
