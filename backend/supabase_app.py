@@ -377,10 +377,10 @@ async def maybe_train_models_from_new_data():
         return {"status":"WAITING_FOR_DATA","available":available,"required":3500}
 
     latest_model=await db_get("fx_model_artifacts",{
-        "select":"created_at,version,status","symbol":"eq.EUR/USD",
+        "select":"created_at,version,status,artifact","symbol":"eq.EUR/USD",
         "source":"eq.SiftingIO tick mid","order":"created_at.desc","limit":"1"
     })
-    if latest_model:
+    if latest_model and (latest_model[0].get("artifact") or {}).get("feature_version")==FEATURE_VERSION:
         trained_at=parse_time(latest_model[0]["created_at"])
         new_rows=await db_get("vektor_private_tick_bars",{
             "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
@@ -389,9 +389,13 @@ async def maybe_train_models_from_new_data():
         })
         if len(new_rows)<MODEL_RETRAIN_MIN_NEW_BARS:
             await record_model_training_run("WAITING_FOR_NEW_DATA",available_bars=available,
-                new_bars=len(new_rows),required_new_bars=MODEL_RETRAIN_MIN_NEW_BARS)
+                new_bars=len(new_rows),required_new_bars=MODEL_RETRAIN_MIN_NEW_BARS,
+                details={"reason":"CURRENT_FEATURE_VERSION_ALREADY_EVALUATED"})
             return {"status":"WAITING_FOR_NEW_DATA","available":available,
                     "new_bars":len(new_rows),"required_new_bars":MODEL_RETRAIN_MIN_NEW_BARS}
+    elif latest_model:
+        log.info("Model feature version changed; retraining all four independent horizons without waiting for new bars old=%s new=%s",
+                 (latest_model[0].get("artifact") or {}).get("feature_version"),FEATURE_VERSION)
     last_model_training_attempt_at=now()
     await record_model_training_run("RUNNING",available_bars=available,started_at=now().isoformat())
     log.info("Starting scheduled source-pure EURUSD model training bars=%s",available)
@@ -411,7 +415,7 @@ async def maybe_train_models_from_new_data():
 
 async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
     """Train EUR/USD models on one explicitly selected and source-pure M1 feed."""
-    from model_runtime import HORIZONS, train_horizon
+    from model_runtime import HORIZONS, FEATURE_VERSION, train_horizon
     if source not in ("SiftingIO tick mid", "TwelveData"):
         raise HTTPException(422, "Unsupported model training source")
 
