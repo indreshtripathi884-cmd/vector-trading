@@ -2,6 +2,7 @@ import { useResults, useSignal } from './Predictions'
 import { ArrowDownRight, ArrowUpRight, ChevronRight, Star } from 'lucide-react'
 import { changePct, formatPrice, fullName, tally, markets, pips, type Market } from './data'
 import { PairFlags, SaveStar, type Watch } from './ui'
+import { useLiveAnalytics } from './live/useLiveAnalytics'
 
 function ActiveSignal({ pair }: { pair: string }) {
   const { ticket } = useSignal()
@@ -29,7 +30,7 @@ function MarketList({
     <>
       {anyOff && (
         <div style={{ padding:'8px 16px', fontSize:11, color:'#ffb86b', background:'rgba(255,180,80,0.08)', borderTop:'1px solid rgba(255,180,80,0.14)', borderBottom:'1px solid var(--line)', textAlign:'center' }}>
-          These are unavailable will be available on Monday — faded are off
+          These markets are closed until Monday — faded rows are unavailable
         </div>
       )}
       <div className="market-list">
@@ -85,7 +86,7 @@ export function Watchlist({ watch, selectMarket }: { watch: Watch; selectMarket:
             <h2>
               OTC Markets <span>({remaining.length})</span>
             </h2>
-            <span className="profit-label">80% Profit</span>
+            <span className="profit-label" title="Fixed payout for OTC">80% payout</span>
           </div>
           <MarketList list={remaining} watch={watch} selectMarket={selectMarket} />
         </section>
@@ -96,7 +97,20 @@ export function Watchlist({ watch, selectMarket }: { watch: Watch; selectMarket:
 
 export function Analytics({ selectMarket }: { selectMarket: (market: Market) => void }) {
   const history = useResults()
-  const { wins, losses, flat, winRate, decided } = tally(history)
+  const live = useLiveAnalytics()
+  const liveData = (live as any)?.data
+  const source = liveData ? (liveData.last_24h ?? liveData) : null
+  const statsLive = source ? {
+    wins: (source as any).correct ?? 0,
+    losses: (source as any).incorrect ?? 0,
+    total: (source as any).total ?? 0,
+    pending: (source as any).pending ?? 0,
+    accuracy: (source as any).accuracy ?? null,
+    decided: ((source as any).correct ?? 0) + ((source as any).incorrect ?? 0),
+    winRate: (source as any).accuracy != null ? `${(((source as any).accuracy)*100).toFixed(1)}%` : '—',
+    flat: (source as any).draw ?? 0,
+  } : null
+  const { wins, losses, flat, winRate, decided } = (statsLive as any) ?? tally(history)
   const winArc = (100 * wins) / history.length
   const decidedArc = (100 * decided) / history.length
   const netPips = history.reduce((total, item) => total + item.pips, 0)

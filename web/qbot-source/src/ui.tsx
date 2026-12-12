@@ -168,7 +168,7 @@ export function AssetPicker({ market, selectMarket, watch, close }: AssetProps) 
         </div>
         {hasOff && (
           <div style={{ padding:'8px 16px', fontSize:11, color:'#ffb86b', background:'rgba(255,180,80,0.08)', borderBottom:'1px solid rgba(255,180,80,0.14)', textAlign:'center', lineHeight:1.4 }}>
-            These are unavailable will be available on Monday — faded markets are off
+            EUR/USD is closed for the weekend — back Monday. Other OTC pairs stay live.
           </div>
         )}
         <div className="asset-head">
@@ -189,12 +189,12 @@ export function AssetPicker({ market, selectMarket, watch, close }: AssetProps) 
                   onClick={() => { if (!off) selectMarket(m) }}
                   style={off ? { opacity: 0.55 } : undefined}
                 >
-                  <span className="asset-symbol">
+                  <span className="asset-symbol" style={{ minWidth:0, overflow:'hidden', flex:'1 1 auto' }}>
                     <PairFlags pair={m.pair} square />
-                    {m.pair} (OTC)
-                    {off ? <span style={{ fontSize:10, background:'rgba(255,255,255,0.10)', color:'#a1acc0', padding:'2px 6px', borderRadius:999, marginLeft:6 }}>Off — back Monday</span> : <span style={{ width:7, height:7, background:'#1de9a6', borderRadius:'50%', display:'inline-block', boxShadow:'0 0 6px #1de9a6', marginLeft:6 }} title="Live" />}
+                    <span style={{ whiteSpace:'nowrap' }}>{m.pair} (OTC)</span>
+                    {off ? <span style={{ fontSize:10, background:'rgba(255,255,255,0.10)', color:'#a1acc0', padding:'2px 6px', borderRadius:999, marginLeft:6, flexShrink:0 }}>Off</span> : <span style={{ width:7, height:7, background:'#1de9a6', borderRadius:'50%', display:'inline-block', boxShadow:'0 0 6px #1de9a6', marginLeft:6, flexShrink:0 }} title="Live" />}
                   </span>
-                  <span className="asset-profit" style={off ? { background:'#3a3d45', color:'#7a808f' } : undefined}>80%</span>
+                  <span className="asset-profit" style={off ? { background:'#3a3d45', color:'#7a808f' } : undefined} title="Payout 80%">80%</span>
                 </button>
                 <SaveStar pair={m.pair} watch={watch} />
               </div>

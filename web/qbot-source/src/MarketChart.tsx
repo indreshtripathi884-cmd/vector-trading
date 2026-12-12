@@ -231,12 +231,27 @@ function SnapshotPlot({
   const id = useId()
   useLayoutEffect(() => {
     const el = plot.current!
-    const measure = () => resize({ width: el.clientWidth, height: el.clientHeight })
+    const measure = () => {
+      const w = el.clientWidth
+      const h = el.clientHeight
+      if (w > 10 && h > 10) resize({ width: w, height: h })
+      else if (w > 0) resize({ width: w, height: Math.max(h, 280) })
+    }
     measure()
     const observer = new ResizeObserver(measure)
     observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+    // retry after layout settles (fixes 0px on initial load)
+    const t1 = setTimeout(measure, 50)
+    const t2 = setTimeout(measure, 300)
+    const onWin = () => measure()
+    window.addEventListener('resize', onWin)
+    return () => {
+      observer.disconnect()
+      clearTimeout(t1)
+      clearTimeout(t2)
+      window.removeEventListener('resize', onWin)
+    }
+  }, [raw.length, expanded])
   const { width, height } = size
   const { interval, type, markers, grid } = options
   // Do not relabel an older candle as the live entry when navigating history.
@@ -254,7 +269,10 @@ function SnapshotPlot({
     [m, interval, compressed, visible, isLive],
   )
   const fmt = (value: number) => formatPrice(m.pair, value)
-  const W = Math.max(100, width - (compact ? 60 : 84))
+  // ensure left label not cut (add left pad)
+  const leftPad = compact ? 8 : 14
+  const rightPad = compact ? 60 : 84
+  const W = Math.max(100, width - leftPad - rightPad)
   const H = Math.max(70, height - (compact ? 23 : 32))
   // Reserve a labeled signal window without adding or advancing price bars.
   const finishX = W - (compact ? 6 : 12)
@@ -263,13 +281,13 @@ function SnapshotPlot({
     Math.max(compact ? 78 : 122, Math.min(compact ? 105 : 198, W * (compact ? 0.29 : 0.215))),
   )
   const lastX = live ? finishX - stripWidth : W - (compact ? 10 : 18)
-  const unit = (lastX - (compact ? 1 : 3)) / (bars.length - 0.5)
+  const unit = (lastX - leftPad) / (bars.length - 0.5)
   const body = Math.max(1.6, Math.min(unit * 0.68, expanded ? (compact ? 17 : 30) : 14))
   const high = Math.max(...bars.map((bar: any) => bar.high)),
     low = Math.min(...bars.map((bar: any) => bar.low))
   const pad = (high - low) * 0.12
   const original = m.pair === 'EUR/USD' && interval === '1m' && count === raw.length
-  const x = (i: number) => (i + 0.5) * unit + (compact ? 1 : 3)
+  const x = (i: number) => (i + 0.5) * unit + leftPad
   const pointX = (index: number) => x(compressed ? Math.floor(index / 2) : index - first)
   const min = original ? 108325 : low - pad
   const max = original ? 108566 : high + pad
@@ -294,8 +312,10 @@ function SnapshotPlot({
       end: isLive && bars[c.index - first] ? timeFromCandle(bars[c.index - first], true) : timeAt(interval, c.index + c.duration, true),
       duration: c.duration * minutes[interval],
     })
-  const priceY = Math.max(compact ? 11 : 14, Math.min(H - 9, y(m.price)))
-  const priceColor = m.change > 0 ? 'var(--green)' : 'var(--red)'
+  const lastClose = bars[bars.length - 1]?.close ?? m.price
+  const prevClose = bars.length > 1 ? bars[bars.length - 2].close : m.price - m.change
+  const priceY = Math.max(compact ? 11 : 14, Math.min(H - 9, y(lastClose)))
+  const priceColor = lastClose >= prevClose ? 'var(--green)' : 'var(--red)'
   const tickCount = Math.min(8, Math.max(2, Math.floor(lastX / (compact ? 55 : 84))))
   const tickIndices = expanded
     ? Array.from({ length: tickCount }, (_, i) => first + Math.floor(((i + 0.5) * count) / tickCount))
@@ -487,7 +507,7 @@ function SnapshotPlot({
                   width={width - W - (compact ? 3 : 5)}
                   height={compact ? 21 : 26}
                   rx={compact ? 4 : 5}
-                  fill={m.change > 0 ? '#06ae6c' : '#df354c'}
+                  fill={lastClose >= prevClose ? '#06ae6c' : '#df354c'}
                 />
                 <text
                   className="price-label"
@@ -499,7 +519,7 @@ function SnapshotPlot({
                   fontWeight="620"
                   fontSize={compact ? 11 : 13}
                 >
-                  {fmt(m.price)}
+                  {fmt(lastClose)}
                 </text>
               </g>
             )}
@@ -553,7 +573,7 @@ function SnapshotPlot({
       <div style={{ margin:'10px 12px 0', paddingBottom:6 }}>
         <AiDrawOverlay raw={bars} analysis={liveAnalysis || { rsi: 54, sentiment: 'NEUTRAL', volatility_regime: 'NORMAL', price: bars[bars.length-1]?.close ? bars[bars.length-1].close/100000 : m.price/100000, source: 'OTC-sim' }} plot={{ W, H, x, y, compact }} pair={m.pair} variant="card" />
       </div>
-      {expanded && <ChartNavigator bars={raw} nav={nav} drawing={!!drawings.tool} />}
+      <ChartNavigator bars={raw} nav={nav} drawing={!!drawings.tool} />
     </>
   )
 }

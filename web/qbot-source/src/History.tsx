@@ -143,23 +143,21 @@ export function HistoryCard({ selectMarket, recentFor, showAll }: Props) {
     let dead = false
     const load = async () => {
       try {
-        const rows: any[] = await liveApi.history(undefined, 50)
+        const rows: any[] = await liveApi.history(undefined, 200)
         if (dead || !rows.length) return
-        const mapped: Prediction[] = rows.map((r: any) => {
+        const mapped: Prediction[] = rows.filter((r:any)=> r.direction==='UP' || r.direction==='DOWN').map((r: any) => {
           const isUp = r.direction === 'UP'
-          const isDown = r.direction === 'DOWN'
-          const sig = isUp ? 'BUY' : isDown ? 'SELL' : (r.direction || 'BUY')
+          const sig = isUp ? 'BUY' : 'SELL'
           const entryPts = toPoints(r.symbol, Number(r.entry_price))
           const pipsVal = (() => {
             if (r.outcome === 'CORRECT') return Math.abs(Math.round((Number(r.actual_price || r.entry_price) - Number(r.entry_price)) * 10000 * 10) / 10) || 8.5
             if (r.outcome === 'INCORRECT') return -Math.abs(Math.round((Number(r.actual_price || r.entry_price) - Number(r.entry_price)) * 10000 * 10) / 10) || -7.2
             if (r.outcome === 'DRAW') return 0
-            // pending: use 0 but show pending
             return 0
           })()
-          // for pending, still compute pips as 0 but result shows pending
           const t = new Date(r.created_at)
           const timeStr = t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          const isPending = !r.outcome || r.outcome === 'PENDING'
           return {
             time: timeStr,
             pair: r.symbol,
@@ -167,10 +165,10 @@ export function HistoryCard({ selectMarket, recentFor, showAll }: Props) {
             entry: entryPts,
             target: entryPts + (isUp ? 120 : -120),
             stop: entryPts + (isUp ? -120 : 120),
-            pips: r.outcome ? (r.outcome === 'CORRECT' ? Math.abs(pipsVal) || 9 : r.outcome === 'INCORRECT' ? -Math.abs(pipsVal) || -9 : 0) : 0,
+            pips: isPending ? 0 : (r.outcome === 'CORRECT' ? Math.abs(pipsVal) || 9 : r.outcome === 'INCORRECT' ? -Math.abs(pipsVal) || -9 : 0),
             duration: r.duration_minutes ?? r.duration ?? 3,
             id: r.id,
-            outcome: r.outcome,
+            outcome: isPending ? 'PENDING' : r.outcome,
             // keep raw for details
             _raw: r,
           } as any
@@ -288,13 +286,13 @@ export function HistoryCard({ selectMarket, recentFor, showAll }: Props) {
                 <Signal value={r.signal} />
                 {r.duration && <span className="history-term">{r.duration}m</span>}
               </td>
-              <td className="wide-column">{formatPrice(r.pair, r.entry)}</td>
-              <td className="wide-column">{formatPrice(r.pair, r.target)}</td>
-              <td className="wide-column negative">{formatPrice(r.pair, r.stop)}</td>
+              <td className="wide-column">{(r as any).outcome==='PENDING' ? '—' : formatPrice(r.pair, r.entry)}</td>
+              <td className="wide-column">{(r as any).outcome==='PENDING' ? 'Pending' : formatPrice(r.pair, r.target)}</td>
+              <td className="wide-column negative">{(r as any).outcome==='PENDING' ? '—' : formatPrice(r.pair, r.stop)}</td>
               <td>
-                <Result value={r.pips} />
+                {(r as any).outcome==='PENDING' ? <span style={{background:'#334155', color:'#e2e8f0', padding:'4px 8px', borderRadius:999, fontSize:11, fontWeight:700}}>PENDING</span> : <Result value={r.pips} />}
               </td>
-              <td className={tone(r.pips)}>{pips(r.pips)} Pips</td>
+              <td className={tone(r.pips)}>{(r as any).outcome==='PENDING' ? '—' : `${pips(r.pips)} Pips`}</td>
             </tr>
           ))}
         </tbody>

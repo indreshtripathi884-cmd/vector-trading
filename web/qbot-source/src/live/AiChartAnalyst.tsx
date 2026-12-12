@@ -36,7 +36,7 @@ export function AiLiveReadout({ analysis, pair }: { analysis: any; pair: string 
 export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Props) {
   // AI auto-draws without user click — always ON for live chart
   const [on, setOn] = useState(true)
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
   const market = { pair } as any
   const liveSig = useLiveSignal(market, true)
   const liveAnalytics = useLiveAnalytics(true)

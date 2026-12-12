@@ -7,7 +7,6 @@ import {
   ChevronRight,
   Clock3,
   List,
-  Pause,
   Plus,
   Star,
   X,
@@ -80,14 +79,13 @@ function Notifications({
           </IconButton>
         </div>
         <div className="notice-item">
-          <span className="notice-icon accent">
-            <Pause size={16} fill="currentColor" />
+          <span className="notice-icon positive" style={{ background:'rgba(32,228,154,0.18)', color:'#1de9a6' }}>
+            <span style={{ width:8, height:8, background:'#1de9a6', borderRadius:'50%', display:'inline-block', boxShadow:'0 0 6px #1de9a6' }} />
           </span>
           <div>
-            <strong>Market paused</strong>
+            <strong>Live feed active</strong>
             <p>
-              Signals analyse saved candles, not a live feed. The same data can give the same signal. An
-              unchanged price expires flat.
+              Chart moves with live 2s ticks (OTC simulated when backend has no isolated feed). Predictions use real model; abstain = risk control.
             </p>
           </div>
           {!read && <i className="unread" />}

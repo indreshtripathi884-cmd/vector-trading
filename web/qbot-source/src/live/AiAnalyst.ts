@@ -62,24 +62,29 @@ function trendLine(bars: CandleLike[], windowN = 34): TLine {
 }
 
 function threeDayWindow(bars: CandleLike[]) {
-  // Backend max is 1000 bars per request (422 if >1000); use up to 1000 = ~16h at 1m, fallback to all
-  const target = 1000
+  const target = Math.min(1000, bars.length)
   const n = Math.min(bars.length, Math.max(86, target))
   const slice = bars.slice(-n)
-  const label = n >= 1000 ? `last ~16h · ${n} bars (API max 1000)` : `last ${n} bars (available history)`
+  const hours = (n / 60).toFixed(1)
+  const label = n >= 900 ? `last ~${hours}h · ${n} bars` : `last ${n} bars (available history)`
   return { slice, n, label }
 }
 
 export function analyzeChart(bars: CandleLike[], liveAnalysis: any | null, prediction: any | null): AiInsight | null {
   if (!bars.length) return null
-  // AI reads current time se last 3 days tak saare markets — use 3-day window for core read
-  const { slice: windowBars, n: windowN, label: windowLabel } = threeDayWindow(bars)
-  const last = bars[bars.length-1]
+  // Use stable slice without last jittered bar for stable confidence
+  const stableForAI = bars.length > 10 ? bars.slice(0, -1) : bars
+  const { slice: windowBars, n: windowN, label: windowLabel } = threeDayWindow(stableForAI)
+  const last = stableForAI[stableForAI.length-1] ?? bars[bars.length-1]
   const threeDayHigh = windowBars.length ? Math.max(...windowBars.map(b=>b.high)) : null
   const threeDayLow = windowBars.length ? Math.min(...windowBars.map(b=>b.low)) : null
-  // Use larger lookback for 3-day context
-  const levels = pivotLevels(bars, Math.min(400, Math.max(70, Math.floor(windowBars.length * 0.35))))
+  // Use lookback based on available history
+  const levelsRaw = pivotLevels(stableForAI, Math.min(400, Math.max(70, Math.floor(windowBars.length * 0.35))))
   const trend = trendLine(windowBars, Math.min(200, Math.max(34, Math.floor(windowBars.length * 0.08))))
+  // filter levels to be on correct side of price (support below, resistance above) and sorted
+  const priceTmp = liveAnalysis?.price != null ? Math.round(liveAnalysis.price * 100000) : last.close
+  const levelsFiltered = levelsRaw.filter(l => (l.kind === 'support' ? l.price < priceTmp : l.price > priceTmp))
+  const levels = (levelsFiltered.length ? levelsFiltered : levelsRaw).sort((a,b)=>a.price-b.price)
   const rsi = liveAnalysis?.rsi ?? null
   const sentiment = liveAnalysis?.sentiment || 'UNKNOWN'
   const vol = liveAnalysis?.volatility_regime || liveAnalysis?.volatility || 'UNKNOWN'
@@ -107,14 +112,14 @@ export function analyzeChart(bars: CandleLike[], liveAnalysis: any | null, predi
 
   const fmt = (pts:number) => (pts/100000).toFixed(5)
   const reasoning: string[] = []
-  reasoning.push(`AI read: ${windowLabel} analyzed — 3-day context ending now.`)
+  reasoning.push(`AI read: ${windowLabel} analyzed — context ending now.`)
   if (threeDayHigh != null && threeDayLow != null) {
     const range = threeDayHigh - threeDayLow
-    reasoning.push(`3-day range ${fmt(threeDayLow)} → ${fmt(threeDayHigh)} (${range} pts, ${(range/10).toFixed(1)} pips).`)
+    reasoning.push(`Range ${fmt(threeDayLow)} → ${fmt(threeDayHigh)} (${range} pts, ${(range/10).toFixed(1)} pips).`)
   }
   if (trend.kind==='uptrend') reasoning.push(`Uptrend intact (slope +${trend.slope.toFixed(2)} over ${Math.min(200, windowBars.length)} bars).`)
   else if (trend.kind==='downtrend') reasoning.push(`Downtrend pressure (slope ${trend.slope.toFixed(2)} over ${Math.min(200, windowBars.length)} bars).`)
-  else reasoning.push('Range / consolidation — no strong directional slope in 3-day window.')
+  else reasoning.push('Range / consolidation — no strong directional slope in window.')
 
   if (rsi != null) {
     if (rsi>60) reasoning.push(`RSI ${rsi.toFixed(1)} leans bullish but near overbought.`)
