@@ -522,22 +522,26 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-<!-- vektor-916-frame -->
+<!-- 
+<!-- vektor-916-frame v2 -->
 <div id="f9host" style="display:none"></div>
 <script>(function(){try{
 if(location.search.indexOf("frame=1")>=0)return;
 if(window.innerWidth<700)return;
 var host=document.getElementById("f9host");
 if(!host)return;
-host.setAttribute("style","position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#05070b;padding:0");
-var sep=location.search?"&":"?";
-var f=document.createElement("iframe");
-f.title="Vektor app (9:16)";
-f.src=location.pathname+location.search+sep+"frame=1";
-f.style.cssText="border:0;background:#05070b;border-radius:16px;overflow:hidden;aspect-ratio:9/16;height:min(96vh,calc(96vw*16/9));width:auto;box-shadow:0 18px 60px rgba(0,0,0,.65)";
+var W=500,H=889;
+host.setAttribute("style","position:fixed;inset:0;margin:auto;z-index:2147483000;overflow:hidden;border-radius:18px;background:#05070b;box-shadow:0 18px 60px rgba(0,0,0,.65);display:none");
+var fr=document.createElement("iframe");
+fr.title="Vektor app (9:16)";
+fr.src=location.pathname+location.search+(location.search?"&":"?")+"frame=1";
+fr.style.cssText="border:0;background:#05070b;display:block;transform-origin:top left;width:"+W+"px;height:"+H+"px";
 var done=false;
-f.onload=function(){done=true;document.documentElement.style.overflow="hidden"};
-host.appendChild(f);
+fr.onload=function(){done=true;try{var d=fr.contentDocument,s=d.createElement("style");s.textContent="html{scrollbar-width:none}html,body{overflow-x:hidden}::-webkit-scrollbar{width:0;height:0}";d.head.appendChild(s)}catch(e){}};
+host.appendChild(fr);
+function fit(){var k=Math.min(window.innerWidth*0.96/W,window.innerHeight*0.96/H);host.style.width=Math.round(W*k)+"px";host.style.height=Math.round(H*k)+"px";host.style.display="block";fr.style.transform="scale("+k+")"}
+fit();
+window.addEventListener("resize",fit);
 setTimeout(function(){if(!done){host.setAttribute("style","display:none");host.innerHTML=""}},7000);
 }catch(e){var h=document.getElementById("f9host");if(h){h.setAttribute("style","display:none");h.innerHTML=""}}})();</script>
 </body>
