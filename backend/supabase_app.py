@@ -181,8 +181,26 @@ def relation_one(value):
     return value if isinstance(value, dict) else None
 
 async def candles(symbol,limit=500):
-    pair_ok(symbol)
     bounded=min(max(limit,20),1000)
+    # Crypto CEX observations live in a dedicated table and are never
+    # merged with EUR/USD FX candles or FX model training data.
+    if symbol == "BTC/USD":
+        crypto=await db_get("vektor_private_crypto_tick_bars",{
+            "select":"symbol,minute_ms,o,h,l,c,tick_count,source",
+            "symbol":"eq.BTCUSD","order":"minute_ms.desc","limit":str(bounded)
+        })
+        rows=[]
+        for item in crypto:
+            stamp=datetime.fromtimestamp(int(item["minute_ms"])/1000.0,tz=timezone.utc)
+            rows.append({"symbol":"BTC/USD","candle_time":stamp.isoformat(),
+                "open":item["o"],"high":item["h"],"low":item["l"],"close":item["c"],
+                "volume":item["tick_count"],"source":item["source"]})
+        rows=sorted(rows,key=lambda r:r["candle_time"])
+        if not rows: raise HTTPException(409,"No verified BTC/USD CEX tick candles available yet")
+        return rows
+    if symbol != "EUR/USD":
+        raise HTTPException(409,"This market has no isolated verified feed configured")
+    pair_ok(symbol)
     # The legacy market table stores slash symbols (EUR/USD); the historical
     # ingestion table stores compact symbols (EURUSD) and an explicit M1 frame.
     # Query the canonical API table first, then fall back to the validated
