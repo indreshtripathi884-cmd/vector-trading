@@ -6,10 +6,8 @@ on:
         description: 'Deployment ID to promote (e.g. dpl_5HJd7755ciPjjd8Few8oJg5U5tGZ)'
         required: true
         type: string
-
 permissions:
   contents: read
-
 jobs:
   promote:
     runs-on: ubuntu-latest
@@ -19,12 +17,8 @@ jobs:
       - name: Promote via Vercel CLI
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_PROJECT_ID: prj_WjdwgQZf8EYHLO5pKVivZypQNqbJ
-          VERCEL_TEAM_ID: team_gkfaLZCKtvCvG9R0zcbnHFNu
+          DEPLOYMENT_ID: ${{ inputs.deployment_id }}
         run: |
           echo "Promoting $DEPLOYMENT_ID to production..."
-          npx vercel alias set "$DEPLOYMENT_ID" vektor-forex-ai-live.vercel.app --token "$VERCEL_TOKEN" --scope aarav-s-team || \
-          npx vercel promote "$DEPLOYMENT_ID" --token "$VERCEL_TOKEN" --scope aarav-s-team --yes
+          npx vercel alias set "$DEPLOYMENT_ID" vektor-forex-ai-live.vercel.app --token "$VERCEL_TOKEN" --scope aarav-s-team || npx vercel promote "$DEPLOYMENT_ID" --token "$VERCEL_TOKEN" --scope aarav-s-team --yes
           echo "Done"
-        env:
-          DEPLOYMENT_ID: ${{ inputs.deployment_id }}
