@@ -73,6 +73,14 @@ def test_training_artifact_preserves_siftingio_source():
         assert result["artifact"]["source"] == "SiftingIO tick mid"
 
 
+def test_training_accepts_siftingio_historical_mid_with_live_mid():
+    rows = make_rows()
+    for i, row in enumerate(rows):
+        row["source"] = "SiftingIO tick mid" if i < len(rows) // 2 else "SiftingIO historical mid"
+    result = train_horizon(rows, 3, min_training_rows=1000, source="SiftingIO tick mid")
+    assert result["source"] == "SiftingIO tick mid"
+
+
 def test_training_rejects_mixed_market_sources():
     rows = make_rows(100)
     rows[-1]["source"] = "SiftingIO tick mid"
