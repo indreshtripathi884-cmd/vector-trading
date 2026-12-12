@@ -1,0 +1,98 @@
+name: Publish image to GHCR
+
+# Builds Dockerfile.ingestion and publishes to ghcr.io/indreshtripathi884-cmd/vector-trading.
+# Railway pulls :latest, so only main may publish that tag. Feature branches
+# build without pushing; this prevents an unreviewed branch from deploying.
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+      - "fix/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        if: github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        id: build
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile.ingestion
+          push: ${{ github.ref == 'refs/heads/main' }}
+          tags: |
+            ghcr.io/indreshtripathi884-cmd/vector-trading:latest
+            ghcr.io/indreshtripathi884-cmd/vector-trading:sha-${{ github.sha }}
+          platforms: linux/amd64
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: false
+
+      - name: Verify GHCR manifests exist
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Verifying GHCR manifests for sha-${{ github.sha }} and latest..."
+          for tag in "sha-${{ github.sha }}" "latest"; do
+            echo "Inspecting ghcr.io/indreshtripathi884-cmd/vector-trading:$tag"
+            for attempt in 1 2 3 4 5; do
+              if docker buildx imagetools inspect "ghcr.io/indreshtripathi884-cmd/vector-trading:$tag" --raw > /tmp/manifest.json 2>&1; then
+                echo "✓ Manifest verified for $tag"
+                cat /tmp/manifest.json | head -20
+                break
+              else
+                echo "Attempt $attempt failed for $tag, retrying in 5s..."
+                cat /tmp/manifest.json || true
+                sleep 5
+                if [ $attempt -eq 5 ]; then
+                  echo "MANIFEST_UNKNOWN for $tag after 5 attempts"
+                  exit 1
+                fi
+              fi
+            done
+          done
+          echo "All manifests verified, digest=${{ steps.build.outputs.digest }}"
+          echo "Image digest: ${{ steps.build.outputs.digest }}"
+
+      - name: Output image digest
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "Published image digest: ${{ steps.build.outputs.digest }}"
+          echo "Tags: ghcr.io/indreshtripathi884-cmd/vector-trading:sha-${{ github.sha }}"
+          echo "Tags: ghcr.io/indreshtripathi884-cmd/vector-trading:latest"
+
+      # Best-effort: try to mark the package Public so Railway can pull unauthenticated.
+      - name: Attempt to set package visibility to public
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "Attempting to set GHCR package visibility to public (non-fatal if denied)..."
+          gh api --method PATCH "/users/indreshtripathi884-cmd/packages/container/vector-trading/visibility" -f visibility=public 2>&1 && echo "Visibility set via /users endpoint." || echo "User endpoint denied or package not yet visible - will retry after propagation."
+          gh api --method PATCH "/orgs/indreshtripathi884-cmd/packages/container/vector-trading/visibility" -f visibility=public 2>&1 || true
