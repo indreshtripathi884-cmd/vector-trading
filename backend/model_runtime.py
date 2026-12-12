@@ -206,8 +206,16 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     if source not in ("TwelveData", "SiftingIO tick mid"):
         raise ValueError("Unsupported model training source")
     observed_sources = {str(row["source"]) for row in rows if row.get("source") is not None}
-    if observed_sources and observed_sources != {source}:
-        raise ValueError("Training data must contain exactly one matching market source")
+    # SiftingIO historical OHLC and its live websocket are separate ingestion
+    # paths but both represent SiftingIO's aggregated EURUSD mid-price series.
+    # Permit only this exact provider-family pair; never mix TwelveData or
+    # Dukascopy observations into the SiftingIO training set.
+    allowed_sources = (
+        {"SiftingIO tick mid", "SiftingIO historical mid"}
+        if source == "SiftingIO tick mid" else {source}
+    )
+    if observed_sources and not observed_sources.issubset(allowed_sources):
+        raise ValueError("Training data must contain only the selected provider and price basis")
 
     frame = _feature_frame(rows)
     x, y, _ = _dataset(frame, horizon)
