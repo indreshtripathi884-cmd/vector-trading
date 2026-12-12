@@ -48,6 +48,24 @@ async def startup():
         except Exception as exc:
             log.exception("initial live EURUSD prediction cycle failed: %s",type(exc).__name__)
     asyncio.create_task(_initial_live_prediction_cycle())
+    async def _retrain_for_feature_version_change():
+        # A feature-pipeline migration requires a fresh validation run even
+        # when ordinary periodic retraining is disabled. Rejected candidates
+        # remain rejected; this never force-promotes a model.
+        await asyncio.sleep(5)
+        try:
+            from model_runtime import FEATURE_VERSION
+            latest=await db_get("fx_model_artifacts",{
+                "select":"version,artifact","symbol":"eq.EUR/USD",
+                "source":"eq.SiftingIO tick mid","order":"created_at.desc","limit":"1"
+            })
+            if latest and (latest[0].get("artifact") or {}).get("feature_version")!=FEATURE_VERSION:
+                log.warning("Detected stale model feature version; starting one-time four-horizon revalidation")
+                result=await maybe_train_models_from_new_data()
+                log.info("feature-version revalidation completed status=%s",result.get("status"))
+        except Exception as exc:
+            log.exception("feature-version revalidation failed error=%s",type(exc).__name__)
+    asyncio.create_task(_retrain_for_feature_version_change())
     if os.getenv("TRAIN_MODELS_ON_STARTUP","").lower()=="true":
         async def _initial_model_training():
             try:
