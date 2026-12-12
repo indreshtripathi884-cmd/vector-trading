@@ -36,7 +36,7 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
 
     now = datetime.now(timezone.utc)
     end = now.replace(second=0, microsecond=0)
-    lookback = timedelta(days=int(os.environ.get("SIFTINGIO_HISTORY_LOOKBACK_DAYS", "30")))
+    lookback = timedelta(days=int(os.environ.get("SIFTINGIO_HISTORY_LOOKBACK_DAYS", "90")))
     desired_start = now - lookback
     headers = {"X-API-Key": key, "Accept-Encoding": "gzip"}
     sb_headers = {
@@ -49,7 +49,7 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
     cursor: str | None = None
     pages = 0
     async with httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=10.0)) as client:
-        # Keep a rolling 30-day recent sample (never a 2021 backfill). If the
+        # Keep a rolling 90-day recent sample (never a 2021 backfill). If the
         # table already has a shorter seed, fill the older missing interval first,
         # then refresh a small overlap at the newest edge.
         oldest_response = await client.get(
@@ -79,13 +79,13 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
         pages = 0
         for range_start, range_end in ranges:
             cursor: str | None = None
-            while pages < 40:
+            while pages < 100:
                 params: dict[str, Any] = {
                     "start": _utc_iso(range_start),
                     "end": _utc_iso(range_end),
                     "interval": "1m",
                     "order": "asc",
-                    "limit": 1000,
+                    "limit": 2000,
                 }
                 if cursor:
                     params["cursor"] = cursor
@@ -120,7 +120,7 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
                 log.info("SiftingIO history page=%d received=%d valid_total=%d", pages, len(data), len(rows_by_minute))
                 if not cursor:
                     break
-                if pages >= 40:
+                if pages >= 100:
                     break
 
         rows = [rows_by_minute[k] for k in sorted(rows_by_minute)]
