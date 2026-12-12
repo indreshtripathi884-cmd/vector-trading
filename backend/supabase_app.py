@@ -250,7 +250,12 @@ def indicators(rows):
         "return_15":finite("return_15"),"candle_body":finite("candle_body"),
         "candle_range":finite("candle_range"),"upper_wick":finite("upper_wick"),
         "lower_wick":finite("lower_wick"),"hour_sin":finite("hour_sin"),
-        "hour_cos":finite("hour_cos")
+        "hour_cos":finite("hour_cos"),"return_30":finite("return_30"),
+        "volatility_30":finite("volatility_30"),"weekday_sin":finite("weekday_sin"),
+        "weekday_cos":finite("weekday_cos"),"rsi_curvature":finite("rsi_curvature"),
+        "ema_momentum":finite("ema_momentum"),"return_1x5":finite("return_1x5"),
+        "return_5x15":finite("return_5x15"),"momentum_volatility":finite("momentum_volatility"),
+        "candle_body_range":finite("candle_body_range")
     }
 
 async def news_gate(symbol):
@@ -588,7 +593,7 @@ async def prediction_diagnostics():
     try:
         market_rows=await candles("EUR/USD",240)
         feat=indicators(market_rows)
-        features_ok=all(v is not None and np.isfinite(float(v)) for v in (feat["rsi"],feat["ema9"],feat["ema21"],feat["momentum_10"]))
+        features_ok=all(feat.get(k) is not None and np.isfinite(float(feat[k])) for k in ("rsi","ema9","ema21","momentum_10","volatility_20","return_1","return_5","return_15","return_30","volatility_30","weekday_sin","weekday_cos","rsi_curvature","ema_momentum","return_1x5","return_5x15","momentum_volatility","candle_body_range"))
     except Exception:
         feat={}; features_ok=False
     all_active=await db_get("fx_model_artifacts",{
@@ -798,7 +803,7 @@ async def build_prediction(symbol:str,duration_minutes:int):
     """Trusted internal inference path shared by API requests and scheduler."""
     rows=await candles(symbol,240); latest=rows[-1]; stamp=parse_time(latest["candle_time"])
     feat=indicators(rows); fresh=(now()-stamp).total_seconds()<=MAX_CANDLE_AGE_SECONDS
-    required_features=("rsi","ema9","ema21","momentum_10","volatility_20","return_1","return_5","return_15","candle_body","candle_range","upper_wick","lower_wick","hour_sin","hour_cos")
+    required_features=("rsi","ema9","ema21","momentum_10","volatility_20","return_1","return_5","return_15","candle_body","candle_range","upper_wick","lower_wick","hour_sin","hour_cos","return_30","volatility_30","weekday_sin","weekday_cos","rsi_curvature","ema_momentum","return_1x5","return_5x15","momentum_volatility","candle_body_range")
     if any(feat.get(key) is None or not np.isfinite(float(feat[key])) for key in required_features):
         return {"status":"BLOCKED","symbol":symbol,"duration_minutes":duration_minutes,
                 "reason":"FEATURES_UNAVAILABLE_AFTER_SESSION_GAP","market_source":latest["source"],
@@ -853,7 +858,12 @@ async def build_prediction(symbol:str,duration_minutes:int):
                 "return_15":feat["return_15"],"candle_body":feat["candle_body"],
                 "candle_range":feat["candle_range"],"upper_wick":feat["upper_wick"],
                 "lower_wick":feat["lower_wick"],"hour_sin":feat["hour_sin"],
-                "hour_cos":feat["hour_cos"]
+                "hour_cos":feat["hour_cos"],"return_30":feat["return_30"],
+                "volatility_30":feat["volatility_30"],"weekday_sin":feat["weekday_sin"],
+                "weekday_cos":feat["weekday_cos"],"rsi_curvature":feat["rsi_curvature"],
+                "ema_momentum":feat["ema_momentum"],"return_1x5":feat["return_1x5"],
+                "return_5x15":feat["return_5x15"],"momentum_volatility":feat["momentum_volatility"],
+                "candle_body_range":feat["candle_body_range"]
             }
             direction,up_probability=predict(artifact,model_features)
             down_probability=1.0-up_probability
@@ -895,7 +905,7 @@ async def run_shadow_predictions():
     for item in candidates:
         newest.setdefault(int(item["duration_minutes"]),item)
     feat=indicators(rows)
-    required=("rsi","ema9","ema21","momentum_10","volatility_20","return_1","return_5","return_15","candle_body","candle_range","upper_wick","lower_wick","hour_sin","hour_cos")
+    required=("rsi","ema9","ema21","momentum_10","volatility_20","return_1","return_5","return_15","candle_body","candle_range","upper_wick","lower_wick","hour_sin","hour_cos","return_30","volatility_30","weekday_sin","weekday_cos","rsi_curvature","ema_momentum","return_1x5","return_5x15","momentum_volatility","candle_body_range")
     if any(feat.get(key) is None or not np.isfinite(float(feat[key])) for key in required):
         return {"created":0,"reason":"FEATURES_UNAVAILABLE_AFTER_SESSION_GAP"}
     model_features={
@@ -907,7 +917,12 @@ async def run_shadow_predictions():
         "return_15":feat["return_15"],"candle_body":feat["candle_body"],
         "candle_range":feat["candle_range"],"upper_wick":feat["upper_wick"],
         "lower_wick":feat["lower_wick"],"hour_sin":feat["hour_sin"],
-        "hour_cos":feat["hour_cos"]
+        "hour_cos":feat["hour_cos"],"return_30":feat["return_30"],
+        "volatility_30":feat["volatility_30"],"weekday_sin":feat["weekday_sin"],
+        "weekday_cos":feat["weekday_cos"],"rsi_curvature":feat["rsi_curvature"],
+        "ema_momentum":feat["ema_momentum"],"return_1x5":feat["return_1x5"],
+        "return_5x15":feat["return_5x15"],"momentum_volatility":feat["momentum_volatility"],
+        "candle_body_range":feat["candle_body_range"]
     }
     from model_runtime import predict
     created=0
