@@ -38,7 +38,7 @@ def test_train_returns_safe_json_artifact_or_quality_rejection():
         artifact = result["artifact"]
         assert artifact["format"] == "vektor-logistic-v2"
         assert len(artifact["dataset_sha256"]) == 64
-        assert artifact["feature_version"] == "eurusd-m1-feature-set-v4-interactions"
+        assert artifact["feature_version"] == "eurusd-m1-feature-set-v5-validation-selected-logistic"
         assert artifact["training_period_start"] < artifact["training_period_end"]
         assert len(artifact["coefficients"]) == len(artifact["feature_names"])
         direction, probability = predict(artifact, {
@@ -109,6 +109,8 @@ def test_calibrated_artifact_has_baseline_and_coverage_metrics():
     result = train_horizon(make_rows(), 3, min_training_rows=1000)
     if result["status"] in {"ACTIVE", "REJECTED"}:
         assert "calibration" in result["artifact"]
+        assert result["artifact"]["model_config"]["C"] in {0.01, 0.1, 1.0}
+        assert result["artifact"]["model_config"]["class_weight"] in {"balanced", None}
         assert "baseline_majority_accuracy" in result
         assert "baseline_momentum_accuracy" in result
         assert "selective_coverage" in result
