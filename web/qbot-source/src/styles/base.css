@@ -17,11 +17,11 @@
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  --bg: #080b12;
-  --panel: #0f141f;
-  --surface: #131a2b;
-  --border: #1e293b;
-  --line: #1c2535;
+  --bg: #101726;
+  --panel: #172036;
+  --surface: #1b2744;
+  --border: #24334d;
+  --line: #22324c;
   --rule: #232e42;
   --text: #f4f6fc;
   --muted: #a1acc0;
@@ -71,6 +71,8 @@ body {
   line-height: 1.35;
   font-weight: 450;
   letter-spacing: -0.01em;
+  background: var(--bg);
+  color: var(--text);
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -232,7 +234,7 @@ h2 {
 }
 /* Brand and main navigation */
 .top-bar {
-  background: #080c14;
+  background: #111d33;
   border-bottom: 1px solid var(--line);
 }
 .header-inner {

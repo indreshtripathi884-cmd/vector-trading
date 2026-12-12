@@ -1,7 +1,7 @@
 /* FLAT SOLID A-Z CHART REDESIGN — candles + toolbar + volume, bottom bar untouched */
 .chart-card {
-  background: #0f141f !important;
-  border: 1px solid #1e293b !important;
+  background: #172036 !important;
+  border: 1px solid #24334d !important;
   border-radius: 16px !important;
   overflow: hidden;
   box-shadow: 0 4px 24px rgba(0,0,0,0.35);
@@ -9,8 +9,8 @@
 .chart-card .quote-row {
   height: 52px;
   padding: 0 14px;
-  background: #0f141f;
-  border-bottom: 1px solid #1e293b;
+  background: #172036;
+  border-bottom: 1px solid #24334d;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -22,8 +22,8 @@
 
 /* toolbar — flat pills */
 .chart-bar {
-  background: #0f141f;
-  border-bottom: 1px solid #1e293b;
+  background: #172036;
+  border-bottom: 1px solid #24334d;
   padding: 8px 12px;
   gap: 8px;
 }
@@ -62,15 +62,15 @@
 }
 .chart-tools .ai-draw.enabled { background: #ffffff; color: #0a0e14; border-color: #fff; }
 
-/* plot area */
+/* plot area - lighter than before so not pure black */
 .plot {
-  background: #0a0e17;
+  background: #111d33;
   border-radius: 0;
   height: 420px !important;
 }
-.price-chart .axes path { stroke: #1a2335; stroke-width: 0.7; }
-.price-chart .axes text { fill: #5a6577; font-size: 10px; font-weight: 500; }
-.price-chart .axes path:first-of-type { stroke: #243045; }
+.price-chart .axes path { stroke: #24334d; stroke-width: 0.7; }
+.price-chart .axes text { fill: #7a8699; font-size: 10px; font-weight: 500; }
+.price-chart .axes path:first-of-type { stroke: #2a3a55; }
 
 /* flat candle — ensure crisp */
 .flat-solid rect { stroke: none !important; }
@@ -94,11 +94,11 @@
 
 /* navigator */
 .chart-navigator {
-  background: #0f141f;
-  border-top: 1px solid #1e293b;
+  background: #172036;
+  border-top: 1px solid #24334d;
   padding: 10px 14px;
 }
-.range-preview { background: #0a0e17; border-color: #1e293b; height: 36px; border-radius: 8px; }
+.range-preview { background: #111d33; border-color: #24334d; height: 36px; border-radius: 8px; }
 .range-window { border-color: #ffffff; background: rgba(255,255,255,0.08); }
 .chart-range strong { color: #e2e8f0; }
 .chart-range small { color: #5a6577; }
