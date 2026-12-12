@@ -220,7 +220,7 @@ async def candles(symbol,limit=500):
         sifting[stamp.isoformat()]={"symbol":symbol,"candle_time":stamp.isoformat(),
             "open":item["o"],"high":item["h"],"low":item["l"],"close":item["c"],
             "volume":item["tick_count"],"source":item["source"]}
-    sifting_rows=sorted(sifting.values(),key=lambda r:r["candle_time"])
+    sifting_rows=sorted(sifting.values(),key=lambda r:r["candle_time"])[-bounded:]
     # Use the SiftingIO series as one coherent chart only when its newest
     # observation is at least as recent as the legacy source. Historical and
     # websocket bars retain separate provenance; live ticks win duplicates.
