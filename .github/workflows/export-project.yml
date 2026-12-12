@@ -1,0 +1,62 @@
+name: Export complete Vektor source snapshot
+on:
+  push:
+    branches:
+      - export/vector-full-source-snapshot
+    paths:
+      - .github/workflows/export-project.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact project branch
+        uses: actions/checkout@v4
+        with:
+          ref: feat/production-prediction-platform
+          fetch-depth: 0
+      - name: Build portable source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p export
+          cat > export/README-EXPORT.txt <<'EOF'
+          VEKTOR FOREX AI — SOURCE SNAPSHOT
+          This archive contains the Git-tracked project source at the commit checked out by this workflow.
+          Includes frontend, backend, tests, migrations, scripts, deployment workflows and tracked documentation/configuration.
+          Excludes .git, dependency folders, caches, runtime logs, local environment files and secrets.
+          
+          IMPORTANT:
+          - This is a source-code snapshot, not a database backup or a dump of live provider data.
+          - No API keys, passwords, Supabase service-role key, Railway tokens, Vercel tokens, or Binomo credentials are included.
+          - Create your own .env files from the documented variable names / examples and provision credentials securely.
+          - Supabase rows, storage objects, Railway volumes, Vercel project settings/domains/secrets and GitHub secrets are not exportable as source files.
+          - Never commit real secrets. This archive is safe to share only after your own review.
+          EOF
+          git ls-files -z | while IFS= read -r -d '' f; do
+            case "$f" in
+              .env|.env.*|*/.env|*/.env.*|*.pem|*.key|*credentials*|*secret*|*service-account*.json) continue ;;
+            esac
+            printf '%s\0' "$f"
+          done > /tmp/files0
+          python - <<'PY'
+          import os
+          paths=open('/tmp/files0','rb').read().split(b'\0')
+          paths=[p for p in paths if p and os.path.isfile(p.decode())]
+          with open('/tmp/files.txt','w') as f:
+              for p in paths: f.write(p.decode()+'\n')
+          PY
+          zip -q -X -@ export/vektor-forex-ai-source.zip < /tmp/files.txt
+          cd export
+          sha256sum vektor-forex-ai-source.zip > SHA256SUMS.txt
+          cd ..
+      - name: Upload source ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: vektor-forex-ai-complete-source
+          path: export/
+          if-no-files-found: error
+          retention-days: 30
