@@ -35,8 +35,8 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
         return {"status": "SKIPPED", "reason": "missing_required_configuration"}
 
     now = datetime.now(timezone.utc)
-    start = now - timedelta(days=int(os.environ.get("SIFTINGIO_HISTORY_LOOKBACK_DAYS", "7")))
     end = now.replace(second=0, microsecond=0)
+    lookback = timedelta(days=int(os.environ.get("SIFTINGIO_HISTORY_LOOKBACK_DAYS", "7")))
     headers = {"X-API-Key": key, "Accept-Encoding": "gzip"}
     sb_headers = {
         "apikey": sb_key,
@@ -48,6 +48,21 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
     cursor: str | None = None
     pages = 0
     async with httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=10.0)) as client:
+        # First run gets a 7-day seed window. Later restarts only re-fetch a
+        # 2-hour overlap after the latest stored historical bar, avoiding
+        # repeated 7,000-row downloads while repairing the newest edge.
+        latest_response = await client.get(
+            f"{sb_url}/rest/v1/{TABLE}",
+            headers={"apikey": sb_key, "Authorization": f"Bearer {sb_key}"},
+            params={"select": "minute_ms", "order": "minute_ms.desc", "limit": "1"},
+        )
+        latest_response.raise_for_status()
+        existing = latest_response.json()
+        if existing:
+            latest_ms = int(existing[0]["minute_ms"])
+            start = max(now - lookback, datetime.fromtimestamp(latest_ms / 1000.0, tz=timezone.utc) - timedelta(hours=2))
+        else:
+            start = now - lookback
         while pages < 20:
             params: dict[str, Any] = {
                 "start": _utc_iso(start),
