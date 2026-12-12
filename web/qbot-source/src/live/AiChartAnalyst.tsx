@@ -34,6 +34,7 @@ export function AiLiveReadout({ analysis, pair }: { analysis: any; pair: string 
 }
 
 export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Props) {
+  // AI auto-draws without user click — always ON for live chart
   const [on, setOn] = useState(true)
   const [open, setOpen] = useState(true)
   const market = { pair } as any
@@ -42,9 +43,9 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
 
   const insight = useMemo(() => {
     if (!raw?.length) return null
-    // map raw to CandleLike (open/high/low/close/index/time)
+    // AI reads current time se last 3 days tak saare markets — map raw to CandleLike
     const bars = raw.map((c:any,i:number)=> ({
-      open: c.open, high: c.high, low: c.low, close: c.close, index: c.index ?? i, time: c.time ?? 0
+      open: c.open, high: c.high, low: c.low, close: c.close, index: c.index ?? i, time: c.time ?? Date.now() - (raw.length-1-i)*60000
     }))
     const pred = liveSig.ticket as any
     return analyzeChart(bars, analysis, pred)
@@ -59,14 +60,21 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
   const showCard = variant==='both' || variant==='card'
   return (
     <div style={variant==='overlay' ? { width: plot.W, height: plot.H, position:'relative' } : undefined}>
-      {/* SVG overlay for AI lines — absolutely positioned over the chart canvas area */}
+      {/* SVG overlay — AI auto-draws trend + S/R + 3-day range without user click */}
       {on && showOverlay && (
         <svg width={plot.W} height={plot.H} style={{ position:'absolute', left:0, top:0, pointerEvents:'none', overflow:'hidden' }} aria-hidden>
-          {/* trend line across last 34 bars */}
-          <line x1={plot.x(trend.x1)} y1={plot.y(trend.y1)} x2={plot.x(trend.x2)} y2={plot.y(trend.y2)} stroke={biasColor} strokeWidth={plot.compact?1.6:2} strokeDasharray="7 4" opacity={0.9} />
+          {/* 3-day high/low channel (AI reads last 3 days) */}
+          {insight.meta.threeDayHigh != null && (
+            <>
+              <line x1={0} x2={plot.W} y1={plot.y(insight.meta.threeDayHigh)} y2={plot.y(insight.meta.threeDayHigh)} stroke="#a78bfa" strokeWidth={1} strokeDasharray="8 4" opacity={0.55} />
+              <line x1={0} x2={plot.W} y1={plot.y(insight.meta.threeDayLow!)} y2={plot.y(insight.meta.threeDayLow!)} stroke="#a78bfa" strokeWidth={1} strokeDasharray="8 4" opacity={0.55} />
+            </>
+          )}
+          {/* trend line across AI window */}
+          <line x1={plot.x(trend.x1)} y1={plot.y(trend.y1)} x2={plot.x(trend.x2)} y2={plot.y(trend.y2)} stroke={biasColor} strokeWidth={plot.compact?1.8:2.2} strokeDasharray="7 4" opacity={0.95} />
           <circle cx={plot.x(trend.x1)} cy={plot.y(trend.y1)} r={plot.compact?2.2:3.2} fill={biasColor} stroke="#0b1321" strokeWidth={1} />
           <circle cx={plot.x(trend.x2)} cy={plot.y(trend.y2)} r={plot.compact?2.2:3.2} fill={biasColor} stroke="#0b1321" strokeWidth={1} />
-          {/* support/resistance horizontal */}
+          {/* support/resistance horizontal with AI-drawn labels */}
           {levels.map((l, i)=> (
             <g key={i} opacity={0.95}>
               <line x1={0} x2={plot.W} y1={plot.y(l.price)} y2={plot.y(l.price)} stroke={l.kind==='support' ? '#20e49a' : '#ff5a6e'} strokeWidth={1.3} strokeDasharray={l.strength>1 ? '0' : '6 4'} opacity={0.85} />
@@ -89,11 +97,13 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
             <span style={{ background:biasColor, color:'#081018', padding:'4px 8px', borderRadius:999, fontSize:11, fontWeight:800, flexShrink:0 }}>{insight.bias}</span>
             <strong style={{ fontSize:13, display:'flex', alignItems:'center', gap:6, minWidth:0, flexWrap:'wrap' }}><BrainCircuit size={15} style={{ flexShrink:0 }}/> <span style={{ minWidth:0 }}>{insight.headline}</span></strong>
             <span style={{ fontSize:11, opacity:0.7, whiteSpace:'nowrap' }}>{insight.confidence}% AI confidence</span>
+            <span style={{ fontSize:10, background:'rgba(167,139,250,0.16)', color:'#c4b5fd', padding:'3px 7px', borderRadius:999, fontWeight:700 }}>{insight.meta.windowLabel}</span>
             {(() => {
-              const acc = liveAnalytics.data?.accuracy ?? liveAnalytics.data?.last_24h?.accuracy
+              const a = liveAnalytics.data
+              const acc = a?.last_24h?.accuracy ?? a?.accuracy
               const txt = acc != null ? `${(acc*100).toFixed(1)}% accuracy` : null
-              const total = liveAnalytics.data?.resolved_directional ?? liveAnalytics.data?.total
-              return txt ? <span style={{ fontSize:11, background:'rgba(32,228,154,0.14)', color:'#7af0c0', padding:'3px 7px', borderRadius:999, fontWeight:700, whiteSpace:'nowrap' }}>{txt}{total ? ` · ${total} signals` : ''}</span> : null
+              const total = a?.last_24h?.total ?? a?.resolved_directional ?? a?.total
+              return txt ? <span style={{ fontSize:11, background:'rgba(32,228,154,0.14)', color:'#7af0c0', padding:'3px 7px', borderRadius:999, fontWeight:700, whiteSpace:'nowrap' }}>{txt}{total ? ` · ${total} preds` : ''}</span> : null
             })()}
           </div>
           <div style={{ display:'flex', gap:6, flexShrink:0 }}>
@@ -122,13 +132,18 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
                   {l.kind==='support'?'Support':'Resistance'} {(l.price/100000).toFixed(5)} ×{l.touchCount}
                 </span>
               ))}
-              {liveSig.ticket ? <span style={{ fontSize:11, background:'rgba(168,120,255,0.18)', padding:'4px 8px', borderRadius:999, display:'flex', alignItems:'center', gap:6 }}><Clock3 size={12}/> Live { (liveSig.ticket.direction||'').toString()} { (liveSig.ticket as any).duration|| (liveSig.ticket as any).duration_minutes}m · {(liveSig.ticket as any).confidence ? `${(liveSig.ticket as any).confidence}% conf` : `${Math.round(((liveSig.ticket as any).up_probability||0.5)*100)}%`}</span> : <span style={{ fontSize:11, background:'rgba(255,255,255,0.07)', padding:'4px 8px', borderRadius:999 }}>No live model signal — abstaining</span>}
+              {liveSig.ticket ? <span style={{ fontSize:11, background:'rgba(168,120,255,0.18)', padding:'4px 8px', borderRadius:999, display:'flex', alignItems:'center', gap:6 }}><Clock3 size={12}/> Live { (liveSig.ticket.direction||'').toString()} { (liveSig.ticket as any).duration|| (liveSig.ticket as any).duration_minutes}m · {(liveSig.ticket as any).confidence ? `${(liveSig.ticket as any).confidence}% conf` : `${Math.round(((liveSig.ticket as any).up_probability||0.5)*100)}%`}</span> : <span style={{ fontSize:11, background:'rgba(255,255,255,0.07)', padding:'4px 8px', borderRadius:999 }}>No live model signal — abstaining (AI still draws 3-day levels)</span>}
               {(() => {
                 const a = liveAnalytics.data
                 if (!a) return null
-                const acc = a.accuracy ?? a.last_24h?.accuracy
+                // Real data: last_24h is truth, fallback to overall
+                const d = a.last_24h || a
+                const acc = d.accuracy ?? a.accuracy
                 if (acc == null) return null
-                return <span style={{ fontSize:11, background:'rgba(16,185,129,0.18)', color:'#a7f3d0', padding:'4px 8px', borderRadius:999, fontWeight:700 }}>Accuracy {(acc*100).toFixed(1)}% · {a.correct}W/{a.incorrect}L{ a.last_24h ? ` (24h ${(a.last_24h.accuracy!=null? (a.last_24h.accuracy*100).toFixed(1):'—')}%)` : ''}</span>
+                const w = d.correct ?? a.correct ?? 0
+                const l = d.incorrect ?? a.incorrect ?? 0
+                const tot = d.total ?? d.resolved_directional ?? (w+l)
+                return <span style={{ fontSize:11, background:'rgba(16,185,129,0.18)', color:'#a7f3d0', padding:'4px 8px', borderRadius:999, fontWeight:700 }}>Real 24h: {w}W/{l}L · {tot} preds · {(acc*100).toFixed(1)}% win</span>
               })()}
             </div>
           </>

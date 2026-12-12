@@ -18,7 +18,7 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
       if (dead) return
       setData((d) => ({ ...d, loading: true }))
       try {
-        const res = await liveApi.marketCandles(symbol, 300)
+        const res = await liveApi.marketCandles(symbol, 4320)
         if (dead) return
         const candles = toChartCandles(res.candles as any, symbol).map((c: any, i: number) => ({ ...c, source: (res.candles[i] as any).source }))
         // Only EUR/USD respects weekend staleness — all other OTC stay live
