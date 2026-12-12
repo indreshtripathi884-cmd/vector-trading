@@ -602,8 +602,12 @@ function ChartCard({
   const intervalMsMap: Record<string, number> = { '5s': 5000, '1m': 60000, '5m': 300000, '15m': 900000, '1H': 3600000, '4H': 14400000, '1D': 86400000 }
   const intervalMsForDisplay = (options.interval && intervalMsMap[options.interval]) ?? intervalMsMap['1m']
   const [display, setDisplay] = useState<any[] | null>(null)
-  // init/reset on market/interval change — keep only last 90 for smooth render (avoid hang with 1000)
+  const initializedRef = useRef<string>('')
+  // init ONLY on market/interval change — NOT on rawBase.length (was causing 2-15s khisak from live poll)
   useEffect(() => {
+    const key = `${m.pair}|${options.interval}|${intervalMsForDisplay}`
+    if (initializedRef.current === key && display) return
+    initializedRef.current = key
     const slice = (rawBase as any[]).slice(-90)
     const ms = intervalMsForDisplay
     const base = slice.map((c: any, idx: number) => ({
@@ -611,10 +615,9 @@ function ChartCard({
       time: c.time ?? Date.now() - (slice.length - 1 - idx) * ms,
       index: c.index ?? idx,
     }))
-    // rebase index to 0..n for stable keys
     base.forEach((c:any,i:number)=> c.index = i)
     setDisplay(base)
-  }, [m.pair, options.interval, rawBase.length, liveInfo?.stale, intervalMsForDisplay])
+  }, [m.pair, options.interval, intervalMsForDisplay])
   // live backend price takes precedence as source of truth for next tick
   const livePriceRef = useRef<number | null>(null)
   useEffect(() => {
