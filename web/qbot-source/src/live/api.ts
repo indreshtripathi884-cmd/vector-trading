@@ -2,7 +2,12 @@
  * Live API client — connects Q-bot UI to real backend + Supabase
  * Toggle LIVE_MODE to switch from mock JSON to real data
  */
-export const LIVE_MODE = import.meta.env.VITE_LIVE_MODE === 'true' || false
+export const LIVE_MODE = (() => {
+  try {
+    // Runtime toggle: localStorage `vektor_live=1` enables live without rebuild, else env
+    return (typeof localStorage !== 'undefined' && localStorage.getItem('vektor_live') === '1') || import.meta.env.VITE_LIVE_MODE === 'true'
+  } catch { return import.meta.env.VITE_LIVE_MODE === 'true' }
+})()
 
 const BASE = import.meta.env.VITE_API_BASE || '' // e.g. https://your-railway-backend.up.railway.app
 

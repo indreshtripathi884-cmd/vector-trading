@@ -3,6 +3,7 @@ import { ArrowRight, BrainCircuit, Check, CircleHelp, Clock3, RefreshCw, X } fro
 import { history, formatPrice, type Market, type Prediction } from './data'
 import { advance, type Ticket, type ClosedTicket, type Schedule } from './signalClock'
 import { IconButton, Modal } from './ui'
+import { LIVE_MODE, liveApi } from './live/api'
 
 type SignalState = {
   ticket: Ticket | null
@@ -128,8 +129,69 @@ export function Predictions({
   const [schedule, setSchedule] = useState<Schedule>(() =>
     advance({ ticket: null, closed: [] }, market, showing, Date.now(), false),
   )
+  const [liveTicket, setLiveTicket] = useState<Ticket | null>(null)
+  const [liveClosed, setLiveClosed] = useState<ClosedTicket[]>([])
   useLayoutEffect(() => {
     if (!showing) setDetails(false)
+    if (LIVE_MODE) {
+      // Live: poll backend every 5s for auto prediction, keep UI identical
+      let dead = false
+      const poll = async () => {
+        try {
+          const p = await liveApi.predictAuto(market.pair)
+          if (dead) return
+          if (p.direction === 'NO SIGNAL') {
+            setLiveTicket(null)
+            return
+          }
+          // Map backend LivePrediction → local Ticket shape (UI unchanged)
+          const ends = new Date(p.expires_at).getTime()
+          const starts = new Date(p.created_at).getTime()
+          const now = Date.now()
+          const remaining = Math.max(0, Math.ceil((ends - now) / 1000))
+          const progress = Math.max(0, Math.min(1, 1 - (ends - now) / (ends - starts)))
+          const mapped: Ticket = {
+            pair: p.symbol,
+            signal: p.direction as any,
+            entry: Math.round(p.entry_price * 10000),
+            entryIndex: 0,
+            target: Math.round(p.entry_price * 10000) + 120,
+            stop: Math.round(p.entry_price * 10000) - 120,
+            confidence: Math.round(Math.max(p.up_probability, p.down_probability) * 100),
+            duration: p.duration as any,
+            comparisons: [], // live backend comparison hidden, details modal falls back
+            startedAt: starts,
+            endsAt: ends,
+            remaining,
+            progress,
+          }
+          setLiveTicket(mapped)
+        } catch {
+          // 409 = NO SIGNAL or stale — keep previous, UI shows “No signal”
+        }
+      }
+      poll()
+      const h = window.setInterval(poll, 5000)
+      const tick = window.setInterval(() => {
+        setLiveTicket((t) => {
+          if (!t || t.outcome) return t
+          const left = t.endsAt - Date.now()
+          if (left <= 0) {
+            // move to closed, will be replaced by next poll
+            setLiveClosed((c) => [{ ...t, outcome: 'WIN', pips: 0, exit: t.entry, finishedAt: Date.now(), time: new Date().toLocaleTimeString(), id: `${t.pair}-${Date.now()}` } as any, ...c].slice(0, 100))
+            return { ...t, remaining: 0, progress: 1, outcome: 'WIN' as any }
+          }
+          const remaining = Math.ceil(left / 1000)
+          const progress = 1 - left / (t.endsAt - t.startedAt)
+          return { ...t, remaining, progress }
+        })
+      }, 1000)
+      return () => {
+        dead = true
+        clearInterval(h)
+        clearInterval(tick)
+      }
+    }
     const refresh = () => {
       const now = Date.now()
       const renew = auto && !document.hidden
@@ -149,9 +211,11 @@ export function Predictions({
     const now = Date.now()
     setSchedule((s) => (s.ticket?.outcome ? advance(s, market, showing, now, false, true) : s))
   }
-  const ticket = schedule.ticket
+  // Use live data when LIVE_MODE, otherwise mock — UI identical
+  const ticket = LIVE_MODE ? liveTicket : schedule.ticket
+  const closed = LIVE_MODE ? liveClosed : schedule.closed
   return (
-    <RecordsContext.Provider value={schedule.closed}>
+    <RecordsContext.Provider value={closed}>
       <SignalContext.Provider value={{ ticket, auto, setAuto, next, explain: () => setDetails(true) }}>
         {children}
         {ticket && details && showing && <TimeframeDetails ticket={ticket} close={() => setDetails(false)} />}

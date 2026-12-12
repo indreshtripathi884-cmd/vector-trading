@@ -19,6 +19,7 @@ import { AccountSummary, SignalPanel, Statistics } from './Overview'
 import { ProfileButton, ProfileEditor, useProfile } from './Profile'
 import { Predictions } from './Predictions'
 import MarketChart, { initialChart } from './MarketChart'
+import { LIVE_MODE } from './live/api'
 import { HistoryCard } from './History'
 import { Analytics, Watchlist } from './Reports'
 
@@ -174,8 +175,8 @@ export default function App() {
           </div>
           <Navigation page={page} navigate={navigate} />
           <div className="header-actions">
-            <span className="paused-status" title="The signal timer runs. Quotes and candles stay fixed.">
-              <Pause fill="currentColor" size={13} /> <span>Market paused</span>
+            <span className="paused-status" title={LIVE_MODE ? "Live feed — Supabase + Railway" : "The signal timer runs. Quotes and candles stay fixed."}>
+              <Pause fill="currentColor" size={13} /> <span>{LIVE_MODE ? "Live" : "Market paused"}</span>
             </span>
             <IconButton
               label="Notifications"

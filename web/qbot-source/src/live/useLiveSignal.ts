@@ -21,7 +21,7 @@ export function useLiveSignal(market: Market, enabled: boolean) {
       // Ask backend to auto-pick horizon (or return NO SIGNAL)
       const p = await liveApi.predictAuto(market.pair)
       if (p.direction === 'NO SIGNAL') {
-        setError(p as any).reason || 'NO SIGNAL — waiting for validation'
+        setError((p as any).reason || 'NO SIGNAL — waiting for validation')
         return
       }
       const ends = new Date(p.expires_at).getTime()
