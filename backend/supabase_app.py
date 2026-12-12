@@ -464,6 +464,42 @@ async def maybe_train_models_from_new_data():
 
 
 async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
+    """Run one source-pure training job under a database-wide lease.
+
+    The lock is shared across API replicas and covers admin, startup and
+    scheduled training entry points. Its expiry recovers from process crashes.
+    """
+    lock_key = "eurusd_model_training_" + ("siftingio" if source == "SiftingIO tick mid" else "twelvedata")
+    acquired = False
+    try:
+        response = await client.post(
+            "rpc/vektor_acquire_model_training_lock",
+            json={"p_lock_key": lock_key, "p_lease_seconds": 3600},
+        )
+        response.raise_for_status()
+        acquired = response.json() is True
+        if not acquired:
+            raise HTTPException(409, "Model training is already running for this source")
+        return await _train_models_from_market_data_unlocked(source)
+    except HTTPException:
+        raise
+    except httpx.HTTPError as exc:
+        log.exception("Model training lock acquisition failed source=%s", source)
+        raise HTTPException(503, "Could not safely acquire model training lock") from exc
+    finally:
+        if acquired:
+            try:
+                released = await client.post(
+                    "rpc/vektor_release_model_training_lock",
+                    json={"p_lock_key": lock_key},
+                )
+                released.raise_for_status()
+            except httpx.HTTPError:
+                # The lease expires automatically; log so this is visible.
+                log.exception("Model training lock release failed source=%s", source)
+
+
+async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick mid"):
     """Train EUR/USD models on one explicitly selected and source-pure M1 feed."""
     from model_runtime import HORIZONS, FEATURE_VERSION, train_horizon
     if source not in ("SiftingIO tick mid", "TwelveData"):
@@ -568,6 +604,9 @@ async def train_models(authorization:str|None=Header(default=None),
                        source:str=Query("SiftingIO tick mid")):
     """Admin-only trigger; defaults to the live SiftingIO source."""
     auth(authorization,True)
+    if source == "SiftingIO tick mid":
+        # Reuse the same data-readiness and cooldown gate as scheduled runs.
+        return await maybe_train_models_from_new_data()
     return await _train_models_from_market_data(source)
 
 
