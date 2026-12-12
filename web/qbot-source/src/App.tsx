@@ -175,8 +175,9 @@ export default function App() {
           </div>
           <Navigation page={page} navigate={navigate} />
           <div className="header-actions">
-            <span className="paused-status" title={LIVE_MODE ? "Live feed — Supabase + Railway" : "The signal timer runs. Quotes and candles stay fixed."}>
-              <Pause fill="currentColor" size={13} /> <span>{LIVE_MODE ? "Live" : "Market paused"}</span>
+            <span className="paused-status" title={LIVE_MODE ? "Live feed — Supabase + Railway (auto-refresh)" : "The signal timer runs. Quotes and candles stay fixed."} style={{ background: LIVE_MODE ? 'rgba(32,228,154,0.18)' : undefined, color: LIVE_MODE ? '#1de9a6' : undefined, borderColor: LIVE_MODE ? 'rgba(32,228,154,0.3)' : undefined, display:'inline-flex', alignItems:'center', gap:6 }}>
+              <span style={{ width:8, height:8, borderRadius:'50%', background: LIVE_MODE ? '#1de9a6' : 'currentColor', boxShadow: LIVE_MODE ? '0 0 8px #1de9a6' : 'none', display:'inline-block' }} />
+              <span>{LIVE_MODE ? "Live" : "Market paused"}</span>
             </span>
             <IconButton
               label="Notifications"

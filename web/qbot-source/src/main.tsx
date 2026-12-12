@@ -1,3 +1,4 @@
+try { localStorage.setItem('vektor_live','1') } catch {}
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import './styles/base.css'
