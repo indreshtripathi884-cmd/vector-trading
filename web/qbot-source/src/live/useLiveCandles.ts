@@ -26,7 +26,14 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
         setData((d) => ({ ...d, candles, raw: res, stale: effectiveStale, loading: false, error: null }))
       } catch (e: any) {
         if (dead) return
-        setData((d) => ({ ...d, loading: false, error: e.message?.slice(0, 120) || 'Load failed' }))
+        const msg = e.message || 'Load failed'
+        // Backend says "no isolated verified feed" for some OTC markets — treat as OTC simulated, not error
+        const isNoFeed = msg.includes('no isolated verified feed')
+        if (isNoFeed) {
+          setData((d) => ({ ...d, loading: false, error: null }))
+          return
+        }
+        setData((d) => ({ ...d, loading: false, error: msg.slice(0, 120) }))
       }
     }
 

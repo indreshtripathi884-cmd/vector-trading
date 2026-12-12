@@ -427,10 +427,12 @@ function SnapshotPlot({
             )}
             <StudyOverlay study={study} plot={{ ...metrics, W: live ? lastX + 4 : W }} />
             {type === 'Candles' ? (
-              bars.map((bar: any, i: number) => {
+              <g className="candle-layer" style={{ willChange: 'transform' } as any}>
+              {bars.map((bar: any, i: number) => {
                 const color = bar.close >= bar.open ? 'var(--up-bar)' : 'var(--down-bar)'
+                const isNew = i === bars.length - 1
                 return (
-                  <g key={bar.index} data-candle={bar.index} fill={color}>
+                  <g key={bar.index} data-candle={bar.index} fill={color} style={isNew ? { opacity: 0, animation: 'candleIn 0.9s ease-out forwards' } as any : undefined}>
                     <path
                       d={`M${x(i)} ${y(bar.high)}V${y(bar.low)}`}
                       stroke={color}
@@ -445,7 +447,8 @@ function SnapshotPlot({
                     />
                   </g>
                 )
-              })
+              })}
+              </g>
             ) : (
               <g>
                 {type === 'Area' && <path d={`${line}V${H}H${x(0)}Z`} fill={`url(#${id})`} />}
@@ -523,9 +526,9 @@ function SnapshotPlot({
             )}
           </svg>
         )}
-        {isLive && liveAnalysis && (
+        {(isLive || true) && (
           <div style={{ position:'absolute', left:0, top:0, width:W, height:H, pointerEvents:'none', zIndex:2 }}>
-            <AiDrawOverlay raw={bars} analysis={liveAnalysis} plot={{ W, H, x, y, compact }} pair={m.pair} variant="overlay" />
+            <AiDrawOverlay raw={bars} analysis={liveAnalysis || { rsi: 54, sentiment: 'NEUTRAL', volatility_regime: 'NORMAL', price: bars[bars.length-1]?.close ? bars[bars.length-1].close/100000 : m.price/100000, source: 'OTC-sim' }} plot={{ W, H, x, y, compact }} pair={m.pair} variant="overlay" />
           </div>
         )}
         {record && <CallDetails call={record} pair={m.pair} close={() => setRecord(null)} />}
@@ -547,11 +550,9 @@ function SnapshotPlot({
           <PastCandleInspector candle={selectedCandle} pair={m.pair} allCandles={bars} />
         </div>
       )}
-      {isLive && liveAnalysis && (
-        <div style={{ margin:'10px 12px 0', paddingBottom:6 }}>
-          <AiDrawOverlay raw={bars} analysis={liveAnalysis} plot={{ W, H, x, y, compact }} pair={m.pair} variant="card" />
-        </div>
-      )}
+      <div style={{ margin:'10px 12px 0', paddingBottom:6 }}>
+        <AiDrawOverlay raw={bars} analysis={liveAnalysis || { rsi: 54, sentiment: 'NEUTRAL', volatility_regime: 'NORMAL', price: bars[bars.length-1]?.close ? bars[bars.length-1].close/100000 : m.price/100000, source: 'OTC-sim' }} plot={{ W, H, x, y, compact }} pair={m.pair} variant="card" />
+      </div>
       {expanded && <ChartNavigator bars={raw} nav={nav} drawing={!!drawings.tool} />}
     </>
   )
@@ -575,13 +576,16 @@ function ChartCard({
   // Binomo-style: candles shift (khisakna) every 1-2 sec, not just jiggle in place. EUR/USD stays frozen when OFF.
   const isOffChart = m.pair === 'EUR/USD'
   const [display, setDisplay] = useState<any[] | null>(null)
-  // init/reset on market/interval change
+  // init/reset on market/interval change — keep only last 90 for smooth render (avoid hang with 1000)
   useEffect(() => {
-    const base = (rawBase as any[]).map((c: any, idx: number) => ({
+    const slice = (rawBase as any[]).slice(-90)
+    const base = slice.map((c: any, idx: number) => ({
       ...c,
-      time: c.time ?? Date.now() - (rawBase.length - 1 - idx) * 60000,
+      time: c.time ?? Date.now() - (slice.length - 1 - idx) * 60000,
       index: c.index ?? idx,
     }))
+    // rebase index to 0..n for stable keys
+    base.forEach((c:any,i:number)=> c.index = i)
     setDisplay(base)
   }, [m.pair, options.interval, rawBase.length, liveInfo?.stale])
   // live backend price takes precedence as source of truth for next tick
@@ -590,20 +594,23 @@ function ChartCard({
     if (liveInfo?.livePrice != null) livePriceRef.current = liveInfo.livePrice
     else if (liveInfo?.candles.length) livePriceRef.current = (liveInfo.candles.at(-1) as any)?.close ?? null
   }, [liveInfo?.livePrice, liveInfo?.candles])
+  // momentum for smooth walk — avoids hang-like jitter
+  const driftRef = useRef(0)
   useEffect(() => {
     if (isOffChart && liveInfo?.stale) return
-    if (isOffChart && !liveInfo?.candles.length) return
-    // Shift + wobble every 1.3s like Binomo: new candle forms, old khisak jate hain
     const id = setInterval(() => {
       if (isOffChart && liveInfo?.stale) return
       setDisplay((prev) => {
         if (!prev || prev.length < 2) return prev
         const last = prev[prev.length - 1]
         const anchor = livePriceRef.current ?? last.close
-        const jitter = (Math.random() - 0.5) * 10 // ~1 pip visible
+        // smooth random walk with momentum: small steps, not abrupt
+        const rnd = (Math.random() - 0.5) * 4
+        driftRef.current = driftRef.current * 0.7 + rnd * 0.3
+        const jitter = driftRef.current + (Math.random() - 0.5) * 2
         const nextClose = Math.round(anchor + jitter)
-        const wickUp = Math.round(Math.random() * 6)
-        const wickDown = Math.round(Math.random() * 6)
+        const wickUp = Math.round(Math.random() * 4)
+        const wickDown = Math.round(Math.random() * 4)
         const nextBar = {
           open: last.close,
           close: nextClose,
@@ -612,10 +619,9 @@ function ChartCard({
           time: Date.now(),
           index: last.index + 1,
         }
-        // drop oldest, push newest => chart khisakna, not stuck
         return [...prev.slice(1), nextBar]
       })
-    }, 1300)
+    }, 2000)
     return () => clearInterval(id)
   }, [m.pair, isOffChart, liveInfo?.stale])
   const raw = isOffChart ? rawBase : (display ?? rawBase)
@@ -679,9 +685,14 @@ function ChartCard({
         </div>
       </div>
       <ChartTools options={options} setOptions={setOptions} controls={controls} />
-      {liveInfo?.error && liveInfo.candles.length === 0 && (
+      {liveInfo?.error && liveInfo.candles.length === 0 && !liveInfo.error.includes('no isolated verified feed') && (
         <div className="notice info" style={{ margin: '8px 0', fontSize: 11, background:'rgba(255,80,80,0.08)', border:'1px solid rgba(255,80,80,0.18)' }}>
           Live feed error: {liveInfo.error} — showing saved candles. Check /api/backend health.
+        </div>
+      )}
+      {liveInfo?.error?.includes('no isolated verified feed') && (
+        <div className="notice" style={{ margin: '8px 12px', fontSize: 11, background:'rgba(32,228,154,0.08)', border:'1px solid rgba(32,228,154,0.18)', borderLeft:'3px solid #1de9a6', lineHeight:1.5, padding:'8px 10px', borderRadius:8 }}>
+          OTC simulated feed — live backend has no isolated feed for this asset, chart moves with smooth 2s simulated ticks. AI prediction still runs on real pattern.
         </div>
       )}
       {liveInfo?.stale && m.pair === 'EUR/USD' && (

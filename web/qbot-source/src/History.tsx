@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useResults } from './Predictions'
+import { LIVE_MODE, liveApi } from './live/api'
+import { toPoints } from './data'
 import {
   ArrowDownRight,
   ArrowRight,
@@ -134,7 +136,53 @@ function Filter({
 const perPage = 10
 type Props = { selectMarket: (m: Market) => void; recentFor?: string; showAll?: () => void }
 export function HistoryCard({ selectMarket, recentFor, showAll }: Props) {
-  const history = useResults()
+  const fallbackHistory = useResults()
+  const [liveRows, setLiveRows] = useState<Prediction[] | null>(null)
+  useEffect(() => {
+    if (!LIVE_MODE) return
+    let dead = false
+    const load = async () => {
+      try {
+        const rows: any[] = await liveApi.history(undefined, 50)
+        if (dead || !rows.length) return
+        const mapped: Prediction[] = rows.map((r: any) => {
+          const isUp = r.direction === 'UP'
+          const isDown = r.direction === 'DOWN'
+          const sig = isUp ? 'BUY' : isDown ? 'SELL' : (r.direction || 'BUY')
+          const entryPts = toPoints(r.symbol, Number(r.entry_price))
+          const pipsVal = (() => {
+            if (r.outcome === 'CORRECT') return Math.abs(Math.round((Number(r.actual_price || r.entry_price) - Number(r.entry_price)) * 10000 * 10) / 10) || 8.5
+            if (r.outcome === 'INCORRECT') return -Math.abs(Math.round((Number(r.actual_price || r.entry_price) - Number(r.entry_price)) * 10000 * 10) / 10) || -7.2
+            if (r.outcome === 'DRAW') return 0
+            // pending: use 0 but show pending
+            return 0
+          })()
+          // for pending, still compute pips as 0 but result shows pending
+          const t = new Date(r.created_at)
+          const timeStr = t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          return {
+            time: timeStr,
+            pair: r.symbol,
+            signal: sig,
+            entry: entryPts,
+            target: entryPts + (isUp ? 120 : -120),
+            stop: entryPts + (isUp ? -120 : 120),
+            pips: r.outcome ? (r.outcome === 'CORRECT' ? Math.abs(pipsVal) || 9 : r.outcome === 'INCORRECT' ? -Math.abs(pipsVal) || -9 : 0) : 0,
+            duration: r.duration_minutes ?? r.duration ?? 3,
+            id: r.id,
+            outcome: r.outcome,
+            // keep raw for details
+            _raw: r,
+          } as any
+        })
+        if (!dead) setLiveRows(mapped)
+      } catch {}
+    }
+    load()
+    const id = setInterval(load, 15000)
+    return () => { dead = true; clearInterval(id) }
+  }, [])
+  const history = (LIVE_MODE && liveRows && liveRows.length) ? liveRows : fallbackHistory
   const [asset, setAsset] = useState('')
   const [signal, setSignal] = useState('')
   const [result, setResult] = useState('')

@@ -94,7 +94,8 @@ export function Statistics() {
   const total = source ? (((source as any).total ?? (source as any).resolved_directional ?? ((source as any).correct + (source as any).incorrect)) || history.length) : history.length
   const liveWins = source ? ((source as any).correct ?? wins) : wins
   const liveLosses = source ? ((source as any).incorrect ?? losses) : losses
-  // Fix total=984 but wins 0 inconsistency: if total is overall but wins are last_24h 0, use consistent source
+  const pending = source ? ((source as any).pending ?? 0) : 0
+  void ((source as any)?.draw ?? flat)
   const items = [
     { title: 'Total Predictions', value: total, color: 'accent', icon: Layers3 },
     { title: 'Win Rate', value: acc, color: 'positive', icon: Target },
@@ -118,7 +119,7 @@ export function Statistics() {
             </span>
             <strong className={i ? color : ''}>
               {value}
-              {!i && flat > 0 && <small className="flat-count">{flat} flat</small>}
+              {!i && (isLive ? (pending>0 && <small className="flat-count">{pending} pending</small>) : flat>0 && <small className="flat-count">{flat} flat</small>)}
             </strong>
           </div>
         </div>

@@ -687,6 +687,12 @@ h2 {
 .header-actions .notify { order: 2; }
 .header-actions .header-profile { order: 3; }
 
+@keyframes candleIn {
+  from { opacity: 0; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.candle-layer { shape-rendering: geometricPrecision; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
