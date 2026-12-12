@@ -59,10 +59,23 @@ async def startup():
                 "select":"version,artifact","symbol":"eq.EUR/USD",
                 "source":"eq.SiftingIO tick mid","order":"created_at.desc","limit":"1"
             })
-            if latest and (latest[0].get("artifact") or {}).get("feature_version")!=FEATURE_VERSION:
-                log.warning("Detected stale model feature version; starting one-time four-horizon revalidation")
-                result=await maybe_train_models_from_new_data()
-                log.info("feature-version revalidation completed status=%s",result.get("status"))
+            if latest:
+                artifact=latest[0].get("artifact") or {}
+                oldest_history=await db_get("vektor_private_siftingio_history_bars",{
+                    "select":"minute_ms","symbol":"eq.EURUSD","order":"minute_ms.asc","limit":"1"
+                })
+                current_start=(datetime.fromtimestamp(int(oldest_history[0]["minute_ms"])/1000.0,tz=timezone.utc)
+                               if oldest_history else None)
+                trained_start=(parse_time(artifact["training_period_start"])
+                               if artifact.get("training_period_start") else None)
+                feature_changed=artifact.get("feature_version")!=FEATURE_VERSION
+                history_expanded=bool(current_start and trained_start and
+                                      current_start<trained_start-timedelta(minutes=1))
+                if feature_changed or history_expanded:
+                    log.warning("Detected model dataset migration; starting four-horizon revalidation feature_changed=%s history_expanded=%s",
+                                feature_changed,history_expanded)
+                    result=await maybe_train_models_from_new_data()
+                    log.info("dataset-migration revalidation completed status=%s",result.get("status"))
         except Exception as exc:
             log.exception("feature-version revalidation failed error=%s",type(exc).__name__)
     asyncio.create_task(_retrain_for_feature_version_change())
