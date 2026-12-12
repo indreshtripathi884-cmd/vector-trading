@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from backend.model_runtime import _dataset, _feature_frame, _reliability_bins, _walk_forward_evaluation, predict, train_horizon
+from backend.model_runtime import _dataset, _feature_frame, _reliability_bins, _walk_forward_evaluation, classify_settlement, predict, train_horizon
 
 
 def make_rows(n=6000):
@@ -176,3 +176,28 @@ def test_legacy_four_feature_artifacts_remain_readable():
     })
     assert direction == "NO SIGNAL"
     assert probability == 0.5
+
+
+def test_features_reset_after_market_session_gap():
+    rows = make_rows(180)
+    for row in rows[90:]:
+        stamp = pd.Timestamp(row["candle_time"]) + pd.Timedelta(days=2)
+        row["candle_time"] = stamp.isoformat()
+    frame = _feature_frame(rows)
+    after_gap = frame.iloc[90]
+    assert np.isnan(after_gap["return_15"])
+    assert np.isnan(after_gap["volatility_20"])
+    assert np.isfinite(frame.iloc[115]["return_15"])
+
+
+def test_settlement_classifier_correct_wrong_draw_and_no_signal():
+    assert classify_settlement("UP", 1.08, 1.081) == ("CORRECT", None)
+    assert classify_settlement("UP", 1.08, 1.079) == ("INCORRECT", None)
+    assert classify_settlement("DOWN", 1.08, 1.08) == ("DRAW", None)
+    assert classify_settlement("NO SIGNAL", 1.08, 1.081) == ("NO SIGNAL", None)
+
+
+def test_settlement_classifier_rejects_invalid_quotes():
+    outcome, reason = classify_settlement("UP", 0, 1.08)
+    assert outcome == "INVALID DATA"
+    assert reason
