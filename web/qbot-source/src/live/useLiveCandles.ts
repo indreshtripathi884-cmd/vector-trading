@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { liveApi, LIVE_MODE, toChartCandles, type LiveMarketCandles } from './api'
+import { toPoints } from '../data'
 
 type LiveCandle = { open: number; high: number; low: number; close: number; index: number; time: number; source?: string }
 
@@ -23,7 +24,7 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
       try {
         const res = await liveApi.marketCandles(symbol, 300)
         if (dead) return
-        const candles = toChartCandles(res.candles as any).map((c: any, i: number) => ({ ...c, source: (res.candles[i] as any).source }))
+        const candles = toChartCandles(res.candles as any, symbol).map((c: any, i: number) => ({ ...c, source: (res.candles[i] as any).source }))
         setData((d) => ({ ...d, candles, raw: res, stale: !!res.stale, loading: false, error: null }))
       } catch (e: any) {
         if (dead) return
@@ -36,10 +37,9 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
       try {
         const a = await liveApi.marketAnalysis(symbol)
         if (dead) return
-        const pricePts = Math.round(Number(a.price) * 10000)
+        const pricePts = toPoints(symbol, Number(a.price))
         setData((d) => {
           if (!d.candles.length) return { ...d, livePrice: pricePts, analysis: a }
-          // animate last candle: update its close/high/low to reflect live price tick
           const last = d.candles[d.candles.length - 1]
           const updated = {
             ...last,
@@ -47,29 +47,25 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
             high: Math.max(last.high, pricePts),
             low: Math.min(last.low, pricePts),
           }
-          // add subtle wobble for visual live feel if price unchanged (keep high/low jitter minimal)
           const candles = [...d.candles.slice(0, -1), updated]
           return { ...d, candles, livePrice: pricePts, analysis: a, stale: !!a.stale }
         })
       } catch {}
     }
 
-    // initial
     fetchCandles().then(() => fetchPrice())
     pollCandles = window.setInterval(fetchCandles, 15000)
     pollPrice = window.setInterval(fetchPrice, 2000)
 
-    // interpolate last candle locally every 900ms for smooth up/down even between polls
     const tickAnimate = () => {
       if (dead) return
       setData((d) => {
         if (!d.candles.length || d.stale) return d
-        // micro jitter ±0.5 pip around livePrice to show life; only when livePrice exists
         if (d.livePrice == null) return d
         const last = d.candles[d.candles.length - 1]
-        const jitter = (Math.random() - 0.5) * 1.2 // ~0.12 pip
+        // jitter ~1 point (0.00001) for EUR/USD 5-decimals = 0.1 pip
+        const jitter = (Math.random() - 0.5) * 2
         const wobbled = Math.round(d.livePrice! + jitter)
-        // keep within last high/low bounds expanded slightly
         const high = Math.max(last.high, wobbled)
         const low = Math.min(last.low, wobbled)
         if (wobbled === last.close && high === last.high && low === last.low) return d
@@ -87,7 +83,6 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
     }
   }, [symbol, interval, enabled])
 
-  // Aggregate 1m candles to higher intervals locally
   const aggregated = (() => {
     if (!data.candles.length) return data.candles
     if (interval === '1m') return data.candles

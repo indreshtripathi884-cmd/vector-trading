@@ -1,8 +1,3 @@
-/**
- * AiAnalyst — interprets live candles + live analysis + predictions to auto-draw and explain
- * No external AI call required; deterministic technicals derived from past candles.
- * Produces trendLines, sr levels, and human summary so UI can "read" the chart.
- */
 export type CandleLike = { open: number; high: number; low: number; close: number; index: number; time: number }
 
 type SLevel = { price: number; strength: number; kind: 'support' | 'resistance'; touchCount: number }
@@ -10,7 +5,7 @@ type TLine = { x1: number; y1: number; x2: number; y2: number; slope: number; ki
 
 export type AiInsight = {
   bias: 'BULLISH' | 'BEARISH' | 'NEUTRAL'
-  confidence: number // 0-100
+  confidence: number
   headline: string
   reasoning: string[]
   levels: SLevel[]
@@ -30,7 +25,6 @@ function pivotLevels(bars: CandleLike[], lookback = 50): SLevel[] {
     if (isHigh) pivots.push({ price: b.high, idx: i, kind: 'resistance' })
     if (isLow) pivots.push({ price: b.low, idx: i, kind: 'support' })
   }
-  // cluster pivots within 6 points (~0.6 pip)
   const clustered: SLevel[] = []
   const eps = 6
   for (const p of pivots) {
@@ -43,7 +37,6 @@ function pivotLevels(bars: CandleLike[], lookback = 50): SLevel[] {
       clustered.push({ price: p.price, strength: 1, kind: p.kind, touchCount: 1 })
     }
   }
-  // keep top 2 of each
   const sup = clustered.filter(c => c.kind === 'support').sort((a,b)=>b.strength-a.strength).slice(0,2)
   const res = clustered.filter(c => c.kind === 'resistance').sort((a,b)=>b.strength-a.strength).slice(0,2)
   return [...sup, ...res].sort((a,b)=>a.price-b.price)
@@ -61,7 +54,6 @@ function trendLine(bars: CandleLike[]): TLine {
   const y1 = my + slope*(0-mx)
   const y2 = my + slope*(n-1-mx)
   const kind: TLine['kind'] = Math.abs(slope) < 0.35 ? 'range' : slope>0?'uptrend':'downtrend'
-  // map to positional index within the visible bars (0..bars.length-1)
   const total = bars.length
   const startPos = total - n
   const endPos = total - 1
@@ -76,17 +68,17 @@ export function analyzeChart(bars: CandleLike[], liveAnalysis: any | null, predi
   const rsi = liveAnalysis?.rsi ?? null
   const sentiment = liveAnalysis?.sentiment || 'UNKNOWN'
   const vol = liveAnalysis?.volatility_regime || liveAnalysis?.volatility || 'UNKNOWN'
-  const price = liveAnalysis?.price != null ? Math.round(liveAnalysis.price*10000) : last.close
+  // price points already in data points (e.g., 108524 = 1.08524)
+  const price = liveAnalysis?.price != null ? Math.round(liveAnalysis.price * 100000) : last.close
 
-  // bias logic fusing trend + RSI + prediction direction
   let biasScore = 0
   if (trend.kind==='uptrend') biasScore+=2
   if (trend.kind==='downtrend') biasScore-=2
   if (rsi != null) {
     if (rsi > 58) biasScore+=1
     if (rsi < 42) biasScore-=1
-    if (rsi > 68) biasScore-=1 // overbought fade
-    if (rsi < 32) biasScore+=1 // oversold bounce
+    if (rsi > 68) biasScore-=1
+    if (rsi < 32) biasScore+=1
   }
   if (sentiment==='BULLISH') biasScore+=1
   if (sentiment==='BEARISH') biasScore-=1
@@ -98,6 +90,7 @@ export function analyzeChart(bars: CandleLike[], liveAnalysis: any | null, predi
   const nearestSupport = levels.filter(l=>l.kind==='support').sort((a,b)=> Math.abs(price - a.price) - Math.abs(price - b.price))[0]
   const nearestRes = levels.filter(l=>l.kind==='resistance').sort((a,b)=> Math.abs(price - a.price) - Math.abs(price - b.price))[0]
 
+  const fmt = (pts:number) => (pts/100000).toFixed(5)
   const reasoning: string[] = []
   if (trend.kind==='uptrend') reasoning.push(`Uptrend intact (slope +${trend.slope.toFixed(2)} over last 34 bars).`)
   else if (trend.kind==='downtrend') reasoning.push(`Downtrend pressure (slope ${trend.slope.toFixed(2)}).`)
@@ -112,11 +105,11 @@ export function analyzeChart(bars: CandleLike[], liveAnalysis: any | null, predi
   }
 
   if (nearestSupport && nearestRes) {
-    reasoning.push(`Key zone ${ (nearestSupport.price/10000).toFixed(5)} support ↔ ${ (nearestRes.price/10000).toFixed(5)} resistance.`)
+    reasoning.push(`Key zone ${fmt(nearestSupport.price)} support ↔ ${fmt(nearestRes.price)} resistance.`)
   } else if (nearestSupport) {
-    reasoning.push(`Next support around ${(nearestSupport.price/10000).toFixed(5)} (${nearestSupport.touchCount} touches).`)
+    reasoning.push(`Next support around ${fmt(nearestSupport.price)} (${nearestSupport.touchCount} touches).`)
   } else if (nearestRes) {
-    reasoning.push(`Next resistance around ${(nearestRes.price/10000).toFixed(5)} (${nearestRes.touchCount} touches).`)
+    reasoning.push(`Next resistance around ${fmt(nearestRes.price)} (${nearestRes.touchCount} touches).`)
   }
 
   if (vol==='HIGH') reasoning.push('High volatility — expect wider swings, tighten risk.')
@@ -127,10 +120,10 @@ export function analyzeChart(bars: CandleLike[], liveAnalysis: any | null, predi
   let suggestion = ''
   if (bias==='BULLISH') {
     headline = 'AI reads bullish continuation'
-    suggestion = nearestRes ? `Watch break above ${(nearestRes.price/10000).toFixed(5)}; failure back to ${(nearestSupport?.price ?? price)/10000>0?(nearestSupport!.price/10000).toFixed(5):''} invalidates.` : 'Hold long bias while trend holds; trail below recent swing low.'
+    suggestion = nearestRes ? `Watch break above ${fmt(nearestRes.price)}; failure back to ${nearestSupport ? fmt(nearestSupport.price) : ''} invalidates.` : 'Hold long bias while trend holds; trail below recent swing low.'
   } else if (bias==='BEARISH') {
     headline = 'AI reads bearish pressure'
-    suggestion = nearestSupport ? `Break below ${(nearestSupport.price/10000).toFixed(5)} opens downside; reclaim flips bias.` : 'Short bias intact; respect counter-trend bounce to resistance.'
+    suggestion = nearestSupport ? `Break below ${fmt(nearestSupport.price)} opens downside; reclaim flips bias.` : 'Short bias intact; respect counter-trend bounce to resistance.'
   } else {
     headline = 'AI reads balanced / waiting'
     suggestion = 'Range tactics: fade extremes, wait for validated breakout with model confirmation.'

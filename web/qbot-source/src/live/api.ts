@@ -93,12 +93,14 @@ export function supabaseEnabled() {
   return Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY)
 }
 
-export function toChartCandles(raw: LiveCandleRaw[]): { open: number; high: number; low: number; close: number; index: number; time: number }[] {
+// Helper: convert LiveCandleRaw → Candle shape — uses correct decimals per pair
+import { toPoints as toPts } from '../data'
+export function toChartCandles(raw: LiveCandleRaw[], symbol: string = 'EUR/USD'): { open: number; high: number; low: number; close: number; index: number; time: number }[] {
   return raw.map((r, i) => ({
-    open: Math.round(Number(r.open) * 10000),
-    high: Math.round(Number(r.high) * 10000),
-    low: Math.round(Number(r.low) * 10000),
-    close: Math.round(Number(r.close) * 10000),
+    open: toPts(symbol, Number(r.open)),
+    high: toPts(symbol, Number(r.high)),
+    low: toPts(symbol, Number(r.low)),
+    close: toPts(symbol, Number(r.close)),
     index: i,
     time: (r as any).time ?? new Date(r.candle_time).getTime(),
   }))

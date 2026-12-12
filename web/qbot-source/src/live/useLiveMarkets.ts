@@ -28,9 +28,10 @@ export function useLiveMarkets(pollMs = 15000) {
     if (!lm) return m
     const lastClose = lm.candles?.at(-1)?.close ? Number(lm.candles.at(-1).close) : lm.price
     if (!lastClose) return m
-    const prevClose = m.price - m.change
-    const change = Math.round((lastClose - prevClose / 100000) * 100000) // keep points
-    return { ...m, price: Math.round(lastClose * 100000), change } as Market
+    const lastPts = Math.round(lastClose * 100000)
+    const prevPts = m.price - m.change
+    const change = lastPts - prevPts
+    return { ...m, price: lastPts, change } as Market
   })
   return { markets, liveRaw: live, error, live: LIVE_MODE && !!live }
 }

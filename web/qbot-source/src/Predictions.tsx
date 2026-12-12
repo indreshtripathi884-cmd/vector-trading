@@ -1,6 +1,6 @@
 import { createContext, useContext, useLayoutEffect, useState, type ReactNode } from 'react'
 import { ArrowRight, BrainCircuit, Check, CircleHelp, Clock3, RefreshCw, X } from 'lucide-react'
-import { history, formatPrice, type Market, type Prediction } from './data'
+import { history, formatPrice, toPoints, type Market, type Prediction } from './data'
 import { advance, type Ticket, type ClosedTicket, type Schedule } from './signalClock'
 import { IconButton, Modal } from './ui'
 import { LIVE_MODE, liveApi } from './live/api'
@@ -157,10 +157,10 @@ export function Predictions({
         return {
           pair: r.symbol || market.pair,
           signal: (r.direction === 'UP' ? 'BUY' : 'SELL') as any,
-          entry: Math.round(Number(r.entry_price) * 10000),
+          entry: toPoints(r.symbol || market.pair, Number(r.entry_price)),
           entryIndex: 0,
-          target: Math.round(Number(r.entry_price) * 10000) + 120,
-          stop: Math.round(Number(r.entry_price) * 10000) - 120,
+          target: toPoints(r.symbol || market.pair, Number(r.entry_price)) + 120,
+          stop: toPoints(r.symbol || market.pair, Number(r.entry_price)) - 120,
           confidence: Math.round(Math.max(Number(r.up_probability||0.5), Number(r.down_probability||0.5)) * 100),
           duration: dur as any,
           comparisons: [],
@@ -201,8 +201,8 @@ export function Predictions({
           const mappedClosed = closedRows.slice(0, 20).map((r: any) => ({
             pair: r.symbol,
             signal: (r.direction === 'UP' ? 'BUY' : 'SELL') as any,
-            entry: Math.round(Number(r.entry_price) * 10000),
-            exit: r.actual_price != null ? Math.round(Number(r.actual_price) * 10000) : Math.round(Number(r.entry_price) * 10000),
+            entry: toPoints(r.symbol, Number(r.entry_price)),
+            exit: r.actual_price != null ? toPoints(r.symbol, Number(r.actual_price)) : toPoints(r.symbol, Number(r.entry_price)),
             pips: r.actual_price != null ? (r.direction === 'UP' ? Math.round((Number(r.actual_price)-Number(r.entry_price))*10000*10)/10 : Math.round((Number(r.entry_price)-Number(r.actual_price))*10000*10)/10) : 0,
             outcome: (r.outcome === 'CORRECT' ? 'WIN' : r.outcome === 'INCORRECT' ? 'LOSS' : r.outcome === 'DRAW' ? 'FLAT' : undefined) as any,
             time: new Date(r.created_at).toLocaleTimeString(),

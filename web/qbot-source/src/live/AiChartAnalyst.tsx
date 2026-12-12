@@ -15,7 +15,7 @@ type Props = {
 export function AiLiveReadout({ analysis, pair }: { analysis: any; pair: string }) {
   if (!analysis) return null
   const items = [
-    { k: 'Price', v: formatPrice(pair, Math.round(analysis.price*10000)) },
+    { k: 'Price', v: formatPrice(pair, Math.round(analysis.price*100000)) },
     { k: 'RSI', v: analysis.rsi?.toFixed(1) ?? '—' },
     { k: 'Sentiment', v: analysis.sentiment ?? '—' },
     { k: 'Volatility', v: analysis.volatility_regime ?? analysis.volatility ?? '—' },
@@ -69,7 +69,7 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
             <g key={i} opacity={0.95}>
               <line x1={0} x2={plot.W} y1={plot.y(l.price)} y2={plot.y(l.price)} stroke={l.kind==='support' ? '#20e49a' : '#ff5a6e'} strokeWidth={1.3} strokeDasharray={l.strength>1 ? '0' : '6 4'} opacity={0.85} />
               <rect x={plot.W- (plot.compact?46:62)} y={plot.y(l.price)- (plot.compact?8:10)} width={plot.compact?44:60} height={plot.compact?16:20} rx={6} fill={l.kind==='support' ? '#0b241a' : '#2b1420'} stroke={l.kind==='support' ? '#20e49a' : '#ff5a6e'} strokeOpacity={0.7} />
-              <text x={plot.W- (plot.compact?24:32)} y={plot.y(l.price)+ (plot.compact?4:5)} textAnchor="middle" fontSize={plot.compact?8:10} fill={l.kind==='support' ? '#8ff0c8' : '#ffb3be'} fontWeight={700}>{(l.price/10000).toFixed(5)}</text>
+              <text x={plot.W- (plot.compact?24:32)} y={plot.y(l.price)+ (plot.compact?4:5)} textAnchor="middle" fontSize={plot.compact?8:10} fill={l.kind==='support' ? '#8ff0c8' : '#ffb3be'} fontWeight={700}>{(l.price/100000).toFixed(5)}</text>
             </g>
           ))}
         </svg>
@@ -110,7 +110,7 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
               <span style={{ fontSize:11, background:'rgba(255,255,255,0.07)', padding:'4px 8px', borderRadius:999, display:'flex', alignItems:'center', gap:6 }}><Activity size={12}/> Trend: {trend.kind} slope {trend.slope.toFixed(2)}</span>
               {levels.map(l=> (
                 <span key={l.price} style={{ fontSize:11, background:l.kind==='support' ? 'rgba(32,228,154,0.15)' : 'rgba(255,90,110,0.15)', padding:'4px 8px', borderRadius:999 }}>
-                  {l.kind==='support'?'Support':'Resistance'} {(l.price/10000).toFixed(5)} ×{l.touchCount}
+                  {l.kind==='support'?'Support':'Resistance'} {(l.price/100000).toFixed(5)} ×{l.touchCount}
                 </span>
               ))}
               {liveSig.ticket ? <span style={{ fontSize:11, background:'rgba(168,120,255,0.18)', padding:'4px 8px', borderRadius:999, display:'flex', alignItems:'center', gap:6 }}><Clock3 size={12}/> Live { (liveSig.ticket.direction||'').toString()} { (liveSig.ticket as any).duration|| (liveSig.ticket as any).duration_minutes}m</span> : <span style={{ fontSize:11, background:'rgba(255,255,255,0.07)', padding:'4px 8px', borderRadius:999 }}>No live model signal — abstaining</span>}
