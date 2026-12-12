@@ -38,7 +38,7 @@ def test_train_returns_safe_json_artifact_or_quality_rejection():
         artifact = result["artifact"]
         assert artifact["format"] == "vektor-logistic-v2"
         assert len(artifact["dataset_sha256"]) == 64
-        assert artifact["feature_version"] == "eurusd-m1-feature-set-v3-session-aware"
+        assert artifact["feature_version"] == "eurusd-m1-feature-set-v4-interactions"
         assert artifact["training_period_start"] < artifact["training_period_end"]
         assert len(artifact["coefficients"]) == 13
         direction, probability = predict(artifact, {
@@ -176,6 +176,16 @@ def test_legacy_four_feature_artifacts_remain_readable():
     })
     assert direction == "NO SIGNAL"
     assert probability == 0.5
+
+
+def test_v4_interaction_features_are_finite_after_warmup():
+    rows = make_rows(240)
+    frame = _feature_frame(rows)
+    latest = frame.iloc[-1]
+    for name in ("return_30", "volatility_30", "weekday_sin", "weekday_cos",
+                 "rsi_curvature", "ema_momentum", "return_1x5", "return_5x15",
+                 "momentum_volatility", "candle_body_range"):
+        assert np.isfinite(latest[name])
 
 
 def test_features_reset_after_market_session_gap():
