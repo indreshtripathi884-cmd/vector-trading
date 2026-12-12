@@ -50,7 +50,7 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
     pages = 0
     async with httpx.AsyncClient(timeout=httpx.Timeout(30.0, connect=10.0)) as client:
         # Keep a rolling 30-day recent sample (never a 2021 backfill). If the
-        # table already has a 7-day seed, fill the older missing interval first,
+        # table already has a shorter seed, fill the older missing interval first,
         # then refresh a small overlap at the newest edge.
         oldest_response = await client.get(
             f"{sb_url}/rest/v1/{TABLE}",
@@ -80,48 +80,48 @@ async def backfill_recent_siftingio_history() -> dict[str, Any]:
         for range_start, range_end in ranges:
             cursor: str | None = None
             while pages < 40:
-            params: dict[str, Any] = {
-                "start": _utc_iso(range_start),
-                "end": _utc_iso(range_end),
-                "interval": "1m",
-                "order": "asc",
-                "limit": 1000,
-            }
-            if cursor:
-                params["cursor"] = cursor
-            response = await client.get(API_URL, headers=headers, params=params)
-            if response.status_code == 429:
-                retry_after = float(response.headers.get("Retry-After", "5"))
-                await asyncio.sleep(min(max(retry_after, 1), 60))
-                continue
-            response.raise_for_status()
-            body = response.json()
-            data = body.get("data") or []
-            for item in data:
-                try:
-                    minute_ms = int(item["t"])
-                    o, h, low, close = (float(item[k]) for k in ("o", "h", "l", "c"))
-                    if minute_ms % 60000 or minute_ms >= int(end.timestamp() * 1000):
-                        continue
-                    if min(o, h, low, close) <= 0 or h < max(o, close, low) or low > min(o, close, h):
-                        continue
-                    rows_by_minute[minute_ms] = {
-                        "symbol": "EURUSD",
-                        "minute_ms": minute_ms,
-                        "o": o, "h": h, "l": low, "c": close,
-                        "volume": float(item["v"]) if item.get("v") is not None else None,
-                        "source": SOURCE,
-                    }
-                except (KeyError, TypeError, ValueError, OverflowError):
+                params: dict[str, Any] = {
+                    "start": _utc_iso(range_start),
+                    "end": _utc_iso(range_end),
+                    "interval": "1m",
+                    "order": "asc",
+                    "limit": 1000,
+                }
+                if cursor:
+                    params["cursor"] = cursor
+                response = await client.get(API_URL, headers=headers, params=params)
+                if response.status_code == 429:
+                    retry_after = float(response.headers.get("Retry-After", "5"))
+                    await asyncio.sleep(min(max(retry_after, 1), 60))
                     continue
-            pages += 1
-            meta = body.get("meta") or {}
-            cursor = meta.get("next_cursor")
-            log.info("SiftingIO history page=%d received=%d valid_total=%d", pages, len(data), len(rows_by_minute))
-            if not cursor:
-                break
-            if pages >= 40:
-                break
+                response.raise_for_status()
+                body = response.json()
+                data = body.get("data") or []
+                for item in data:
+                    try:
+                        minute_ms = int(item["t"])
+                        o, h, low, close = (float(item[k]) for k in ("o", "h", "l", "c"))
+                        if minute_ms % 60000 or minute_ms >= int(end.timestamp() * 1000):
+                            continue
+                        if min(o, h, low, close) <= 0 or h < max(o, close, low) or low > min(o, close, h):
+                            continue
+                        rows_by_minute[minute_ms] = {
+                            "symbol": "EURUSD",
+                            "minute_ms": minute_ms,
+                            "o": o, "h": h, "l": low, "c": close,
+                            "volume": float(item["v"]) if item.get("v") is not None else None,
+                            "source": SOURCE,
+                        }
+                    except (KeyError, TypeError, ValueError, OverflowError):
+                        continue
+                pages += 1
+                meta = body.get("meta") or {}
+                cursor = meta.get("next_cursor")
+                log.info("SiftingIO history page=%d received=%d valid_total=%d", pages, len(data), len(rows_by_minute))
+                if not cursor:
+                    break
+                if pages >= 40:
+                    break
 
         rows = [rows_by_minute[k] for k in sorted(rows_by_minute)]
         stored = 0
