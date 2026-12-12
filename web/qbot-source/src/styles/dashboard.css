@@ -426,6 +426,24 @@
   user-select: none;
   border-radius: 6px;
 }
+/* fix AI insight card mobile wrapping */
+.ai-insight-card {
+  max-width: 100%;
+  overflow: hidden;
+  word-break: break-word;
+}
+.ai-insight-card strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .ai-insight-card {
+    padding: 8px !important;
+  }
+  .ai-insight-card > div:first-child {
+    gap: 6px !important;
+  }
+}
+
 .price-chart .axes path {
   stroke: #1a2330;
   stroke-width: 1;
@@ -895,7 +913,13 @@
     height: auto;
   }
   .chart-card {
+    height: auto;
+    min-height: clamp(322px, 51vw, 410px);
+    overflow: visible;
+  }
+  .chart-card .plot {
     height: clamp(322px, 51vw, 410px);
+    flex: none;
   }
   .page-chart > .chart-card {
     height: clamp(
@@ -925,6 +949,18 @@
   .signal-panel {
     height: var(--signal-height);
     grid-template-rows: 43% 30% 27%;
+  }
+  .signal-panel.no-signal {
+    height: auto !important;
+    min-height: 140px;
+    grid-template-rows: none !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 16px var(--panel-pad);
+    gap: 10px;
+    overflow: visible;
   }
   .signal-hero {
     flex-direction: row;
@@ -1104,7 +1140,13 @@
     display: none;
   }
   .chart-card {
+    height: auto;
+    min-height: clamp(254px, 68vw, 360px);
+    overflow: visible;
+  }
+  .chart-card .plot {
     height: clamp(254px, 68vw, 360px);
+    flex: none;
   }
   .quote-row {
     height: clamp(55px, 15vw, 70px);
@@ -1225,7 +1267,7 @@
     right: 0;
   }
   .plot {
-    margin: 7px 6px 2px 9px;
+    margin: 7px 6px 8px 9px;
   }
   .ohlc {
     font-size: 10px;

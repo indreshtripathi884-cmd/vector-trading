@@ -82,13 +82,13 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
         marginTop:8, background:'linear-gradient(180deg, rgba(15,22,40,0.98), rgba(10,16,30,0.96))',
         border:'1px solid rgba(120,140,200,0.18)', borderRadius:12, padding:10, color:'#e6ebf7'
       }}>
-        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8 }}>
-          <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-            <span style={{ background:biasColor, color:'#081018', padding:'4px 8px', borderRadius:999, fontSize:11, fontWeight:800 }}>{insight.bias}</span>
-            <strong style={{ fontSize:13, display:'flex', alignItems:'center', gap:6 }}><BrainCircuit size={15}/> {insight.headline}</strong>
-            <span style={{ fontSize:11, opacity:0.7 }}>{insight.confidence}% AI confidence</span>
+        <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', gap:8, flexWrap:'wrap' }}>
+          <div style={{ display:'flex', alignItems:'center', gap:8, flexWrap:'wrap', minWidth:0, flex:'1 1 180px' }}>
+            <span style={{ background:biasColor, color:'#081018', padding:'4px 8px', borderRadius:999, fontSize:11, fontWeight:800, flexShrink:0 }}>{insight.bias}</span>
+            <strong style={{ fontSize:13, display:'flex', alignItems:'center', gap:6, minWidth:0, flexWrap:'wrap' }}><BrainCircuit size={15} style={{ flexShrink:0 }}/> <span style={{ minWidth:0 }}>{insight.headline}</span></strong>
+            <span style={{ fontSize:11, opacity:0.7, whiteSpace:'nowrap' }}>{insight.confidence}% AI confidence</span>
           </div>
-          <div style={{ display:'flex', gap:6 }}>
+          <div style={{ display:'flex', gap:6, flexShrink:0 }}>
             <button type="button" onClick={()=>setOn(v=>!v)} title="Toggle AI drawings" style={{ background:on?'#1a2740':'#0f1a30', border:'1px solid rgba(255,255,255,0.1)', color:'#cfe0ff', padding:'6px 10px', borderRadius:8, display:'flex', alignItems:'center', gap:6 }}>
               <Eye size={14}/> {on?'AI Draw: On':'AI Draw: Off'}
             </button>
