@@ -1,0 +1,249 @@
+import { useId } from 'react'
+import { CheckCircle2, CircleX, Eye, EyeOff, Layers3, Target, TrendingUp } from 'lucide-react'
+import bull from './assets/bull.webp'
+import bear from './assets/bear.webp'
+import { formatPrice, tally } from './data'
+import { ProfileButton, type Profile } from './Profile'
+import { useSignal, useResults, PredictionClock } from './Predictions'
+import type { Ticket } from './signalClock'
+import { IconButton, usePreference } from './ui'
+
+function AccuracySparkline() {
+  const id = useId()
+  const line =
+    'M1 51 7 48 12 43 17 45 23 38 30 41 36 33 43 36 50 25 56 22 61 26 66 24 71 28 76 18 81 14 87 22 93 29 98 31 104 25 109 18 116 21 122 14 129 15 136 5 142 10 148 8 155 1'
+  return (
+    <svg
+      className="accuracy-spark"
+      viewBox="-2 -3 160 65"
+      fill="none"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#12dd8d" stopOpacity=".3" />
+          <stop offset="1" stopColor="#12dd8d" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={`${line}V62H1Z`} fill={`url(#${id})`} />
+      <path
+        d={line}
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  )
+}
+
+export function AccountSummary({ profile, open }: { profile: Profile; open: () => void }) {
+  const [hidden, setHidden] = usePreference('privacy', false)
+  const amount = hidden ? '₹ ••••••••' : '₹2,48,750.00'
+  return (
+    <section className="panel account-summary" aria-label="Account summary">
+      <ProfileButton {...{ profile, open }} />
+      <div className="account-part balance-part">
+        <span className="sub-label">
+          Balance
+          <IconButton
+            className="privacy-toggle"
+            label={hidden ? 'Show balance and equity' : 'Hide balance and equity'}
+            onClick={() => setHidden(!hidden)}
+          >
+            {hidden ? <EyeOff size={16} /> : <Eye size={16} />}
+          </IconButton>
+        </span>
+        <strong>{amount}</strong>
+        <span className="compact-equity">Equity: {amount}</span>
+      </div>
+      <div className="account-part equity-part">
+        <span className="sub-label">Equity</span>
+        <strong>{amount}</strong>
+      </div>
+      <div
+        className="account-part accuracy-part"
+        title="Saved account snapshot, not a measure of current signal performance."
+      >
+        <span className="sub-label">AI Accuracy (24H)</span>
+        <strong className="positive">87.4%</strong>
+        <span className="accuracy-gain positive">
+          <TrendingUp size={16} /> +2.6%<span> (24H)</span>
+        </span>
+        <AccuracySparkline />
+      </div>
+    </section>
+  )
+}
+
+export function Statistics() {
+  const history = useResults()
+  const { winRate, wins, losses, flat } = tally(history)
+  const items = [
+    { title: 'Total Predictions', value: history.length, color: 'accent', icon: Layers3 },
+    { title: 'Win Rate', value: winRate, color: 'positive', icon: Target },
+    { title: 'Wins', value: wins, color: 'positive', icon: CheckCircle2 },
+    { title: 'Losses', value: losses, color: 'negative', icon: CircleX },
+  ]
+  return (
+    <section className="panel stats" aria-label="Prediction summary for the last 24 hours">
+      {items.map(({ title, value, color, icon: Icon }, i) => (
+        <div
+          key={title}
+          className="stat-item"
+          title={i === 1 ? 'Wins divided by wins and losses. Flat predictions are excluded.' : undefined}
+        >
+          <span className={`stat-icon ${color}`}>
+            <Icon size={23} />
+          </span>
+          <div>
+            <span className="sub-label">
+              {title} <span>(24H)</span>
+            </span>
+            <strong className={i ? color : ''}>
+              {value}
+              {!i && flat > 0 && <small className="flat-count">{flat} flat</small>}
+            </strong>
+          </div>
+        </div>
+      ))}
+    </section>
+  )
+}
+
+function SignalRing({ buy, confidence }: { buy: boolean; confidence: number }) {
+  return (
+    <svg className="signal-ring" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+      <circle cx="40" cy="40" r="35.5" stroke="currentColor" strokeOpacity=".2" strokeWidth="7" />
+      <circle
+        cx="40"
+        cy="40"
+        r="35.5"
+        stroke="currentColor"
+        strokeWidth="7"
+        pathLength="100"
+        strokeDasharray={`${confidence} 100`}
+        strokeLinecap="round"
+        transform="rotate(-90 40 40)"
+      />
+      {[0, 72, 144, 216, 288].map((angle) => (
+        <path
+          key={angle}
+          transform={`rotate(${angle} 40 40)`}
+          d="M40 .5V9"
+          stroke="#0a111a"
+          strokeWidth="2.7"
+        />
+      ))}
+      {buy ? (
+        <g fill="currentColor">
+          <path d="M40 28.6c-4.6 0-7.7 1.6-11.9.9-4.7-.8-5.9-4.7-5.5-9.9-6.1 6.8-5.6 14.5 5.5 16l.6 2.7c-4.2-2.1-6.6-2.1-10.3-.6 3.2 4.1 6.7 5.4 10.3 4.1.3 6.4 4.4 6.8 5.9 12.7-.7 5.2 1 6.1 5.4 6.1s6.1-.9 5.4-6.1c1.5-5.9 5.6-6.3 5.9-12.7 3.6 1.3 7.1 0 10.3-4.1-3.7-1.5-6.1-1.5-10.3.6l.6-2.7c11.1-1.5 11.6-9.2 5.5-16 .4 5.2-.8 9.1-5.5 9.9-4.2.7-7.3-.9-11.9-.9Z" />
+          <path
+            d="M30.4 41c5.2 1.8 7.4 3.7 6.5 11.5-1.7-3.3-6-5-6.5-11.5Zm19.2 0c-5.2 1.8-7.4 3.7-6.5 11.5 1.7-3.3 6-5 6.5-11.5Z"
+            fill="#08131a"
+          />
+          <rect x="36" y="55.2" width="8" height="3.4" rx="1.7" fill="#08131a" />
+        </g>
+      ) : (
+        <g fill="currentColor">
+          <circle cx="26.5" cy="28" r="6.7" />
+          <circle cx="53.5" cy="28" r="6.7" />
+          <path d="M40 24C20 24 21 43 21 46c0 7 7 13 19 13s19-6 19-13c0-3 1-22-19-22Z" />
+          <path
+            d="M29 36q7 1 7 5-7 0-7-5Zm22 0q-7 1-7 5 7 0 7-5ZM40 45c-8 0-10 10 0 10s8-10 0-10Z"
+            fill="#111018"
+          />
+          <path d="M36 48h8l-4 4Z" />
+        </g>
+      )}
+    </svg>
+  )
+}
+
+function Levels({ ticket: t }: { ticket: Ticket }) {
+  return (
+    <dl className="levels">
+      <div>
+        <dt>Entry Price</dt>
+        <dd>{formatPrice(t.pair, t.entry)}</dd>
+      </div>
+      <div>
+        <dt>Target Price</dt>
+        <dd>{formatPrice(t.pair, t.target)}</dd>
+      </div>
+      <div>
+        <dt>Stop Loss</dt>
+        <dd className="negative">{formatPrice(t.pair, t.stop)}</dd>
+      </div>
+      <div className="auto-duration">
+        <dt>Auto Duration</dt>
+        <dd>{t.duration} min</dd>
+      </div>
+    </dl>
+  )
+}
+
+export function SignalPanel({ horizontal = false }: { horizontal?: boolean }) {
+  const { ticket: m } = useSignal()
+  if (!m)
+    return (
+      <section className="panel signal-panel no-signal" role="status">
+        <h2>No signal</h2>
+        <p>Not enough matching patterns in the saved candles.</p>
+      </section>
+    )
+  const buy = m.signal === 'BUY'
+  return (
+    <section
+      className={`panel signal-panel ${buy ? 'bull' : 'bear'}${horizontal ? ' horizontal' : ''}`}
+      aria-label={`${m.pair} AI signal`}
+    >
+      <div className="signal-hero">
+        <img
+          key={buy ? 'bull' : 'bear'}
+          className="signal-art"
+          draggable="false"
+          src={buy ? bull : bear}
+          alt=""
+        />
+        <div className="signal-main" aria-live="polite" aria-atomic="true">
+          <SignalRing buy={buy} confidence={m.confidence} />
+          <h2>
+            AI Signal<span className="sr-only"> for {m.duration} min</span>
+          </h2>
+          <strong>{m.signal}</strong>
+          <p>
+            {m.outcome
+              ? `Expired · ${m.outcome}`
+              : `${m.confidence >= 75 ? 'Strong ' : ''}${buy ? 'Bullish' : 'Bearish'} Match`}
+          </p>
+        </div>
+        <div
+          className="confidence"
+          title="Share of matching chart patterns that agreed with the signal, not a probability of profit."
+        >
+          <span>Confidence</span>
+          <strong>{m.confidence}%</strong>
+          <div
+            className="confidence-bar"
+            role="meter"
+            aria-label="Confidence"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={m.confidence}
+          >
+            {Array.from({ length: 8 }, (_, i) => (
+              <span key={i}>
+                <i style={{ width: `${Math.min(100, Math.max(0, m.confidence * 8 - i * 100))}%` }} />
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <Levels ticket={m} />
+      <PredictionClock />
+    </section>
+  )
+}

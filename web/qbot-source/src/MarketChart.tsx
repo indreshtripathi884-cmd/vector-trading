@@ -1,0 +1,591 @@
+import { AiDraw, DrawingLayer, StudyOverlay, type Drawings, type StudyControlProps } from './ChartStudies'
+import { chartHistory, initialStudy, readChart, type StudyControls, type HistoricalCall } from './studies'
+import { CallDetails, LastClose, PredictionLine, PastCalls, type Review } from './PredictionMarkers'
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { ChartNavigator, useChartNavigation } from './ChartNavigator'
+import type { Dispatch, KeyboardEvent, SetStateAction } from 'react'
+import {
+  CandlestickChart,
+  ChartNoAxesCombined,
+  Check,
+  ChevronDown,
+  LineChart,
+  Maximize,
+  Minimize,
+  SlidersHorizontal,
+} from 'lucide-react'
+import {
+  changePct,
+  formatPrice,
+  fullName,
+  getBars,
+  intervals,
+  minutes,
+  type Interval,
+  type Market,
+} from './data'
+import { IconButton, Modal, PairFlags, SaveStar, type Watch } from './ui'
+
+type ChartOptions = {
+  interval: Interval
+  type: 'Candles' | 'Line' | 'Area'
+  grid: boolean
+  markers: boolean
+  price: boolean
+  live: boolean
+  study: StudyControls
+}
+export const initialChart: ChartOptions = {
+  interval: '1m',
+  type: 'Candles',
+  grid: true,
+  markers: true,
+  price: true,
+  live: true,
+  study: initialStudy,
+}
+export type ChartProps = {
+  market: Market
+  openAssets: () => void
+  watch: Watch
+  drawings: Drawings
+  options: ChartOptions
+  setOptions: Dispatch<SetStateAction<ChartOptions>>
+}
+const chartTypes = { Candles: CandlestickChart, Line: LineChart, Area: ChartNoAxesCombined }
+const visibility = {
+  grid: 'Grid lines',
+  live: 'Signal line',
+  markers: 'Past predictions',
+  price: 'Price line',
+} as const
+
+function ChartTools({
+  options,
+  setOptions,
+  controls,
+}: Pick<ChartProps, 'options' | 'setOptions'> & { controls: StudyControlProps }) {
+  const [menu, setMenu] = useState<'type' | 'settings' | null>(null)
+  const tools = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const outside = (event: Event) => {
+      if (!tools.current?.contains(event.target as Node)) setMenu(null)
+    }
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        setMenu(null)
+      }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [menu])
+  const TypeIcon = chartTypes[options.type]
+  return (
+    <div className={`chart-bar${controls.drawings.tool ? ' drawing-active' : ''}`}>
+      <div className="intervals" role="group" aria-label="Chart candle interval">
+        {intervals.map((interval) => (
+          <button
+            type="button"
+            key={interval}
+            title={`${interval} candles · Changes the chart view only`}
+            aria-pressed={options.interval === interval}
+            onClick={() => setOptions((o) => ({ ...o, interval }))}
+          >
+            {interval}
+          </button>
+        ))}
+      </div>
+      <div
+        className="chart-tools"
+        ref={tools}
+        onClickCapture={(e) => {
+          if ((e.target as HTMLElement).closest('.ai-draw')) setMenu(null)
+        }}
+      >
+        <AiDraw controls={controls} />
+        <button
+          className="chart-type"
+          type="button"
+          aria-label={`Chart type: ${options.type}`}
+          aria-expanded={menu === 'type'}
+          onClick={() => setMenu(menu === 'type' ? null : 'type')}
+        >
+          <TypeIcon size={18} />
+          <span>{options.type}</span> <ChevronDown size={14} />
+        </button>
+        <IconButton
+          label="Chart settings"
+          aria-expanded={menu === 'settings'}
+          onClick={() => setMenu(menu === 'settings' ? null : 'settings')}
+        >
+          <SlidersHorizontal size={18} />
+        </IconButton>
+        {menu === 'type' && (
+          <div className="popover type-popover" role="group" aria-label="Choose chart type">
+            {(Object.keys(chartTypes) as ChartOptions['type'][]).map((type) => {
+              const Icon = chartTypes[type]
+              return (
+                <button
+                  type="button"
+                  key={type}
+                  aria-pressed={type === options.type}
+                  onClick={() => {
+                    setOptions((o) => ({ ...o, type }))
+                    setMenu(null)
+                  }}
+                >
+                  <Icon size={17} /> {type}
+                  {type === options.type && <Check size={16} />}
+                </button>
+              )
+            })}
+          </div>
+        )}
+        {menu === 'settings' && (
+          <div className="popover settings-popover" role="group" aria-label="Chart settings">
+            {(Object.keys(visibility) as (keyof typeof visibility)[]).map((key) => (
+              <button
+                type="button"
+                key={key}
+                role="switch"
+                aria-checked={options[key]}
+                onClick={() => setOptions((o) => ({ ...o, [key]: !o[key] }))}
+              >
+                {visibility[key]}
+                <i className="switch" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
+
+// All labels are relative to the same saved quote, independent of the device's time zone.
+const snapshot = Date.UTC(2026, 11, 12, 9, 48)
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+function timeAt(interval: Interval, index: number, precise = false, expanded = false) {
+  const step = minutes[interval] * 60000
+  const date = new Date((Math.floor(snapshot / step) + index - 85) * step)
+  const clock = `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')}`
+  const day = `${date.getUTCDate()} ${months[date.getUTCMonth()]}`
+  if (precise && interval !== '1D') return `${day} · ${clock}`
+  if (expanded && (interval === '1H' || interval === '4H'))
+    return `${date.getUTCDate()} · ${clock.slice(0, 2)}h`
+  return minutes[interval] >= 60 ? day : clock
+}
+
+function valueTicks(min: number, max: number) {
+  const rawStep = (max - min) / 5
+  const base = 10 ** Math.floor(Math.log10(rawStep))
+  const step = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((f) => f * base).find((i) => i >= rawStep) || base * 10
+  const ticks = []
+  for (let level = Math.ceil(min / step) * step; level <= max; level += step) ticks.push(Math.round(level))
+  return ticks
+}
+
+function SnapshotPlot({
+  market: m,
+  options,
+  controls,
+  raw,
+  expanded,
+}: Pick<ChartProps, 'market' | 'options'> & {
+  expanded: boolean
+  controls: StudyControlProps
+  raw: ReturnType<typeof getBars>
+}) {
+  const { study, drawings } = controls
+  const [record, setRecord] = useState<Review | null>(null)
+  const calls = useMemo(() => chartHistory(raw), [raw])
+  const plot = useRef<HTMLDivElement>(null)
+  const [size, resize] = useState({ width: 0, height: 0 })
+  const [cursor, setCursor] = useState<number | null>(null)
+  const clearCursor = useCallback(() => setCursor(null), [])
+  const nav = useChartNavigation({ plot, total: raw.length, expanded, drawing: !!drawings.tool, clearCursor })
+  const { view, latest } = nav
+  const { first, count } = view
+  const last = first + count - 1
+  const id = useId()
+  useLayoutEffect(() => {
+    const el = plot.current!
+    const measure = () => resize({ width: el.clientWidth, height: el.clientHeight })
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+  const { width, height } = size
+  const { interval, type, markers, grid } = options
+  // Do not relabel an older candle as the live entry when navigating history.
+  const live = options.live && latest
+  const price = options.price && latest
+  const compact = width < 530 || height < 225
+  const compressed = !expanded && width < 514
+  const visible = useMemo(() => raw.slice(first, last + 1), [raw, first, last])
+  const bars = useMemo(
+    () => (compressed ? getBars(m, interval, true) : visible),
+    [m, interval, compressed, visible],
+  )
+  const fmt = (value: number) => formatPrice(m.pair, value)
+  const W = Math.max(100, width - (compact ? 60 : 84))
+  const H = Math.max(70, height - (compact ? 23 : 32))
+  // Reserve a labeled signal window without adding or advancing price bars.
+  const finishX = W - (compact ? 6 : 12)
+  const stripWidth = Math.min(
+    W * 0.34,
+    Math.max(compact ? 78 : 122, Math.min(compact ? 105 : 198, W * (compact ? 0.29 : 0.215))),
+  )
+  const lastX = live ? finishX - stripWidth : W - (compact ? 10 : 18)
+  const unit = (lastX - (compact ? 1 : 3)) / (bars.length - 0.5)
+  const body = Math.max(1.6, Math.min(unit * 0.68, expanded ? (compact ? 17 : 30) : 14))
+  const high = Math.max(...bars.map((bar) => bar.high)),
+    low = Math.min(...bars.map((bar) => bar.low))
+  const pad = (high - low) * 0.12
+  const original = m.pair === 'EUR/USD' && interval === '1m' && count === raw.length
+  const x = (i: number) => (i + 0.5) * unit + (compact ? 1 : 3)
+  const pointX = (index: number) => x(compressed ? Math.floor(index / 2) : index - first)
+  const min = original ? 108325 : low - pad
+  const max = original ? 108566 : high + pad
+  const y = (v: number) => ((max - v) / (max - min)) * H
+  // Drawing points use fractional candle indices and prices, not screen pixels.
+  const step = compressed ? 2 : 1
+  const projectX = (index: number) => x((index - bars[0].index) / step)
+  const dataPoint = (px: number, py: number): [number, number] => [
+    bars[0].index + ((px - x(0)) * step) / unit,
+    max - (py / H) * (max - min),
+  ]
+  const metrics = { W, H, x: pointX, y, compact, projectX, dataPoint }
+  const open = (record: Review) => {
+    setCursor(null)
+    setRecord(record)
+  }
+  const openReplay = (c: HistoricalCall) =>
+    open({
+      ...c,
+      source: 'replay',
+      start: timeAt(interval, c.index, true),
+      end: timeAt(interval, c.index + c.duration, true),
+      duration: c.duration * minutes[interval],
+    })
+  const priceY = Math.max(compact ? 11 : 14, Math.min(H - 9, y(m.price)))
+  const priceColor = m.change > 0 ? 'var(--green)' : 'var(--red)'
+  const tickCount = Math.min(8, Math.max(2, Math.floor(lastX / (compact ? 55 : 84))))
+  const tickIndices = expanded
+    ? Array.from({ length: tickCount }, (_, i) => first + Math.floor(((i + 0.5) * count) / tickCount))
+    : lastX < 210
+      ? [10, 34, 58]
+      : interval === '1H' || lastX < 275
+        ? [6, 30, 54, 78]
+        : [7, 22, 37, 52, 67, 82]
+  const line = bars.map((b, i) => `${i ? 'L' : 'M'}${x(i)} ${y(b.close)}`).join(' ')
+  const current = cursor === null ? null : bars[cursor]
+  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (nav.onKey(e)) return
+    if (drawings.tool) {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        drawings.select(null)
+      }
+      return
+    }
+    if (e.key === 'Escape' && current) {
+      e.preventDefault()
+      e.stopPropagation()
+      setCursor(null)
+    }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault()
+      setCursor(
+        Math.max(0, Math.min(bars.length - 1, (cursor ?? bars.length) + (e.key === 'ArrowLeft' ? -1 : 1))),
+      )
+    }
+  }
+  return (
+    <>
+      <div
+        className={`plot${drawings.tool ? ' drawing-cursor' : ''}${expanded ? ' chart-explorer' : ''}`}
+        ref={plot}
+        data-first={first}
+        data-last={last}
+        data-count={count}
+        data-range={latest ? 'latest' : 'history'}
+        role="group"
+        tabIndex={0}
+        onKeyDown={onKey}
+        onBlur={() => setCursor(null)}
+        aria-label={`${m.pair} ${interval} ${type.toLowerCase()} chart. Paused at ${fmt(m.price)}. Select a point or use the arrow keys to inspect prices.${expanded ? ' Swipe left for older bars. Pinch, scroll or use plus and minus to zoom.' : ''}`}
+      >
+        {width > 0 && (
+          <svg
+            width={width}
+            height={height}
+            className="price-chart"
+            {...nav.gestures}
+            role="group"
+            aria-label="Chart and prediction markers"
+            onClick={(event) => {
+              if (drawings.tool) return
+              const left = event.currentTarget.getBoundingClientRect().left
+              const offset = event.clientX - left
+              const newIndex = Math.min(bars.length - 1, Math.max(0, Math.round((offset - x(0)) / unit)))
+              setCursor((previous) =>
+                previous === newIndex || offset > lastX + Math.max(unit / 2, 5) ? null : newIndex,
+              )
+            }}
+          >
+            <defs>
+              <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+                <stop stopColor={priceColor} stopOpacity=".27" />
+                <stop offset="1" stopColor={priceColor} stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <g className="axes" fontSize={compact ? 10 : 12}>
+              {tickIndices.map((index) => {
+                const axisX = compressed ? x((index - 0.5) / 2) : pointX(index)
+                if (live && lastX - axisX < (compact ? 33 : 48)) return null
+                return (
+                  <g key={index}>
+                    {grid && <path d={`M${axisX} 0V${H}`} />}
+                    <text x={axisX} y={height - (compact ? 5 : 8)} textAnchor="middle">
+                      {timeAt(interval, index, false, expanded)}
+                    </text>
+                  </g>
+                )
+              })}
+              {valueTicks(min, max).map((level) => {
+                const tickY = y(level)
+                const dist = tickY - priceY
+                const labelY = price && compact && Math.abs(dist) < 18 ? priceY + Math.sign(dist) * 18 : tickY
+                const labelFits =
+                  (!price || Math.abs(dist) > (compact ? 12 : 19)) && labelY > 3 && labelY < H - 4
+                return (
+                  <g key={level}>
+                    {grid && <path d={`M0 ${tickY}H${W}`} />}
+                    {labelFits && (
+                      <text
+                        dominantBaseline="central"
+                        x={W + (width - W) / 2 + 3}
+                        y={labelY}
+                        textAnchor="middle"
+                      >
+                        {fmt(level)}
+                      </text>
+                    )}
+                  </g>
+                )
+              })}
+              <path d={`M0 ${H}H${W}V0`} />
+            </g>
+            {price && (
+              <path
+                d={`M0 ${priceY}H${live ? lastX : W + 8}`}
+                stroke={priceColor}
+                strokeOpacity=".69"
+                strokeWidth="1.1"
+                strokeDasharray="4 4"
+              />
+            )}
+            <StudyOverlay study={study} plot={{ ...metrics, W: live ? lastX + 4 : W }} />
+            {type === 'Candles' ? (
+              bars.map((bar, i) => {
+                const color = bar.close >= bar.open ? 'var(--up-bar)' : 'var(--down-bar)'
+                return (
+                  <g key={bar.index} data-candle={bar.index} fill={color}>
+                    <path
+                      d={`M${x(i)} ${y(bar.high)}V${y(bar.low)}`}
+                      stroke={color}
+                      strokeWidth={compact ? 1 : 1.35}
+                    />
+                    <rect
+                      x={x(i) - body / 2}
+                      y={Math.min(y(bar.open), y(bar.close))}
+                      width={body}
+                      height={Math.max(1.1, Math.abs(y(bar.close) - y(bar.open)))}
+                      rx={compact ? 0.35 : 0.65}
+                    />
+                  </g>
+                )
+              })
+            ) : (
+              <g>
+                {type === 'Area' && <path d={`${line}V${H}H${x(0)}Z`} fill={`url(#${id})`} />}
+                <path
+                  d={line}
+                  fill="none"
+                  stroke={priceColor}
+                  strokeWidth={compact ? 1.7 : 2.1}
+                  strokeLinejoin="round"
+                />
+                <circle
+                  cx={x(bars.length - 1)}
+                  cy={y(bars[bars.length - 1].close)}
+                  r="3.5"
+                  fill={priceColor}
+                />
+              </g>
+            )}
+            <DrawingLayer drawings={drawings} plot={metrics} />
+            {markers && (
+              <PastCalls
+                plot={{ ...metrics, W: live ? lastX - 2 : W }}
+                bars={visible}
+                calls={calls.filter((c) => c.index >= first && c.index <= last)}
+                interval={interval}
+                open={openReplay}
+              />
+            )}
+            {markers && latest && <LastClose pair={m.pair} plot={metrics} open={open} />}
+            {live && <PredictionLine plot={metrics} endX={finishX} />}
+            {price && (
+              <g>
+                <rect
+                  x={W + (compact ? 3 : 5)}
+                  y={priceY - (compact ? 10.5 : 13)}
+                  width={width - W - (compact ? 3 : 5)}
+                  height={compact ? 21 : 26}
+                  rx={compact ? 4 : 5}
+                  fill={m.change > 0 ? '#06ae6c' : '#df354c'}
+                />
+                <text
+                  className="price-label"
+                  x={W + (width - W) / 2 + (compact ? 1.5 : 2.5)}
+                  y={priceY + 0.5}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill="#fff"
+                  fontWeight="620"
+                  fontSize={compact ? 11 : 13}
+                >
+                  {fmt(m.price)}
+                </text>
+              </g>
+            )}
+            {current && !drawings.tool && cursor !== null && (
+              <g pointerEvents="none">
+                <path
+                  d={`M${x(cursor)} 0V${H}M0 ${y(current.close)}H${W}`}
+                  stroke="#c6cfe1"
+                  opacity=".75"
+                  strokeDasharray="3 4"
+                />
+                <circle cx={x(cursor)} cy={y(current.close)} r={4} fill="#a987ff" stroke="white" />
+              </g>
+            )}
+          </svg>
+        )}
+        {record && <CallDetails call={record} pair={m.pair} close={() => setRecord(null)} />}
+        {current && !drawings.tool && (
+          <div className={`ohlc ${cursor! < bars.length / 2 ? 'to-right' : ''}`} aria-live="polite">
+            <strong>{timeAt(interval, current.index, true)}</strong>
+            {(['open', 'high', 'low', 'close'] as const).map((key) => (
+              <div key={key}>
+                {key}
+                <span>{fmt(current[key])}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+      {expanded && <ChartNavigator bars={raw} nav={nav} drawing={!!drawings.tool} />}
+    </>
+  )
+}
+
+function ChartCard({
+  market: m,
+  openAssets,
+  watch,
+  options,
+  setOptions,
+  drawings,
+  expanded,
+  toggleExpand,
+}: ChartProps & { expanded: boolean; toggleExpand: () => void }) {
+  const raw = useMemo(() => getBars(m, options.interval, false), [m, options.interval])
+  const study = useMemo(() => readChart(raw, options.study), [raw, options.study])
+  const controls: StudyControlProps = {
+    m,
+    interval: options.interval,
+    settings: options.study,
+    study,
+    drawings,
+    setStudy: (study) => setOptions((o) => ({ ...o, study })),
+  }
+  return (
+    <section className="panel chart-card" aria-label="Market chart">
+      <div className="quote-row">
+        <div className="market-selector">
+          <SaveStar pair={m.pair} watch={watch} className="market-star" />
+          <button
+            className="market-open"
+            type="button"
+            aria-label={`Select asset: ${m.pair} (OTC)`}
+            aria-haspopup="dialog"
+            onClick={openAssets}
+          >
+            <PairFlags pair={m.pair} />
+            <span className="pair-title">
+              <span className="pair-line">
+                <strong>{m.pair}</strong>
+                <ChevronDown size={18} />
+              </span>
+              <span className="currency-names">{fullName(m.pair)}</span>
+            </span>
+          </button>
+        </div>
+        <div className="quote-price">
+          <strong>{formatPrice(m.pair, m.price)}</strong>
+          <span className={m.change > 0 ? 'positive' : 'negative'}>
+            {m.change > 0 ? '+' : ''}
+            {formatPrice(m.pair, m.change)} ({changePct(m)})
+          </span>
+        </div>
+        <div className="quote-actions">
+          <button className="otc-badge" type="button" title="Choose OTC asset" onClick={openAssets}>
+            OTC
+          </button>
+          <IconButton
+            label={expanded ? 'Exit full screen' : 'Full screen chart'}
+            className="expand-btn"
+            onClick={toggleExpand}
+          >
+            {expanded ? <Minimize size={19} /> : <Maximize size={19} />}
+          </IconButton>
+        </div>
+      </div>
+      <ChartTools options={options} setOptions={setOptions} controls={controls} />
+      <SnapshotPlot
+        raw={raw}
+        controls={controls}
+        expanded={expanded}
+        key={`${m.pair}${options.interval}`}
+        market={m}
+        options={options}
+      />
+    </section>
+  )
+}
+
+export default function MarketChart(props: ChartProps) {
+  const [expanded, expand] = useState(false)
+  // Keep the grid's space without rendering a second live line behind the dialog.
+  if (!expanded) return <ChartCard {...props} expanded={false} toggleExpand={() => expand(true)} />
+  return (
+    <>
+      <div className="panel chart-card" aria-hidden="true" />
+      <Modal name="Full screen chart" className="chart-modal" close={() => expand(false)}>
+        <ChartCard {...props} expanded={true} toggleExpand={() => expand(false)} />
+      </Modal>
+    </>
+  )
+}
