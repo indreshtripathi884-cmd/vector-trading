@@ -282,8 +282,8 @@ function SnapshotPlot({
   const stripWidth = live ? Math.min( W * 0.18, Math.max(compact ? 42 : 56, Math.min(compact ? 74 : 96, W * 0.14))) : 0
   const lastX = live ? finishX - stripWidth : W - (compact ? 10 : 18)
   const unit = (lastX - leftPad) / (bars.length - 0.5)
-  // keep-theme sharpen: video-like crisp bodies (slightly slimmer) but keep existing colors
-  const body = Math.max(1.6, Math.min(unit * 0.54, expanded ? (compact ? 14 : 22) : 11))
+  // NEON OTC redesign: bold Binomo/Binolla style — wider body + gradient + glow
+  const body = Math.max(2.2, Math.min(unit * 0.62, expanded ? (compact ? 13 : 18) : 10.5))
   const high = Math.max(...bars.map((bar: any) => bar.high)),
     low = Math.min(...bars.map((bar: any) => bar.low))
   const rawPad = (high - low) * 0.12
@@ -401,6 +401,23 @@ function SnapshotPlot({
                 <stop stopColor={priceColor} stopOpacity=".27" />
                 <stop offset="1" stopColor={priceColor} stopOpacity="0" />
               </linearGradient>
+              {/* NEON OTC candle gradients — A to Z redesign */}
+              <linearGradient id={`${id}-bull`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#1affb8" stopOpacity="1" />
+                <stop offset="55%" stopColor="#0ecb81" stopOpacity="1" />
+                <stop offset="100%" stopColor="#0aa66d" stopOpacity="1" />
+              </linearGradient>
+              <linearGradient id={`${id}-bear`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#ff7a82" stopOpacity="1" />
+                <stop offset="55%" stopColor="#ff4757" stopOpacity="1" />
+                <stop offset="100%" stopColor="#d93643" stopOpacity="1" />
+              </linearGradient>
+              <filter id={`${id}-glow-bull`} x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="0" stdDeviation="1.6" floodColor="#0ecb81" floodOpacity="0.28" />
+              </filter>
+              <filter id={`${id}-glow-bear`} x="-50%" y="-50%" width="200%" height="200%">
+                <feDropShadow dx="0" dy="0" stdDeviation="1.6" floodColor="#ff4757" floodOpacity="0.32" />
+              </filter>
             </defs>
             <g className="axes" fontSize={compact ? 10 : 12}>
               {isLive
@@ -463,24 +480,65 @@ function SnapshotPlot({
             )}
             <StudyOverlay study={study} plot={{ ...metrics, W: live ? lastX + 4 : W }} />
             {type === 'Candles' ? (
-              <g className="candle-layer" style={{ willChange: 'transform' } as any}>
+              <g className="candle-layer neon-candle-layer" style={{ willChange: 'transform' } as any}>
               {bars.map((bar: any, i: number) => {
-                const color = bar.close >= bar.open ? 'var(--up-bar)' : 'var(--down-bar)'
+                const bullish = bar.close >= bar.open
                 const isLiveCandle = i === bars.length - 1 && isLive && latest
+                const color = bullish ? 'var(--up-bar)' : 'var(--down-bar)'
+                const grad = bullish ? `url(#${id}-bull)` : `url(#${id}-bear)`
+                const glow = bullish ? `url(#${id}-glow-bull)` : `url(#${id}-glow-bear)`
+                const strokeBorder = bullish ? '#0a7a54' : '#a82a32'
+                const bodyH = Math.abs(y(bar.close) - y(bar.open))
+                const isDoji = bodyH < 1.4
+                const bodyY = Math.min(y(bar.open), y(bar.close))
+                const cx = x(i)
+                const wickTop = y(bar.high)
+                const wickBot = y(bar.low)
                 return (
-                  <g key={bar.index} data-candle={bar.index} fill={color} style={isLiveCandle ? { filter: 'brightness(1.12)' } as any : undefined}>
+                  <g key={bar.index} data-candle={bar.index} data-dir={bullish ? 'up' : 'down'} style={isLiveCandle ? { filter: `${glow} brightness(1.08)` } as any : { filter: glow } as any}>
+                    {/* wick — round cap, neon OTC style */}
                     <path
-                      d={`M${x(i)} ${y(bar.high)}V${y(bar.low)}`}
+                      d={`M${cx} ${wickTop}V${wickBot}`}
                       stroke={color}
-                      strokeWidth={compact ? 1 : 1.25}
+                      strokeWidth={compact ? 1.05 : 1.25}
+                      strokeLinecap="round"
+                      strokeOpacity={bullish ? 0.95 : 0.98}
+                      shapeRendering="geometricPrecision"
                     />
-                    <rect
-                      x={x(i) - body / 2}
-                      y={Math.min(y(bar.open), y(bar.close))}
-                      width={body}
-                      height={Math.max(1.1, Math.abs(y(bar.close) - y(bar.open)))}
-                      rx={compact ? 0.35 : 0.65}
-                    />
+                    {isDoji ? (
+                      /* doji — horizontal cross, Binomo style */
+                      <g>
+                        <path d={`M${cx - body/2} ${bodyY}H${cx + body/2}`} stroke={color} strokeWidth={1.15} strokeLinecap="round" />
+                        <circle cx={cx} cy={bodyY} r={1.1} fill={color} stroke="rgba(0,0,0,0.35)" strokeWidth={0.4} />
+                      </g>
+                    ) : (
+                      /* body — gradient + border + outer glow */
+                      <g>
+                        <rect
+                          x={cx - body / 2}
+                          y={bodyY}
+                          width={body}
+                          height={Math.max(1.9, bodyH)}
+                          rx={compact ? 0.9 : 1.4}
+                          ry={compact ? 0.9 : 1.4}
+                          fill={grad}
+                          stroke={strokeBorder}
+                          strokeWidth={0.7}
+                          shapeRendering="geometricPrecision"
+                        />
+                        {/* inner highlight — top 40% lighter */}
+                        <rect
+                          x={cx - body / 2 + 0.7}
+                          y={bodyY + 0.6}
+                          width={Math.max(0.8, body - 1.4)}
+                          height={Math.max(0.6, Math.min(3.2, bodyH * 0.42))}
+                          rx={0.7}
+                          fill={bullish ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.14)'}
+                          opacity={0.9}
+                          pointerEvents="none"
+                        />
+                      </g>
+                    )}
                   </g>
                 )
               })}
@@ -552,13 +610,13 @@ function SnapshotPlot({
             )}
             {isLive && (
               <g pointerEvents="none">
-                {/* Binomo-style blue pulsing dot on live forming candle */}
-                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={7} fill="#2d8cff" opacity={0.18}>
-                  <animate attributeName="r" values="6;11;6" dur="1.0s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" values="0.22;0;0.22" dur="1.0s" repeatCount="indefinite" />
+                {/* NEON OTC live pulse — bold outer ring + core, matches bullish/bearish candle color */}
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={9} fill={bars[bars.length-1].close >= bars[bars.length-1].open ? '#0ecb81' : '#ff4757'} opacity={0.14}>
+                  <animate attributeName="r" values="7;13;7" dur="1.2s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.18;0;0.18" dur="1.2s" repeatCount="indefinite" />
                 </circle>
-                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={4.5} fill="#3a9bff" stroke="white" strokeWidth={1.1} opacity={0.95} />
-                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={1.8} fill="white" opacity={0.9} />
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={5.2} fill={bars[bars.length-1].close >= bars[bars.length-1].open ? '#0ecb81' : '#ff4757'} stroke="white" strokeWidth={1.2} opacity={0.98} />
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={1.9} fill="white" opacity={0.95} />
               </g>
             )}
           </svg>
