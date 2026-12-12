@@ -645,14 +645,15 @@ function ChartCard({
         const newLow = !isUp ? Math.min(last.low, nextClose) : last.low
         return [...prev.slice(0, -1), { ...last, close: nextClose, high: newHigh, low: newLow }]
       })
-      // interval pura hote hi naya candle — bilkul video jaisa, bina animation slide ke
+      // interval pura hote hi naya candle — ZERO horizontal khisak: same X pe naya candle, purane candles bilkul fixed (video jaisa no-slide)
       if (elapsed >= intervalMs) {
         elapsed = 0
         setDisplay((prev) => {
-          if (!prev || prev.length < 2) return prev
+          if (!prev || !prev.length) return prev
           const last = prev[prev.length - 1]
           const anchor = livePriceRef.current ?? last.close
           const nextClose = Math.round(anchor + (Math.random()-0.5)*0.6)
+          // purane candles ko hilana band — sirf last slot ko naye candle se replace, slice(1) nahi
           const nextBar = {
             open: last.close,
             close: nextClose,
@@ -661,7 +662,7 @@ function ChartCard({
             time: Date.now(),
             index: last.index + 1,
           }
-          return [...prev.slice(1), nextBar]
+          return [...prev.slice(0, -1), nextBar]
         })
       }
     }, 100)
