@@ -48,8 +48,8 @@ export function Logo() {
     <span className="brand">
       <img className="brand-icon" src={qpoxyLogo} alt="" draggable={false} />
       <span className="brand-text">
-        <strong className="wordmark">Vektor</strong>
-        <span className="brand-credit">Forex AI</span>
+        <strong className="wordmark">Q bot</strong>
+        <span className="brand-credit">by Qpoxy</span>
       </span>
     </span>
   )

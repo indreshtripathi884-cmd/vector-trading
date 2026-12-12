@@ -7,21 +7,22 @@ import {
   ChevronRight,
   Clock3,
   List,
-  Menu,
   Pause,
+  Plus,
   Star,
   X,
 } from 'lucide-react'
 import { useDrawings } from './ChartStudies'
 import { initialMarket, type Market } from './data'
 import { AssetPicker, IconButton, Logo, Modal, Pulse, usePreference, type Watch } from './ui'
-import { AccountSummary, SignalPanel, Statistics } from './Overview'
+import { SignalPanel, Statistics } from './Overview'
 import { ProfileButton, ProfileEditor, useProfile } from './Profile'
 import { Predictions } from './Predictions'
 import MarketChart, { initialChart } from './MarketChart'
 import { LIVE_MODE } from './live/api'
 import { HistoryCard } from './History'
 import { Analytics, Watchlist } from './Reports'
+import profileFallback from './assets/profile.png'
 
 const pages = [
   { id: 'prediction', label: 'AI Prediction', icon: Pulse },
@@ -160,20 +161,19 @@ export default function App() {
       <header className="top-bar">
         <div className="shell header-inner">
           <div className="header-left">
-            <IconButton className="menu-toggle" onClick={() => setOverlay('navigation')} label="Open menu">
-              <Menu size={24} />
-            </IconButton>
             <button
               type="button"
               className="home-button"
-              aria-label="Vektor home"
-              aria-description="Vektor Forex AI"
+              aria-label="Q bot home"
+              aria-description="Q bot by Qpoxy"
               onClick={() => navigate('prediction')}
             >
               <Logo />
             </button>
           </div>
-          <Navigation page={page} navigate={navigate} />
+          <div className="desktop-nav-wrap">
+            <Navigation page={page} navigate={navigate} />
+          </div>
           <div className="header-actions">
             <span className="paused-status" title={LIVE_MODE ? "Live feed — Supabase + Railway (auto-refresh)" : "The signal timer runs. Quotes and candles stay fixed."} style={{ background: LIVE_MODE ? 'rgba(32,228,154,0.18)' : undefined, color: LIVE_MODE ? '#1de9a6' : undefined, borderColor: LIVE_MODE ? 'rgba(32,228,154,0.3)' : undefined, display:'inline-flex', alignItems:'center', gap:6 }}>
               <span style={{ width:8, height:8, borderRadius:'50%', background: LIVE_MODE ? '#1de9a6' : 'currentColor', boxShadow: LIVE_MODE ? '0 0 8px #1de9a6' : 'none', display:'inline-block' }} />
@@ -188,15 +188,38 @@ export default function App() {
               <Bell size={23} />
               {!read && <i className="unread" />}
             </IconButton>
+            <button type="button" className="header-profile" onClick={openProfile} aria-label="Open profile">
+              <span className="hdr-avatar">
+                <img src={profileSettings.profile.image || profileFallback} alt="" draggable={false} />
+              </span>
+              <span className="hdr-name">{profileSettings.profile.name || 'Profile'}</span>
+            </button>
           </div>
         </div>
       </header>
+      <div className="mobile-dock" aria-label="Primary">
+        <nav className="page-nav mobile-nav" aria-label="Main navigation">
+          {pages.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              aria-current={page === id ? 'page' : undefined}
+              aria-label={label}
+              onClick={() => navigate(id)}
+            >
+              <Icon size={21} />
+            </button>
+          ))}
+        </nav>
+        <button type="button" className="dock-fab" aria-label="Add" onClick={openAssets}>
+          <Plus size={20} strokeWidth={2.4} />
+        </button>
+      </div>
       <Predictions market={market} showing={page === 'prediction' || page === 'chart'}>
         <main className={`shell workspace page-${page}`}>
-          <h1 className="sr-only">{pages.find((tab) => tab.id === page)?.label} · Vektor Forex AI</h1>
+          <h1 className="sr-only">{pages.find((tab) => tab.id === page)?.label} · Q bot by Qpoxy</h1>
           {page === 'prediction' && (
             <>
-              <AccountSummary profile={profileSettings.profile} open={openProfile} />
               <div className="trading-grid">
                 {chart}
                 <SignalPanel />
