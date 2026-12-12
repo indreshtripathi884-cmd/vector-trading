@@ -20,7 +20,8 @@ export default async function handler(req, res) {
     "metrics",
     "news/status",
     "market/EUR/USD/analysis",
-    "market/EUR/USD/candles"
+    "market/EUR/USD/candles",
+    "market/BTC/USD/candles"
   ]);
   if (!(getAllowed.has(path) || (reviewMatch && method === "GET") ||
         (reviewMatch && method === "POST"))) {
