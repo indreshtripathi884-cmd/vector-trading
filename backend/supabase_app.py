@@ -605,13 +605,11 @@ async def save_manual_prediction_review(prediction_id:str, review:ManualPredicti
     if prediction[0]["direction"] not in ("UP","DOWN"):
         raise HTTPException(409,"Only directional predictions can be manually reviewed")
     existing=await db_get("fx_prediction_manual_reviews",{
-        "select":"id,reviewer_user_id","prediction_id":f"eq.{prediction_id}","limit":"1"
+        "select":"id","prediction_id":f"eq.{prediction_id}","limit":"1"
     })
     payload={"prediction_id":prediction_id,"reviewer_user_id":None,"reviewer_label":"admin",
              "outcome":review.outcome,"note":review.note,"reviewed_at":now().isoformat(),
              "updated_at":now().isoformat()}
-    if existing and existing[0]["reviewer_user_id"]!=user["id"]:
-        raise HTTPException(409,"This prediction has already been reviewed by another account")
     if existing:
         response=await client.patch("fx_prediction_manual_reviews",
             params={"prediction_id":f"eq.{prediction_id}"},
