@@ -790,77 +790,13 @@ h2 {
   .header-profile { max-width: 102px; }
   .hdr-name { font-size: 11px; }
 }
-.phone-screen .top-bar {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-/* — PHONE FRAME: desktop only — frame never shows on real phone */
-.phone-outer { background: var(--bg); min-height: auto; }
-.phone-frame { width: 100%; border: none; border-radius: 0; box-shadow: none; max-height: none; height: auto; }
-.phone-screen { overflow: visible; }
-.phone-notch { display: none; }
-@media (min-width: 951px) {
-  .phone-outer {
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #04070d;
-    padding: 24px;
-  }
-  .phone-frame {
-    width: 390px;
-    max-width: 100%;
-    height: 860px;
-    max-height: calc(100svh - 32px);
-    background: var(--bg);
-    border-radius: 44px;
-    border: 10px solid #0f172a;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px #1e293b, inset 0 0 0 1px rgba(255,255,255,0.06);
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-  }
-  .phone-screen {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    background: var(--bg);
-    scrollbar-width: thin;
-    padding-bottom: 92px !important;
-  }
-  .phone-notch {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 28px;
-    background: #02040a;
-    border-radius: 0 0 18px 18px;
-    pointer-events: none;
-  }
-  .phone-frame .mobile-dock {
-    position: absolute !important;
-    left: 50% !important;
-    bottom: 18px !important;
-    transform: translateX(-50%) !important;
-    width: auto;
-    max-width: calc(100% - 20px);
-  }
-}
+.app-root { min-height: 100svh; background: var(--bg); }
 @media (max-width: 950px) {
-  /* ensure content not hidden behind floating pill dock + Android system nav */
   .workspace {
     padding-bottom: calc(128px + env(safe-area-inset-bottom)) !important;
   }
   .mobile-dock {
     bottom: max(12px, env(safe-area-inset-bottom)) !important;
   }
-  .phone-screen footer {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
-  }
+  footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
 }
