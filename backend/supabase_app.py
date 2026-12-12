@@ -345,6 +345,7 @@ async def record_model_training_run(status: str, **values):
 async def maybe_train_models_from_new_data():
     """Train/retrain SiftingIO models only after enough source-pure data has accumulated."""
     global last_model_training_attempt_at
+    from model_runtime import FEATURE_VERSION
     if last_model_training_attempt_at and now()-last_model_training_attempt_at < timedelta(hours=MODEL_TRAINING_COOLDOWN_HOURS):
         await record_model_training_run("COOLDOWN",details={"cooldown_hours":MODEL_TRAINING_COOLDOWN_HOURS})
         return {"status":"COOLDOWN"}
