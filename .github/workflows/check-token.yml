@@ -1,0 +1,12 @@
+name: Check Vercel Token
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ -z "${{ secrets.VERCEL_TOKEN }}" ]; then echo "MISSING"; else echo "EXISTS length=${#VERCEL_TOKEN}"; fi
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
