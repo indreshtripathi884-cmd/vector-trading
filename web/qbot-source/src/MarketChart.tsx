@@ -599,19 +599,22 @@ function ChartCard({
   const liveInfo = LIVE_MODE ? liveCandles : null
   // Binomo-style: candles shift (khisakna) every 1-2 sec, not just jiggle in place. EUR/USD stays frozen when OFF.
   const isOffChart = m.pair === 'EUR/USD'
+  const intervalMsMap: Record<string, number> = { '5s': 5000, '1m': 60000, '5m': 300000, '15m': 900000, '1H': 3600000, '4H': 14400000, '1D': 86400000 }
+  const intervalMsForDisplay = (options.interval && intervalMsMap[options.interval]) ?? intervalMsMap['1m']
   const [display, setDisplay] = useState<any[] | null>(null)
   // init/reset on market/interval change — keep only last 90 for smooth render (avoid hang with 1000)
   useEffect(() => {
     const slice = (rawBase as any[]).slice(-90)
+    const ms = intervalMsForDisplay
     const base = slice.map((c: any, idx: number) => ({
       ...c,
-      time: c.time ?? Date.now() - (slice.length - 1 - idx) * 60000,
+      time: c.time ?? Date.now() - (slice.length - 1 - idx) * ms,
       index: c.index ?? idx,
     }))
     // rebase index to 0..n for stable keys
     base.forEach((c:any,i:number)=> c.index = i)
     setDisplay(base)
-  }, [m.pair, options.interval, rawBase.length, liveInfo?.stale])
+  }, [m.pair, options.interval, rawBase.length, liveInfo?.stale, intervalMsForDisplay])
   // live backend price takes precedence as source of truth for next tick
   const livePriceRef = useRef<number | null>(null)
   useEffect(() => {
@@ -622,9 +625,8 @@ function ChartCard({
   const driftRef = useRef(0)
   useEffect(() => {
     if (isOffChart && liveInfo?.stale) return
-    // Video jaisa bilkul: last candle ka blue dot har 100ms hilta hai, naya candle interval pe banta hai
-    // NO slide animation — seedha new candle bane jaise video me (animate nahi)
-    const intervalMs = options.interval === '5s' ? 5000 : options.interval === '1m' ? 2000 : options.interval === '5m' ? 2500 : 2000
+    // FIX khisak: real interval pe hi naya candle, beech me sirf last candle 100ms jiggle (vertical wick)
+    const intervalMs = intervalMsMap[options.interval] ?? 60000
     let elapsed = 0
     const id = setInterval(() => {
       elapsed += 100
