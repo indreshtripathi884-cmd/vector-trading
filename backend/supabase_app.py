@@ -181,36 +181,32 @@ async def candles(symbol,limit=500):
     return rows
 
 def indicators(rows):
-    f=pd.DataFrame(rows)
-    for c in ["open","high","low","close"]: f[c]=pd.to_numeric(f[c])
-    close=f.close
-    ret=close.pct_change()
-    delta=close.diff()
-    gain=delta.clip(lower=0).ewm(alpha=1/14,adjust=False).mean()
-    loss=(-delta.clip(upper=0)).ewm(alpha=1/14,adjust=False).mean()
-    rsi=float((100-100/(1+gain/(loss+1e-12))).iloc[-1])
-    ema9=float(close.ewm(span=9,adjust=False).mean().iloc[-1]); ema21=float(close.ewm(span=21,adjust=False).mean().iloc[-1])
-    vol=float(ret.rolling(20).std().iloc[-1]) if len(ret)>=20 else None
-    momentum=float(close.pct_change(10).iloc[-1]) if len(close)>10 else 0.0
-    sentiment="BULLISH" if ema9>ema21 and momentum>0 else "BEARISH" if ema9<ema21 and momentum<0 else "SIDEWAYS"
+    # Keep inference features exactly aligned with training: all rolling
+    # indicators reset at missing-minute/session boundaries.
+    from model_runtime import _feature_frame
+    frame=_feature_frame(rows)
+    if frame.empty: raise HTTPException(409,"No candles available for indicator calculation")
+    latest=frame.iloc[-1]
+    def finite(name, scale=1.0):
+        value=float(latest[name])
+        return value*scale if np.isfinite(value) else None
+    spread=finite("ema_spread")
+    momentum=finite("momentum_10",1/1000.0)
+    vol=finite("volatility_20",1/1000.0)
+    rsi=finite("rsi",100.0)
+    ema_ratio=(1.0+spread/1000.0) if spread is not None else None
+    sentiment="BULLISH" if ema_ratio is not None and momentum is not None and ema_ratio>1 and momentum>0 else "BEARISH" if ema_ratio is not None and momentum is not None and ema_ratio<1 and momentum<0 else "SIDEWAYS"
     volatility="HIGH" if vol is not None and vol>0.0025 else "NORMAL" if vol is not None else "UNKNOWN"
-    latest=f.iloc[-1]
-    latest_close=float(latest["close"]); latest_open=float(latest["open"])
-    latest_high=float(latest["high"]); latest_low=float(latest["low"])
     candle_time=parse_time(str(latest["candle_time"]))
-    utc_hour=candle_time.hour+candle_time.minute/60.0
     return {
-        "rsi":rsi,"ema9":ema9,"ema21":ema21,"momentum_10":momentum,
-        "volatility_20":vol,"sentiment":sentiment,"volatility_regime":volatility,
-        "return_1":float(close.pct_change(1).iloc[-1]*1000.0),
-        "return_5":float(close.pct_change(5).iloc[-1]*1000.0),
-        "return_15":float(close.pct_change(15).iloc[-1]*1000.0),
-        "candle_body":(latest_close-latest_open)/latest_close*1000.0,
-        "candle_range":(latest_high-latest_low)/latest_close*1000.0,
-        "upper_wick":(latest_high-max(latest_open,latest_close))/latest_close*1000.0,
-        "lower_wick":(min(latest_open,latest_close)-latest_low)/latest_close*1000.0,
-        "hour_sin":float(np.sin(2*np.pi*utc_hour/24.0)),
-        "hour_cos":float(np.cos(2*np.pi*utc_hour/24.0))
+        "rsi":rsi,"ema9":ema_ratio,"ema21":1.0 if ema_ratio is not None else None,
+        "momentum_10":momentum,"volatility_20":vol,
+        "sentiment":sentiment,"volatility_regime":volatility,
+        "return_1":finite("return_1"),"return_5":finite("return_5"),
+        "return_15":finite("return_15"),"candle_body":finite("candle_body"),
+        "candle_range":finite("candle_range"),"upper_wick":finite("upper_wick"),
+        "lower_wick":finite("lower_wick"),"hour_sin":finite("hour_sin"),
+        "hour_cos":finite("hour_cos")
     }
 
 async def news_gate(symbol):
@@ -738,6 +734,11 @@ async def build_prediction(symbol:str,duration_minutes:int):
     """Trusted internal inference path shared by API requests and scheduler."""
     rows=await candles(symbol,240); latest=rows[-1]; stamp=parse_time(latest["candle_time"])
     feat=indicators(rows); fresh=(now()-stamp).total_seconds()<=MAX_CANDLE_AGE_SECONDS
+    required_features=("rsi","ema9","ema21","momentum_10","volatility_20","return_1","return_5","return_15","candle_body","candle_range","upper_wick","lower_wick","hour_sin","hour_cos")
+    if any(feat.get(key) is None or not np.isfinite(float(feat[key])) for key in required_features):
+        return {"status":"BLOCKED","symbol":symbol,"duration_minutes":duration_minutes,
+                "reason":"FEATURES_UNAVAILABLE_AFTER_SESSION_GAP","market_source":latest["source"],
+                "candle_time":stamp.isoformat()}
     # One prediction per newly completed source minute and horizon.
     minute_start=stamp.replace(second=0,microsecond=0)
     existing=await db_get("fx_predictions",{
