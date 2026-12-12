@@ -12,13 +12,14 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import accuracy_score, brier_score_loss, log_loss
 
 FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20", "return_1", "return_5", "return_15", "candle_body", "candle_range", "upper_wick", "lower_wick", "hour_sin", "hour_cos", "return_30", "volatility_30", "weekday_sin", "weekday_cos", "rsi_curvature", "ema_momentum", "return_1x5", "return_5x15", "momentum_volatility", "candle_body_range"]
 LEGACY_FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
 HORIZONS = (3, 5, 15, 30)
-FEATURE_VERSION = "eurusd-m1-feature-set-v6-90d-history-validation-selected-logistic"
+FEATURE_VERSION = "eurusd-m1-feature-set-v7-logistic-randomforest-validation"
 
 
 def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
@@ -131,25 +132,39 @@ def _apply_calibration(probabilities: np.ndarray, calibration: dict[str, float])
     return 1.0 / (1.0 + np.exp(-np.clip(z, -40, 40)))
 
 
-def _select_logistic_model(x_train: np.ndarray, y_train: np.ndarray,
-                           x_validation: np.ndarray, y_validation: np.ndarray):
-    """Select regularization/class weighting on validation only; keep test untouched."""
+def _select_model(x_train: np.ndarray, y_train: np.ndarray,
+                  x_validation: np.ndarray, y_validation: np.ndarray):
+    """Select linear or shallow-tree model on chronological validation only."""
     candidates = (
-        {"C": 0.01, "class_weight": "balanced"},
-        {"C": 0.1, "class_weight": "balanced"},
-        {"C": 1.0, "class_weight": "balanced"},
-        {"C": 0.1, "class_weight": None},
+        {"type": "logistic", "C": 0.01, "class_weight": "balanced"},
+        {"type": "logistic", "C": 0.1, "class_weight": "balanced"},
+        {"type": "logistic", "C": 1.0, "class_weight": "balanced"},
+        {"type": "logistic", "C": 0.1, "class_weight": None},
+        {"type": "random_forest", "n_estimators": 48, "max_depth": 4,
+         "min_samples_leaf": 150, "max_features": 0.8},
+        {"type": "random_forest", "n_estimators": 64, "max_depth": 5,
+         "min_samples_leaf": 250, "max_features": 0.8},
     )
     best = None
+    scaler = StandardScaler()
+    scaled_train = scaler.fit_transform(x_train)
+    scaled_validation = scaler.transform(x_validation)
     for config in candidates:
-        scaler = StandardScaler()
-        scaled_train = scaler.fit_transform(x_train)
-        model = LogisticRegression(
-            C=config["C"], max_iter=2000,
-            class_weight=config["class_weight"], random_state=17
-        )
+        if config["type"] == "logistic":
+            model = LogisticRegression(
+                C=config["C"], max_iter=2000,
+                class_weight=config["class_weight"], random_state=17
+            )
+        else:
+            model = RandomForestClassifier(
+                n_estimators=config["n_estimators"],
+                max_depth=config["max_depth"],
+                min_samples_leaf=config["min_samples_leaf"],
+                max_features=config["max_features"],
+                class_weight=None, n_jobs=-1, random_state=17
+            )
         model.fit(scaled_train, y_train)
-        validation_raw = model.predict_proba(scaler.transform(x_validation))[:, 1]
+        validation_raw = model.predict_proba(scaled_validation)[:, 1]
         score = float(brier_score_loss(y_validation, validation_raw))
         if best is None or score < best["score"] - 1e-9:
             best = {
@@ -158,6 +173,60 @@ def _select_logistic_model(x_train: np.ndarray, y_train: np.ndarray,
             }
     return best["scaler"], best["model"], best["validation_raw"], best["config"]
 
+
+def _serialize_forest(model: RandomForestClassifier) -> list[dict[str, Any]]:
+    """Export a forest as safe JSON arrays; never pickle executable objects."""
+    output = []
+    for estimator in model.estimators_:
+        tree = estimator.tree_
+        values = tree.value[:, 0, :]
+        output.append({
+            "children_left": tree.children_left.astype(int).tolist(),
+            "children_right": tree.children_right.astype(int).tolist(),
+            "feature": tree.feature.astype(int).tolist(),
+            "threshold": tree.threshold.astype(float).tolist(),
+            "values": values.astype(float).tolist(),
+        })
+    return output
+
+
+def _forest_predict_proba(forest: list[dict[str, Any]], x: np.ndarray) -> np.ndarray:
+    """Vectorized inference matching sklearn RandomForestClassifier.predict_proba."""
+    x = np.asarray(x, dtype=float)
+    if x.ndim == 1:
+        x = x.reshape(1, -1)
+    if x.ndim != 2 or not np.isfinite(x).all() or not forest:
+        raise ValueError("Invalid forest input")
+    totals = np.zeros(x.shape[0], dtype=float)
+    for tree in forest:
+        left = np.asarray(tree["children_left"], dtype=int)
+        right = np.asarray(tree["children_right"], dtype=int)
+        feature = np.asarray(tree["feature"], dtype=int)
+        threshold = np.asarray(tree["threshold"], dtype=float)
+        values = np.asarray(tree["values"], dtype=float)
+        node = np.zeros(x.shape[0], dtype=int)
+        active = np.ones(x.shape[0], dtype=bool)
+        while active.any():
+            indices = np.flatnonzero(active)
+            current = node[indices]
+            leaf = left[current] == right[current]
+            if leaf.any():
+                active[indices[leaf]] = False
+            branch_indices = indices[~leaf]
+            if branch_indices.size:
+                branch_nodes = current[~leaf]
+                branch_features = feature[branch_nodes]
+                go_left = x[branch_indices, branch_features] <= threshold[branch_nodes]
+                node[branch_indices] = np.where(
+                    go_left, left[branch_nodes], right[branch_nodes]
+                )
+        leaf_values = values[node]
+        denominator = leaf_values.sum(axis=1)
+        totals += np.divide(
+            leaf_values[:, 1], denominator,
+            out=np.zeros_like(denominator, dtype=float), where=denominator > 0
+        )
+    return totals / float(len(forest))
 
 def _walk_forward_evaluation(x: np.ndarray, y: np.ndarray, momentum: np.ndarray, horizon: int) -> list[dict[str, Any]]:
     """Expanding-window folds; model selection/calibration use only each fold's past."""
@@ -174,7 +243,7 @@ def _walk_forward_evaluation(x: np.ndarray, y: np.ndarray, momentum: np.ndarray,
         y_train, y_val, y_test = y[:train_end], y[val_start:val_end], y[test_start:test_end]
         if len(np.unique(y_train)) < 2 or len(np.unique(y_val)) < 2 or len(np.unique(y_test)) < 2:
             continue
-        scaler, model, val_raw, model_config = _select_logistic_model(
+        scaler, model, val_raw, model_config = _select_model(
             x[:train_end], y_train, x[val_start:val_end], y_val
         )
         calibration = _calibrate(val_raw, y_val)
@@ -339,8 +408,23 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
 
     dataset_canonical = json.dumps(rows, sort_keys=True, separators=(",", ":"), default=str, allow_nan=False)
     dataset_sha256 = hashlib.sha256(dataset_canonical.encode("utf-8")).hexdigest()
+    model_type = model_config.get("type", "logistic")
+    if model_type == "random_forest":
+        forest_trees = _serialize_forest(model)
+        serialized_test_raw = _forest_predict_proba(forest_trees, scaler.transform(x[test_start:]))
+        if not np.allclose(serialized_test_raw, test_raw, rtol=1e-7, atol=1e-9):
+            raise ValueError("Random forest JSON artifact does not reproduce training probabilities")
+        artifact_format = "vektor-randomforest-v1"
+        coefficients = []
+        intercept = 0.0
+    else:
+        forest_trees = None
+        artifact_format = "vektor-logistic-v2"
+        coefficients = model.coef_[0].astype(float).tolist()
+        intercept = float(model.intercept_[0])
     artifact = {
-        "format": "vektor-logistic-v2",
+        "format": artifact_format,
+        "model_type": model_type,
         "symbol": "EUR/USD",
         "source": source,
         "timeframe": "M1",
@@ -354,8 +438,9 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "code_revision": os.getenv("GIT_COMMIT_SHA", "unknown"),
         "mean": scaler.mean_.astype(float).tolist(),
         "scale": scaler.scale_.astype(float).tolist(),
-        "coefficients": model.coef_[0].astype(float).tolist(),
-        "intercept": float(model.intercept_[0]),
+        "coefficients": coefficients,
+        "intercept": intercept,
+        "forest_trees": forest_trees,
         "calibration": calibration,
         "decision_threshold": 0.55,
         "validation_accuracy": val_acc,
@@ -412,7 +497,8 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
 
 
 def predict(artifact: dict[str, Any], features: dict[str, float]):
-    if artifact.get("format") not in ("vektor-logistic-v1", "vektor-logistic-v2") or artifact.get("symbol") != "EUR/USD":
+    artifact_format = artifact.get("format")
+    if artifact_format not in ("vektor-logistic-v1", "vektor-logistic-v2", "vektor-randomforest-v1") or artifact.get("symbol") != "EUR/USD":
         raise ValueError("Unsupported model artifact")
     feature_names = artifact.get("feature_names")
     if feature_names not in (FEATURE_NAMES, LEGACY_FEATURE_NAMES):
@@ -420,11 +506,17 @@ def predict(artifact: dict[str, Any], features: dict[str, float]):
     values = np.asarray([features[k] for k in feature_names], dtype=float)
     mean = np.asarray(artifact["mean"], dtype=float)
     scale = np.asarray(artifact["scale"], dtype=float)
-    coef = np.asarray(artifact["coefficients"], dtype=float)
-    if any(a.shape != (len(feature_names),) for a in (values, mean, scale, coef)) or not np.isfinite(values).all() or not np.isfinite(mean).all() or not np.isfinite(scale).all() or not np.isfinite(coef).all() or np.any(scale <= 0):
+    if any(a.shape != (len(feature_names),) for a in (values, mean, scale)) or not np.isfinite(values).all() or not np.isfinite(mean).all() or not np.isfinite(scale).all() or np.any(scale <= 0):
         raise ValueError("Invalid model parameters or features")
-    z = float(np.dot((values - mean) / scale, coef) + float(artifact["intercept"]))
-    raw_probability = 1.0 / (1.0 + float(np.exp(-np.clip(z, -40, 40))))
+    scaled = ((values - mean) / scale).reshape(1, -1)
+    if artifact_format == "vektor-randomforest-v1":
+        raw_probability = float(_forest_predict_proba(artifact.get("forest_trees") or [], scaled)[0])
+    else:
+        coef = np.asarray(artifact["coefficients"], dtype=float)
+        if coef.shape != (len(feature_names),) or not np.isfinite(coef).all():
+            raise ValueError("Invalid logistic model coefficients")
+        z = float(np.dot(scaled[0], coef) + float(artifact["intercept"]))
+        raw_probability = 1.0 / (1.0 + float(np.exp(-np.clip(z, -40, 40))))
     calibration = artifact.get("calibration", {"slope": 1.0, "intercept": 0.0})
     calibrated_z = calibration["slope"] * float(_logit(np.asarray([raw_probability]))[0, 0]) + calibration["intercept"]
     probability = 1.0 / (1.0 + float(np.exp(-np.clip(calibrated_z, -40, 40))))
