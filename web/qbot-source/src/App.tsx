@@ -166,8 +166,8 @@ export default function App() {
             <button
               type="button"
               className="home-button"
-              aria-label="Q bot home"
-              aria-description="By Qpoxy"
+              aria-label="Vektor home"
+              aria-description="Vektor Forex AI"
               onClick={() => navigate('prediction')}
             >
               <Logo />
@@ -192,7 +192,7 @@ export default function App() {
       </header>
       <Predictions market={market} showing={page === 'prediction' || page === 'chart'}>
         <main className={`shell workspace page-${page}`}>
-          <h1 className="sr-only">{pages.find((tab) => tab.id === page)?.label} · Q bot — By Qpoxy</h1>
+          <h1 className="sr-only">{pages.find((tab) => tab.id === page)?.label} · Vektor Forex AI</h1>
           {page === 'prediction' && (
             <>
               <AccountSummary profile={profileSettings.profile} open={openProfile} />

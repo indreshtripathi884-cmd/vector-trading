@@ -25,6 +25,8 @@ import {
   type Market,
 } from './data'
 import { IconButton, Modal, PairFlags, SaveStar, type Watch } from './ui'
+import { LIVE_MODE } from './live/api'
+import { useLiveCandles } from './live/useLiveCandles'
 
 type ChartOptions = {
   interval: Interval
@@ -183,6 +185,13 @@ function timeAt(interval: Interval, index: number, precise = false, expanded = f
     return `${date.getUTCDate()} · ${clock.slice(0, 2)}h`
   return minutes[interval] >= 60 ? day : clock
 }
+function timeFromCandle(candle: any, precise = false) {
+  if (!candle?.time) return '—'
+  const d = new Date(candle.time)
+  const clock = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`
+  const day = `${d.getUTCDate()} ${months[d.getUTCMonth()]}`
+  return precise ? `${day} · ${clock}` : clock
+}
 
 function valueTicks(min: number, max: number) {
   const rawStep = (max - min) / 5
@@ -202,7 +211,7 @@ function SnapshotPlot({
 }: Pick<ChartProps, 'market' | 'options'> & {
   expanded: boolean
   controls: StudyControlProps
-  raw: ReturnType<typeof getBars>
+  raw: any
 }) {
   const { study, drawings } = controls
   const [record, setRecord] = useState<Review | null>(null)
@@ -231,10 +240,14 @@ function SnapshotPlot({
   const price = options.price && latest
   const compact = width < 530 || height < 225
   const compressed = !expanded && width < 514
+  const isLive = !!(LIVE_MODE && raw[0]?.time)
   const visible = useMemo(() => raw.slice(first, last + 1), [raw, first, last])
   const bars = useMemo(
-    () => (compressed ? getBars(m, interval, true) : visible),
-    [m, interval, compressed, visible],
+    () => {
+      if (isLive) return visible
+      return compressed ? getBars(m, interval, true) : visible
+    },
+    [m, interval, compressed, visible, isLive],
   )
   const fmt = (value: number) => formatPrice(m.pair, value)
   const W = Math.max(100, width - (compact ? 60 : 84))
@@ -248,8 +261,8 @@ function SnapshotPlot({
   const lastX = live ? finishX - stripWidth : W - (compact ? 10 : 18)
   const unit = (lastX - (compact ? 1 : 3)) / (bars.length - 0.5)
   const body = Math.max(1.6, Math.min(unit * 0.68, expanded ? (compact ? 17 : 30) : 14))
-  const high = Math.max(...bars.map((bar) => bar.high)),
-    low = Math.min(...bars.map((bar) => bar.low))
+  const high = Math.max(...bars.map((bar: any) => bar.high)),
+    low = Math.min(...bars.map((bar: any) => bar.low))
   const pad = (high - low) * 0.12
   const original = m.pair === 'EUR/USD' && interval === '1m' && count === raw.length
   const x = (i: number) => (i + 0.5) * unit + (compact ? 1 : 3)
@@ -273,8 +286,8 @@ function SnapshotPlot({
     open({
       ...c,
       source: 'replay',
-      start: timeAt(interval, c.index, true),
-      end: timeAt(interval, c.index + c.duration, true),
+      start: isLive && bars[c.index - first] ? timeFromCandle(bars[c.index - first], true) : timeAt(interval, c.index, true),
+      end: isLive && bars[c.index - first] ? timeFromCandle(bars[c.index - first], true) : timeAt(interval, c.index + c.duration, true),
       duration: c.duration * minutes[interval],
     })
   const priceY = Math.max(compact ? 11 : 14, Math.min(H - 9, y(m.price)))
@@ -287,7 +300,7 @@ function SnapshotPlot({
       : interval === '1H' || lastX < 275
         ? [6, 30, 54, 78]
         : [7, 22, 37, 52, 67, 82]
-  const line = bars.map((b, i) => `${i ? 'L' : 'M'}${x(i)} ${y(b.close)}`).join(' ')
+  const line = bars.map((b: any, i: number) => `${i ? 'L' : 'M'}${x(i)} ${y(b.close)}`).join(' ')
   const current = cursor === null ? null : bars[cursor]
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (nav.onKey(e)) return
@@ -350,18 +363,31 @@ function SnapshotPlot({
               </linearGradient>
             </defs>
             <g className="axes" fontSize={compact ? 10 : 12}>
-              {tickIndices.map((index) => {
-                const axisX = compressed ? x((index - 0.5) / 2) : pointX(index)
-                if (live && lastX - axisX < (compact ? 33 : 48)) return null
-                return (
-                  <g key={index}>
-                    {grid && <path d={`M${axisX} 0V${H}`} />}
-                    <text x={axisX} y={height - (compact ? 5 : 8)} textAnchor="middle">
-                      {timeAt(interval, index, false, expanded)}
-                    </text>
-                  </g>
-                )
-              })}
+              {isLive
+                ? bars.filter((_: any, i: number) => i % Math.max(1, Math.ceil(bars.length / 6)) === 0).map((b: any) => {
+                    const axisX = x(bars.indexOf(b))
+                    if (live && lastX - axisX < (compact ? 33 : 48)) return null
+                    return (
+                      <g key={b.index}>
+                        {grid && <path d={`M${axisX} 0V${H}`} />}
+                        <text x={axisX} y={height - (compact ? 5 : 8)} textAnchor="middle">
+                          {timeFromCandle(b)}
+                        </text>
+                      </g>
+                    )
+                  })
+                : tickIndices.map((index) => {
+                    const axisX = compressed ? x((index - 0.5) / 2) : pointX(index)
+                    if (live && lastX - axisX < (compact ? 33 : 48)) return null
+                    return (
+                      <g key={index}>
+                        {grid && <path d={`M${axisX} 0V${H}`} />}
+                        <text x={axisX} y={height - (compact ? 5 : 8)} textAnchor="middle">
+                          {timeAt(interval, index, false, expanded)}
+                        </text>
+                      </g>
+                    )
+                  })}
               {valueTicks(min, max).map((level) => {
                 const tickY = y(level)
                 const dist = tickY - priceY
@@ -397,7 +423,7 @@ function SnapshotPlot({
             )}
             <StudyOverlay study={study} plot={{ ...metrics, W: live ? lastX + 4 : W }} />
             {type === 'Candles' ? (
-              bars.map((bar, i) => {
+              bars.map((bar: any, i: number) => {
                 const color = bar.close >= bar.open ? 'var(--up-bar)' : 'var(--down-bar)'
                 return (
                   <g key={bar.index} data-candle={bar.index} fill={color}>
@@ -486,7 +512,7 @@ function SnapshotPlot({
         {record && <CallDetails call={record} pair={m.pair} close={() => setRecord(null)} />}
         {current && !drawings.tool && (
           <div className={`ohlc ${cursor! < bars.length / 2 ? 'to-right' : ''}`} aria-live="polite">
-            <strong>{timeAt(interval, current.index, true)}</strong>
+            <strong>{isLive ? timeFromCandle(current, true) : timeAt(interval, current.index, true)}</strong>
             {(['open', 'high', 'low', 'close'] as const).map((key) => (
               <div key={key}>
                 {key}
@@ -511,7 +537,11 @@ function ChartCard({
   expanded,
   toggleExpand,
 }: ChartProps & { expanded: boolean; toggleExpand: () => void }) {
-  const raw = useMemo(() => getBars(m, options.interval, false), [m, options.interval])
+  const liveCandles = useLiveCandles(m.pair, options.interval, LIVE_MODE)
+  const mockRaw = useMemo(() => getBars(m, options.interval, false), [m, options.interval])
+  // When LIVE_MODE and live candles available, use real data; otherwise mock
+  const raw = LIVE_MODE && liveCandles.candles.length ? liveCandles.candles : mockRaw
+  const liveInfo = LIVE_MODE ? liveCandles : null
   const study = useMemo(() => readChart(raw, options.study), [raw, options.study])
   const controls: StudyControlProps = {
     m,
@@ -544,10 +574,9 @@ function ChartCard({
           </button>
         </div>
         <div className="quote-price">
-          <strong>{formatPrice(m.pair, m.price)}</strong>
-          <span className={m.change > 0 ? 'positive' : 'negative'}>
-            {m.change > 0 ? '+' : ''}
-            {formatPrice(m.pair, m.change)} ({changePct(m)})
+          <strong>{liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close) : formatPrice(m.pair, m.price)}</strong>
+          <span className={liveInfo?.candles.length ? (liveInfo.candles.at(-1)!.close >= liveInfo.candles.at(-2)?.close! ? 'positive' : 'negative') : m.change > 0 ? 'positive' : 'negative'}>
+            {liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close - (liveInfo.candles.at(-2)?.close ?? liveInfo.candles.at(-1)!.close)) : (m.change > 0 ? '+' : '') + formatPrice(m.pair, m.change)} {liveInfo?.stale ? '· STALE' : liveInfo?.candles.length ? '· LIVE' : `(${changePct(m)})`}
           </span>
         </div>
         <div className="quote-actions">
@@ -564,11 +593,21 @@ function ChartCard({
         </div>
       </div>
       <ChartTools options={options} setOptions={setOptions} controls={controls} />
+      {liveInfo?.error && liveInfo.candles.length === 0 && (
+        <div className="notice info" style={{ margin: '8px 0', fontSize: 11 }}>
+          {liveInfo.error} — showing saved candles
+        </div>
+      )}
+      {liveInfo?.stale && (
+        <div className="notice" style={{ margin: '8px 0', fontSize: 11 }}>
+          Market data is stale (weekend close) — chart shows last verified candles. {liveInfo.raw?.latest_at ? `Last: ${liveInfo.raw.latest_at}` : ''}
+        </div>
+      )}
       <SnapshotPlot
         raw={raw}
         controls={controls}
         expanded={expanded}
-        key={`${m.pair}${options.interval}`}
+        key={`${m.pair}${options.interval}-${liveInfo?.raw?.latest_at || 'mock'}`}
         market={m}
         options={options}
       />

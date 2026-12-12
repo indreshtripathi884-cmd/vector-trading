@@ -7,6 +7,8 @@ import { ProfileButton, type Profile } from './Profile'
 import { useSignal, useResults, PredictionClock } from './Predictions'
 import type { Ticket } from './signalClock'
 import { IconButton, usePreference } from './ui'
+import { useLiveAnalytics } from './live/useLiveAnalytics'
+import { LIVE_MODE } from './live/api'
 
 function AccuracySparkline() {
   const id = useId()
@@ -81,11 +83,17 @@ export function AccountSummary({ profile, open }: { profile: Profile; open: () =
 export function Statistics() {
   const history = useResults()
   const { winRate, wins, losses, flat } = tally(history)
+  const live = useLiveAnalytics()
+  const isLive = LIVE_MODE && live.data
+  const acc = isLive ? (live.data.accuracy != null ? `${(live.data.accuracy * 100).toFixed(1)}%` : live.data.last_24h?.accuracy != null ? `${(live.data.last_24h.accuracy * 100).toFixed(1)}%` : winRate) : winRate
+  const total = isLive ? (live.data.last_24h?.total ?? live.data.total ?? history.length) : history.length
+  const liveWins = isLive ? (live.data.last_24h?.correct ?? live.data.correct ?? wins) : wins
+  const liveLosses = isLive ? (live.data.last_24h?.incorrect ?? live.data.incorrect ?? losses) : losses
   const items = [
-    { title: 'Total Predictions', value: history.length, color: 'accent', icon: Layers3 },
-    { title: 'Win Rate', value: winRate, color: 'positive', icon: Target },
-    { title: 'Wins', value: wins, color: 'positive', icon: CheckCircle2 },
-    { title: 'Losses', value: losses, color: 'negative', icon: CircleX },
+    { title: 'Total Predictions', value: total, color: 'accent', icon: Layers3 },
+    { title: 'Win Rate', value: acc, color: 'positive', icon: Target },
+    { title: 'Wins', value: liveWins, color: 'positive', icon: CheckCircle2 },
+    { title: 'Losses', value: liveLosses, color: 'negative', icon: CircleX },
   ]
   return (
     <section className="panel stats" aria-label="Prediction summary for the last 24 hours">

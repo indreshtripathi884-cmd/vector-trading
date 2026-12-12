@@ -1,48 +1,36 @@
 import { useEffect, useState } from 'react'
-import { liveApi, LIVE_MODE, type LiveMarket } from './api'
+import { liveApi, LIVE_MODE } from './api'
 import { markets as mockMarkets, type Market } from '../data'
 
-/**
- * Poll live prices every 15s if LIVE_MODE, else return mock
- */
 export function useLiveMarkets(pollMs = 15000) {
-  const [live, setLive] = useState<Record<string, LiveMarket> | null>(null)
+  const [live, setLive] = useState<Record<string, any> | null>(null)
   const [error, setError] = useState<string | null>(null)
-
   useEffect(() => {
     if (!LIVE_MODE) return
     let dead = false
     const tick = async () => {
       try {
-        const pairs = ['EUR/USD', 'GBP/USD', 'USD/JPY', 'USD/CHF', 'AUD/USD', 'NZD/USD', 'USD/CAD', 'EUR/GBP', 'EUR/JPY', 'GBP/JPY', 'EUR/AUD', 'GBP/AUD']
-        const res = await Promise.all(pairs.map((s) => liveApi.market(s).catch(() => null)))
+        const pairs = ['EUR/USD']
+        const res = await Promise.all(pairs.map((s) => (liveApi.marketCandles(s) as any).catch(() => null)))
         if (dead) return
-        const map: Record<string, LiveMarket> = {}
-        res.forEach((r) => {
-          if (r) map[r.symbol] = r
-        })
+        const map: Record<string, any> = {}
+        res.forEach((r: any) => { if (r) map[r.symbol] = r })
         setLive(map)
         setError(null)
-      } catch (e: any) {
-        setError(e.message)
-      }
+      } catch (e: any) { setError(e.message) }
     }
     tick()
     const id = setInterval(tick, pollMs)
-    return () => {
-      dead = true
-      clearInterval(id)
-    }
+    return () => { dead = true; clearInterval(id) }
   }, [pollMs])
-
-  // Merge live prices into mock structure so UI stays stable
   const markets: Market[] = mockMarkets.map((m) => {
-    const lm = live?.[m.pair]
+    const lm: any = live?.[m.pair]
     if (!lm) return m
+    const lastClose = lm.candles?.at(-1)?.close ? Number(lm.candles.at(-1).close) : lm.price
+    if (!lastClose) return m
     const prevClose = m.price - m.change
-    const change = Math.round((lm.price - prevClose) * 10) // points
-    return { ...m, price: Math.round(lm.price * 100000) / 100000 * 100000, change, target: m.target, stop: m.stop } as Market
+    const change = Math.round((lastClose - prevClose / 100000) * 100000) // keep points
+    return { ...m, price: Math.round(lastClose * 100000), change } as Market
   })
-
   return { markets, liveRaw: live, error, live: LIVE_MODE && !!live }
 }

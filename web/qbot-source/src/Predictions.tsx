@@ -134,52 +134,84 @@ export function Predictions({
   useLayoutEffect(() => {
     if (!showing) setDetails(false)
     if (LIVE_MODE) {
-      // Live: poll backend every 5s for auto prediction, keep UI identical
+      if (!['EUR/USD','BTC/USD'].includes(market.pair)) {
+        setLiveTicket(null)
+        setLiveClosed([])
+        return
+      }
       let dead = false
-      const poll = async () => {
-        try {
-          const p = await liveApi.predictAuto(market.pair)
-          if (dead) return
-          if (p.direction === 'NO SIGNAL') {
-            setLiveTicket(null)
-            return
-          }
-          // Map backend LivePrediction → local Ticket shape (UI unchanged)
-          const ends = new Date(p.expires_at).getTime()
-          const starts = new Date(p.created_at).getTime()
-          const now = Date.now()
-          const remaining = Math.max(0, Math.ceil((ends - now) / 1000))
-          const progress = Math.max(0, Math.min(1, 1 - (ends - now) / (ends - starts)))
-          const mapped: Ticket = {
-            pair: p.symbol,
-            signal: p.direction as any,
-            entry: Math.round(p.entry_price * 10000),
-            entryIndex: 0,
-            target: Math.round(p.entry_price * 10000) + 120,
-            stop: Math.round(p.entry_price * 10000) - 120,
-            confidence: Math.round(Math.max(p.up_probability, p.down_probability) * 100),
-            duration: p.duration as any,
-            comparisons: [], // live backend comparison hidden, details modal falls back
-            startedAt: starts,
-            endsAt: ends,
-            remaining,
-            progress,
-          }
-          setLiveTicket(mapped)
-        } catch {
-          // 409 = NO SIGNAL or stale — keep previous, UI shows “No signal”
+      const mapToTicket = (r: any): Ticket | null => {
+        if (!r || r.direction === 'NO SIGNAL' || r.direction === 'INVALID SOURCE') return null
+        const ends = new Date(r.expires_at).getTime()
+        const starts = new Date(r.created_at).getTime()
+        const now = Date.now()
+        if (ends <= now) return null
+        const remaining = Math.max(0, Math.ceil((ends - now) / 1000))
+        const progress = Math.max(0, Math.min(1, 1 - (ends - now) / (ends - starts)))
+        const dur = r.duration_minutes ?? r.duration ?? 3
+        return {
+          pair: r.symbol || market.pair,
+          signal: (r.direction === 'UP' ? 'BUY' : 'SELL') as any,
+          entry: Math.round(Number(r.entry_price) * 10000),
+          entryIndex: 0,
+          target: Math.round(Number(r.entry_price) * 10000) + 120,
+          stop: Math.round(Number(r.entry_price) * 10000) - 120,
+          confidence: Math.round(Math.max(Number(r.up_probability||0.5), Number(r.down_probability||0.5)) * 100),
+          duration: dur as any,
+          comparisons: [],
+          startedAt: starts,
+          endsAt: ends,
+          remaining,
+          progress,
         }
       }
+      const poll = async () => {
+        try {
+          const rows: any[] = await liveApi.history(market.pair, 20)
+          if (dead) return
+          if (!rows.length) { setLiveTicket(null); return }
+          const now = Date.now()
+          let activeRow: any = null
+          const closedRows: any[] = []
+          for (const r of rows) {
+            const exp = new Date(r.expires_at).getTime()
+            if ((r.direction === 'UP' || r.direction === 'DOWN') && exp > now && !activeRow) activeRow = r
+            else if (r.direction === 'UP' || r.direction === 'DOWN') closedRows.push(r)
+          }
+          if (activeRow) {
+            const mapped = mapToTicket(activeRow)
+            if (mapped) setLiveTicket(mapped)
+            else setLiveTicket(null)
+          } else {
+            setLiveTicket(null)
+          }
+          // Map closed rows to ClosedTicket shape for History
+          const mappedClosed = closedRows.slice(0, 20).map((r: any) => ({
+            pair: r.symbol,
+            signal: (r.direction === 'UP' ? 'BUY' : 'SELL') as any,
+            entry: Math.round(Number(r.entry_price) * 10000),
+            exit: r.actual_price != null ? Math.round(Number(r.actual_price) * 10000) : Math.round(Number(r.entry_price) * 10000),
+            pips: r.actual_price != null ? (r.direction === 'UP' ? Math.round((Number(r.actual_price)-Number(r.entry_price))*10000*10)/10 : Math.round((Number(r.entry_price)-Number(r.actual_price))*10000*10)/10) : 0,
+            outcome: (r.outcome === 'CORRECT' ? 'WIN' : r.outcome === 'INCORRECT' ? 'LOSS' : r.outcome === 'DRAW' ? 'FLAT' : undefined) as any,
+            time: new Date(r.created_at).toLocaleTimeString(),
+            id: r.id,
+            duration: r.duration_minutes ?? r.duration,
+            finishedAt: new Date(r.expires_at).getTime(),
+            source: r.source,
+            model_version: r.model_version,
+          }))
+          setLiveClosed(mappedClosed as any)
+        } catch {}
+      }
       poll()
-      const h = window.setInterval(poll, 5000)
+      const h = window.setInterval(poll, 8000)
       const tick = window.setInterval(() => {
         setLiveTicket((t) => {
-          if (!t || t.outcome) return t
+          if (!t || (t as any).outcome) return t
           const left = t.endsAt - Date.now()
           if (left <= 0) {
-            // move to closed, will be replaced by next poll
-            setLiveClosed((c) => [{ ...t, outcome: 'WIN', pips: 0, exit: t.entry, finishedAt: Date.now(), time: new Date().toLocaleTimeString(), id: `${t.pair}-${Date.now()}` } as any, ...c].slice(0, 100))
-            return { ...t, remaining: 0, progress: 1, outcome: 'WIN' as any }
+            // Let next poll replace with closed from backend; keep as expired until then
+            return { ...t, remaining: 0, progress: 1, outcome: 'FLAT' as any }
           }
           const remaining = Math.ceil(left / 1000)
           const progress = 1 - left / (t.endsAt - t.startedAt)

@@ -5,8 +5,8 @@ import type { Market } from '../data'
 export type LiveTicket = LivePrediction & { remaining: number; progress: number }
 
 /**
- * Single live signal slot — mirrors signalClock but from backend
- * Backend enforces: only 1 active directional prediction per symbol at a time
+ * Live signal: fetches latest public prediction from /predictions (no auth needed)
+ * Falls back to /predictions/auto if authenticated. Keeps countdown locally.
  */
 export function useLiveSignal(market: Market, enabled: boolean) {
   const [ticket, setTicket] = useState<LiveTicket | null>(null)
@@ -14,54 +14,97 @@ export function useLiveSignal(market: Market, enabled: boolean) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const toTicket = (p: LivePrediction): LiveTicket | null => {
+    if (!p || (p.direction as string) === 'NO SIGNAL' || (p.direction as string) === 'INVALID SOURCE') return null
+    const ends = new Date(p.expires_at).getTime()
+    const starts = new Date(p.created_at).getTime()
+    const now = Date.now()
+    if (ends <= now) return null // expired
+    const remaining = Math.max(0, Math.ceil((ends - now) / 1000))
+    const total = ends - starts
+    const progress = total ? Math.max(0, Math.min(1, 1 - (ends - now) / total)) : 0
+    return { ...p, remaining, progress, duration: (p.duration_minutes ?? p.duration) as any } as any
+  }
+
   const refresh = useCallback(async () => {
     if (!LIVE_MODE || !enabled) return
+    // Only verified pair
+    if (!['EUR/USD', 'BTC/USD'].includes(market.pair)) {
+      setError('No verified model for this OTC pair')
+      setTicket(null)
+      return
+    }
     setLoading(true)
     try {
-      // Ask backend to auto-pick horizon (or return NO SIGNAL)
-      const p = await liveApi.predictAuto(market.pair)
-      if (p.direction === 'NO SIGNAL') {
-        setError((p as any).reason || 'NO SIGNAL — waiting for validation')
+      // Public history endpoint — no auth required, returns latest auto-generated predictions
+      const rows = await liveApi.history(market.pair, 10)
+      if (!rows.length) {
+        setError('No validated live prediction yet — engine is warming up')
+        setTicket(null)
+        setClosed([])
         return
       }
-      const ends = new Date(p.expires_at).getTime()
+      // Find first active (not expired) directional
       const now = Date.now()
-      const total = ends - new Date(p.created_at).getTime()
-      const remaining = Math.max(0, Math.ceil((ends - now) / 1000))
-      const progress = total ? 1 - (ends - now) / total : 0
-      setTicket({ ...p, remaining, progress })
-      setError(null)
+      let active: LivePrediction | null = null
+      const done: LivePrediction[] = []
+      for (const r of rows) {
+        const exp = new Date(r.expires_at).getTime()
+        const isDir = r.direction === 'UP' || r.direction === 'DOWN'
+        if (exp > now && isDir && !active) active = r
+        else if (isDir) done.push(r)
+      }
+      if (active) {
+        const t = toTicket(active)
+        if (t) {
+          setTicket(t)
+          setClosed(done.slice(0, 50) as any)
+          setError(null)
+        } else {
+          setTicket(null)
+          setError((active as any).reason || 'NO SIGNAL — waiting for validation')
+        }
+      } else {
+        setTicket(null)
+        setError('NO SIGNAL — waiting for next validated candle')
+        setClosed(done.slice(0, 50) as any)
+      }
     } catch (e: any) {
-      // 409 means stale, gap, or active prediction exists — surface as NO SIGNAL
-      if (e.message?.includes('409')) setError('NO SIGNAL — ' + e.message.slice(0, 120))
-      else setError(e.message)
+      if (String(e.message).includes('401')) setError('Sign in required for live predictions — history is public, but auto-signal needs auth')
+      else if (String(e.message).includes('409')) setError('NO SIGNAL — ' + e.message.slice(0, 140))
+      else setError(e.message?.slice(0, 160) || 'Live prediction unavailable')
     } finally {
       setLoading(false)
     }
   }, [market.pair, enabled])
 
-  // Poll countdown localy, refresh signal when expired
+  // Countdown + auto-refresh
   useEffect(() => {
     if (!LIVE_MODE || !ticket) return
-    const id = setInterval(() => {
+    const id = window.setInterval(() => {
       const ends = new Date(ticket.expires_at).getTime()
       const now = Date.now()
       const left = Math.max(0, ends - now)
-      if (!left) {
-        // Move to closed and fetch next
-        setClosed((c) => [ticket, ...c].slice(0, 100))
+      if (left <= 0) {
+        setClosed((c) => [ticket as any, ...c].slice(0, 100))
         setTicket(null)
         refresh()
       } else {
         const total = ends - new Date(ticket.created_at).getTime()
-        setTicket((t) => (t ? { ...t, remaining: Math.ceil(left / 1000), progress: 1 - left / total } : t))
+        const remaining = Math.ceil(left / 1000)
+        const progress = total ? 1 - left / total : 0
+        setTicket((t) => (t ? { ...t, remaining, progress } : t))
       }
     }, 1000)
     return () => clearInterval(id)
   }, [ticket, refresh])
 
   useEffect(() => {
-    if (LIVE_MODE && enabled) refresh()
+    if (LIVE_MODE && enabled) {
+      refresh()
+      const poll = window.setInterval(refresh, 8000)
+      return () => clearInterval(poll)
+    }
   }, [refresh, enabled])
 
   return { ticket, closed, loading, error, refresh, live: LIVE_MODE }
