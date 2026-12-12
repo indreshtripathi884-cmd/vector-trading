@@ -1,29 +1,29 @@
-/* FLAT SOLID A-Z CHART REDESIGN — candles + toolbar + volume, bottom bar untouched */
+/* FLAT SOLID A-Z CHART REDESIGN — LIGHT THEME to fix black screen */
 .chart-card {
-  background: #172036 !important;
-  border: 1px solid #24334d !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
   border-radius: 16px !important;
   overflow: hidden;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+  box-shadow: 0 4px 24px rgba(15,23,42,0.08);
 }
 .chart-card .quote-row {
   height: 52px;
   padding: 0 14px;
-  background: #172036;
-  border-bottom: 1px solid #24334d;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.chart-card .market-open strong { font-size: 15px; letter-spacing: -0.02em; }
+.chart-card .market-open strong { font-size: 15px; letter-spacing: -0.02em; color: #0f172a; }
 .chart-card .quote-price { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.chart-card .quote-price strong { font-size: 16px; font-weight: 700; }
-.chart-card .otc-badge { background: #1a2335; border: 1px solid #243045; color: #8ea0bb; font-size: 10px; padding: 3px 7px; border-radius: 6px; }
+.chart-card .quote-price strong { font-size: 16px; font-weight: 700; color: #0f172a; }
+.chart-card .otc-badge { background: #f1f5f9; border: 1px solid #e2e8f0; color: #64748b; font-size: 10px; padding: 3px 7px; border-radius: 6px; }
 
 /* toolbar — flat pills */
 .chart-bar {
-  background: #172036;
-  border-bottom: 1px solid #24334d;
+  background: #f8fafc;
+  border-bottom: 1px solid #e2e8f0;
   padding: 8px 12px;
   gap: 8px;
 }
@@ -37,71 +37,71 @@
   border-radius: 8px;
   background: transparent;
   border: 1px solid transparent;
-  color: #7a8699;
+  color: #64748b;
   font-size: 12px;
   font-weight: 600;
 }
 .intervals button[aria-pressed="true"] {
-  background: #ffffff;
-  color: #0a0e14;
-  border-color: #ffffff;
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
   font-weight: 700;
 }
-.intervals button:hover { background: #1a2335; color: #cbd5e1; }
+.intervals button:hover { background: #e2e8f0; color: #0f172a; }
 .chart-tools { gap: 6px; }
 .chart-tools .chart-type,
 .chart-tools .ai-draw,
 .chart-tools .icon-button {
   height: 30px;
   border-radius: 8px;
-  background: #1a2335;
-  border: 1px solid #243045;
-  color: #8ea0bb;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
   font-size: 12px;
   font-weight: 600;
 }
-.chart-tools .ai-draw.enabled { background: #ffffff; color: #0a0e14; border-color: #fff; }
+.chart-tools .ai-draw.enabled { background: #0f172a; color: #ffffff; border-color: #0f172a; }
 
-/* plot area - lighter than before so not pure black */
+/* plot area - LIGHT so not black */
 .plot {
-  background: #111d33;
+  background: #f8fafc;
   border-radius: 0;
   height: 420px !important;
 }
-.price-chart .axes path { stroke: #24334d; stroke-width: 0.7; }
-.price-chart .axes text { fill: #7a8699; font-size: 10px; font-weight: 500; }
-.price-chart .axes path:first-of-type { stroke: #2a3a55; }
+.price-chart .axes path { stroke: #e2e8f0; stroke-width: 0.7; }
+.price-chart .axes text { fill: #94a3b8; font-size: 10px; font-weight: 500; }
+.price-chart .axes path:first-of-type { stroke: #cbd5e1; }
 
 /* flat candle — ensure crisp */
 .flat-solid rect { stroke: none !important; }
-.volume-layer rect { opacity: 0.42; }
+.volume-layer rect { opacity: 0.28; }
 
 /* crosshair & tooltip */
 .ohlc {
-  background: #1a2335;
-  border: 1px solid #243045;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 10px;
   padding: 8px 10px;
   gap: 6px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
-.ohlc strong { color: #fff; font-size: 11px; }
-.ohlc div { color: #8ea0bb; font-size: 11px; }
-.ohlc span { color: #e2e8f0; font-weight: 600; }
+.ohlc strong { color: #0f172a; font-size: 11px; }
+.ohlc div { color: #64748b; font-size: 11px; }
+.ohlc span { color: #0f172a; font-weight: 600; }
 
 /* price label right */
 .price-chart .price-label { font-weight: 700; }
 
 /* navigator */
 .chart-navigator {
-  background: #172036;
-  border-top: 1px solid #24334d;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
   padding: 10px 14px;
 }
-.range-preview { background: #111d33; border-color: #24334d; height: 36px; border-radius: 8px; }
-.range-window { border-color: #ffffff; background: rgba(255,255,255,0.08); }
-.chart-range strong { color: #e2e8f0; }
-.chart-range small { color: #5a6577; }
+.range-preview { background: #ffffff; border-color: #e2e8f0; height: 36px; border-radius: 8px; }
+.range-window { border-color: #0f172a; background: rgba(15,23,42,0.08); }
+.chart-range strong { color: #0f172a; }
+.chart-range small { color: #94a3b8; }
 
 /* hide old grid heavy lines */
 .price-chart { shape-rendering: crispEdges; }

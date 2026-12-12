@@ -11,21 +11,21 @@
     system-ui,
     -apple-system,
     sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  --bg: #101726;
-  --panel: #172036;
-  --surface: #1b2744;
-  --border: #24334d;
-  --line: #22324c;
+  --bg: #eef2f8;
+  --panel: #ffffff;
+  --surface: #f1f5f9;
+  --border: #e2e8f0;
+  --line: #cbd5e1;
   --rule: #232e42;
-  --text: #f4f6fc;
-  --muted: #a1acc0;
-  --secondary: #c3cada;
+  --text: #0f172a;
+  --muted: #64748b;
+  --secondary: #475569;
   --violet: #a078ff;
   --violet-solid: #8a56ff;
   --green: #0ecb81;
@@ -234,8 +234,8 @@ h2 {
 }
 /* Brand and main navigation */
 .top-bar {
-  background: #111d33;
-  border-bottom: 1px solid var(--line);
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
 }
 .header-inner {
   height: calc(var(--top-height) - 1px);
@@ -515,7 +515,7 @@ h2 {
   }
   .page-nav {
     position: fixed;
-    background: #090e18;
+    background: #ffffff;
     border-top: 1px solid var(--border);
     inset: auto 0 0;
     width: 100%;
@@ -669,8 +669,8 @@ h2 {
   gap: 9px;
   padding: 4px 12px 4px 5px;
   border-radius: 999px;
-  background: #0e1523;
-  border: 1px solid #1d2635;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   color: var(--text);
   font-weight: 600;
   font-size: 13px;
@@ -678,7 +678,7 @@ h2 {
   max-width: 164px;
   min-width: 0;
 }
-.header-profile:hover { background: #141d2e; border-color: #2a3447; }
+.header-profile:hover { background: #e2e8f0; border-color: #cbd5e1; }
 .hdr-avatar {
   width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
   flex: none; display: grid; place-items: center; background: #36296a;
