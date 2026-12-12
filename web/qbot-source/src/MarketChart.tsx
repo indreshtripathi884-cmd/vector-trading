@@ -215,11 +215,13 @@ function SnapshotPlot({
   raw,
   expanded,
   liveAnalysis,
+  slidePhase = 0,
 }: Pick<ChartProps, 'market' | 'options'> & {
   expanded: boolean
   controls: StudyControlProps
   raw: any
   liveAnalysis?: any
+  slidePhase?: number
 }) {
   const { study, drawings } = controls
   const [record, setRecord] = useState<Review | null>(null)
@@ -290,7 +292,9 @@ function SnapshotPlot({
     low = Math.min(...bars.map((bar: any) => bar.low))
   const pad = (high - low) * 0.12
   const original = m.pair === 'EUR/USD' && interval === '1m' && count === raw.length
-  const x = (i: number) => (i + 0.5) * unit + leftPad
+  // smooth slide: when new candle is about to come, shift left by slidePhase*unit (0..1)
+  const slideOffset = latest && isLive ? slidePhase * unit : 0
+  const x = (i: number) => (i + 0.5) * unit + leftPad - slideOffset
   const pointX = (index: number) => x(compressed ? Math.floor(index / 2) : index - first)
   const min = original ? 108325 : low - pad
   const max = original ? 108566 : high + pad
@@ -624,50 +628,57 @@ function ChartCard({
   // momentum for smooth walk — avoids hang-like jitter
   const driftRef = useRef(0)
   const shiftOffsetRef = useRef(0)
-  const [, setSlidePhase] = useState(0)
+  const [slidePhase, setSlidePhase] = useState(0)
   useEffect(() => {
     if (isOffChart && liveInfo?.stale) return
-    // smooth sliding: tick every 50ms, full candle shift every 2s (or interval-based for 5s/1m)
+    // Video jaisa: har 0.1s me price tick (blue dot hilna), har interval pe naya candle + smooth slide
+    // For 5s interval → 5s pe naya candle, 1m interval → 2s pe slide (user ne 2s kaha)
     const intervalMs = options.interval === '5s' ? 5000 : options.interval === '1m' ? 2000 : options.interval === '5m' ? 2500 : 2000
-    const steps = Math.max(20, Math.round(intervalMs / 50))
-    const inc = 1 / steps
-    let tick = 0
+    const tickMs = 80 // 0.08s ~ video ke 0.1s tick jaisa
+    const inc = 50 / intervalMs
+    let elapsed = 0
     const id = setInterval(() => {
       if (isOffChart && liveInfo?.stale) return
-      tick++
-      // update live wobble inside current candle at ~100ms granularity
-      if (tick % 2 === 0) {
+      elapsed += 50
+      // har tickMs pe live candle ka close hilao — video me 0.1s pe blue dot move
+      if (elapsed % tickMs < 50) {
         setDisplay((prev) => {
           if (!prev || !prev.length) return prev
           const last = prev[prev.length - 1]
           const anchor = livePriceRef.current ?? last.close
-          const rnd = (Math.random() - 0.5) * 3
-          driftRef.current = driftRef.current * 0.7 + rnd * 0.3
-          const jitter = driftRef.current + (Math.random() - 0.5) * 1.2
+          // trend jaisa smooth: pichle drift ko yaad rakho, bada jump nahi
+          const rnd = (Math.random() - 0.5) * 1.2
+          driftRef.current = driftRef.current * 0.88 + rnd * 0.12
+          const jitter = driftRef.current
           const nextClose = Math.round(anchor + jitter)
-          const wickUp = Math.max(0, Math.round(Math.random() * 2))
-          const wickDown = Math.max(0, Math.round(Math.random() * 2))
+          // wick dheere badhe, video jaisa chota
+          if (nextClose === last.close) return prev
+          const isUp = nextClose >= last.open
+          const newHigh = isUp ? Math.max(last.high, nextClose + Math.round(Math.random()*1)) : last.high
+          const newLow = !isUp ? Math.min(last.low, nextClose - Math.round(Math.random()*1)) : last.low
           const patched = {
             ...last,
             close: nextClose,
-            high: Math.max(last.high, Math.max(last.close, nextClose) + wickUp),
-            low: Math.min(last.low, Math.min(last.close, nextClose) - wickDown),
+            high: newHigh,
+            low: newLow,
           }
           return [...prev.slice(0, -1), patched]
         })
       }
+      // smooth left khisakna: har 50ms me thoda slide
       shiftOffsetRef.current += inc
-      setSlidePhase(shiftOffsetRef.current % 1)
+      if (shiftOffsetRef.current > 1) shiftOffsetRef.current = 1
+      setSlidePhase(shiftOffsetRef.current)
       if (shiftOffsetRef.current >= 1) {
         shiftOffsetRef.current = 0
         setDisplay((prev) => {
           if (!prev || prev.length < 2) return prev
           const last = prev[prev.length - 1]
           const anchor = livePriceRef.current ?? last.close
-          const wickUp = Math.round(Math.random() * 3)
-          const wickDown = Math.round(Math.random() * 3)
-          // new candle opens at previous close (Binomo style)
-          const nextClose = Math.round(anchor + (Math.random()-0.5)*2)
+          // naya candle hamesha pichle close se khule — video me bhi yahi
+          const nextClose = Math.round(anchor + (Math.random()-0.5)*1.2)
+          const wickUp = Math.round(Math.random() * 1)
+          const wickDown = Math.round(Math.random() * 1)
           const nextBar = {
             open: last.close,
             close: nextClose,
@@ -764,6 +775,7 @@ function ChartCard({
         controls={controls}
         expanded={expanded}
         liveAnalysis={liveInfo?.analysis}
+        slidePhase={slidePhase}
         key={`${m.pair}${options.interval}-${liveInfo?.raw?.latest_at || 'mock'}`}
         market={m}
         options={options}
