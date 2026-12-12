@@ -839,6 +839,25 @@ h2 {
   top: 0;
   z-index: 5;
 }
+/* desktop phone frame: dock sits inside frame, not viewport */
+@media (min-width: 951px) {
+  .phone-frame {
+    /* keep relative for absolute dock */
+    position: relative;
+  }
+  .phone-frame .mobile-dock {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 18px !important;
+    transform: translateX(-50%) !important;
+    width: auto;
+    max-width: calc(100% - 20px);
+  }
+  .phone-screen {
+    /* reserve space so last card never slides under absolute dock */
+    padding-bottom: 92px !important;
+  }
+}
 @media (max-width: 950px) {
   .phone-outer {
     display: block;
@@ -857,12 +876,17 @@ h2 {
   .phone-notch { display: none; }
   .phone-screen {
     overflow: visible;
+    padding-bottom: 0 !important;
   }
   /* ensure content not hidden behind floating pill dock + Android system nav */
   .workspace {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: calc(128px + env(safe-area-inset-bottom)) !important;
   }
   .phone-screen .mobile-dock {
-    bottom: max(18px, env(safe-area-inset-bottom));
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  }
+  /* footer must also clear dock */
+  .phone-screen footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
   }
 }
