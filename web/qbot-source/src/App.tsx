@@ -157,6 +157,9 @@ export default function App() {
   const chart = <MarketChart {...{ market, watch, openAssets, options, setOptions, drawings }} />
   const isClonePage = page === 'prediction' || page === 'chart'
   return (
+    <div className="phone-outer">
+    <div className="phone-frame">
+    <div className="phone-screen">
     <Predictions market={market} showing={page === 'prediction' || page === 'chart'}>
       {isClonePage && <div className="clone-shell-top"><CloneHeader market={market} onMarketPick={openAssets} /></div>}
       {!isClonePage && <header className="top-bar">
@@ -298,5 +301,9 @@ export default function App() {
         Build <strong style={{ color:'rgba(255,255,255,0.55)' }}>54ce677</strong> • NEON OTC • {new Date().toLocaleString('en-IN', { timeZone:'Asia/Kolkata' })} IST • <span style={{ color:'#0ecb81' }}>● LIVE</span>
       </footer>
     </Predictions>
+    </div>
+    <div className="phone-notch" aria-hidden />
+    </div>
+    </div>
   )
 }

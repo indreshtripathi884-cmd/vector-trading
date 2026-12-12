@@ -790,3 +790,79 @@ h2 {
   .header-profile { max-width: 102px; }
   .hdr-name { font-size: 11px; }
 }
+/* — PHONE FRAME (desktop) — */
+.phone-outer {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #04070d;
+  padding: 24px;
+}
+.phone-frame {
+  width: 390px;
+  max-width: 100%;
+  height: 860px;
+  max-height: calc(100svh - 32px);
+  background: var(--bg);
+  border-radius: 44px;
+  border: 10px solid #0f172a;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.7),
+    0 0 0 1px #1e293b,
+    inset 0 0 0 1px rgba(255,255,255,0.06);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.phone-screen {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--bg);
+  scrollbar-width: thin;
+}
+.phone-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 28px;
+  background: #02040a;
+  border-radius: 0 0 18px 18px;
+  pointer-events: none;
+}
+.phone-screen .top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+@media (max-width: 950px) {
+  .phone-outer {
+    display: block;
+    padding: 0;
+    background: var(--bg);
+    min-height: auto;
+  }
+  .phone-frame {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .phone-notch { display: none; }
+  .phone-screen {
+    overflow: visible;
+  }
+  /* ensure content not hidden behind floating pill dock + Android system nav */
+  .workspace {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+  }
+  .phone-screen .mobile-dock {
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+}
