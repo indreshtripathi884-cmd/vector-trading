@@ -595,6 +595,10 @@ async def prediction_diagnostics():
         "select":"duration_minutes,source,version,training_rows,test_samples,test_accuracy,test_brier,status",
         "symbol":"eq.EUR/USD","status":"eq.ACTIVE","order":"duration_minutes.asc","limit":"50"
     })
+    candidates=await db_get("fx_model_artifacts",{
+        "select":"duration_minutes,source,version,training_rows,test_samples,test_accuracy,test_brier,status,created_at",
+        "symbol":"eq.EUR/USD","source":f"eq.{source}","order":"created_at.desc","limit":"100"
+    })
     training_minutes=set(); offset=0
     while True:
         batch=await db_get("vektor_private_tick_bars",{
@@ -618,22 +622,26 @@ async def prediction_diagnostics():
     for h in (3,5,15,30):
         matching=[m for m in all_active if int(m["duration_minutes"])==h and m["source"]==source]
         other=[m for m in all_active if int(m["duration_minutes"])==h and m["source"]!=source]
+        candidate=next((m for m in candidates if int(m["duration_minutes"])==h),None)
         reason=None
         if not fresh: reason="STALE_MARKET_DATA"
         elif not features_ok: reason="FEATURES_UNAVAILABLE"
-        elif not matching: reason="MODEL_SOURCE_MISMATCH" if other else "MODEL_NOT_TRAINED"
+        elif not matching:
+            reason=("MODEL_REJECTED_QUALITY_GATES" if candidate and candidate["status"]=="REJECTED"
+                    else "MODEL_SOURCE_MISMATCH" if other else "MODEL_NOT_TRAINED")
         status="READY" if reason is None else "BLOCKED"
-        horizons.append({"duration_minutes":h,"status":status,"reason":reason,
-            "feed_source":source,"matching_model":bool(matching),
+        selected=matching[0] if matching else candidate
+        horizons.append({"duration_minutes":h,"status":status,"model_status":selected.get("status") if selected else "NOT_TRAINED",
+            "reason":reason,"feed_source":source,"matching_model":bool(matching),
             "training_rows_available":training_rows if source=="SiftingIO tick mid" else None,
             "training_rows_required":3500 if source=="SiftingIO tick mid" else None,
             "training_data_ready":training_rows>=3500 if source=="SiftingIO tick mid" else None,
-            "model_version":matching[0]["version"] if matching else None,
-            "model_training_source":matching[0]["source"] if matching else (other[0]["source"] if other else None),
-            "training_rows":matching[0].get("training_rows") if matching else None,
-            "test_samples":matching[0].get("test_samples") if matching else None,
-            "test_accuracy":matching[0].get("test_accuracy") if matching else None,
-            "test_brier":matching[0].get("test_brier") if matching else None,
+            "model_version":selected.get("version") if selected else None,
+            "model_training_source":selected.get("source") if selected else (other[0]["source"] if other else None),
+            "training_rows":selected.get("training_rows") if selected else None,
+            "test_samples":selected.get("test_samples") if selected else None,
+            "test_accuracy":selected.get("test_accuracy") if selected else None,
+            "test_brier":selected.get("test_brier") if selected else None,
             "features_available":features_ok})
     return {"symbol":"EUR/USD","market":{"status":"FRESH" if fresh else "STALE",
         "provider_source":source,"last_provider_observation":datetime.fromtimestamp(observed_ms/1000.0,tz=timezone.utc).isoformat(),
