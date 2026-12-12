@@ -115,6 +115,7 @@ async def periodic_jobs():
         jobs = []
         if AUTO_PREDICTIONS_ENABLED:
             jobs.append(("prediction", generate_live_predictions))
+        jobs.append(("training_recovery", recover_stale_model_training_runs))
         jobs.append(("expiry_evaluation", evaluate_expired_internal))
         jobs.append(("shadow_settlement", settle_shadow_predictions))
         jobs.append(("shadow_prediction", run_shadow_predictions))
@@ -362,6 +363,44 @@ async def ingest_event(event:Event,authorization:str|None=Header(default=None)):
             r=await client.patch("fx_economic_events",params={"event_key":f"eq.{event.event_key}"},json=payload,headers={"Prefer":"return=representation"}); r.raise_for_status(); return r.json()
         except httpx.HTTPError: raise HTTPException(503,"News event update failed")
     return await db_write("fx_economic_events",payload)
+
+async def recover_stale_model_training_runs():
+    """Mark crashed RUNNING records failed only after their DB lease has expired."""
+    lock_key = "eurusd_model_training_siftingio"
+    active_lock = await db_get("vektor_model_training_locks", {
+        "select": "lock_key,expires_at",
+        "lock_key": f"eq.{lock_key}",
+        "expires_at": f"gt.{now().isoformat()}",
+        "limit": "1",
+    })
+    if active_lock:
+        return {"status": "ACTIVE_LOCK", "recovered": 0}
+    cutoff = (now() - timedelta(hours=2)).isoformat()
+    stale = await db_get("vektor_model_training_runs", {
+        "select": "id,started_at",
+        "status": "eq.RUNNING",
+        "started_at": f"lt.{cutoff}",
+        "limit": "100",
+    })
+    recovered = 0
+    for row in stale:
+        response = await client.patch(
+            "vektor_model_training_runs",
+            params={"id": f"eq.{row['id']}", "status": "eq.RUNNING"},
+            json={
+                "status": "FAILED",
+                "error_code": "STALE_RUN_RECOVERED",
+                "completed_at": now().isoformat(),
+                "details": {"recovery": "No active DB training lease; RUNNING record exceeded 2-hour recovery threshold"},
+            },
+            headers={"Prefer": "return=minimal"},
+        )
+        response.raise_for_status()
+        recovered += 1
+    if recovered:
+        log.warning("Recovered orphaned model training records count=%s", recovered)
+    return {"status": "RECOVERED" if recovered else "CLEAN", "recovered": recovered}
+
 
 async def record_model_training_run(status: str, **values):
     """Persist training readiness/state without exposing model artifacts or secrets."""
