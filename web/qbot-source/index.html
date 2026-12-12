@@ -3,17 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#060910" />
+    <meta name="theme-color" content="#080b12" />
     <meta name="color-scheme" content="dark" />
-    <meta
-      name="description"
-      content="Vektor Forex AI — Live market intelligence. Real candles, verified predictions, honest analytics. Never places trades."
-    />
+    <meta name="description" content="Vektor Forex AI — Live market intelligence. Real candles, verified predictions, honest analytics. Never places trades." />
     <link rel="icon" type="image/svg+xml" href="/src/assets/qpoxy.svg?inline" />
     <title>Vektor Forex AI</title>
+    <style>#boot-error{position:fixed;inset:0;background:#080b12;color:#fff;display:none;place-items:center;padding:20px;z-index:9999;font-family:system-ui,sans-serif}#boot-error pre{white-space:pre-wrap;word-break:break-all;background:#1a2332;padding:12px;border-radius:8px;max-height:60vh;overflow:auto;font-size:12px}#boot-loader{position:fixed;inset:0;display:grid;place-items:center;background:#080b12;color:#8ba0c0;font-family:system-ui,sans-serif;z-index:1}</style>
   </head>
   <body>
+    <div id="boot-loader">Loading Vektor…</div>
     <div id="root"></div>
+    <div id="boot-error"><div><h2 style="margin:0 0 12px;color:#ff6b6b">App failed to load</h2><pre id="boot-error-msg"></pre><button onclick="location.reload()" style="margin-top:12px;padding:10px 20px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff">Retry</button></div></div>
+    <script>
+      window.__bootError = function(msg, stack){
+        var el=document.getElementById('boot-error'); var msgEl=document.getElementById('boot-error-msg');
+        if(el&&msgEl){ el.style.display='grid'; document.getElementById('boot-loader').style.display='none'; msgEl.textContent=(msg||'Unknown error') + (stack? '\n\n'+stack:'') + '\n\nURL: '+location.href + '\nUA: '+navigator.userAgent; }
+      };
+      window.onerror=function(m,s,l,c,e){ window.__bootError(m, e&&e.stack); };
+      window.onunhandledrejection=function(e){ window.__bootError('Unhandled: '+(e.reason&&e.reason.message||e.reason), e.reason&&e.reason.stack); };
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
