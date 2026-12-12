@@ -285,12 +285,24 @@ function SnapshotPlot({
   const body = Math.max(1.8, Math.min(unit * 0.62, expanded ? (compact ? 16 : 24) : 13))
   const high = Math.max(...bars.map((bar: any) => bar.high)),
     low = Math.min(...bars.map((bar: any) => bar.low))
-  const pad = (high - low) * 0.12
+  const rawPad = (high - low) * 0.12
+  // freeze Y domain for live — prevents vertical khisak/jitter on every tick (was recalculating min/max each 100ms)
+  const domainRef = useRef<{min:number, max:number}|null>(null)
+  const rawMin = low - rawPad, rawMax = high + rawPad
+  if (!domainRef.current) domainRef.current = {min: rawMin, max: rawMax}
+  else {
+    // only expand, never contract quickly; contract lerp 2% per frame to avoid shake
+    const cur = domainRef.current
+    const nextMin = rawMin < cur.min ? rawMin : cur.min * 0.98 + rawMin * 0.02
+    const nextMax = rawMax > cur.max ? rawMax : cur.max * 0.98 + rawMax * 0.02
+    domainRef.current = {min: nextMin, max: nextMax}
+  }
+  const pad = rawPad
   const original = m.pair === 'EUR/USD' && interval === '1m' && count === raw.length
   const x = (i: number) => (i + 0.5) * unit + leftPad
   const pointX = (index: number) => x(compressed ? Math.floor(index / 2) : index - first)
-  const min = original ? 108325 : low - pad
-  const max = original ? 108566 : high + pad
+  const min = original ? 108325 : (isLive ? domainRef.current!.min : low - pad)
+  const max = original ? 108566 : (isLive ? domainRef.current!.max : high + pad)
   const y = (v: number) => ((max - v) / (max - min)) * H
   // Drawing points use fractional candle indices and prices, not screen pixels.
   const step = compressed ? 2 : 1

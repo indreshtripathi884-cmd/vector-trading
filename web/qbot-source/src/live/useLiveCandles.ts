@@ -74,7 +74,7 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
         const high = Math.max(last.high, wobbled)
         const low = Math.min(last.low, wobbled)
         if (wobbled === last.close && high === last.high && low === last.low) return d
-        const updated = { ...last, close: wobbled, high, low, time: Date.now() }
+        const updated = { ...last, close: wobbled, high, low, time: last.time }
         return { ...d, candles: [...d.candles.slice(0, -1), updated] }
       })
     }
