@@ -173,6 +173,12 @@ def pair_ok(symbol):
     if symbol not in PAIRS: raise HTTPException(422,"Vektor currently supports EUR/USD only")
 def parse_time(v): return datetime.fromisoformat(v.replace("Z","+00:00"))
 
+def relation_one(value):
+    """Normalize PostgREST to-one relations, which may be an object or a one-item list."""
+    if isinstance(value, list):
+        return value[0] if value else None
+    return value if isinstance(value, dict) else None
+
 async def candles(symbol,limit=500):
     pair_ok(symbol)
     bounded=min(max(limit,20),1000)
@@ -719,11 +725,11 @@ async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
             "SOURCE_MATCH" if row["model_training_source"]==row.get("source") else "MODEL_SOURCE_MISMATCH")
         if row["validity_status"]=="MODEL_SOURCE_MISMATCH":
             row["direction"]="INVALID SOURCE"
-        review=row.pop("fx_prediction_manual_reviews",None)
-        row["manual_review"]=review[0] if isinstance(review,list) and review else None
-        result=row.pop("fx_prediction_results",None)
-        if isinstance(result,list) and result:
-            row.update(result[0]); row["result_status"]="EVALUATED"
+        review=relation_one(row.pop("fx_prediction_manual_reviews",None))
+        row["manual_review"]=review
+        result=relation_one(row.pop("fx_prediction_results",None))
+        if result:
+            row.update(result); row["result_status"]="EVALUATED"
         else:
             row["result_status"]="PENDING"
         row["duration"]=row.get("duration_minutes")
@@ -748,9 +754,9 @@ async def analytics():
     recent_counts={"CORRECT":0,"INCORRECT":0,"DRAW":0,"INVALID DATA":0,"NO SIGNAL":0}
     recent_pending=0
     for prediction in recent:
-        result=prediction.get("fx_prediction_results")
-        if isinstance(result,list) and result:
-            outcome=result[0].get("outcome")
+        result=relation_one(prediction.get("fx_prediction_results"))
+        if result:
+            outcome=result.get("outcome")
             if outcome in recent_counts: recent_counts[outcome]+=1
         else:
             recent_pending+=1
@@ -783,9 +789,9 @@ async def analytics_by_horizon(window_hours:int=Query(24,ge=1,le=720)):
         counts={"CORRECT":0,"INCORRECT":0,"DRAW":0,"NO SIGNAL":0,"INVALID DATA":0}
         pending=0
         for prediction in bucket:
-            result=prediction.get("fx_prediction_results")
-            if isinstance(result,list) and result:
-                outcome=result[0].get("outcome")
+            result=relation_one(prediction.get("fx_prediction_results"))
+            if result:
+                outcome=result.get("outcome")
                 if outcome in counts: counts[outcome]+=1
             else:
                 pending+=1
