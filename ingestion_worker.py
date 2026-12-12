@@ -576,12 +576,13 @@ async def _main() -> int:
     # never disguised as websocket ticks and are used only as same-provider
     # training history; live freshness remains based on the tick stream.
     try:
-        from scripts.siftingio_history_backfill import backfill_recent_siftingio_history
-        try:
-            result = await backfill_recent_siftingio_history()
-            log.info("Historical SiftingIO backfill: %s", result)
-        except Exception as exc:  # noqa: BLE001 - live collection must still start
-            log.exception("Historical SiftingIO backfill failed; starting live collector: %s", exc)
+        if cfg.product == "fx":
+            from scripts.siftingio_history_backfill import backfill_recent_siftingio_history
+            try:
+                result = await backfill_recent_siftingio_history()
+                log.info("Historical SiftingIO FX backfill: %s", result)
+            except Exception as exc:  # noqa: BLE001 - live collection must still start
+                log.exception("Historical SiftingIO FX backfill failed; starting live collector: %s", exc)
         await collector.run()
     finally:
         await collector.sink.close()
