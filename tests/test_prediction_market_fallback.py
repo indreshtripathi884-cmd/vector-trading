@@ -117,7 +117,10 @@ async def test_candles_prefers_newer_live_tick_bars(monkeypatch):
 
     monkeypatch.setattr(supabase_app, "db_get", fake_db_get)
     rows = await supabase_app.candles("EUR/USD", 20)
-    assert len(rows) == 25
+    # The API limit is a hard cap even when a mocked provider returns more rows.
+    assert len(rows) == 20
+    assert rows[0]["candle_time"] == "2026-12-11T10:05:00+00:00"
+    assert rows[-1]["candle_time"] == "2026-12-11T10:24:00+00:00"
     assert rows[-1]["source"] == "SiftingIO tick mid"
     assert rows[-1]["close"] == 1.2005
     assert "vektor_private_tick_bars" in calls
