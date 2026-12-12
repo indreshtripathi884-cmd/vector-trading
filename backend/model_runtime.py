@@ -18,6 +18,7 @@ from sklearn.metrics import accuracy_score, brier_score_loss, log_loss
 FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20", "return_1", "return_5", "return_15", "candle_body", "candle_range", "upper_wick", "lower_wick", "hour_sin", "hour_cos"]
 LEGACY_FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
 HORIZONS = (3, 5, 15, 30)
+FEATURE_VERSION = "eurusd-m1-feature-set-v3-session-aware"
 
 
 def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
@@ -310,7 +311,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
         "source": source,
         "timeframe": "M1",
         "duration_minutes": horizon,
-        "feature_version": "eurusd-m1-feature-set-v2",
+        "feature_version": FEATURE_VERSION,
         "feature_names": FEATURE_NAMES,
         "dataset_sha256": dataset_sha256,
         "training_period_start": frame["candle_time"].iloc[0].isoformat(),
