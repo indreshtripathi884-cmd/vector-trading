@@ -85,6 +85,8 @@ async def periodic_jobs():
         if AUTO_PREDICTIONS_ENABLED:
             jobs.append(("prediction", generate_live_predictions))
         jobs.append(("expiry_evaluation", evaluate_expired_internal))
+        jobs.append(("shadow_settlement", settle_shadow_predictions))
+        jobs.append(("shadow_prediction", run_shadow_predictions))
         if AUTO_MODEL_TRAINING_ENABLED:
             jobs.append(("model_training", maybe_train_models_from_new_data))
         if ADMIN_TOKEN and os.getenv("NOTIFICATION_WEBHOOK_URL"):
@@ -811,6 +813,115 @@ async def build_prediction(symbol:str,duration_minutes:int):
         "prediction_id":prediction.get("id"),"symbol":symbol,"direction":direction,
         "duration_minutes":duration_minutes,"reason":reason}})
     return {**prediction,"prediction":prediction,"reason":reason,"features":feat,"news":news}
+
+async def run_shadow_predictions():
+    """Paper-test latest rejected candidates without publishing user-facing signals."""
+    rows=await candles("EUR/USD",240)
+    latest=rows[-1]
+    stamp=parse_time(latest["candle_time"])
+    if latest["source"]!="SiftingIO tick mid" or (now()-stamp).total_seconds()>MAX_CANDLE_AGE_SECONDS:
+        return {"created":0,"reason":"LIVE_SOURCE_NOT_FRESH"}
+    candidates=await db_get("fx_model_artifacts",{
+        "select":"version,duration_minutes,source,artifact,artifact_sha256",
+        "symbol":"eq.EUR/USD","source":"eq.SiftingIO tick mid",
+        "status":"eq.REJECTED","order":"created_at.desc","limit":"100"
+    })
+    newest={}
+    for item in candidates:
+        newest.setdefault(int(item["duration_minutes"]),item)
+    feat=indicators(rows)
+    model_features={
+        "rsi":feat["rsi"]/100.0,
+        "ema_spread":(feat["ema9"]/feat["ema21"]-1.0)*1000.0,
+        "momentum_10":feat["momentum_10"]*1000.0,
+        "volatility_20":(feat["volatility_20"] or 0.0)*1000.0,
+        "return_1":feat["return_1"],"return_5":feat["return_5"],
+        "return_15":feat["return_15"],"candle_body":feat["candle_body"],
+        "candle_range":feat["candle_range"],"upper_wick":feat["upper_wick"],
+        "lower_wick":feat["lower_wick"],"hour_sin":feat["hour_sin"],
+        "hour_cos":feat["hour_cos"]
+    }
+    from model_runtime import predict
+    created=0
+    minute_start=stamp.replace(second=0,microsecond=0)
+    for horizon,item in newest.items():
+        artifact=item["artifact"]
+        if artifact.get("source")!=latest["source"]: continue
+        canonical=json.dumps(artifact,sort_keys=True,separators=(",",":"),allow_nan=False)
+        digest=hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+        if not hmac.compare_digest(digest,item["artifact_sha256"]): continue
+        existing=await db_get("fx_prediction_shadow_runs",{
+            "select":"id","model_version":f"eq.{item['version']}",
+            "created_at":f"gte.{minute_start.isoformat()}","limit":"1"
+        })
+        if existing: continue
+        direction,probability=predict(artifact,model_features)
+        issued=now()
+        await db_write("fx_prediction_shadow_runs",{
+            "model_version":item["version"],"symbol":"EUR/USD",
+            "duration_minutes":horizon,"direction":direction,
+            "up_probability":round(probability,6),"entry_price":float(latest["close"]),
+            "created_at":issued.isoformat(),
+            "expires_at":(issued+timedelta(minutes=horizon)).isoformat(),
+            "source":latest["source"]
+        })
+        created+=1
+    return {"created":created,"candidate_horizons":sorted(newest)}
+
+
+async def settle_shadow_predictions():
+    """Settle shadow runs only against same-provider observed expiry bars."""
+    pending=await db_get("fx_prediction_shadow_runs",{
+        "select":"id,direction,entry_price,expires_at,source,model_version",
+        "outcome":"is.null","expires_at":f"lte.{now().isoformat()}",
+        "order":"expires_at.asc","limit":"300"
+    })
+    settled=0; unresolved=0
+    from model_runtime import classify_settlement
+    for run in pending:
+        expiry=parse_time(run["expires_at"])
+        if run["source"]!="SiftingIO tick mid":
+            unresolved+=1; continue
+        minute_ms=int(expiry.timestamp()*1000)
+        quotes=await db_get("vektor_private_tick_bars",{
+            "select":"minute_ms,c,source","symbol":"eq.EURUSD",
+            "source":"eq.SiftingIO tick mid",
+            "and":f"(minute_ms.gte.{minute_ms},minute_ms.lte.{minute_ms+120000})",
+            "order":"minute_ms.asc","limit":"1"
+        })
+        if not quotes:
+            unresolved+=1; continue
+        quote=quotes[0]
+        outcome,reason=classify_settlement(run["direction"],float(run["entry_price"]),float(quote["c"]))
+        await client.patch("fx_prediction_shadow_runs",params={"id":f"eq.{run['id']}"},
+            json={"settled_price":quote["c"],"outcome":outcome,
+                  "settled_at":now().isoformat(),"settlement_reason":reason},
+            headers={"Prefer":"return=minimal"})
+        settled+=1
+    return {"settled":settled,"unresolved":unresolved}
+
+
+@app.get("/models/shadow")
+async def shadow_model_results(window_hours:int=Query(168,ge=1,le=2160)):
+    since=(now()-timedelta(hours=window_hours)).isoformat()
+    rows=await db_get("fx_prediction_shadow_runs",{
+        "select":"model_version,duration_minutes,direction,outcome,created_at,settled_at",
+        "created_at":f"gte.{since}","order":"created_at.desc","limit":"10000"
+    })
+    report=[]
+    for version in sorted({r["model_version"] for r in rows}):
+        group=[r for r in rows if r["model_version"]==version]
+        resolved=[r for r in group if r.get("outcome") in ("CORRECT","INCORRECT")]
+        correct=sum(r["outcome"]=="CORRECT" for r in resolved)
+        report.append({
+            "model_version":version,"duration_minutes":group[0]["duration_minutes"],
+            "shadow_predictions":len(group),"resolved_directional":len(resolved),
+            "correct":correct,"incorrect":len(resolved)-correct,
+            "accuracy":correct/len(resolved) if resolved else None,
+            "pending":sum(r.get("outcome") is None for r in group)
+        })
+    return {"symbol":"EUR/USD","window_hours":window_hours,"models":report}
+
 
 async def generate_live_predictions():
     """Generate only when a fresh feed has an ACTIVE model trained on that exact source."""
