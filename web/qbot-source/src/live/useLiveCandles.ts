@@ -91,9 +91,9 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
   const aggregated = (() => {
     if (!data.candles.length) return data.candles
     if (interval === '1m') return data.candles
-    const stepMap: Record<string, number> = { '5m': 5, '15m': 15, '1H': 60, '4H': 240, '1D': 1440 }
+    const stepMap: Record<string, number> = { '5s': 0.0833333, '5m': 5, '15m': 15, '1H': 60, '4H': 240, '1D': 1440 }
     const step = stepMap[interval] || 1
-    if (step === 1) return data.candles
+    if (step <= 1) return data.candles
     const out: LiveCandle[] = []
     for (let i = 0; i < data.candles.length; i += step) {
       const slice = data.candles.slice(i, i + step)

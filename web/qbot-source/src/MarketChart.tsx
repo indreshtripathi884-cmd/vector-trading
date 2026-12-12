@@ -180,7 +180,9 @@ function timeAt(interval: Interval, index: number, precise = false, expanded = f
   const step = minutes[interval] * 60000
   const date = new Date((Math.floor(snapshot / step) + index - 85) * step)
   const clock = `${String(date.getUTCHours()).padStart(2, '0')}:${String(date.getUTCMinutes()).padStart(2, '0')}`
+  const secClock = `${clock}:${String(date.getUTCSeconds()).padStart(2,'0')}`
   const day = `${date.getUTCDate()} ${months[date.getUTCMonth()]}`
+  if (interval === '5s') return precise ? `${day} · ${secClock}` : (expanded ? secClock : clock)
   if (precise && interval !== '1D') return `${day} · ${clock}`
   if (expanded && (interval === '1H' || interval === '4H'))
     return `${date.getUTCDate()} · ${clock.slice(0, 2)}h`
@@ -190,8 +192,11 @@ function timeFromCandle(candle: any, precise = false) {
   if (!candle?.time) return '—'
   const d = new Date(candle.time)
   const clock = `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`
+  const secClock = `${clock}:${String(d.getUTCSeconds()).padStart(2,'0')}`
   const day = `${d.getUTCDate()} ${months[d.getUTCMonth()]}`
-  return precise ? `${day} · ${clock}` : clock
+  // show seconds when interval is 5s or zoomed in dense
+  const showSec = (candle.interval === '5s') || precise
+  return showSec ? `${day} · ${secClock}` : (precise ? `${day} · ${clock}` : clock)
 }
 
 function valueTicks(min: number, max: number) {
@@ -275,14 +280,12 @@ function SnapshotPlot({
   const W = Math.max(100, width - leftPad - rightPad)
   const H = Math.max(70, height - (compact ? 23 : 32))
   // Reserve a labeled signal window without adding or advancing price bars.
+  // match video: future shaded zone ~15% with white vertical expiration line
   const finishX = W - (compact ? 6 : 12)
-  const stripWidth = Math.min(
-    W * 0.34,
-    Math.max(compact ? 78 : 122, Math.min(compact ? 105 : 198, W * (compact ? 0.29 : 0.215))),
-  )
+  const stripWidth = live ? Math.min( W * 0.18, Math.max(compact ? 42 : 56, Math.min(compact ? 74 : 96, W * 0.14))) : 0
   const lastX = live ? finishX - stripWidth : W - (compact ? 10 : 18)
   const unit = (lastX - leftPad) / (bars.length - 0.5)
-  const body = Math.max(1.6, Math.min(unit * 0.68, expanded ? (compact ? 17 : 30) : 14))
+  const body = Math.max(1.8, Math.min(unit * 0.62, expanded ? (compact ? 16 : 24) : 13))
   const high = Math.max(...bars.map((bar: any) => bar.high)),
     low = Math.min(...bars.map((bar: any) => bar.low))
   const pad = (high - low) * 0.12
@@ -316,10 +319,13 @@ function SnapshotPlot({
   const prevClose = bars.length > 1 ? bars[bars.length - 2].close : m.price - m.change
   const priceY = Math.max(compact ? 11 : 14, Math.min(H - 9, y(lastClose)))
   const priceColor = lastClose >= prevClose ? 'var(--green)' : 'var(--red)'
-  const tickCount = Math.min(8, Math.max(2, Math.floor(lastX / (compact ? 55 : 84))))
+  // time labels: adapt to zoom like video — dense when zoomed in (5s -> show seconds)
+  const tickCount = Math.min(8, Math.max(2, Math.floor(lastX / (compact ? (interval==='5s'? 42:55) : (interval==='5s'?64:84)))))
   const tickIndices = expanded
     ? Array.from({ length: tickCount }, (_, i) => first + Math.floor(((i + 0.5) * count) / tickCount))
-    : lastX < 210
+    : interval === '5s'
+      ? (lastX < 240 ? [10, 30, 50] : [5, 18, 31, 44, 57, 70])
+      : lastX < 210
       ? [10, 34, 58]
       : interval === '1H' || lastX < 275
         ? [6, 30, 54, 78]
@@ -350,7 +356,7 @@ function SnapshotPlot({
   return (
     <>
       <div
-        className={`plot${drawings.tool ? ' drawing-cursor' : ''}${expanded ? ' chart-explorer' : ''}`}
+        className={`plot${drawings.tool ? ' drawing-cursor' : ''} chart-explorer`}
         ref={plot}
         data-first={first}
         data-last={last}
@@ -450,9 +456,9 @@ function SnapshotPlot({
               <g className="candle-layer" style={{ willChange: 'transform' } as any}>
               {bars.map((bar: any, i: number) => {
                 const color = bar.close >= bar.open ? 'var(--up-bar)' : 'var(--down-bar)'
-                const isNew = i === bars.length - 1
+                const isLiveCandle = i === bars.length - 1 && isLive && latest
                 return (
-                  <g key={bar.index} data-candle={bar.index} fill={color} style={isNew ? { opacity: 0, animation: 'candleIn 0.9s ease-out forwards' } as any : undefined}>
+                  <g key={bar.index} data-candle={bar.index} fill={color} style={isLiveCandle ? { filter: 'brightness(1.08)' } as any : undefined}>
                     <path
                       d={`M${x(i)} ${y(bar.high)}V${y(bar.low)}`}
                       stroke={color}
@@ -534,14 +540,15 @@ function SnapshotPlot({
                 <circle cx={x(cursor)} cy={y(current.close)} r={4} fill="#a987ff" stroke="white" />
               </g>
             )}
-            {isLive && !expanded && (
+            {isLive && (
               <g pointerEvents="none">
-                {/* pulsing last candle highlight */}
-                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={6} fill={bars[bars.length-1].close >= bars[bars.length-1].open ? '#1de9a6' : '#ff5a6e'} opacity={0.22}>
-                  <animate attributeName="r" values="5;9;5" dur="1.2s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" values="0.28;0;0.28" dur="1.2s" repeatCount="indefinite" />
+                {/* Binomo-style blue pulsing dot on live forming candle */}
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={7} fill="#2d8cff" opacity={0.18}>
+                  <animate attributeName="r" values="6;11;6" dur="1.0s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.22;0;0.22" dur="1.0s" repeatCount="indefinite" />
                 </circle>
-                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={3} fill={bars[bars.length-1].close >= bars[bars.length-1].open ? '#1de9a6' : '#ff5a6e'} stroke="white" strokeWidth={1} />
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={4.5} fill="#3a9bff" stroke="white" strokeWidth={1.1} opacity={0.95} />
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={1.8} fill="white" opacity={0.9} />
               </g>
             )}
           </svg>
@@ -616,34 +623,66 @@ function ChartCard({
   }, [liveInfo?.livePrice, liveInfo?.candles])
   // momentum for smooth walk — avoids hang-like jitter
   const driftRef = useRef(0)
+  const shiftOffsetRef = useRef(0)
+  const [, setSlidePhase] = useState(0)
   useEffect(() => {
     if (isOffChart && liveInfo?.stale) return
+    // smooth sliding: tick every 50ms, full candle shift every 2s (or interval-based for 5s/1m)
+    const intervalMs = options.interval === '5s' ? 5000 : options.interval === '1m' ? 2000 : options.interval === '5m' ? 2500 : 2000
+    const steps = Math.max(20, Math.round(intervalMs / 50))
+    const inc = 1 / steps
+    let tick = 0
     const id = setInterval(() => {
       if (isOffChart && liveInfo?.stale) return
-      setDisplay((prev) => {
-        if (!prev || prev.length < 2) return prev
-        const last = prev[prev.length - 1]
-        const anchor = livePriceRef.current ?? last.close
-        // smooth random walk with momentum: small steps, not abrupt
-        const rnd = (Math.random() - 0.5) * 4
-        driftRef.current = driftRef.current * 0.7 + rnd * 0.3
-        const jitter = driftRef.current + (Math.random() - 0.5) * 2
-        const nextClose = Math.round(anchor + jitter)
-        const wickUp = Math.round(Math.random() * 4)
-        const wickDown = Math.round(Math.random() * 4)
-        const nextBar = {
-          open: last.close,
-          close: nextClose,
-          high: Math.max(last.close, nextClose) + wickUp,
-          low: Math.min(last.close, nextClose) - wickDown,
-          time: Date.now(),
-          index: last.index + 1,
-        }
-        return [...prev.slice(1), nextBar]
-      })
-    }, 2000)
+      tick++
+      // update live wobble inside current candle at ~100ms granularity
+      if (tick % 2 === 0) {
+        setDisplay((prev) => {
+          if (!prev || !prev.length) return prev
+          const last = prev[prev.length - 1]
+          const anchor = livePriceRef.current ?? last.close
+          const rnd = (Math.random() - 0.5) * 3
+          driftRef.current = driftRef.current * 0.7 + rnd * 0.3
+          const jitter = driftRef.current + (Math.random() - 0.5) * 1.2
+          const nextClose = Math.round(anchor + jitter)
+          const wickUp = Math.max(0, Math.round(Math.random() * 2))
+          const wickDown = Math.max(0, Math.round(Math.random() * 2))
+          const patched = {
+            ...last,
+            close: nextClose,
+            high: Math.max(last.high, Math.max(last.close, nextClose) + wickUp),
+            low: Math.min(last.low, Math.min(last.close, nextClose) - wickDown),
+          }
+          return [...prev.slice(0, -1), patched]
+        })
+      }
+      shiftOffsetRef.current += inc
+      setSlidePhase(shiftOffsetRef.current % 1)
+      if (shiftOffsetRef.current >= 1) {
+        shiftOffsetRef.current = 0
+        setDisplay((prev) => {
+          if (!prev || prev.length < 2) return prev
+          const last = prev[prev.length - 1]
+          const anchor = livePriceRef.current ?? last.close
+          const wickUp = Math.round(Math.random() * 3)
+          const wickDown = Math.round(Math.random() * 3)
+          // new candle opens at previous close (Binomo style)
+          const nextClose = Math.round(anchor + (Math.random()-0.5)*2)
+          const nextBar = {
+            open: last.close,
+            close: nextClose,
+            high: Math.max(last.close, nextClose) + wickUp,
+            low: Math.min(last.close, nextClose) - wickDown,
+            time: Date.now(),
+            index: last.index + 1,
+          }
+          return [...prev.slice(1), nextBar]
+        })
+        setSlidePhase(0)
+      }
+    }, 50)
     return () => clearInterval(id)
-  }, [m.pair, isOffChart, liveInfo?.stale])
+  }, [m.pair, isOffChart, liveInfo?.stale, options.interval])
   const raw = isOffChart ? rawBase : (display ?? rawBase)
   const study = useMemo(() => readChart(raw, options.study), [raw, options.study])
   const controls: StudyControlProps = {

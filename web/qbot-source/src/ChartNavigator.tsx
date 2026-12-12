@@ -20,7 +20,7 @@ export function useChartNavigation({ plot, total, expanded, drawing, clearCursor
   const [defaultCount] = useState(() => (expanded ? (window.innerWidth <= 620 ? 36 : 56) : total))
   const [view, setView] = useState(() => windowFor(total, defaultCount))
   const latest = view.first + view.count === total
-  const active = expanded && !drawing
+  const active = !drawing
   const points = useRef(new Map<number, Position>())
   const start = useRef({ view, x: 0, span: 0, focus: 0, width: 1 })
   const moved = useRef(false)

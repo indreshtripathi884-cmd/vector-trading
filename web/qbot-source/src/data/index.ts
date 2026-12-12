@@ -12,9 +12,10 @@ export type Prediction = (typeof history)[number] & {
 }
 export const resultOf = (pips: number) => (pips > 0 ? 'WIN' : pips < 0 ? 'LOSS' : 'FLAT')
 export const initialMarket = markets.find((market) => market.pair === 'EUR/USD')!
-export const intervals = ['1m', '5m', '15m', '1H', '4H', '1D'] as const
+export const intervals = ['5s', '1m', '5m', '15m', '1H', '4H', '1D'] as const
 export type Interval = (typeof intervals)[number]
 export const minutes: Record<Interval, number> = {
+  '5s': 5/60,
   '1m': 1,
   '5m': 5,
   '15m': 15,
@@ -77,10 +78,12 @@ const lowWicks = [
 ]
 export type Candle = { open: number; high: number; low: number; close: number; index: number }
 export function getBars(m: Market, interval: Interval, compressed: boolean) {
-  const trace = closes[m.pair as keyof typeof closes][interval]
+  // 5s has no stored closes — reuse 1m trace
+  const iv: any = (closes as any)[m.pair]?.[interval] ? interval : '1m'
+  const trace = (closes as any)[m.pair][iv]
   const scale = Math.max(0.65, Math.min(1.5, Math.abs(m.change / 128))) * Math.pow(minutes[interval], 0.36)
   const bars: Candle[] = []
-  trace.forEach((offset, index) => {
+  trace.forEach((offset: any, index: any) => {
     const close = m.price + offset
     const open = index ? m.price + trace[index - 1] : close - Math.round(9 * scale)
     const high = Math.max(open, close) + Math.round(highWicks[index % highWicks.length] * scale)
