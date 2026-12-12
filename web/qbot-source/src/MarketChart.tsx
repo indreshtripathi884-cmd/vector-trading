@@ -577,8 +577,10 @@ function ChartCard({
   const [simTick, setSimTick] = useState(0)
   const simPriceRef = useRef<number>(m.price)
   useEffect(() => {
+    // Reset jitter on market switch so new pair doesn't inherit old pair's price
     simPriceRef.current = m.price
-  }, [m.price, m.pair])
+    setSimTick(0)
+  }, [m.pair])
   useEffect(() => {
     if (isOffChart && liveInfo?.stale) return
     if (isOffChart && !liveInfo?.candles.length) return
