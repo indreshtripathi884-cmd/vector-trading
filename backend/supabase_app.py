@@ -649,6 +649,36 @@ async def analytics():
 async def model_monitoring():
     return await db_get("fx_model_monitoring",{"select":"*","order":"updated_at.desc","limit":"200"})
 
+@app.get("/analytics/by-horizon")
+async def analytics_by_horizon(window_hours:int=Query(24,ge=1,le=720)):
+    """Objective settlement accuracy split by each independent prediction horizon."""
+    since=(now()-timedelta(hours=window_hours)).isoformat()
+    rows=await db_get("fx_predictions",{
+        "select":"id,duration_minutes,direction,fx_prediction_results(outcome,evaluated_at)",
+        "created_at":f"gte.{since}","order":"created_at.desc","limit":"10000"
+    })
+    report=[]
+    for horizon in (3,5,15,30):
+        bucket=[p for p in rows if int(p.get("duration_minutes") or 0)==horizon]
+        counts={"CORRECT":0,"INCORRECT":0,"DRAW":0,"NO SIGNAL":0,"INVALID DATA":0}
+        pending=0
+        for prediction in bucket:
+            result=prediction.get("fx_prediction_results")
+            if isinstance(result,list) and result:
+                outcome=result[0].get("outcome")
+                if outcome in counts: counts[outcome]+=1
+            else:
+                pending+=1
+        resolved=counts["CORRECT"]+counts["INCORRECT"]
+        report.append({
+            "duration_minutes":horizon,"total":len(bucket),"correct":counts["CORRECT"],
+            "incorrect":counts["INCORRECT"],"draw":counts["DRAW"],
+            "no_signal":counts["NO SIGNAL"],"invalid":counts["INVALID DATA"],
+            "pending":pending,"resolved_directional":resolved,
+            "accuracy":counts["CORRECT"]/resolved if resolved else None
+        })
+    return {"symbol":"EUR/USD","window_hours":window_hours,"horizons":report}
+
 async def build_prediction(symbol:str,duration_minutes:int):
     """Trusted internal inference path shared by API requests and scheduler."""
     rows=await candles(symbol,240); latest=rows[-1]; stamp=parse_time(latest["candle_time"])
@@ -799,11 +829,11 @@ async def evaluate_expired_internal():
         if p["model_version"]!="abstain-v1" and model_source!=p["source"]:
             outcome="INVALID DATA"; reason="Model training source does not match prediction market source"
         elif q["source"]!=p["source"]: outcome="INVALID DATA"; reason="Price source changed"
-        elif p["direction"]=="NO SIGNAL": outcome="NO SIGNAL"; reason=None
-        elif float(q["close"])==float(p["entry_price"]): outcome="DRAW"; reason=None
         else:
-            actual="UP" if float(q["close"])>float(p["entry_price"]) else "DOWN"
-            outcome="CORRECT" if actual==p["direction"] else "INCORRECT"; reason=None
+            from model_runtime import classify_settlement
+            outcome, reason = classify_settlement(
+                p["direction"], float(p["entry_price"]), float(q["close"])
+            )
         await db_write("fx_prediction_results",{"prediction_id":p["id"],"actual_price":q["close"],"outcome":outcome,"evaluated_at":now().isoformat(),"reason":reason})
         if p["direction"] in ("UP","DOWN") and outcome in ("CORRECT","INCORRECT"):
             version=p["model_version"]; duration=int(p["duration_minutes"])
