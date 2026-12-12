@@ -401,17 +401,24 @@ async def maybe_train_models_from_new_data():
     })
     if latest_model and (latest_model[0].get("artifact") or {}).get("feature_version")==FEATURE_VERSION:
         trained_at=parse_time(latest_model[0]["created_at"])
+        artifact=latest_model[0].get("artifact") or {}
+        trained_start=parse_time(artifact["training_period_start"]) if artifact.get("training_period_start") else None
+        current_start=datetime.fromtimestamp(min(available_minutes)/1000.0,tz=timezone.utc)
+        older_history_added=bool(trained_start and current_start < trained_start-timedelta(minutes=1))
         new_rows=await db_get("vektor_private_tick_bars",{
             "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
             "minute_ms":f"gt.{int(trained_at.timestamp()*1000)}",
             "order":"minute_ms.asc","limit":str(MODEL_RETRAIN_MIN_NEW_BARS+1)
         })
-        if len(new_rows)<MODEL_RETRAIN_MIN_NEW_BARS:
+        if len(new_rows)<MODEL_RETRAIN_MIN_NEW_BARS and not older_history_added:
             await record_model_training_run("WAITING_FOR_NEW_DATA",available_bars=available,
                 new_bars=len(new_rows),required_new_bars=MODEL_RETRAIN_MIN_NEW_BARS,
-                details={"reason":"CURRENT_FEATURE_VERSION_ALREADY_EVALUATED"})
+                details={"reason":"CURRENT_DATASET_UNCHANGED","older_history_added":False})
             return {"status":"WAITING_FOR_NEW_DATA","available":available,
                     "new_bars":len(new_rows),"required_new_bars":MODEL_RETRAIN_MIN_NEW_BARS}
+        if older_history_added:
+            log.info("Recent historical backfill expanded the training window old_start=%s new_start=%s",
+                     trained_start.isoformat(),current_start.isoformat())
     elif latest_model:
         log.info("Model feature version changed; retraining all four independent horizons without waiting for new bars old=%s new=%s",
                  (latest_model[0].get("artifact") or {}).get("feature_version"),FEATURE_VERSION)
