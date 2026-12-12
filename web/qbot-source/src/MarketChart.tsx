@@ -572,42 +572,53 @@ function ChartCard({
   // When LIVE_MODE and live candles available, use real data; otherwise mock
   const rawBase = LIVE_MODE && liveCandles.candles.length ? liveCandles.candles : mockRaw
   const liveInfo = LIVE_MODE ? liveCandles : null
-  // For OTC live markets, always simulate candle movement so user sees up/down (EUR/USD stays frozen when OFF)
+  // Binomo-style: candles shift (khisakna) every 1-2 sec, not just jiggle in place. EUR/USD stays frozen when OFF.
   const isOffChart = m.pair === 'EUR/USD'
-  const [simTick, setSimTick] = useState(0)
-  const simPriceRef = useRef<number>(m.price)
+  const [display, setDisplay] = useState<any[] | null>(null)
+  // init/reset on market/interval change
   useEffect(() => {
-    // Reset jitter on market switch so new pair doesn't inherit old pair's price
-    simPriceRef.current = m.price
-    setSimTick(0)
-  }, [m.pair])
+    const base = (rawBase as any[]).map((c: any, idx: number) => ({
+      ...c,
+      time: c.time ?? Date.now() - (rawBase.length - 1 - idx) * 60000,
+      index: c.index ?? idx,
+    }))
+    setDisplay(base)
+  }, [m.pair, options.interval, rawBase.length, liveInfo?.stale])
+  // live backend price takes precedence as source of truth for next tick
+  const livePriceRef = useRef<number | null>(null)
+  useEffect(() => {
+    if (liveInfo?.livePrice != null) livePriceRef.current = liveInfo.livePrice
+    else if (liveInfo?.candles.length) livePriceRef.current = (liveInfo.candles.at(-1) as any)?.close ?? null
+  }, [liveInfo?.livePrice, liveInfo?.candles])
   useEffect(() => {
     if (isOffChart && liveInfo?.stale) return
     if (isOffChart && !liveInfo?.candles.length) return
+    // Shift + wobble every 1.3s like Binomo: new candle forms, old khisak jate hain
     const id = setInterval(() => {
       if (isOffChart && liveInfo?.stale) return
-      const jitter = (Math.random() - 0.5) * 6 // ~0.6 pips visible
-      simPriceRef.current = Math.round(simPriceRef.current + jitter)
-      setSimTick((t) => t + 1)
-    }, 800)
+      setDisplay((prev) => {
+        if (!prev || prev.length < 2) return prev
+        const last = prev[prev.length - 1]
+        const anchor = livePriceRef.current ?? last.close
+        const jitter = (Math.random() - 0.5) * 10 // ~1 pip visible
+        const nextClose = Math.round(anchor + jitter)
+        const wickUp = Math.round(Math.random() * 6)
+        const wickDown = Math.round(Math.random() * 6)
+        const nextBar = {
+          open: last.close,
+          close: nextClose,
+          high: Math.max(last.close, nextClose) + wickUp,
+          low: Math.min(last.close, nextClose) - wickDown,
+          time: Date.now(),
+          index: last.index + 1,
+        }
+        // drop oldest, push newest => chart khisakna, not stuck
+        return [...prev.slice(1), nextBar]
+      })
+    }, 1300)
     return () => clearInterval(id)
   }, [m.pair, isOffChart, liveInfo?.stale])
-  const raw = useMemo(() => {
-    if (isOffChart) return rawBase
-    // Ensure every bar has time so SnapshotPlot treats it as LIVE and shows movement
-    const withTime = rawBase.map((c: any, idx: number) => ({
-      ...c,
-      time: c.time ?? Date.now() - (rawBase.length - 1 - idx) * 60000,
-    }))
-    if (simTick === 0) return withTime
-    const copy = withTime.map((c: any) => ({ ...c }))
-    const last = copy[copy.length - 1]
-    if (last) {
-      const p = simPriceRef.current
-      copy[copy.length - 1] = { ...last, close: p, high: Math.max(last.high, p), low: Math.min(last.low, p), time: Date.now() }
-    }
-    return copy
-  }, [rawBase, isOffChart, simTick])
+  const raw = isOffChart ? rawBase : (display ?? rawBase)
   const study = useMemo(() => readChart(raw, options.study), [raw, options.study])
   const controls: StudyControlProps = {
     m,
