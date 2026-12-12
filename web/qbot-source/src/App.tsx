@@ -296,6 +296,9 @@ export default function App() {
           </div>
         </Modal>
       )}
+      <footer style={{ textAlign:'center', padding:'10px 12px 28px', fontSize:10, color:'rgba(255,255,255,0.35)', letterSpacing:'0.02em' }}>
+        Build <strong style={{ color:'rgba(255,255,255,0.55)' }}>54ce677</strong> • NEON OTC • {new Date().toLocaleString('en-IN', { timeZone:'Asia/Kolkata' })} IST • <span style={{ color:'#0ecb81' }}>● LIVE</span>
+      </footer>
     </>
   )
 }
