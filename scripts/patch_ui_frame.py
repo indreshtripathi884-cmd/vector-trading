@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """Patch the single-file UI bundle.
 
-1. Card quote price must come from the verified candles (same source as the
-   change value). Before: the stale 90-candle snapshot won, so the card showed
-   the demo price.
-2. Add a 9:16 portrait frame for wide screens. The app is shown in a 500x889
-   frame scaled to fit, so its own phone layout is used and fits. Real phones
-   are not changed.
+1. Card quote price comes from the verified candles (same source as the change).
+   Before: the stale 90-candle snapshot won, so the card showed the demo price.
+2. GET requests retry twice before the app falls back to demo data. Before: one
+   slow or failed call made the whole page show simulated prices.
+3. 9:16 portrait frame on wide screens: the app runs in a 500x889 phone viewport,
+   scaled to fit an opaque 9:16 box. Real phones are not changed.
 
-Idempotent: it rebuilds the frame block on every run and leaves the file alone
-when nothing changes.
+Idempotent.
 """
 import pathlib
 import sys
@@ -27,9 +26,18 @@ PRICE_NEW = (
     '((Y=T==null?void 0:T.at(-1))==null?void 0:Y.close)??u.price'
 )
 
+RETRY_OLD = "const p=await fetch(o,{...f,headers:g});if(!p.ok){"
+RETRY_NEW = (
+    'let p=null;const _n=r?1:3;for(let _i=0;_i<_n;_i++){'
+    'try{p=await fetch(o,{...f,headers:g});if(p.ok)break}catch(_e){p=null}'
+    'if(_i+1<_n)await new Promise(_r=>setTimeout(_r,600+400*_i))}'
+    'if(!p)throw new Error("network error");if(!p.ok){'
+)
+RETRY_MARK = "const _n=r?1:3;"
+
 FRAME_MARK = "vektor-916-frame"
-FRAME_VER = "vektor-916-frame v2"
-FRAME_BLOCK = """<!-- vektor-916-frame v2 -->
+FRAME_VER = "vektor-916-frame v3"
+FRAME_BLOCK = """<!-- vektor-916-frame v3 -->
 <div id="f9host" style="display:none"></div>
 <script>(function(){try{
 if(location.search.indexOf("frame=1")>=0)return;
@@ -37,18 +45,21 @@ if(window.innerWidth<700)return;
 var host=document.getElementById("f9host");
 if(!host)return;
 var W=500,H=889;
-host.setAttribute("style","position:fixed;inset:0;margin:auto;z-index:2147483000;overflow:hidden;border-radius:18px;background:#05070b;box-shadow:0 18px 60px rgba(0,0,0,.65);display:none");
+host.setAttribute("style","position:fixed;inset:0;z-index:2147483000;background:#05070b;display:none;align-items:center;justify-content:center");
+var box=document.createElement("div");
+box.setAttribute("style","position:relative;overflow:hidden;border-radius:18px;background:#05070b;box-shadow:0 18px 60px rgba(0,0,0,.65)");
 var fr=document.createElement("iframe");
 fr.title="Vektor app (9:16)";
 fr.src=location.pathname+location.search+(location.search?"&":"?")+"frame=1";
 fr.style.cssText="border:0;background:#05070b;display:block;transform-origin:top left;width:"+W+"px;height:"+H+"px";
 var done=false;
 fr.onload=function(){done=true;try{var d=fr.contentDocument,s=d.createElement("style");s.textContent="html{scrollbar-width:none}html,body{overflow-x:hidden}::-webkit-scrollbar{width:0;height:0}";d.head.appendChild(s)}catch(e){}};
-host.appendChild(fr);
-function fit(){var k=Math.min(window.innerWidth*0.96/W,window.innerHeight*0.96/H);host.style.width=Math.round(W*k)+"px";host.style.height=Math.round(H*k)+"px";host.style.display="block";fr.style.transform="scale("+k+")"}
+box.appendChild(fr);
+host.appendChild(box);
+function fit(){var k=Math.min(window.innerWidth*0.94/W,window.innerHeight*0.94/H);box.style.width=Math.round(W*k)+"px";box.style.height=Math.round(H*k)+"px";fr.style.transform="scale("+k+")";host.style.display="flex"}
 fit();
 window.addEventListener("resize",fit);
-setTimeout(function(){if(!done){host.setAttribute("style","display:none");host.innerHTML=""}},7000);
+setTimeout(function(){if(!done){host.setAttribute("style","display:none");host.innerHTML=""}},9000);
 }catch(e){var h=document.getElementById("f9host");if(h){h.setAttribute("style","display:none");h.innerHTML=""}}})();</script>
 </body>"""
 
@@ -72,6 +83,13 @@ def main() -> int:
     elif PRICE_NEW not in text:
         print("FAIL: quote price pattern not found", file=sys.stderr)
         return 1
+
+    if RETRY_MARK not in text:
+        if RETRY_OLD not in text:
+            print("FAIL: request helper not found", file=sys.stderr)
+            return 1
+        text = text.replace(RETRY_OLD, RETRY_NEW, 1)
+        changed.append("retry")
 
     if FRAME_VER not in text:
         block = current_block(text)
