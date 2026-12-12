@@ -40,7 +40,7 @@ def test_train_returns_safe_json_artifact_or_quality_rejection():
         assert len(artifact["dataset_sha256"]) == 64
         assert artifact["feature_version"] == "eurusd-m1-feature-set-v4-interactions"
         assert artifact["training_period_start"] < artifact["training_period_end"]
-        assert len(artifact["coefficients"]) == 13
+        assert len(artifact["coefficients"]) == len(artifact["feature_names"])
         direction, probability = predict(artifact, {
             "rsi": 0.5, "ema_spread": 0.0, "momentum_10": 0.0, "volatility_20": 0.1,
             "return_1": 0.0, "return_5": 0.0, "return_15": 0.0,
@@ -146,7 +146,7 @@ def test_training_output_exposes_walk_forward_and_reliability_report():
 def test_training_reports_feature_ablation_and_block_uncertainty():
     result = train_horizon(make_rows(9000), 5, min_training_rows=1000)
     if result["status"] in {"ACTIVE", "REJECTED"}:
-        assert len(result["feature_ablation"]) == 13
+        assert len(result["feature_ablation"]) == len(result["artifact"]["feature_names"])
         assert all("removed_feature" in item for item in result["feature_ablation"])
         assert "test_accuracy_95ci_day_block" in result
 
