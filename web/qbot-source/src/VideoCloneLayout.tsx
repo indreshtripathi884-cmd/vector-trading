@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { useSignal } from './Predictions'
 import { formatPrice, type Market } from './data'
+import { useLiveCandles } from './live/useLiveCandles'
+import { LIVE_MODE } from './live/api'
 
 export function CloneHeader({ market, onMarketPick }: { market: Market; onMarketPick: () => void }) {
   const [now, setNow] = useState(Date.now())
@@ -10,6 +12,8 @@ export function CloneHeader({ market, onMarketPick }: { market: Market; onMarket
     return () => clearInterval(id)
   }, [])
   const { ticket } = useSignal()
+  const liveCandles = LIVE_MODE ? useLiveCandles(market.pair, '1m', true) : null
+  const livePrice = liveCandles?.livePrice ?? liveCandles?.candles?.at(-1)?.close ?? market.price
   // mimic video timers: Time to buy / Until expiration
   const timeToBuy = ticket ? Math.max(0, Math.ceil((ticket.endsAt - ticket.startedAt - (now - ticket.startedAt)) % 60000 / 1000)) : 8
   const untilExp = ticket ? Math.max(0, Math.ceil((ticket.endsAt - now) / 1000)) : 38
@@ -33,7 +37,7 @@ export function CloneHeader({ market, onMarketPick }: { market: Market; onMarket
       <div className="clone-timer-row">
         <div className="clone-timer"><span>Time to buy</span><strong>{fmt(Math.min(10, timeToBuy))}</strong></div>
         <div className="clone-timer"><span>Until expiration</span><strong>{fmt(untilExp)}</strong></div>
-        <div className="clone-price-side">{formatPrice(market.pair, market.price)}</div>
+        <div className="clone-price-side">{formatPrice(market.pair, livePrice)}</div>
       </div>
     </div>
   )

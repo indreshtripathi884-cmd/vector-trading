@@ -74,8 +74,8 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
           <line x1={plot.x(trend.x1)} y1={plot.y(trend.y1)} x2={plot.x(trend.x2)} y2={plot.y(trend.y2)} stroke={biasColor} strokeWidth={plot.compact?1.8:2.2} strokeDasharray="7 4" opacity={0.95} />
           <circle cx={plot.x(trend.x1)} cy={plot.y(trend.y1)} r={plot.compact?2.2:3.2} fill={biasColor} stroke="#0b1321" strokeWidth={1} />
           <circle cx={plot.x(trend.x2)} cy={plot.y(trend.y2)} r={plot.compact?2.2:3.2} fill={biasColor} stroke="#0b1321" strokeWidth={1} />
-          {/* support/resistance horizontal with AI-drawn labels */}
-          {levels.map((l, i)=> (
+          {/* support/resistance — limit to 2 strongest to avoid overlapping BUY/SELL prediction line */}
+          {levels.slice(0,2).map((l, i)=> (
             <g key={i} opacity={0.95}>
               <line x1={0} x2={plot.W} y1={plot.y(l.price)} y2={plot.y(l.price)} stroke={l.kind==='support' ? '#20e49a' : '#ff5a6e'} strokeWidth={1.3} strokeDasharray={l.strength>1 ? '0' : '6 4'} opacity={0.85} />
               {(() => { const ly = Math.max(10, Math.min(plot.H - 10, plot.y(l.price))); return (<>

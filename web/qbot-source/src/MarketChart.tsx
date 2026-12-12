@@ -564,7 +564,7 @@ function SnapshotPlot({
           </svg>
         )}
         {isLive && liveAnalysis && (
-          <div style={{ position:'absolute', left:0, top:0, width:W, height:H, pointerEvents:'none', zIndex:2, opacity:0.35 }}>
+          <div style={{ position:'absolute', left:0, top:0, width:W, height:H, pointerEvents:'none', zIndex:2, opacity:0.18 }}>
             <AiDrawOverlay raw={bars} analysis={liveAnalysis} plot={{ W, H, x, y, compact }} pair={m.pair} variant="overlay" />
           </div>
         )}
