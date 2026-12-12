@@ -21,6 +21,11 @@ HORIZONS = (3, 5, 15, 30)
 
 
 def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
+    """Build indicators independently inside contiguous M1 sessions.
+
+    A market closure or missing minute resets rolling/EMA state. This prevents
+    Friday indicators from leaking into Sunday/Monday features.
+    """
     frame = pd.DataFrame(rows).copy()
     if frame.empty:
         return frame
@@ -28,29 +33,34 @@ def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
     frame = frame.sort_values("candle_time").drop_duplicates("candle_time").reset_index(drop=True)
     for col in ("open", "high", "low", "close"):
         frame[col] = pd.to_numeric(frame[col], errors="coerce")
-    close = frame["close"]
-    delta = close.diff()
-    gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
-    loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
-    frame["rsi"] = (100 - 100 / (1 + gain / (loss + 1e-12))) / 100.0
-    ema9 = close.ewm(span=9, adjust=False).mean()
-    ema21 = close.ewm(span=21, adjust=False).mean()
-    frame["ema_spread"] = (ema9 / ema21 - 1.0) * 1000.0
-    frame["momentum_10"] = close.pct_change(10) * 1000.0
-    frame["volatility_20"] = close.pct_change().rolling(20).std() * 1000.0
-    frame["return_1"] = close.pct_change(1) * 1000.0
-    frame["return_5"] = close.pct_change(5) * 1000.0
-    frame["return_15"] = close.pct_change(15) * 1000.0
-    frame["candle_body"] = (frame["close"] - frame["open"]) / close * 1000.0
-    frame["candle_range"] = (frame["high"] - frame["low"]) / close * 1000.0
-    frame["upper_wick"] = (frame["high"] - frame[["open", "close"]].max(axis=1)) / close * 1000.0
-    frame["lower_wick"] = (frame[["open", "close"]].min(axis=1) - frame["low"]) / close * 1000.0
+    frame["minute_ms"] = (frame["candle_time"].astype("int64") // 1_000_000).astype("int64")
+    frame["session_id"] = frame["minute_ms"].diff().ne(60_000).cumsum()
+
+    for _, indexes in frame.groupby("session_id", sort=False).groups.items():
+        idx = list(indexes)
+        part = frame.loc[idx]
+        close = part["close"]
+        delta = close.diff()
+        gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False).mean()
+        loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False).mean()
+        frame.loc[idx, "rsi"] = (100 - 100 / (1 + gain / (loss + 1e-12))) / 100.0
+        ema9 = close.ewm(span=9, adjust=False).mean()
+        ema21 = close.ewm(span=21, adjust=False).mean()
+        frame.loc[idx, "ema_spread"] = (ema9 / ema21 - 1.0) * 1000.0
+        frame.loc[idx, "momentum_10"] = close.pct_change(10) * 1000.0
+        frame.loc[idx, "volatility_20"] = close.pct_change().rolling(20).std() * 1000.0
+        frame.loc[idx, "return_1"] = close.pct_change(1) * 1000.0
+        frame.loc[idx, "return_5"] = close.pct_change(5) * 1000.0
+        frame.loc[idx, "return_15"] = close.pct_change(15) * 1000.0
+        frame.loc[idx, "candle_body"] = (part["close"] - part["open"]) / close * 1000.0
+        frame.loc[idx, "candle_range"] = (part["high"] - part["low"]) / close * 1000.0
+        frame.loc[idx, "upper_wick"] = (part["high"] - part[["open", "close"]].max(axis=1)) / close * 1000.0
+        frame.loc[idx, "lower_wick"] = (part[["open", "close"]].min(axis=1) - part["low"]) / close * 1000.0
+
     utc_hour = frame["candle_time"].dt.hour + frame["candle_time"].dt.minute / 60.0
     frame["hour_sin"] = np.sin(2 * np.pi * utc_hour / 24.0)
     frame["hour_cos"] = np.cos(2 * np.pi * utc_hour / 24.0)
-    frame["minute_ms"] = (frame["candle_time"].astype("int64") // 1_000_000).astype("int64")
     return frame
-
 
 def _dataset(frame: pd.DataFrame, horizon: int):
     x, y, indices = [], [], []
@@ -71,6 +81,20 @@ def _dataset(frame: pd.DataFrame, horizon: int):
         y.append(int(closes[i + horizon] > closes[i]))
         indices.append(i)
     return np.asarray(x, dtype=float), np.asarray(y, dtype=int), np.asarray(indices, dtype=int)
+
+
+def classify_settlement(direction: str, entry_price: float, actual_price: float) -> tuple[str, str | None]:
+    """Classify an objectively observed expiry quote without guessing."""
+    if direction == "NO SIGNAL":
+        return "NO SIGNAL", None
+    if direction not in ("UP", "DOWN"):
+        return "INVALID DATA", "Unsupported prediction direction"
+    if not np.isfinite([entry_price, actual_price]).all() or entry_price <= 0 or actual_price <= 0:
+        return "INVALID DATA", "Invalid entry or settlement quote"
+    if actual_price == entry_price:
+        return "DRAW", None
+    actual_direction = "UP" if actual_price > entry_price else "DOWN"
+    return ("CORRECT" if actual_direction == direction else "INCORRECT"), None
 
 
 def _logit(probabilities: np.ndarray) -> np.ndarray:
