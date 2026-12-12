@@ -6,6 +6,7 @@ export default async function handler(req, res) {
   }
   const path = String(req.query?.path || "");
   const reviewMatch = /^predictions\/[0-9a-fA-F-]{36}\/manual-review$/.test(path);
+  const isMarket = path.startsWith("market/") && (path.endsWith("/candles") || path.endsWith("/analysis"));
   const getAllowed = new Set([
     "health",
     "predictions",
@@ -19,9 +20,10 @@ export default async function handler(req, res) {
     "news/status",
     "market/EUR/USD/analysis",
     "market/EUR/USD/candles",
-    "market/BTC/USD/candles"
+    "market/BTC/USD/candles",
+    "market/BTC/USD/analysis"
   ]);
-  if (!(getAllowed.has(path) || (reviewMatch && method === "GET") || (reviewMatch && method === "POST"))) {
+  if (!(getAllowed.has(path) || isMarket || (reviewMatch && method === "GET") || (reviewMatch && method === "POST"))) {
     res.status(400).json({ error: "Route not allowed" });
     return;
   }

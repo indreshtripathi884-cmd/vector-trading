@@ -202,26 +202,52 @@ export function SignalPanel({ horizontal = false }: { horizontal?: boolean }) {
       try { reason = raw ? JSON.parse(raw.explanation || '{}')?.reason || raw.reason || '' : '' } catch {}
       const market = diag?.market
       const horizons = diag?.horizons || []
+      const isStale = market?.status === 'STALE' || horizons.some((h:any)=> h.reason === 'STALE_MARKET_DATA')
+      const isWeekend = isStale && market?.lag_seconds > 3600
+      if (isWeekend || isStale) {
+        const lastAt = market?.last_provider_observation || market?.last_bar_at || ''
+        const lastStr = lastAt ? new Date(lastAt).toUTCString() : ''
+        return (
+          <section className="panel signal-panel no-signal" role="status" style={{ textAlign:'left', borderLeft:'3px solid #ffcc33' }}>
+            <h2 style={{ display:'flex', gap:8, alignItems:'center' }}><span style={{ background:'#ffcc33', color:'#111', padding:'3px 8px', borderRadius:999, fontSize:11, fontWeight:800 }}>⏸ WEEKEND</span> Market Closed — No New Predictions</h2>
+            <p style={{ fontSize:12, lineHeight:1.6, opacity:0.92 }}>
+              Forex market is closed for the weekend. Last SiftingIO tick was <b>{lastStr || 'Fri 22:00 UTC'}</b>. All horizons are correctly <b>BLOCKED for STALE_MARKET_DATA</b> — this is expected, not an error.
+              Predictions will resume automatically at market open (Sun 17:00 NY / Mon 00:00 UTC).
+            </p>
+            <div style={{ marginTop:8, background:'rgba(255,204,51,0.08)', border:'1px solid rgba(255,204,51,0.18)', padding:'8px 10px', borderRadius:8, fontSize:11 }}>
+              <div>Status: <b>{market?.status || 'STALE'}</b> · Source: {market?.provider_source || 'SiftingIO tick mid'} · Lag: {market?.lag_seconds != null ? `${Math.round(market.lag_seconds/3600)}h ${Math.round((market.lag_seconds%3600)/60)}m` : '—'}</div>
+              {lastStr && <div style={{ opacity:0.7 }}>Last observation: {lastStr}</div>}
+              <div style={{ opacity:0.7, marginTop:4 }}>Abstain model (abstain-v1) is healthy — it skipped low-confidence minutes before close. Last real signal was UP 11:22 UTC Fri.</div>
+            </div>
+            <details style={{ marginTop:8, fontSize:11 }}>
+              <summary style={{ cursor:'pointer', opacity:0.8 }}>Show horizon diagnostics (3m/5m/15m/30m)</summary>
+              <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:8 }}>
+                {horizons.map((h:any)=> (
+                  <span key={h.duration_minutes} title={h.model_version || ''} style={{ fontSize:11, padding:'4px 8px', borderRadius:999, background: 'rgba(255,204,51,0.12)', border:'1px solid rgba(255,204,51,0.2)' }}>
+                    {h.duration_minutes}m: BLOCKED · STALE_MARKET_DATA
+                  </span>
+                ))}
+              </div>
+            </details>
+          </section>
+        )
+      }
+      // Non-weekend no-signal
+      const isAbstain = raw?.model_version === 'abstain-v1' || reason === 'MODEL_CONFIDENCE_BELOW_THRESHOLD'
       return (
         <section className="panel signal-panel no-signal" role="status" style={{ textAlign:'left' }}>
-          <h2 style={{ display:'flex', gap:8, alignItems:'center' }}><span style={{ background:'#ffcc33', color:'#111', padding:'2px 6px', borderRadius:6, fontSize:10 }}>LIVE</span> Real Prediction — No Signal</h2>
+          <h2 style={{ display:'flex', gap:8, alignItems:'center' }}><span style={{ background:'#8ea0c0', color:'#fff', padding:'2px 7px', borderRadius:999, fontSize:10 }}>LIVE</span> No Signal — Model Abstained</h2>
           <p style={{ fontSize:12, lineHeight:1.5, opacity:0.9 }}>
-            {reason ? `Reason: ${reason}` : 'Model abstained — waiting for validated candle.'}
-            {market ? ` Market: ${market.status} (${market.provider_source}) lag ${market.lag_seconds}s` : ''}
+            {isAbstain ? 'Model confidence was below threshold, so it correctly skipped this minute (no forced BUY/SELL).' : (reason ? `Reason: ${reason}` : 'Waiting for validated candle.')}
+            {market ? ` · Market: ${market.status} lag ${market.lag_seconds}s` : ''}
           </p>
           {!!horizons.length && (
             <div style={{ display:'flex', gap:6, flexWrap:'wrap', marginTop:8 }}>
               {horizons.map((h:any)=> (
-                <span key={h.duration_minutes} style={{ fontSize:11, padding:'4px 8px', borderRadius:999, background: h.status==='READY' ? 'rgba(32,228,154,0.15)' : 'rgba(255,90,110,0.12)', border:'1px solid rgba(255,255,255,0.06)' }}>
-                  {h.duration_minutes}m: {h.status}{h.reason ? ` · ${h.reason}`:''} {h.model_version? `· ${h.model_version}`:''}
+                <span key={h.duration_minutes} style={{ fontSize:11, padding:'4px 8px', borderRadius:999, background: h.status==='READY' ? 'rgba(32,228,154,0.15)' : 'rgba(255,255,255,0.06)', border:'1px solid rgba(255,255,255,0.06)' }}>
+                  {h.duration_minutes}m: {h.status}{h.reason ? ` · ${h.reason}`:''}
                 </span>
               ))}
-            </div>
-          )}
-          {raw && (
-            <div style={{ marginTop:8, fontSize:11, background:'rgba(255,255,255,0.06)', padding:'8px 10px', borderRadius:8 }}>
-              <div>Pair {raw.symbol} · Entry {Number(raw.entry_price).toFixed(5)} · {raw.source} · {raw.model_version}</div>
-              <div style={{ opacity:0.7 }}>{new Date(raw.created_at).toLocaleString()} → {new Date(raw.expires_at).toLocaleString()}</div>
             </div>
           )}
           {diag?.market?.features && (

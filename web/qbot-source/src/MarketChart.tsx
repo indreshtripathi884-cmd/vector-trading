@@ -632,13 +632,13 @@ function ChartCard({
       </div>
       <ChartTools options={options} setOptions={setOptions} controls={controls} />
       {liveInfo?.error && liveInfo.candles.length === 0 && (
-        <div className="notice info" style={{ margin: '8px 0', fontSize: 11 }}>
-          {liveInfo.error} — showing saved candles
+        <div className="notice info" style={{ margin: '8px 0', fontSize: 11, background:'rgba(255,80,80,0.08)', border:'1px solid rgba(255,80,80,0.18)' }}>
+          Live feed error: {liveInfo.error} — showing saved candles. Check /api/backend health.
         </div>
       )}
       {liveInfo?.stale && (
-        <div className="notice" style={{ margin: '8px 0', fontSize: 11 }}>
-          Market data is stale (weekend close) — chart shows last verified candles. {liveInfo.raw?.latest_at ? `Last: ${liveInfo.raw.latest_at}` : ''}
+        <div className="notice" style={{ margin: '8px 0', fontSize: 11, background:'rgba(255,204,51,0.09)', border:'1px solid rgba(255,204,51,0.18)', borderLeft:'3px solid #ffcc33' }}>
+          ⏸ Weekend — market closed. Chart shows last verified candles from <b>{liveInfo.raw?.latest_at ? new Date(liveInfo.raw.latest_at).toUTCString() : 'Fri 22:00 UTC'}</b>. Live ticks resume at market open. This is expected — not an error.
         </div>
       )}
       <SnapshotPlot
