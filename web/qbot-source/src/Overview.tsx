@@ -71,7 +71,7 @@ export function AccountSummary({ profile, open }: { profile: Profile; open: () =
         title="Real AI accuracy from live analytics (last 24H) — not mock."
       >
         <span className="sub-label">AI Accuracy (24H)</span>
-        {(() => { const s: any = (live as any)?.data?.last_24h ?? (live as any)?.data ?? {}; const v = s.accuracy != null ? (s.accuracy*100).toFixed(1)+'%' : '87.4%'; return <strong className="positive">{v}</strong> })()}
+        {(() => { const s: any = (live as any)?.data?.last_24h ?? (live as any)?.data ?? {}; const hasLive = !!(live as any)?.data; const v = s.accuracy != null ? (s.accuracy*100).toFixed(1)+'%' : (hasLive ? '— pending' : '87.4%'); return <strong className={s.accuracy != null ? "positive" : ""}>{v}</strong> })()}
         <span className="accuracy-gain positive">
           <TrendingUp size={16} /> +2.6%<span> (24H)</span>
         </span>
@@ -90,7 +90,7 @@ export function Statistics() {
   const source = isLive ? (live.data.last_24h && live.data.last_24h.total != null ? live.data.last_24h : live.data) : null
   // Accuracy: wins/(wins+losses) from real data, fallback to winRate
   const realAcc = source ? ((source as any).accuracy != null ? (source as any).accuracy : ((source as any).correct + (source as any).incorrect > 0 ? (source as any).correct / ((source as any).correct + (source as any).incorrect) : null)) : null
-  const acc = realAcc != null ? `${(realAcc * 100).toFixed(1)}%` : winRate
+  const acc = realAcc != null ? `${(realAcc * 100).toFixed(1)}%` : (isLive ? '—' : winRate)
   const total = source ? (((source as any).total ?? (source as any).resolved_directional ?? ((source as any).correct + (source as any).incorrect)) || history.length) : history.length
   const liveWins = source ? ((source as any).correct ?? wins) : wins
   const liveLosses = source ? ((source as any).incorrect ?? losses) : losses

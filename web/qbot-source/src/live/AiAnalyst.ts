@@ -62,12 +62,11 @@ function trendLine(bars: CandleLike[], windowN = 34): TLine {
 }
 
 function threeDayWindow(bars: CandleLike[]) {
-  // 3 days at 1m = 4320 bars; for higher intervals scale accordingly, but keep at least 86 bars (mock) and at most all
-  const minutesPerBar = 1
-  const target = 3 * 24 * 60 / minutesPerBar
-  const n = Math.min(bars.length, Math.max(86, Math.floor(target)))
+  // Backend max is 1000 bars per request (422 if >1000); use up to 1000 = ~16h at 1m, fallback to all
+  const target = 1000
+  const n = Math.min(bars.length, Math.max(86, target))
   const slice = bars.slice(-n)
-  const label = n >= 4000 ? 'last 3 days · 4320 bars (1m)' : n >= 1000 ? `last 3 days · ${n} bars` : `last ${n} bars (available history)`
+  const label = n >= 1000 ? `last ~16h · ${n} bars (API max 1000)` : `last ${n} bars (available history)`
   return { slice, n, label }
 }
 
