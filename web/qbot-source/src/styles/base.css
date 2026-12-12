@@ -11,21 +11,21 @@
     system-ui,
     -apple-system,
     sans-serif;
-  color-scheme: light;
+  color-scheme: dark;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  --bg: #e9edf5;
-  --panel: #ffffff;
-  --surface: #f8fafc;
-  --border: #e2e8f0;
-  --line: #e2e8f0;
+  --bg: #080b12;
+  --panel: #0f141f;
+  --surface: #131a2b;
+  --border: #1e293b;
+  --line: #1c2535;
   --rule: #232e42;
-  --text: #0f172a;
-  --muted: #64748b;
-  --secondary: #475569;
+  --text: #f4f6fc;
+  --muted: #a1acc0;
+  --secondary: #c3cada;
   --violet: #a078ff;
   --violet-solid: #8a56ff;
   --green: #0ecb81;
@@ -71,8 +71,6 @@ body {
   line-height: 1.35;
   font-weight: 450;
   letter-spacing: -0.01em;
-  background: var(--bg);
-  color: var(--text);
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -234,8 +232,8 @@ h2 {
 }
 /* Brand and main navigation */
 .top-bar {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background: #080c14;
+  border-bottom: 1px solid var(--line);
 }
 .header-inner {
   height: calc(var(--top-height) - 1px);
@@ -515,7 +513,7 @@ h2 {
   }
   .page-nav {
     position: fixed;
-    background: #ffffff;
+    background: #090e18;
     border-top: 1px solid var(--border);
     inset: auto 0 0;
     width: 100%;
@@ -669,8 +667,8 @@ h2 {
   gap: 9px;
   padding: 4px 12px 4px 5px;
   border-radius: 999px;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  background: #0e1523;
+  border: 1px solid #1d2635;
   color: var(--text);
   font-weight: 600;
   font-size: 13px;
@@ -678,7 +676,7 @@ h2 {
   max-width: 164px;
   min-width: 0;
 }
-.header-profile:hover { background: #e2e8f0; border-color: #cbd5e1; }
+.header-profile:hover { background: #141d2e; border-color: #2a3447; }
 .hdr-avatar {
   width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
   flex: none; display: grid; place-items: center; background: #36296a;

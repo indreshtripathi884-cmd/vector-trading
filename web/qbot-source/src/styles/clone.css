@@ -1,33 +1,33 @@
 .clone-shell-top{width:min(calc(100% - 2*var(--side)),var(--content-width));margin:10px auto 0;}
-.clone-top{background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px 8px;display:flex;flex-direction:column;gap:8px;}
+.clone-top{background:#0f1115;border:1px solid #1e2229;border-radius:14px;padding:10px 12px 8px;display:flex;flex-direction:column;gap:8px;}
 .clone-balance-row{display:flex;justify-content:space-between;align-items:center;}
 .clone-balance{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;}
 .clone-demo-label{font-size:11px;color:#8a909e;font-weight:500;}
-.clone-balance-val{font-size:17px;font-weight:700;color:#0f172a;}
+.clone-balance-val{font-size:17px;font-weight:700;color:#fff;}
 .clone-dd{font-size:11px;color:#8a909e;margin-left:4px;}
 .clone-deposit{background:#ffcc33;color:#111;font-weight:800;font-size:14px;padding:8px 18px;border-radius:999px;}
 .clone-asset-row{display:flex;gap:8px;align-items:center;}
-.clone-add{width:34px;height:34px;border-radius:50%;background:#f1f5f9;border:1px solid #e2e8f0;display:grid;place-items:center;color:#0f172a;}
-.clone-asset-pill{display:flex;align-items:center;gap:6px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:999px;padding:6px 12px;}
+.clone-add{width:34px;height:34px;border-radius:50%;background:#1a1e27;border:1px solid #2a2f3a;display:grid;place-items:center;color:#fff;}
+.clone-asset-pill{display:flex;align-items:center;gap:6px;background:#1a1e27;border:1px solid #2a2f3a;border-radius:999px;padding:6px 12px;}
 .clone-asset-flags{font-size:14px;}
-.clone-asset-pill strong{font-size:13px;color:#0f172a;}
+.clone-asset-pill strong{font-size:13px;color:#fff;}
 .clone-payout{font-size:12px;color:#24ec9e;font-weight:700;}
-.clone-timer-row{display:flex;gap:14px;align-items:center;background:#ffffff;border-top:1px solid #e2e8f0;padding-top:6px;margin-top:2px;}
+.clone-timer-row{display:flex;gap:14px;align-items:center;background:#0f1115;border-top:1px solid #1e2229;padding-top:6px;margin-top:2px;}
 .clone-timer{display:flex;flex-direction:column;gap:1px;}
 .clone-timer span{font-size:10px;color:#8a909e;}
-.clone-timer strong{font-size:13px;color:#0f172a;font-variant-numeric:tabular-nums;}
+.clone-timer strong{font-size:13px;color:#fff;font-variant-numeric:tabular-nums;}
 .clone-price-side{margin-left:auto;font-size:11px;color:#8a909e;}
-.clone-bottom{margin-top:10px;background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:10px;}
+.clone-bottom{margin-top:10px;background:#0f1115;border:1px solid #1e2229;border-radius:14px;padding:10px;}
 .clone-amount-row{display:flex;gap:8px;align-items:center;}
-.clone-field{flex:1;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;}
+.clone-field{flex:1;background:#1a1e27;border:1px solid #2a2f3a;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;}
 .clone-field span{font-size:10px;color:#8a909e;}
-.clone-field strong{font-size:14px;color:#0f172a;}
+.clone-field strong{font-size:14px;color:#fff;}
 .clone-icon-row{display:flex;gap:6px;}
-.clone-icon-btn{width:34px;height:34px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;display:grid;place-items:center;color:#0f172a;font-size:12px;}
+.clone-icon-btn{width:34px;height:34px;background:#1a1e27;border:1px solid #2a2f3a;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:12px;}
 .clone-trade-row{display:flex;gap:8px;margin-top:10px;}
-.clone-trade-btn{flex:1;height:44px;border-radius:10px;font-weight:800;font-size:14px;color:#0f172a;}
+.clone-trade-btn{flex:1;height:44px;border-radius:10px;font-weight:800;font-size:14px;color:#fff;}
 .clone-buy{background:#0ab56a;}
 .clone-sell{background:#ef3340;}
-.clone-prediction-strip{margin-top:10px;border:1px solid #24ec9e;border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;font-size:12px;background:#f0fdf4;}
+.clone-prediction-strip{margin-top:10px;border:1px solid #24ec9e;border-radius:8px;padding:6px 10px;display:flex;justify-content:space-between;font-size:12px;background:#0f1a14;}
 .clone-main .chart-card{border-radius:14px;overflow:hidden;}
 .clone-main .trading-grid{gap:10px;}
