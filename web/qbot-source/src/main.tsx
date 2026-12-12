@@ -9,5 +9,6 @@ import './styles/portrait.css'
 import './styles/qbot.css'
 import './styles/charting.css'
 import './styles/clone.css'
+import './styles/flat.css'
 
 createRoot(document.getElementById('root')!).render(<App />)
