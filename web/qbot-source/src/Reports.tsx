@@ -13,6 +13,8 @@ function ActiveSignal({ pair }: { pair: string }) {
   )
 }
 
+const OFF_MARKETS = new Set(['EUR/USD'])
+function isOff(pair: string) { return OFF_MARKETS.has(pair) }
 function MarketList({
   list,
   watch,
@@ -22,29 +24,40 @@ function MarketList({
   watch: Watch
   selectMarket: (market: Market) => void
 }) {
+  const anyOff = list.some((m) => isOff(m.pair))
   return (
-    <div className="market-list">
-      {list.map((m) => (
-        <div className="market-list-item" key={m.pair}>
-          <SaveStar pair={m.pair} watch={watch} />
-          <button type="button" onClick={() => selectMarket(m)}>
-            <PairFlags pair={m.pair} />
-            <span className="list-label">
-              <strong>
-                {m.pair} <span>(OTC)</span>
-              </strong>
-              <small>{fullName(m.pair)}</small>
-            </span>
-            <ActiveSignal pair={m.pair} />
-            <span className="list-price">
-              <strong>{formatPrice(m.pair, m.price)}</strong>
-              <small className={m.change > 0 ? 'positive' : 'negative'}>{changePct(m)}</small>
-            </span>
-            <ChevronRight size={18} />
-          </button>
+    <>
+      {anyOff && (
+        <div style={{ padding:'8px 16px', fontSize:11, color:'#ffb86b', background:'rgba(255,180,80,0.08)', borderTop:'1px solid rgba(255,180,80,0.14)', borderBottom:'1px solid var(--line)', textAlign:'center' }}>
+          These are unavailable will be available on Monday — faded are off
         </div>
-      ))}
-    </div>
+      )}
+      <div className="market-list">
+        {list.map((m) => {
+          const off = isOff(m.pair)
+          return (
+            <div className={`market-list-item${off ? ' off-market' : ''}`} key={m.pair} style={off ? { opacity: 0.48 } : undefined}>
+              <SaveStar pair={m.pair} watch={watch} />
+              <button type="button" onClick={() => { if (!off) selectMarket(m) }} aria-disabled={off ? 'true' : undefined} style={off ? { cursor:'not-allowed' } : undefined}>
+                <PairFlags pair={m.pair} />
+                <span className="list-label">
+                  <strong>
+                    {m.pair} <span>(OTC)</span> {off ? <span style={{ fontSize:10, background:'rgba(255,255,255,0.10)', color:'#a1acc0', padding:'2px 6px', borderRadius:999, marginLeft:6, fontWeight:600 }}>Off</span> : <span style={{ width:7, height:7, background:'#1de9a6', borderRadius:'50%', display:'inline-block', boxShadow:'0 0 6px #1de9a6', marginLeft:6 }} />}
+                  </strong>
+                  <small>{off ? 'Unavailable — back Monday' : fullName(m.pair)}</small>
+                </span>
+                {!off && <ActiveSignal pair={m.pair} />}
+                <span className="list-price">
+                  <strong>{formatPrice(m.pair, m.price)}</strong>
+                  <small className={m.change > 0 ? 'positive' : 'negative'}>{changePct(m)}</small>
+                </span>
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          )
+        })}
+      </div>
+    </>
   )
 }
 export function Watchlist({ watch, selectMarket }: { watch: Watch; selectMarket: (market: Market) => void }) {

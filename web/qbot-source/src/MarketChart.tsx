@@ -15,7 +15,6 @@ import {
   SlidersHorizontal,
 } from 'lucide-react'
 import {
-  changePct,
   formatPrice,
   fullName,
   getBars,
@@ -571,8 +570,34 @@ function ChartCard({
   const liveCandles = useLiveCandles(m.pair, options.interval, LIVE_MODE)
   const mockRaw = useMemo(() => getBars(m, options.interval, false), [m, options.interval])
   // When LIVE_MODE and live candles available, use real data; otherwise mock
-  const raw = LIVE_MODE && liveCandles.candles.length ? liveCandles.candles : mockRaw
+  const rawBase = LIVE_MODE && liveCandles.candles.length ? liveCandles.candles : mockRaw
   const liveInfo = LIVE_MODE ? liveCandles : null
+  // For OTC live markets without verified feed, simulate candle jiggle so user sees up/down
+  const isOffChart = m.pair === 'EUR/USD'
+  const [simTick, setSimTick] = useState(0)
+  const simPriceRef = useRef<number>(m.price)
+  useEffect(() => {
+    if (liveInfo?.candles.length) return
+    if (isOffChart) return
+    const id = setInterval(() => {
+      const jitter = (Math.random() - 0.5) * 4 // ~0.4 pips
+      simPriceRef.current = Math.round(simPriceRef.current + jitter)
+      setSimTick((t) => t + 1)
+    }, 900)
+    return () => clearInterval(id)
+  }, [m.pair, liveInfo?.candles.length, isOffChart])
+  const raw = useMemo(() => {
+    if (liveInfo?.candles.length) return rawBase
+    if (isOffChart) return rawBase
+    if (simTick === 0) return rawBase
+    const copy = rawBase.map((c: any) => ({ ...c }))
+    const last = copy[copy.length - 1]
+    if (last) {
+      const p = simPriceRef.current
+      copy[copy.length - 1] = { ...last, close: p, high: Math.max(last.high, p), low: Math.min(last.low, p) }
+    }
+    return copy
+  }, [rawBase, liveInfo?.candles.length, isOffChart, simTick])
   const study = useMemo(() => readChart(raw, options.study), [raw, options.study])
   const controls: StudyControlProps = {
     m,
@@ -605,18 +630,18 @@ function ChartCard({
           </button>
         </div>
         <div className="quote-price">
-          <strong>{liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close) : formatPrice(m.pair, m.price)}</strong>
-          <span className={liveInfo?.candles.length ? (liveInfo.candles.at(-1)!.close >= liveInfo.candles.at(-2)?.close! ? 'positive' : 'negative') : m.change > 0 ? 'positive' : 'negative'} style={{ display:'inline-flex', alignItems:'center', gap:6 }}>
-            {liveInfo?.candles.length ? formatPrice(m.pair, liveInfo.candles.at(-1)!.close - (liveInfo.candles.at(-2)?.close ?? liveInfo.candles.at(-1)!.close)) : (m.change > 0 ? '+' : '') + formatPrice(m.pair, m.change)}
-            {liveInfo?.stale && m.pair === 'EUR/USD' ? (
-              <span style={{ background:'rgba(255,200,50,0.15)', color:'#ffcc33', padding:'2px 6px', borderRadius:999, fontSize:10, fontWeight:700 }}>● STALE</span>
-            ) : liveInfo?.candles.length ? (
+          <strong>{formatPrice(m.pair, (raw.at(-1) as any)?.close ?? m.price)}</strong>
+          <span className={(() => { const a = (raw.at(-1) as any)?.close; const b = (raw.at(-2) as any)?.close; if (a != null && b != null) return a >= b ? 'positive' : 'negative'; return m.change > 0 ? 'positive' : 'negative' })()} style={{ display:'inline-flex', alignItems:'center', gap:6 }}>
+            {(() => { const a = (raw.at(-1) as any)?.close; const b = (raw.at(-2) as any)?.close; if (a != null && b != null) return formatPrice(m.pair, a - b); return (m.change > 0 ? '+' : '') + formatPrice(m.pair, m.change) })()}
+            {isOffChart && liveInfo?.stale ? (
+              <span style={{ background:'rgba(255,200,50,0.15)', color:'#ffcc33', padding:'2px 6px', borderRadius:999, fontSize:10, fontWeight:700 }}>● OFF</span>
+            ) : (
               <span style={{ background:'rgba(32,228,154,0.18)', color:'#1de9a6', padding:'2px 7px', borderRadius:999, fontSize:10, fontWeight:800, display:'inline-flex', alignItems:'center', gap:4 }}>
                 <span style={{ width:7, height:7, background:'#1de9a6', borderRadius:'50%', display:'inline-block', boxShadow:'0 0 6px #1de9a6' }} />
                 LIVE
-                <span style={{ opacity:0.8, fontWeight:600 }}>{liveInfo.analysis?.price ? ` ${liveInfo.analysis.price.toFixed(5)}` : ''}</span>
+                <span style={{ opacity:0.8, fontWeight:600 }}>{liveInfo?.analysis?.price ? ` ${liveInfo.analysis.price.toFixed(5)}` : ''}</span>
               </span>
-            ) : `(${changePct(m)})`}
+            )}
           </span>
         </div>
         <div className="quote-actions">

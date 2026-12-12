@@ -162,6 +162,23 @@
 .asset-row .watch-star:hover {
   color: var(--green);
 }
+.asset-row.off-market {
+  opacity: 0.52;
+  filter: saturate(0.6);
+}
+.asset-row.off-market .asset-choice {
+  cursor: not-allowed;
+}
+.asset-row.off-market:hover {
+  background: transparent;
+}
+.market-list-item.off-market {
+  opacity: 0.5;
+  filter: saturate(0.6);
+}
+.market-list-item.off-market button {
+  cursor: not-allowed;
+}
 /* Notification menu and account drawer */
 .notifications {
   margin: 0;

@@ -151,7 +151,12 @@ export function Modal({
 }
 
 type AssetProps = { market: Market; selectMarket: (m: Market) => void; watch: Watch; close: () => void }
+const OFF_PAIRS = new Set<string>(['EUR/USD'])
+function isOffMarket(pair: string) {
+  return OFF_PAIRS.has(pair)
+}
 export function AssetPicker({ market, selectMarket, watch, close }: AssetProps) {
+  const hasOff = markets.some((m) => isOffMarket(m.pair))
   return (
     <Modal name="Select an asset" className="asset-picker" close={close}>
       <div className="asset-sheet">
@@ -161,29 +166,40 @@ export function AssetPicker({ market, selectMarket, watch, close }: AssetProps) 
             <X />
           </IconButton>
         </div>
+        {hasOff && (
+          <div style={{ padding:'8px 16px', fontSize:11, color:'#ffb86b', background:'rgba(255,180,80,0.08)', borderBottom:'1px solid rgba(255,180,80,0.14)', textAlign:'center', lineHeight:1.4 }}>
+            These are unavailable will be available on Monday — faded markets are off
+          </div>
+        )}
         <div className="asset-head">
           <span>Asset</span>
           <span>Profit</span>
         </div>
         <div className="asset-list">
-          {markets.map((m) => (
-            <div key={m.pair} className={`asset-row${market.pair === m.pair ? ' selected' : ''}`}>
-              <button
-                type="button"
-                className="asset-choice"
-                aria-label={`${m.pair} (OTC)`}
-                aria-current={market.pair === m.pair}
-                onClick={() => selectMarket(m)}
-              >
-                <span className="asset-symbol">
-                  <PairFlags pair={m.pair} square />
-                  {m.pair} (OTC)
-                </span>
-                <span className="asset-profit">80%</span>
-              </button>
-              <SaveStar pair={m.pair} watch={watch} />
-            </div>
-          ))}
+          {markets.map((m) => {
+            const off = isOffMarket(m.pair)
+            return (
+              <div key={m.pair} className={`asset-row${market.pair === m.pair ? ' selected' : ''}${off ? ' off-market' : ''}`}>
+                <button
+                  type="button"
+                  className="asset-choice"
+                  aria-label={`${m.pair} (OTC)${off ? ' — off, back Monday' : ''}`}
+                  aria-current={market.pair === m.pair}
+                  aria-disabled={off ? 'true' : undefined}
+                  onClick={() => { if (!off) selectMarket(m) }}
+                  style={off ? { opacity: 0.55 } : undefined}
+                >
+                  <span className="asset-symbol">
+                    <PairFlags pair={m.pair} square />
+                    {m.pair} (OTC)
+                    {off ? <span style={{ fontSize:10, background:'rgba(255,255,255,0.10)', color:'#a1acc0', padding:'2px 6px', borderRadius:999, marginLeft:6 }}>Off — back Monday</span> : <span style={{ width:7, height:7, background:'#1de9a6', borderRadius:'50%', display:'inline-block', boxShadow:'0 0 6px #1de9a6', marginLeft:6 }} title="Live" />}
+                  </span>
+                  <span className="asset-profit" style={off ? { background:'#3a3d45', color:'#7a808f' } : undefined}>80%</span>
+                </button>
+                <SaveStar pair={m.pair} watch={watch} />
+              </div>
+            )
+          })}
         </div>
       </div>
     </Modal>
