@@ -849,6 +849,9 @@ async def run_shadow_predictions():
     for item in candidates:
         newest.setdefault(int(item["duration_minutes"]),item)
     feat=indicators(rows)
+    required=("rsi","ema9","ema21","momentum_10","volatility_20","return_1","return_5","return_15","candle_body","candle_range","upper_wick","lower_wick","hour_sin","hour_cos")
+    if any(feat.get(key) is None or not np.isfinite(float(feat[key])) for key in required):
+        return {"created":0,"reason":"FEATURES_UNAVAILABLE_AFTER_SESSION_GAP"}
     model_features={
         "rsi":feat["rsi"]/100.0,
         "ema_spread":(feat["ema9"]/feat["ema21"]-1.0)*1000.0,
