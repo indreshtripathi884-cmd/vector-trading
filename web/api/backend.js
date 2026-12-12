@@ -5,13 +5,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const supplied = String(req.headers["x-site-password"] || "");
-  const expected = String(process.env.SITE_PASSWORD || "");
-  if (expected && supplied !== expected) {
-    res.status(401).json({ error: "Unauthorized" });
-    return;
-  }
-
+  // The dashboard proxy is public read-only; manual review remains protected by the backend admin token.
   const path = String(req.query?.path || "");
   const reviewMatch = /^predictions\/[0-9a-fA-F-]{36}\/manual-review$/.test(path);
   const getAllowed = new Set([
