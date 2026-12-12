@@ -18,7 +18,7 @@ from sklearn.metrics import accuracy_score, brier_score_loss, log_loss
 FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20", "return_1", "return_5", "return_15", "candle_body", "candle_range", "upper_wick", "lower_wick", "hour_sin", "hour_cos", "return_30", "volatility_30", "weekday_sin", "weekday_cos", "rsi_curvature", "ema_momentum", "return_1x5", "return_5x15", "momentum_volatility", "candle_body_range"]
 LEGACY_FEATURE_NAMES = ["rsi", "ema_spread", "momentum_10", "volatility_20"]
 HORIZONS = (3, 5, 15, 30)
-FEATURE_VERSION = "eurusd-m1-feature-set-v5-validation-selected-logistic"
+FEATURE_VERSION = "eurusd-m1-feature-set-v6-90d-history-validation-selected-logistic"
 
 
 def _feature_frame(rows: list[dict[str, Any]]) -> pd.DataFrame:
