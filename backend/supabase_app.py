@@ -596,7 +596,7 @@ class ManualPredictionReview(BaseModel):
 @app.post("/predictions/{prediction_id}/manual-review")
 async def save_manual_prediction_review(prediction_id:str, review:ManualPredictionReview,
                                         authorization:str|None=Header(default=None)):
-    user=await auth_user(authorization)
+    auth(authorization,True)
     prediction=await db_get("fx_predictions",{
         "select":"id,direction","id":f"eq.{prediction_id}","limit":"1"
     })
@@ -607,7 +607,7 @@ async def save_manual_prediction_review(prediction_id:str, review:ManualPredicti
     existing=await db_get("fx_prediction_manual_reviews",{
         "select":"id,reviewer_user_id","prediction_id":f"eq.{prediction_id}","limit":"1"
     })
-    payload={"prediction_id":prediction_id,"reviewer_user_id":user["id"],
+    payload={"prediction_id":prediction_id,"reviewer_user_id":None,"reviewer_label":"admin",
              "outcome":review.outcome,"note":review.note,"reviewed_at":now().isoformat(),
              "updated_at":now().isoformat()}
     if existing and existing[0]["reviewer_user_id"]!=user["id"]:
@@ -625,7 +625,7 @@ async def save_manual_prediction_review(prediction_id:str, review:ManualPredicti
 
 @app.get("/predictions/{prediction_id}/manual-review")
 async def get_manual_prediction_review(prediction_id:str,authorization:str|None=Header(default=None)):
-    await auth_user(authorization)
+    auth(authorization,True)
     prediction=await db_get("fx_predictions",{
         "select":"id","id":f"eq.{prediction_id}","limit":"1"
     })
@@ -639,7 +639,7 @@ async def get_manual_prediction_review(prediction_id:str,authorization:str|None=
 
 @app.get("/predictions")
 async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
-    params={"select":"*,fx_prediction_results(actual_price,outcome,evaluated_at,reason)","order":"created_at.desc","limit":str(limit)}
+    params={"select":"*,fx_prediction_results(actual_price,outcome,evaluated_at,reason),fx_prediction_manual_reviews(outcome,reviewed_at,note)","order":"created_at.desc","limit":str(limit)}
     if symbol: pair_ok(symbol); params["symbol"]=f"eq.{symbol}"
     rows=await db_get("fx_predictions",params)
     artifacts=await db_get("fx_model_artifacts",{
@@ -652,6 +652,8 @@ async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
             "SOURCE_MATCH" if row["model_training_source"]==row.get("source") else "MODEL_SOURCE_MISMATCH")
         if row["validity_status"]=="MODEL_SOURCE_MISMATCH":
             row["direction"]="INVALID SOURCE"
+        review=row.pop("fx_prediction_manual_reviews",None)
+        row["manual_review"]=review[0] if isinstance(review,list) and review else None
         result=row.pop("fx_prediction_results",None)
         if isinstance(result,list) and result:
             row.update(result[0]); row["result_status"]="EVALUATED"
