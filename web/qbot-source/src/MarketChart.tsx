@@ -199,7 +199,8 @@ function timeFromCandle(candle: any, precise = false) {
   return showSec ? `${day} · ${secClock}` : (precise ? `${day} · ${clock}` : clock)
 }
 
-function valueTicks(min: number, max: number) {
+void 0; // @ts-ignore
+function _valueTicks(min: number, max: number) {
   const rawStep = (max - min) / 5
   const base = 10 ** Math.floor(Math.log10(rawStep))
   const step = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map((f) => f * base).find((i) => i >= rawStep) || base * 10
@@ -274,45 +275,36 @@ function SnapshotPlot({
     [m, interval, compressed, visible, isLive],
   )
   const fmt = (value: number) => formatPrice(m.pair, value)
-  const leftPad = compact ? 8 : 14
-  const rightPad = compact ? 60 : 84
-  const W = Math.max(100, width - leftPad - rightPad)
-  const H = Math.max(70, height - (compact ? 23 : 32))
-  const finishX = W - (compact ? 6 : 12)
-  const stripWidth = live ? Math.min( W * 0.18, Math.max(compact ? 42 : 56, Math.min(compact ? 74 : 96, W * 0.14))) : 0
-  const lastX = live ? finishX - stripWidth : W - (compact ? 10 : 18)
-  const unit = (lastX - leftPad) / (bars.length - 0.5)
-  // FLAT SOLID redesign: TradingView-clean — solid fill, no gradient/glow, precise border
-  const body = Math.max(2, Math.min(unit * 0.55, expanded ? (compact ? 9 : 12) : 8.5))
-  const high = Math.max(...bars.map((bar: any) => bar.high)),
-    low = Math.min(...bars.map((bar: any) => bar.low))
-  const rawPad = (high - low) * 0.12
-  // freeze Y domain for live — prevents vertical khisak/jitter on every tick (was recalculating min/max each 100ms)
-  const domainRef = useRef<{min:number, max:number}|null>(null)
-  const rawMin = low - rawPad, rawMax = high + rawPad
-  if (!domainRef.current) domainRef.current = {min: rawMin, max: rawMax}
-  else {
-    // only expand, never contract quickly; contract lerp 2% per frame to avoid shake
-    const cur = domainRef.current
-    const nextMin = rawMin < cur.min ? rawMin : cur.min * 0.98 + rawMin * 0.02
-    const nextMax = rawMax > cur.max ? rawMax : cur.max * 0.98 + rawMax * 0.02
-    domainRef.current = {min: nextMin, max: nextMax}
-  }
-  const pad = rawPad
-  const original = m.pair === 'EUR/USD' && interval === '1m' && count === raw.length
-  const x = (i: number) => (i + 0.5) * unit + leftPad
+  // Q-BOT (2).html SAME-TO-SAME geometry: w=W-69, dx=w/(n+2), y0=48+max*ys
+  const W = Math.max(100, width)
+  const H = Math.max(160, height)
+  const w = W - 69 // gutter for price labels (Q-bot W-69)
+  const n = bars.length
+  const dx = w / (n + 2)
+  const body = dx * 0.72 // Q-bot .72 width, wick 1.15
+  const finishX = w
+  const lastX = w
+  const high = Math.max(...bars.map((bar: any) => bar.high))
+  const low = Math.min(...bars.map((bar: any) => bar.low))
+  const rangeRaw = high - low || 1
+  const pad = rangeRaw * 0.08
+  // Q-bot y scale: ys=(H-(volume?119:80))/range , y0=48+max*ys
+  const showVolume = true
+  const ys = (H - (showVolume ? 119 : 80)) / (rangeRaw + pad*2 || 1)
+  const y0 = 48 + (high + pad) * ys
+  const min = low - pad
+  const max = high + pad
+  const y = (v: number) => y0 - v * ys
+  const x = (i: number) => (i + 0.65) * dx
   const pointX = (index: number) => x(compressed ? Math.floor(index / 2) : index - first)
-  const min = original ? 108325 : (isLive ? domainRef.current!.min : low - pad)
-  const max = original ? 108566 : (isLive ? domainRef.current!.max : high + pad)
-  const y = (v: number) => ((max - v) / (max - min)) * H
   // Drawing points use fractional candle indices and prices, not screen pixels.
   const step = compressed ? 2 : 1
   const projectX = (index: number) => x((index - bars[0].index) / step)
   const dataPoint = (px: number, py: number): [number, number] => [
-    bars[0].index + ((px - x(0)) * step) / unit,
-    max - (py / H) * (max - min),
+    bars[0].index + ((px - x(0)) * step) / dx,
+    (y0 - py) / ys,
   ]
-  const metrics = { W, H, x: pointX, y, compact, projectX, dataPoint }
+  const metrics = { W: w, H, x: pointX, y, compact, projectX, dataPoint }
   const open = (record: Review) => {
     setCursor(null)
     setRecord(record)
@@ -330,16 +322,7 @@ function SnapshotPlot({
   const priceY = Math.max(compact ? 11 : 14, Math.min(H - 9, y(lastClose)))
   const priceColor = lastClose >= prevClose ? 'var(--green)' : 'var(--red)'
   // time labels: adapt to zoom like video — dense when zoomed in (5s -> show seconds)
-  const tickCount = Math.min(8, Math.max(2, Math.floor(lastX / (compact ? (interval==='5s'? 42:55) : (interval==='5s'?64:84)))))
-  const tickIndices = expanded
-    ? Array.from({ length: tickCount }, (_, i) => first + Math.floor(((i + 0.5) * count) / tickCount))
-    : interval === '5s'
-      ? (lastX < 240 ? [10, 30, 50] : [5, 18, 31, 44, 57, 70])
-      : lastX < 210
-      ? [10, 34, 58]
-      : interval === '1H' || lastX < 275
-        ? [6, 30, 54, 78]
-        : [7, 22, 37, 52, 67, 82]
+  // Q-bot time labels handled inside axes
   const line = bars.map((b: any, i: number) => `${i ? 'L' : 'M'}${x(i)} ${y(b.close)}`).join(' ')
   const current = cursor === null ? null : bars[cursor]
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -390,9 +373,9 @@ function SnapshotPlot({
               if (drawings.tool) return
               const left = event.currentTarget.getBoundingClientRect().left
               const offset = event.clientX - left
-              const newIndex = Math.min(bars.length - 1, Math.max(0, Math.round((offset - x(0)) / unit)))
+              const newIndex = Math.min(bars.length - 1, Math.max(0, Math.round((offset - x(0)) / dx)))
               setCursor((previous) =>
-                previous === newIndex || offset > lastX + Math.max(unit / 2, 5) ? null : newIndex,
+                previous === newIndex || offset > lastX + Math.max(dx / 2, 5) ? null : newIndex,
               )
             }}
           >
@@ -401,84 +384,67 @@ function SnapshotPlot({
                 <stop stopColor={priceColor} stopOpacity=".18" />
                 <stop offset="1" stopColor={priceColor} stopOpacity="0" />
               </linearGradient>
-              {/* FLAT SOLID — no gradients, pure flat color */}
             </defs>
-            <g className="axes" fontSize={compact ? 10 : 12}>
-              {isLive
-                ? bars.filter((_: any, i: number) => i % Math.max(1, Math.ceil(bars.length / 6)) === 0).map((b: any) => {
-                    const axisX = x(bars.indexOf(b))
-                    if (live && lastX - axisX < (compact ? 33 : 48)) return null
-                    return (
-                      <g key={b.index}>
-                        {grid && <path d={`M${axisX} 0V${H}`} />}
-                        <text x={axisX} y={height - (compact ? 5 : 8)} textAnchor="middle">
-                          {timeFromCandle(b)}
-                        </text>
-                      </g>
-                    )
-                  })
-                : tickIndices.map((index) => {
-                    const axisX = compressed ? x((index - 0.5) / 2) : pointX(index)
-                    if (live && lastX - axisX < (compact ? 33 : 48)) return null
-                    return (
-                      <g key={index}>
-                        {grid && <path d={`M${axisX} 0V${H}`} />}
-                        <text x={axisX} y={height - (compact ? 5 : 8)} textAnchor="middle">
-                          {timeAt(interval, index, false, expanded)}
-                        </text>
-                      </g>
-                    )
-                  })}
-              {valueTicks(min, max).map((level) => {
-                const tickY = y(level)
-                const dist = tickY - priceY
-                const labelY = price && compact && Math.abs(dist) < 18 ? priceY + Math.sign(dist) * 18 : tickY
-                const labelFits =
-                  (!price || Math.abs(dist) > (compact ? 12 : 19)) && labelY > 3 && labelY < H - 4
-                return (
-                  <g key={level}>
-                    {grid && <path d={`M0 ${tickY}H${W}`} />}
-                    {labelFits && (
-                      <text
-                        dominantBaseline="central"
-                        x={W + (width - W) / 2 + 3}
-                        y={labelY}
-                        textAnchor="middle"
-                      >
-                        {fmt(level)}
+            {/* Q-BOT SAME-TO-SAME axes: horizontal #24272d, price labels w+8, time labels every ceil(81/dx) */}
+            <g className="axes" fontSize={11} fontFamily="Inter, sans-serif">
+              {(() => {
+                const steps = Math.max(4, Math.round((H - 82) / 48))
+                const delta = (max - min) / steps
+                return Array.from({length: steps + 1}).map((_, i) => {
+                  const v = max - delta * i
+                  const yy = y(v)
+                  return (
+                    <g key={i}>
+                      {grid && <path d={`M0 ${yy}H${w}`} stroke="#24272d" strokeWidth={0.7} />}
+                      <text x={w + 8} y={yy} dominantBaseline="central" textAnchor="start" fill="#9096a2" fontSize={11}>
+                        {fmt(v)}
                       </text>
-                    )}
+                    </g>
+                  )
+                })
+              })()}
+              {bars.map((b:any, i:number) => {
+                if (i < 3 || i % Math.max(1, Math.ceil(81 / dx)) !== 0) return null
+                const ax = x(i)
+                return (
+                  <g key={"t"+b.index}>
+                    {grid && <path d={`M${ax} 32V${H - 25}`} stroke="#24272d" strokeWidth={0.7} />}
+                    <text x={ax - 13} y={H - 13} textAnchor="start" fill="#9096a2" fontSize={11}>
+                      {isLive ? timeFromCandle(b).slice(0,5) : timeAt(interval, b.index, false, expanded).slice(0,5)}
+                    </text>
                   </g>
                 )
               })}
-              <path d={`M0 ${H}H${W}V0`} />
+              <path d={`M0 ${H}H${w}V0`} stroke="#24272d" strokeWidth={0.7} />
             </g>
             {price && (
               <path
-                d={`M0 ${priceY}H${live ? lastX : W + 8}`}
+                d={`M0 ${priceY}H${w}`}
                 stroke={priceColor}
-                strokeOpacity=".69"
-                strokeWidth="1.1"
+                strokeOpacity={0.72}
+                strokeWidth={1.1}
                 strokeDasharray="4 4"
               />
             )}
-            <StudyOverlay study={study} plot={{ ...metrics, W: live ? lastX + 4 : W }} />
+            <StudyOverlay study={study} plot={{ ...metrics, W: w }} />
             {type === 'Candles' ? (
               <g className="candle-layer flat-solid" style={{ willChange: 'transform' } as any}>
               {bars.map((bar: any, i: number) => {
                 const bullish = bar.close >= bar.open
-                const color = bullish ? 'var(--up-bar)' : 'var(--down-bar)'
+                const color = bullish ? '#32d6a1' : '#fa6778'
                 const bodyH = Math.abs(y(bar.close) - y(bar.open))
-                const isDoji = bodyH < 1.2
+                const isDoji = bodyH < 1.15
                 const bodyY = Math.min(y(bar.open), y(bar.close))
                 const cx = x(i)
+                const volRaw = (bar as any).volume ?? Math.abs(bar.high - bar.low) * 0.015 + 6
+                const vol = Math.min(35, Math.max(2, volRaw))
                 return (
                   <g key={bar.index} data-candle={bar.index} data-dir={bullish ? 'up' : 'down'}>
-                    {/* wick — flat solid 1px, square cap */}
+                    {/* Q-BOT wick 1.15px solid, body .72*dx */}
                     <path
                       d={`M${cx} ${y(bar.high)}V${y(bar.low)}`}
                       stroke={color}
-                      strokeWidth={1}
+                      strokeWidth={1.15}
                       strokeLinecap="square"
                       shapeRendering="crispEdges"
                     />
@@ -486,36 +452,29 @@ function SnapshotPlot({
                       <path d={`M${cx - body/2} ${bodyY}H${cx + body/2}`} stroke={color} strokeWidth={1} />
                     ) : (
                       <rect
-                        x={cx - body / 2}
+                        x={cx - dx * 0.36}
                         y={bodyY}
-                        width={body}
-                        height={Math.max(1.25, bodyH)}
-                        rx={0.6}
-                        ry={0.6}
+                        width={dx * 0.72}
+                        height={Math.max(1.4, bodyH)}
+                        rx={0}
+                        ry={0}
                         fill={color}
                         shapeRendering="crispEdges"
                       />
                     )}
+                    {/* Q-BOT volume same color + '55' ~ 33% */}
+                    <rect
+                      x={cx - dx * 0.36}
+                      y={H - 26 - vol}
+                      width={dx * 0.72}
+                      height={vol}
+                      fill={color}
+                      fillOpacity={0.33}
+                      rx={0}
+                    />
                   </g>
                 )
               })}
-              {/* volume — flat translucent bars bottom 18% */}
-              <g className="volume-layer" opacity={0.38}>
-                {bars.map((bar: any, i: number) => {
-                  const vol = (bar.volume ?? Math.abs(bar.high - bar.low) * 0.8 + Math.random()*40) as number
-                  return (
-                    <rect
-                      key={`v-${bar.index}`}
-                      x={x(i) - body/2}
-                      y={H - Math.min(32, Math.max(2, vol * 0.12))}
-                      width={body}
-                      height={Math.min(32, Math.max(2, vol * 0.12))}
-                      fill={bar.close >= bar.open ? 'var(--up-bar)' : 'var(--down-bar)'}
-                      rx={0.5}
-                    />
-                  )
-                })}
-              </g>
               </g>
             ) : (
               <g>
@@ -550,25 +509,39 @@ function SnapshotPlot({
             {price && (
               <g>
                 <rect
-                  x={W + (compact ? 3 : 5)}
-                  y={priceY - (compact ? 10.5 : 13)}
-                  width={width - W - (compact ? 3 : 5)}
-                  height={compact ? 21 : 26}
-                  rx={compact ? 4 : 5}
-                  fill={lastClose >= prevClose ? '#06ae6c' : '#df354c'}
+                  x={w}
+                  y={priceY - 10}
+                  width={65}
+                  height={35}
+                  rx={4}
+                  fill={lastClose >= prevClose ? '#32d6a1' : '#fa6778'}
                 />
                 <text
                   className="price-label"
-                  x={W + (width - W) / 2 + (compact ? 1.5 : 2.5)}
-                  y={priceY + 0.5}
-                  textAnchor="middle"
+                  x={w + 7}
+                  y={priceY}
+                  textAnchor="start"
                   dominantBaseline="central"
-                  fill="#fff"
-                  fontWeight="620"
-                  fontSize={compact ? 11 : 13}
+                  fill="#091511"
+                  fontWeight={600}
+                  fontSize={11}
                 >
                   {fmt(lastClose)}
                 </text>
+                {true && bars.at(-1) && (bars.at(-1) as any).time && (
+                  <text
+                    x={w + 15}
+                    y={priceY + 12}
+                    textAnchor="start"
+                    dominantBaseline="central"
+                    fill="#091511"
+                    fontWeight={500}
+                    fontSize={10}
+                    opacity={0.95}
+                  >
+                    {(() => { const t=(bars.at(-1) as any).time; const ms=(minutes[interval]||1)*60000; const sec=Math.max(0, Math.ceil((t+ms-Date.now())/1000)); return (sec>=3600?Math.floor(sec/3600)+":" : "")+String(Math.floor(sec/60)%60).padStart(2,"0")+":"+String(sec%60).padStart(2,"0") })()}
+                  </text>
+                )}
               </g>
             )}
             {current && !drawings.tool && cursor !== null && (
@@ -585,7 +558,7 @@ function SnapshotPlot({
             {isLive && (
               <g pointerEvents="none">
                 {/* FLAT SOLID live dot — minimal 3px, no pulse glow */}
-                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={3.2} fill={bars[bars.length-1].close >= bars[bars.length-1].open ? '#0ecb81' : '#ff4757'} stroke="white" strokeWidth={0.9} />
+                <circle cx={x(bars.length-1)} cy={y(bars[bars.length-1].close)} r={3.2} fill={bars[bars.length-1].close >= bars[bars.length-1].open ? '#32d6a1' : '#fa6778'} stroke="white" strokeWidth={0.9} />
               </g>
             )}
           </svg>
