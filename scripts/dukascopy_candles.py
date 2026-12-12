@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
-INSTRUMENTS = ("EURUSD", "GBPUSD", "USDJPY")
+INSTRUMENTS = ("EURUSD",)  # Vektor production scope: EUR/USD only
 TIMEFRAMES = ("M1", "M5", "M15", "H1")
 TIMEFRAME_MINUTES = {"M1": 1, "M5": 5, "M15": 15, "H1": 60}
 POINTS = {"EURUSD": 100000, "GBPUSD": 100000, "USDJPY": 1000}
