@@ -404,10 +404,13 @@
 .plot {
   position: relative;
   flex: 1;
-  margin: 12px 15px 7px 17px;
+  margin: 12px 15px 10px 17px;
   min-height: 0;
   min-width: 0;
-  border-radius: 4px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0b121d;
+  border: 1px solid rgba(255,255,255,0.04);
 }
 .plot:focus-visible {
   outline-width: 1px;
@@ -418,9 +421,10 @@
   position: absolute;
   inset: 0;
   cursor: crosshair;
-  overflow: visible;
+  overflow: hidden;
   touch-action: pan-y pinch-zoom;
   user-select: none;
+  border-radius: 6px;
 }
 .price-chart .axes path {
   stroke: #1a2330;

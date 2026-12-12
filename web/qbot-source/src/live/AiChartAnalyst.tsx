@@ -59,7 +59,7 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
     <div style={variant==='overlay' ? { width: plot.W, height: plot.H, position:'relative' } : undefined}>
       {/* SVG overlay for AI lines — absolutely positioned over the chart canvas area */}
       {on && showOverlay && (
-        <svg width={plot.W} height={plot.H} style={{ position:'absolute', left:0, top:0, pointerEvents:'none', overflow:'visible' }} aria-hidden>
+        <svg width={plot.W} height={plot.H} style={{ position:'absolute', left:0, top:0, pointerEvents:'none', overflow:'hidden' }} aria-hidden>
           {/* trend line across last 34 bars */}
           <line x1={plot.x(trend.x1)} y1={plot.y(trend.y1)} x2={plot.x(trend.x2)} y2={plot.y(trend.y2)} stroke={biasColor} strokeWidth={plot.compact?1.6:2} strokeDasharray="7 4" opacity={0.9} />
           <circle cx={plot.x(trend.x1)} cy={plot.y(trend.y1)} r={plot.compact?2.2:3.2} fill={biasColor} stroke="#0b1321" strokeWidth={1} />
@@ -68,8 +68,9 @@ export function AiDrawOverlay({ raw, analysis, plot, pair, variant='both' }: Pro
           {levels.map((l, i)=> (
             <g key={i} opacity={0.95}>
               <line x1={0} x2={plot.W} y1={plot.y(l.price)} y2={plot.y(l.price)} stroke={l.kind==='support' ? '#20e49a' : '#ff5a6e'} strokeWidth={1.3} strokeDasharray={l.strength>1 ? '0' : '6 4'} opacity={0.85} />
-              <rect x={plot.W- (plot.compact?46:62)} y={plot.y(l.price)- (plot.compact?8:10)} width={plot.compact?44:60} height={plot.compact?16:20} rx={6} fill={l.kind==='support' ? '#0b241a' : '#2b1420'} stroke={l.kind==='support' ? '#20e49a' : '#ff5a6e'} strokeOpacity={0.7} />
-              <text x={plot.W- (plot.compact?24:32)} y={plot.y(l.price)+ (plot.compact?4:5)} textAnchor="middle" fontSize={plot.compact?8:10} fill={l.kind==='support' ? '#8ff0c8' : '#ffb3be'} fontWeight={700}>{(l.price/100000).toFixed(5)}</text>
+              {(() => { const ly = Math.max(10, Math.min(plot.H - 10, plot.y(l.price))); return (<>
+              <rect x={plot.W- (plot.compact?46:62)} y={ly- (plot.compact?8:10)} width={plot.compact?44:60} height={plot.compact?16:20} rx={6} fill={l.kind==='support' ? '#0b241a' : '#2b1420'} stroke={l.kind==='support' ? '#20e49a' : '#ff5a6e'} strokeOpacity={0.7} />
+              <text x={plot.W- (plot.compact?24:32)} y={ly+ (plot.compact?4:5)} textAnchor="middle" fontSize={plot.compact?8:10} fill={l.kind==='support' ? '#8ff0c8' : '#ffb3be'} fontWeight={700}>{(l.price/100000).toFixed(5)}</text></>)})()}
             </g>
           ))}
         </svg>

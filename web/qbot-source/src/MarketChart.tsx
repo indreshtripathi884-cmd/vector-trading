@@ -544,10 +544,12 @@ function SnapshotPlot({
         )}
       </div>
       {selectedCandle && (
-        <PastCandleInspector candle={selectedCandle} pair={m.pair} allCandles={bars} />
+        <div style={{ margin:'10px 12px 0', paddingTop:8, borderTop:'1px solid rgba(255,255,255,0.06)' }}>
+          <PastCandleInspector candle={selectedCandle} pair={m.pair} allCandles={bars} />
+        </div>
       )}
       {isLive && liveAnalysis && (
-        <div style={{ marginTop:8 }}>
+        <div style={{ margin:'10px 12px 0', paddingBottom:6 }}>
           <AiDrawOverlay raw={bars} analysis={liveAnalysis} plot={{ W, H, x, y, compact }} pair={m.pair} variant="card" />
         </div>
       )}
@@ -637,8 +639,8 @@ function ChartCard({
         </div>
       )}
       {liveInfo?.stale && (
-        <div className="notice" style={{ margin: '8px 0', fontSize: 11, background:'rgba(255,204,51,0.09)', border:'1px solid rgba(255,204,51,0.18)', borderLeft:'3px solid #ffcc33' }}>
-          ⏸ Weekend — market closed. Chart shows last verified candles from <b>{liveInfo.raw?.latest_at ? new Date(liveInfo.raw.latest_at).toUTCString() : 'Fri 22:00 UTC'}</b>. Live ticks resume at market open. This is expected — not an error.
+        <div className="notice" style={{ margin: '8px 12px', fontSize: 11, background:'rgba(255,204,51,0.09)', border:'1px solid rgba(255,204,51,0.18)', borderLeft:'3px solid #ffcc33', lineHeight:1.5, padding:'8px 10px', borderRadius:8 }}>
+          ⏸ <b>Weekend — market closed.</b> Chart shows last verified candles from <b>{liveInfo.raw?.latest_at ? new Date(liveInfo.raw.latest_at).toUTCString() : 'Fri 22:00 UTC'}</b>. Live ticks resume at market open — not an error.
         </div>
       )}
       <SnapshotPlot
