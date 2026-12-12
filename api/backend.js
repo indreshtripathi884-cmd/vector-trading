@@ -72,7 +72,13 @@ export default async function handler(req, res) {
     const responseBody = await upstream.text();
     res.status(upstream.status);
     res.setHeader("content-type", upstream.headers.get("content-type") || "application/json");
-    res.setHeader("cache-control", "no-store, max-age=0");
+    // Market chart and analysis are read-only GETs. A short edge cache keeps the
+    // first paint fast, so the UI does not show its demo series while waiting.
+    const cacheable = method === "GET" && isMarket;
+    res.setHeader(
+      "cache-control",
+      cacheable ? "public, s-maxage=20, stale-while-revalidate=300" : "no-store, max-age=0"
+    );
     res.send(responseBody);
   } catch {
     res.status(502).json({ error: "Backend unavailable" });
