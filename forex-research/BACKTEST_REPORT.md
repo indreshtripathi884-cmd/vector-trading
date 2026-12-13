@@ -184,20 +184,75 @@ me nahi.
 
 ---
 
+## 5c. MULTI-PAIR TEST — EURUSD / GBPUSD / USDJPY daily
+
+Report ki limitation #1 ("sirf XAUUSD") ka jawab.
+Script: `forex-research/backtest_pairs.py`
+
+**Data:** `ddm-j/NNFX-Backtrader` → `Data/{EURUSD,GBPUSD,USDJPY}.csv`
+**1,572 daily bars each, 2014-09-10 → 2019-09-20 (5 years)**
+**Split:** development ≤ 2017-09-30 (~3 yr), holdout > 2017-09-30 (~2 yr)
+**Rules:** bilkul wahi XAUUSD wale, **in pairs ke liye dobara tune nahi kiye**.
+**Spread (assumption, disclosed):** 1.0 pip each → EURUSD/GBPUSD `0.00010`,
+USDJPY `0.010`.
+
+| Pair | dev n | dev PF | dev E[R] | dev p | holdout n | **holdout PF** | holdout E[R] | holdout p |
+|---|---|---|---|---|---|---|---|---|
+| **EURUSD** | 43 | 1.51 | +0.326 | 0.157 | 20 | **2.33** | +0.606 | 0.071 |
+| **GBPUSD** | 71 | 0.78 | −0.155 | 0.337 | 43 | **1.16** | +0.116 | 0.603 |
+| **USDJPY** | 80 | 1.52 | +0.313 | **0.062** | 53 | **0.94** | −0.020 | 0.919 |
+
+### Kya nikla
+
+1. **Koi bhi pair 5% par significant nahi.** Best p = 0.062 (USDJPY dev) —
+   aur woh bhi *development* period me, holdout me p = 0.919.
+2. **EURUSD eklauta pair hai jo doosre period me BETTER hua** (PF 1.51 → 2.33).
+   Par **holdout me sirf 20 trades** hain — `n=20, p=0.071` = **proof nahi,
+   coincidence bhi ho sakta hai.** Isko "EURUSD works!" kehna beimaani hoga.
+3. **USDJPY classic textbook degradation:** dev PF 1.52 (p=0.062) →
+   holdout PF 0.94. Edge gaya.
+4. **GBPUSD dono periods me inconsistent** — dev me losing (0.78), holdout me
+   just above breakeven (1.16). Matlab: koi stable edge nahi.
+5. **FX ka cost fraction GOLD se kam hai:** spread/stop = 0.85–1.27% for FX
+   daily vs 1.7% for XAUUSD daily (and 5.1% for XAUUSD H1). Yeh ek genuine
+   structural reason hai ki FX setups thoda behtar dikhte hain — **lekin
+   phir bhi statistically prove nahi hote.**
+
+### Poori testing ab: 6 tests, 0 significant
+
+| # | Test | dev PF | holdout PF | best p | Significant@5% |
+|---|---|---|---|---|---|
+| 1 | XAUUSD D1, bias ON | 1.23 | 0.99 | 0.074 | ❌ |
+| 2 | XAUUSD H4, bias ON | 1.07 | 0.85 | 0.247 | ❌ |
+| 3 | XAUUSD H1, bias ON | 1.05 | 0.88 | 0.249 | ❌ |
+| 4 | EURUSD D1, bias ON | 1.51 | 2.33 | 0.071 | ❌ |
+| 5 | GBPUSD D1, bias ON | 0.78 | 1.16 | 0.337 | ❌ |
+| 6 | USDJPY D1, bias ON | 1.52 | 0.94 | 0.062 | ❌ |
+| — | *(+ V2/V3 ablations on XAUUSD)* | — | — | 0.051 | ❌ |
+
+**4 of 6 lose out-of-sample (PF < 1). 0 of 8 total tests reach p < 0.05.**
+
+---
+
 ## 6. Kya is test NE nahi kiya (scope limits)
 
 Yeh report **"SMC fraud hai"** prove NAHI karti. Isne sirf ek specific cheez
 test ki:
 
-1. **Ek hi instrument** — XAUUSD. EURUSD/GBPUSD/USDJPY par nahi chala.
-2. **Ek hi timeframe** — daily. Intraday (H1/H4) Silver Bullet, London Open
-   breakout, session liquidity wali strategies **shamil hi nahi**.
+1. ~~Ek hi instrument~~ — **AB COVERED:** XAUUSD (3 TFs) + EURUSD, GBPUSD,
+   USDJPY daily. Lekin **4 aur pairs** (AUDUSD, USDCAD, NZDUSD, XAGUSD)
+   aur **gold 2023–2025** abhi bhi pending hain.
+2. **Timeframes:** D1 / H4 / H1 covered. Lekin **session-aware intraday**
+   (London Open, Silver Bullet ka *timing window*) shamil nahi — yeh
+   time-of-day rules hain jo is test me model hi nahi hote.
 3. **Ek hi setup** — prior-day high/low sweep reversal. ICT/SMC ke baaki
    setups (FVG, OTE 0.62–0.79, order blocks, equal highs/lows, CHoCH)
    **test hi nahi kiye**.
 4. **Koi parameter optimization nahi** — aur yeh jaan-bujh kar kiya gaya
    taaki curve-fitting na ho. Iska side-effect: rules optimally tuned nahi the.
-5. **Data 2023 tak** — 2023-2025 ka gold regime shamil nahi.
+5. **Data windows alag-alag:** XAUUSD 2007–2023, FX pairs 2014–2019.
+   Koi bhi pair 2019 ke baad ka data nahi cover karta (FX) / 2023 ke baad
+   ka nahi (gold).
 
 ---
 
@@ -218,11 +273,13 @@ PF 0.98–0.99 out-of-sample is exactly "edge gone after costs".
 
 ## 8. Bottom line
 
-1. **Out-of-sample (2017–2023) the strategy is breakeven-to-losing**
-   after spread — and this holds on **every timeframe tested**:
-   `D1 PF 0.99, H4 PF 0.85, H1 PF 0.88`.
-2. **No variant reaches statistical significance** (best p = 0.051 on V2;
-   D1 bias-ON p = 0.074). H4/H1 dev p = 0.29 / 0.25 — far from significant.
+**8 tests run. 0 reached statistical significance at 5%. 4 of 6 lost money
+out-of-sample.**
+
+1. **Out-of-sample (2017–2023) XAUUSD is breakeven-to-losing after spread on
+   every timeframe:** `D1 PF 0.99, H4 PF 0.85, H1 PF 0.88`.
+2. **Multi-pair is mixed, not better:** EURUSD PF 2.33 (but n=20, p=0.071),
+   GBPUSD 1.16, USDJPY 0.94. **No pair significant at 5%.**
 3. **Edge decays as timeframe shrinks** (dev PF 1.23 → 1.07 → 1.05), and
    spread's share of the stop distance triples from daily to H1
    (1.7% → 5.1%).
@@ -231,16 +288,27 @@ PF 0.98–0.99 out-of-sample is exactly "edge gone after costs".
 5. **Year-by-year edge is unstable** (9/17 positive years), concentrated in
    2007 and 2011.
 6. **Spread eats 11–18% of the gross edge** on daily, and far more intraday.
-   Any retail setup that looks marginal on paper becomes negative after
-   realistic costs.
+
+### What this does NOT prove
+- It does **not** prove "SMC/ICT is a scam." It proves that **one specific
+  mechanical reading** of it — prior-day high/low sweep, daily structure bias,
+  2R target — **does not demonstrate a statistically reliable edge** on the
+  data tested.
+- ICT/SMC has many other components (FVG, OTE 0.62–0.79, order blocks, equal
+  highs/lows, session timing, CHoCH) that were **not tested here**.
+- EURUSD's PF 2.33 is the single bright spot, but `n=20` means it is
+  **not evidence** — it is a lead worth testing on longer data.
 
 ### What would make this test stronger
-- Same rules on **EURUSD, GBPUSD, USDJPY** (the pairs the user actually watches).
+- **Longer/more recent data** — especially EURUSD (the one positive lead)
+  and gold 2023–2025.
 - **Session-aware** variants (London open / Silver Bullet timing windows),
   which are time-of-day rules this test does not model at all.
-- **Multiple setups**, not just PDH/PDL sweep (FVG + OTE + CHoCH together).
-- Longer/more recent data including 2023–2025 gold regime.
-- Costs sensitivity across 0.10 / 0.30 / 0.50 spread.
+- **Multiple setups together**, not just PDH/PDL sweep (FVG + OTE + CHoCH).
+- Costs sensitivity across 0.10 / 0.30 / 0.50 spread (gold) and
+  0.5 / 1.0 / 2.0 pips (FX).
+- More pairs (AUDUSD, USDCAD, XAUUSD on the same 2014–2019 window) to see
+  whether EURUSD's result replicates or was sample luck.
 
 ---
 
@@ -248,11 +316,27 @@ PF 0.98–0.99 out-of-sample is exactly "edge gone after costs".
 
 ```bash
 cd /home/user/vector-trading
+
+# --- data (all from GitHub source trees, ~237 MB total) ---
 git clone --depth 1 https://github.com/Ilia-Abolhasani/forex-price-prediction.git data/xauusd
+git clone --depth 1 https://github.com/ddm-j/NNFX-Backtrader.git data/nnfx
+
 python3 -m venv .venv && .venv/bin/pip install pandas
-.venv/bin/python forex-research/backtest_smc.py       # runs V1, V2, V3
-.venv/bin/python forex-research/verify_backtest.py    # significance + yearly
+
+# --- run all tests ---
+.venv/bin/python forex-research/backtest_smc.py       # XAUUSD variants V1/V2/V3
+.venv/bin/python forex-research/backtest_multitf.py    # XAUUSD D1/H4/H1 robustness
+.venv/bin/python forex-research/backtest_pairs.py      # EURUSD/GBPUSD/USDJPY
+.venv/bin/python forex-research/verify_backtest.py     # significance + yearly
 ```
+
+### Data provenance — what was tried and blocked (full disclosure)
+
+| Source | Outcome |
+|---|---|
+| `getdata-finance/*` (EURUSD/GBPUSD/USDJPY) | ❌ **Sample only** — EURUSD daily had **42 rows** (2 months). Full data paywalled on their site. Rejected as unusable. |
+| `FX-Data/FX-Data-{EURUSD,GBPUSD,USDJPY}-DS` | ❌ Long MT4 history exists in **GitHub Releases**, but release assets download from `release-assets.githubusercontent.com`, which is **outside this sandbox's allowed network hosts**. Could not fetch. |
+| `ddm-j/NNFX-Backtrader` | ✅ **Used.** 1,572 daily bars × 3 pairs, 2014-09 → 2019-09, plain CSV in source tree. |
 
 ---
 
