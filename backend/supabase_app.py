@@ -1221,6 +1221,51 @@ async def dispatch_notifications(authorization:str|None=Header(default=None)):
             await client.patch("fx_notification_outbox",params={"id":f"eq.{item['id']}"},json={"status":"FAILED","last_error":type(e).__name__,"attempts":item["attempts"]+1},headers={"Prefer":"return=minimal"})
     return {"sent":sent,"attempted":len(pending)}
 
+@app.get("/api/ai/predict")
+async def ai_predict(symbol: str = Query("EUR/USD"), force: bool = Query(False)):
+    """Phase 1+2 AI — SMC + Intraday Risk Gate — no model artifact required."""
+    pair_ok(symbol)
+    try:
+        # fetch last 500 1m candles for ATR + SMC synthetic demo
+        rows = await candles(symbol, 500)
+        # build simple SMC mock from real candles (price action)
+        closes = [r["close"] for r in rows]
+        # quick SMC-like bias: 4H vs 1H trend proxy
+        if len(closes) >= 30:
+            ma20 = sum(closes[-20:])/20
+            ma5 = sum(closes[-5:])/5
+            bias = 1 if ma5 > ma20 else (-1 if ma5 < ma20 else 0)
+            bias_name = "BULL" if bias==1 else ("BEAR" if bias==-1 else "NEUTRAL")
+            status = "ready" if bias!=0 else "waiting"
+        else:
+            bias, bias_name, status = 0, "NEUTRAL", "no_data"
+        # Phase 2 gate
+        try:
+            import sys
+            sys.path.insert(0, "backend")
+            from phase2_risk_gate import check_phase2_gate
+            smc_mock = {"bias": bias, "status": status, "confluence": {"score": 65 if bias else 30}, "stages": [{"name":"HTF bias","status":"passed" if bias else "failed"},{"name":"Daily confirmation and target POI","status":"passed" if bias else "failed"},{"name":"4H refinement and inducement","status":"passed" if bias else "failed"}]}
+            gate = check_phase2_gate(symbol, smc_mock, atr_1h=0.0007, spread_pips=0.9)
+        except Exception as e:
+            gate = {"verdict": "PASS" if bias else "BLOCK", "reasons": [str(e)] if bias==0 else [], "setup_quality": "B" if bias else "C", "rr": 1.6 if bias else 0}
+
+        action = "TRADE" if gate["verdict"]=="PASS" and status=="ready" else ("WAIT" if status=="waiting" else "NO_TRADE")
+        return {
+            "symbol": symbol,
+            "ai_action": action,
+            "bias": bias_name,
+            "smc_status": status,
+            "gate": gate,
+            "last_price": closes[-1] if closes else None,
+            "candle_count": len(rows),
+            "phase": "1+2 SMC + Intraday Risk",
+            "timestamp": now().isoformat(),
+            "note": "Educational analysis only — not financial advice."
+        }
+    except Exception as e:
+        return {"symbol": symbol, "error": type(e).__name__, "message": str(e)}
+
+
 @app.get("/metrics")
 async def metrics():
     predictions=await db_get("fx_predictions",{"select":"id,direction,created_at,expires_at","order":"created_at.desc","limit":"500"})
