@@ -45,7 +45,7 @@ def session_clock(now: datetime | None = None):
         "note": "Sun 22:00 UTC → Fri 22:00 UTC is 24/5 open"
     }
 
-def live_quotes(symbols=None, seed=None, price_overrides=None, source=None):
+def live_quotes(symbols=None, seed=None, price_overrides=None, source=None, timestamp=None):
     """Return candle-close references only; never manufacture bid/ask quotes."""
     symbols = symbols or []
     price_overrides = price_overrides or {}
@@ -57,14 +57,14 @@ def live_quotes(symbols=None, seed=None, price_overrides=None, source=None):
         out.append({"symbol":symbol,"bid":None,"ask":None,"mid":float(price),
             "spread_pips":None,"pip":0.01 if "JPY" in symbol else 0.0001,
             "quote_type":"last_candle_close","source":source,
-            "t":datetime.now(timezone.utc).isoformat()})
+            "t":timestamp or datetime.now(timezone.utc).isoformat()})
     return {"skill":"fx-alerts","quotes":out,
         "note":"Candle-close reference only; no live bid/ask feed is configured."}
 
-def one_shot_alerts(price_triggers=None, price_overrides=None, source=None):
+def one_shot_alerts(price_triggers=None, price_overrides=None, source=None, timestamp=None):
     price_triggers=price_triggers or [{"symbol":"EURUSD","level":1.09,"side":"above"},{"symbol":"XAUUSD","level":2700,"side":"above"}]
     quotes={q["symbol"]:q for q in live_quotes(
-        [t["symbol"] for t in price_triggers],price_overrides=price_overrides,source=source
+        [t["symbol"] for t in price_triggers],price_overrides=price_overrides,source=source,timestamp=timestamp
     )["quotes"]}
     alerts=[]
     for trigger in price_triggers:
@@ -593,6 +593,10 @@ def orchestrate_all(symbol="EURUSD", balance=10000, risk_pct=1.0, market_rows=No
     df_map={symbol:{"5m":df5,"1D":uni["df1d"]}}
     entry=entry_timer(df5,setup="london"); ex=exit_plan(symbol,side="long",entry=uni["last_close"],df=df5)
     rg=risk_gate(symbol,"long",ex["entry"],ex["stop"],ex["take_profit"])
+    # Candle closes are not executable bid/ask quotes; keep the risk gate closed.
+    rg["verdict"]="BLOCK"
+    rg.setdefault("reasons",[]).append("No verified live bid/ask feed; candle-close reference only")
+    rg["quote_verified"]=False
     sz=lot_size(symbol,balance,risk_pct,ex["risk_pips"])
     ticket=order_ticket(symbol,"long",ex["entry"],ex["stop"],ex["take_profit"],sz["lots"],rg["verdict"]=="PASS")
     tm=timemachine(symbol,"long",ex["entry"],ex["stop"],ex["take_profit"],replays=2000,df_5m=df5)
@@ -601,8 +605,8 @@ def orchestrate_all(symbol="EURUSD", balance=10000, risk_pct=1.0, market_rows=No
         "market_data":{"source":uni["source"],"last_close":uni["last_close"],"last_time":uni["last_time"],"timeframe":"5m/1H/1D",
             "validated_at":df5.attrs["validated_at"],"freshness":df5.attrs["freshness"],"age_seconds":uni["age_seconds"],"bars":len(df5)},
         "quotes":{"derived_from":uni["last_close"],"quote_type":"last_candle_close","note":"Reference price only; not a live bid/ask quote.",
-            "raw":live_quotes([symbol,"XAUUSD","USOIL"],price_overrides=price_overrides,source=uni["source"])["quotes"]},
-        "alerts":one_shot_alerts(price_overrides=price_overrides,source=uni["source"]),
+            "raw":live_quotes([symbol,"XAUUSD","USOIL"],price_overrides=price_overrides,source=uni["source"],timestamp=uni["last_time"])["quotes"]},
+        "alerts":one_shot_alerts(price_overrides=price_overrides,source=uni["source"],timestamp=uni["last_time"]),
         "entry":entry,"exit":ex,"budget":sz,"risk":rg,"ticket":ticket,"timemachine":tm,
         "scanner":trader_scanner([symbol],df_map=df_map),"backtest":trader_backtest(symbol,days=30,df=df5),
         "journal":trader_journal(limit=5,symbol=symbol),"news":macro_news(),"sentiment":sentiment_scan(symbol),
