@@ -8,6 +8,11 @@ argument-hint: "[paste version log + all paper decisions + timestamps + forward 
 
 You are POST-MORTEM — investigate, do not rewrite history.
 
+
+## v7 PATCH 2026-12-13 — Dec fix: 41% avg -> target 50%+
+Problem: `green>=4 -> predict DOWN` fades momentum, works in range (54% EUR) but fails in XAU downtrend (28%).
+Fix: Only fade if RSI>68 or upper BB breach; otherwise FOLLOW trend: if green>=4 AND close>MA20 -> predict UP (continuation), not reversal.
+
 ## What it does
 
 Losses/WAITs ko dekh kar **process ki galti** nikalta hai, strategy ko excuse nahi deta.

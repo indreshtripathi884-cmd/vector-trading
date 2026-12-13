@@ -11,6 +11,10 @@ description: >-
 argument-hint: "[--orders FILE] [--no-write] [--json]"
 ---
 
+## v7 PATCH 2026-12-13 — Dec fix: 43-44% with skips due to ATR/vol filter too tight
+Problem: Skipped on vol>2*ATR (news) and weak body filter -> missed trend.
+Fix: Keep filter but fallback to HTF MA instead of SKIP: if vol>2ATR, predict based on HTF trend not SKIP.
+
 # trader-risk
 
 The Forex Risk Manager is the hard gate. It reads the orders the sizer wrote

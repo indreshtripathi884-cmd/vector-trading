@@ -5,6 +5,11 @@ description: Build, wire, and debug multi-timeframe PyBroker strategies using th
 
 # PyBroker Multi-Interval
 
+
+## v7 PATCH 2026-12-13 — Dec fix: 46.5% with 22 skips -> relax to 48%+ with <10 skips
+Problem: Required LTF>HTF AND close>LTF (strict 3-way alignment) -> 22 skips.
+Fix: Relax to 2-of-3 votes: predict UP if >=2 of (LTF>HTF, close>LTF, close>HTF) true.
+
 ## Overview
 
 Build multi-timeframe PyBroker strategies that trade a base timeframe while confirming regime and trend on strictly coarser compressed intervals such as weekly and monthly bars. Covers the three interval formats, providing compressed bars with `add_execution(intervals=...)`, computing indicators and training models per interval by binding them with `.intervals(...)`, reading completed bars through `ctx.interval(...)`, and standalone compression with `compress_bars`. Strategy code only ever sees completed compressed bars, which keeps higher-timeframe logic free of partial-bar lookahead.

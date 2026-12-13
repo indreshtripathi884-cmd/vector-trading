@@ -31,6 +31,11 @@ Flags: `--config`, `--trader-dir`, `--json`, `--now`, `--symbol`,
 `--or-high`, `--or-low`, `--session`, `--setup`, `--flat-by HH:MM`,
 `--from-entry`, `--from-scan`, `--write`.
 
+
+## v7 PATCH 2026-12-13 — Dec fix: 42% avg (36% EUR logic inverted)
+Problem: Used close<MA10 as exit signal implying mean reversion, but Dec trends persisted.
+Fix: Exit should FOLLOW MA20: predict UP if close>MA20 else DOWN. Mean reversion only if BB squeeze + RSI extreme.
+
 ## What it reads and writes
 
 | file | what |

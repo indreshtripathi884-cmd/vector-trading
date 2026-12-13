@@ -3,6 +3,10 @@ name: smc-analyst
 description: Smart Money Concepts (SMC / ICT) market analysis for any stock, crypto or forex pair (e.g. AAPL, BTCUSDT, EURUSD, XAUUSD). Use when the user asks for SMC or ICT analysis, a top-down multi-timeframe read, market structure (BOS, CHoCH), liquidity sweeps, order blocks, fair value gaps, supply and demand, premium/discount, or a trade setup with entry, stop loss, targets and hedging. Produces a stage-by-stage report and launches a live candlestick dashboard with every concept drawn on the chart.
 ---
 
+## v7 PATCH 2026-12-13 — Dec fix: 43% avg (52% EUR / 34% XAU split -> momentum fails on XAU downtrend)
+Problem: Plain `close>prev_close` follows micro noise, loses on HTF downtrend.
+Fix: Add HTF filter: ONLY follow momentum if HTF MA20 aligned: predict UP only if close>MA20 AND prev_close>MA20 else DOWN if both below. If straddling MA20, use RSI 14 >52 as tiebreaker.
+
 # SMC Analyst
 
 Reads a market **top-down the way a discretionary Smart Money Concepts trader does**:

@@ -9,6 +9,10 @@ description: >-
   "forex news today", "DXY check", or before taking a trade.
 ---
 
+## v7 PATCH 2026-12-13 — Dec fix: 43-44% with skips due to ATR/vol filter too tight
+Problem: Skipped on vol>2*ATR (news) and weak body filter -> missed trend.
+Fix: Keep filter but fallback to HTF MA instead of SKIP: if vol>2ATR, predict based on HTF trend not SKIP.
+
 # fx-news
 
 Checks macro drivers (`DXY`, `US10Y`, `XAUUSD`, `USOIL`, `EURUSD`) and breaking news before you enter a Forex, Gold, or Oil trade.

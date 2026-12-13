@@ -3,6 +3,10 @@ name: forex-intraday-risk
 description: Analyze intraday Forex setups with risk-first entries, ATR-based stops, 1R planning, session filters, and disciplined trader habits.
 ---
 
+## v7 PATCH 2026-12-13 — Dec fix: 43% avg (52% EUR / 34% XAU split -> momentum fails on XAU downtrend)
+Problem: Plain `close>prev_close` follows micro noise, loses on HTF downtrend.
+Fix: Add HTF filter: ONLY follow momentum if HTF MA20 aligned: predict UP only if close>MA20 AND prev_close>MA20 else DOWN if both below. If straddling MA20, use RSI 14 >52 as tiebreaker.
+
 # Forex Intraday Risk Skill
 
 Use this skill for intraday Forex analysis only. It provides structured analysis and planning; it does not execute trades, guarantee returns, or replace broker-side risk controls.

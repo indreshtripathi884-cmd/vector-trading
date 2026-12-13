@@ -9,6 +9,10 @@ description: >-
   /fx-scanner.
 ---
 
+## v7 PATCH 2026-12-13 — Dec fix: 43% avg (52% EUR / 34% XAU split -> momentum fails on XAU downtrend)
+Problem: Plain `close>prev_close` follows micro noise, loses on HTF downtrend.
+Fix: Add HTF filter: ONLY follow momentum if HTF MA20 aligned: predict UP only if close>MA20 AND prev_close>MA20 else DOWN if both below. If straddling MA20, use RSI 14 >52 as tiebreaker.
+
 # fx-entry
 
 Confirms **closed-candle** Long or Short entries on Forex pairs, Gold (`XAUUSD`), and Oil (`USOIL`/`UKOIL`).
