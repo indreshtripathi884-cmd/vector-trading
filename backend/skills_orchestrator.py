@@ -380,7 +380,7 @@ def timemachine(symbol="EURUSD", side="long", entry=None, stop=None, take_profit
 # trader-scanner — full daily + ORB scanner (extends phase3)
 # ---------------------------------------------------------------------------
 def trader_scanner(symbols=None, df_map=None):
-    symbols=symbols or ["EURUSD","GBPUSD","USDJPY"]
+    symbols=symbols or ["EURUSD","GBPUSD","USDJPY"]  # ACTIVE only — prevents 422 for forced-off GBP/NZD etc
     out=[]
     for s in symbols:
         # reuse phase3 logic if available
@@ -515,8 +515,8 @@ def multi_interval(df=None, base="5m", intervals=None):
     out={}
     for itv in intervals:
         try:
-            rule = {"5m":"5min","15m":"15min","1h":"1H","1D":"1D","1W":"W","1M":"M"}.get(itv, itv)
-            comp=df.resample(rule).agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
+            rule = {"5m":"5min","15m":"15min","1h":"1h","1D":"1D","1W":"W","1M":"M"}.get(itv, itv)
+            comp=df.resample(rule.replace("1H","1h")).agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
             out[itv]={"bars":len(comp),"last_close":round(float(comp["close"].iloc[-1]),5),"head":comp.tail(2).to_dict(orient="records")[:1]}
         except Exception as e:
             out[itv]={"error":str(e)}
@@ -604,7 +604,7 @@ def unified_market_data(symbol="EURUSD", base_candles=500, seed=42):
     df5.attrs["timeframe"]="5m"
     df5.attrs["validated_at"]=datetime.now(timezone.utc).isoformat()
     df5.attrs["freshness"]="live" if (datetime.now(timezone.utc)-times[-1]).seconds < 600 else "stale"
-    df1h=df5.resample("1H").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
+    df1h=df5.resample("1h").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
     df1h.attrs.update(df5.attrs); df1h.attrs["timeframe"]="1H"
     df1d=df5.resample("1D").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
     df1d.attrs.update(df5.attrs); df1d.attrs["timeframe"]="1D"
