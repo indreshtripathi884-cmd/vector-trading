@@ -1,0 +1,27 @@
+name: patch-pair-generic
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/patch_pair_generic.py"
+      - ".github/workflows/patch-pair-generic.yml"
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch backend pair-generic
+        run: python3 scripts/patch_pair_generic.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "freebuff-bot"
+          git config user.email "freebuff-bot@users.noreply.github.com"
+          git add backend/supabase_app.py backend/model_runtime.py
+          git commit -m "feat(api): pair-generic training/prediction for EUR/USD, GBP/USD, USD/JPY"
+          git push
