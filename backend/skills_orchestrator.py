@@ -556,8 +556,10 @@ def unified_market_data(symbol="EURUSD", market_rows=None, base_candles=500):
     if len(frame)<20:
         raise ValueError(f"INSUFFICIENT_VERIFIED_MARKET_DATA: {len(frame)} valid candles; at least 20 required")
     sources=frame["source"].dropna().astype(str).unique().tolist()
-    if len(sources)!=1:
+    provider_families={s.split()[0].lower() for s in sources}
+    if len(provider_families)!=1:
         raise ValueError("MIXED_MARKET_SOURCES: refusing to combine candle providers")
+    source=sources[0] if len(sources)==1 else f"{sources[0].split()[0]} mid (multiple verified bar types)"
     frame=frame.set_index("candle_time")
     df5=frame.resample("5min",label="left",closed="left").agg({
         "open":"first","high":"max","low":"min","close":"last","volume":"sum"
@@ -566,7 +568,6 @@ def unified_market_data(symbol="EURUSD", market_rows=None, base_candles=500):
     df5=df5.loc[(df5.index+pd.Timedelta(minutes=5))<=pd.Timestamp(now_utc)]
     if len(df5)<20:
         raise ValueError(f"INSUFFICIENT_COMPLETED_M5_DATA: {len(df5)} bars")
-    source=sources[0]
     last_time=df5.index[-1].to_pydatetime().replace(tzinfo=timezone.utc)
     age=max(0.0,(now_utc-last_time).total_seconds())
     weekday=now_utc.weekday()
@@ -590,7 +591,7 @@ def orchestrate_all(symbol="EURUSD", balance=10000, risk_pct=1.0, market_rows=No
     uni=unified_market_data(symbol,market_rows=market_rows,base_candles=500)
     df5=uni["df5"]; df1h=uni["df1h"]; price_overrides={symbol:uni["last_close"]}
     df_map={symbol:{"5m":df5,"1D":uni["df1d"]}}
-    entry=entry_timer(df5,setup="london"); ex=exit_plan(symbol,side="long")
+    entry=entry_timer(df5,setup="london"); ex=exit_plan(symbol,side="long",entry=uni["last_close"],df=df5)
     rg=risk_gate(symbol,"long",ex["entry"],ex["stop"],ex["take_profit"])
     sz=lot_size(symbol,balance,risk_pct,ex["risk_pips"])
     ticket=order_ticket(symbol,"long",ex["entry"],ex["stop"],ex["take_profit"],sz["lots"],rg["verdict"]=="PASS")
