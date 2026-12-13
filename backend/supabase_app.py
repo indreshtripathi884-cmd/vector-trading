@@ -1353,23 +1353,43 @@ async def ai_backtest(symbol: str = "GBPUSD"):
 
 @app.get("/api/ai/skills")
 async def ai_skills(symbol: str = "EURUSD", balance: float = 10000, risk_pct: float = 1.0):
-    """All 29 skills — one-call orchestrator."""
+    """All skills run only on canonical, validated database candles."""
     try:
         import sys
         sys.path.insert(0, "backend")
         from skills_orchestrator import orchestrate_all
-        return orchestrate_all(symbol.replace("/",""), balance, risk_pct)
+        normalized = symbol.replace("/", "").upper()
+        canonical_symbol = normalized[:3] + "/" + normalized[3:]
+        rows = await candles(canonical_symbol, limit=1000)
+        result = orchestrate_all(normalized, balance, risk_pct, market_rows=rows)
+        freshness = result.get("market_data", {}).get("freshness")
+        if freshness == "STALE":
+            result["prediction_status"] = "BLOCKED_STALE_MARKET_DATA"
+        elif freshness == "MARKET_CLOSED":
+            result["prediction_status"] = "MARKET_CLOSED_HISTORICAL_CONTEXT_ONLY"
+        else:
+            result["prediction_status"] = "DATA_VALIDATION_PASSED"
+        return result
+    except HTTPException:
+        raise
     except Exception as e:
-        import traceback; traceback.print_exc()
-        return {"error": type(e).__name__, "message": str(e)}
+        log.exception("AI skills blocked: canonical market data unavailable or invalid")
+        raise HTTPException(503, f"AI skills unavailable: {type(e).__name__}")
 
 @app.get("/api/ai/clock")
 async def ai_clock():
     try:
-        import sys; sys.path.insert(0,"backend")
-        from skills_orchestrator import session_clock, live_quotes, one_shot_alerts
-        return {"clock": session_clock(), "quotes": live_quotes(), "alerts": one_shot_alerts()}
-    except Exception as e: return {"error":str(e)}
+        import sys
+        sys.path.insert(0, "backend")
+        from skills_orchestrator import session_clock
+        return {
+            "clock": session_clock(),
+            "quotes": {"quotes": [], "status": "NOT_CONFIGURED",
+                       "note": "No verified live bid/ask feed is configured; synthetic quotes are disabled."},
+            "alerts": {"alerts": [], "status": "WAITING_FOR_VERIFIED_QUOTES"}
+        }
+    except Exception as e:
+        return {"error": str(e)}
 
 @app.get("/api/ai/budget")
 async def ai_budget(symbol: str = "EURUSD", balance: float = 10000, risk_pct: float = 1.0, stop_pips: float = 20):
