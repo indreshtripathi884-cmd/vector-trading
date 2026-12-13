@@ -423,7 +423,9 @@ def round_frame(df: pd.DataFrame, tick: float) -> pd.DataFrame:
 # Retry helper
 # =============================================================================
 
-def with_retries[T](fn: Callable[[], T], *, attempts: int = 4, base_delay: float = 1.5,
+from typing import TypeVar
+T = TypeVar('T')
+def with_retries(fn: Callable[[], T], *, attempts: int = 4, base_delay: float = 1.5,
                  retry_on: tuple[type[BaseException], ...] = (Exception,),
                  no_retry: tuple[type[BaseException], ...] = (SymbolError,),
                  sleep: Callable[[float], None] = time.sleep) -> T:
