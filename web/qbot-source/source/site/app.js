@@ -10,7 +10,7 @@ let historyRows=[],tickets={},markers=true,focusRow=null,viewed;period=1;
 // --- LIVE DATA (real market, no simulation) — AI prediction on hold ---
 const LIVE_ENABLED = true;
 const AI_HOLD = true;
-const LIVE_LIMIT = 3000; // ~2-3 days of 1m candles for AI to read later
+const LIVE_LIMIT = 1000; // backend max is 1000 ( ~16h 1m candles, ~2-3d needs pagination later)
 let liveStale={}, liveError={}, livePriceCache={};
 function pipSize(i){return pairs[i].endsWith('JPY')?0.01:0.0001}
 function toLiveOffset(pairIdx, price){return (price - prices[pairIdx])/pipSize(pairIdx)}
@@ -49,11 +49,25 @@ async function fetchLiveCandles(pairIdx){
   let url = `/api/backend?path=${encodeURIComponent('market/'+sym+'/candles')}&limit=${LIVE_LIMIT}`;
   try{
     let res = await fetch(url, {cache:'no-store'});
-    if(!res.ok) throw new Error(res.status);
+    if(!res.ok) {
+      let txt = await res.text().catch(()=>res.statusText);
+      throw new Error(res.status+' '+(txt.slice(0,120)||res.statusText));
+    }
     let data = await res.json();
     if(!data.candles || !data.candles.length) throw new Error('no candles');
-    liveStale[pairIdx]=!!data.stale;
+    // stale detection: use backend flag if present else check last candle age > 2h (weekend)
+    if(data.stale!==undefined) liveStale[pairIdx]=!!data.stale;
+    else {
+      let lastT = new Date(data.candles.at(-1).candle_time).getTime();
+      liveStale[pairIdx]= (Date.now() - lastT) > 2*60*60*1000;
+    }
     liveError[pairIdx]=null;
+    // update pct from live open/last (so pulse header shows real %)
+    try{
+      let open = Number(data.candles[0].open);
+      let lastClose = Number(data.candles.at(-1).close);
+      if(open && lastClose) pct[pairIdx] = ((lastClose - open)/open*100);
+    }catch(e){}
     let base = liveToBook(pairIdx, data.candles);
     // store base 1m, derive other intervals
     book[pairIdx] = book[pairIdx]||{};
@@ -72,7 +86,10 @@ async function fetchLiveCandles(pairIdx){
     if(pairIdx===pair){ try{ if(typeof render==='function' && document.querySelector('.marketPulse')) render(); else if(typeof paint==='function') paint(); }catch(e){ try{ paint(); }catch(e2){} } }
     return true;
   }catch(e){
-    liveError[pairIdx]= String(e.message||e).slice(0,80);
+    let msg = String(e.message||e).slice(0,120);
+    if(msg.includes('no isolated verified feed')) { liveError[pairIdx]=null; liveStale[pairIdx]=true; return false; }
+    liveError[pairIdx]= msg;
+    console.warn('[live] candles failed for',sym,msg);
     return false;
   }
 }
