@@ -46,7 +46,7 @@ function aggregateCandles(base, stepMs){
 }
 async function fetchLiveCandles(pairIdx){
   let sym = pairs[pairIdx];
-  let url = `/api/backend?path=${encodeURIComponent('market/'+sym+'/candles')}&limit=${LIVE_LIMIT}`;
+  let url = `/api/backend?path=market/${sym}/candles&limit=${LIVE_LIMIT}`;
   try{
     let res = await fetch(url, {cache:'no-store'});
     if(!res.ok) {
@@ -96,7 +96,7 @@ async function fetchLiveCandles(pairIdx){
 async function fetchLivePrice(pairIdx){
   let sym=pairs[pairIdx];
   try{
-    let res=await fetch(`/api/backend?path=${encodeURIComponent('market/'+sym+'/analysis')}`, {cache:'no-store'});
+    let res=await fetch(`/api/backend?path=market/${sym}/analysis`, {cache:'no-store'});
     if(!res.ok) throw new Error(res.status);
     let data=await res.json();
     if(data.price!=null){
