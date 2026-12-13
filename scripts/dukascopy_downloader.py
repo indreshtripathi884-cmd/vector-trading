@@ -870,23 +870,40 @@ async def publish_health(breaker: CircuitBreaker, had_success: bool, recent_fail
         "note": "Health is derived from observed requests; it is never set manually.",
     }
     await update_provider_health(status, detail, provider="Dukascopy")
-    # Also publish fallback provider health if configured
+    # Publish fallback health from observed successful requests only. A configured
+    # API key or an inactive fallback state is not proof that TwelveData worked.
     try:
         from scripts.providers import get_registry
         reg = get_registry()
-        if reg.fallback and reg.fallback.is_configured():
+        if reg.fallback:
             fb_health = reg.health()
+            fallback_stats = fb_health.get("fallback", {}) or {}
+            configured = bool(reg.fallback.is_configured())
+            try:
+                success_count = int(fallback_stats.get("success") or 0)
+            except (TypeError, ValueError):
+                success_count = 0
+            last_success_monotonic = fallback_stats.get("last_success")
+            verified = configured and success_count > 0 and last_success_monotonic is not None
+            if verified:
+                fallback_status = "FALLBACK_ACTIVE" if reg._in_fallback else "HEALTHY"
+            else:
+                fallback_status = "UNVERIFIED" if configured else "NOT_CONFIGURED"
             fb_detail = {
-                "status": "HEALTHY" if not reg._in_fallback else "FALLBACK_ACTIVE",
+                "status": fallback_status,
+                "verified": verified,
+                "configured": configured,
+                "success": success_count,
+                "fail": int(fallback_stats.get("fail") or 0),
+                "last_success": last_success_monotonic,
                 "in_fallback": reg._in_fallback,
                 "consecutive_primary_failures": reg._consecutive_primary_failures,
                 "primary_threshold": reg.primary_threshold,
-                "note": "Fallback provider TwelveData verified (800 credits/day, api.twelvedata.com/time_series). Requires TWELVEDATA_API_KEY.",
+                "note": "HEALTHY requires at least one observed successful TwelveData fetch in this worker process.",
             }
-            fb_detail.update(fb_health.get("fallback", {}))
-            await update_provider_health(fb_detail["status"], fb_detail, provider="TwelveData")
+            await update_provider_health(fallback_status, fb_detail, provider="TwelveData")
     except Exception as e:
-        log.warning("fallback_health_publish_failed %s", e)
+        log.warning("fallback_health_publish_failed %s", type(e).__name__)
     log.info(
         "dukascopy_health status=%s failed_hours=%d gaps=%d circuit=%s",
         status, failed, gaps, breaker.state,

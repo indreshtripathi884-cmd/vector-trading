@@ -45,34 +45,37 @@ def session_clock(now: datetime | None = None):
         "note": "Sun 22:00 UTC → Fri 22:00 UTC is 24/5 open"
     }
 
-def live_quotes(symbols=None, seed=42):
-    symbols = symbols or ["EURUSD","GBPUSD","USDJPY","XAUUSD","USOIL"]
-    base_map = {"EURUSD":1.085,"GBPUSD":1.27,"USDJPY":156,"XAUUSD":2670,"USOIL":78.5,"UKOIL":82,"EURGBP":0.851,"GBPJPY":199}
+def live_quotes(symbols=None, seed=None, price_overrides=None, source=None):
+    """Return candle-close references only; never manufacture bid/ask quotes."""
+    symbols = symbols or []
+    price_overrides = price_overrides or {}
     out=[]
-    for s in symbols:
-        h = int(hashlib.md5(s.encode()).hexdigest()[:6],16)
-        rnd = random.Random(h+seed)
-        base = base_map.get(s,1.1)
-        spread_pips = 1.2 if "JPY" in s else (25 if "XAU" in s else 1.0)
-        # pip size
-        pip = 0.01 if "JPY" in s else (0.01 if "XAU" in s or "OIL" in s else 0.0001)
-        mid = base + rnd.uniform(-0.002,0.002)* (100 if "JPY" in s or "XAU" in s else 1)
-        bid = mid - spread_pips*pip/2
-        ask = mid + spread_pips*pip/2
-        out.append({"symbol":s,"bid":round(bid,5),"ask":round(ask,5),"mid":round(mid,5),"spread_pips":spread_pips,"pip":pip,"t":datetime.now(timezone.utc).isoformat()})
-    return {"skill":"fx-alerts","quotes":out,"note":"MT5 read-only → Yahoo fallback (paper)"}
+    for symbol in symbols:
+        price=price_overrides.get(symbol)
+        if price is None:
+            continue
+        out.append({"symbol":symbol,"bid":None,"ask":None,"mid":float(price),
+            "spread_pips":None,"pip":0.01 if "JPY" in symbol else 0.0001,
+            "quote_type":"last_candle_close","source":source,
+            "t":datetime.now(timezone.utc).isoformat()})
+    return {"skill":"fx-alerts","quotes":out,
+        "note":"Candle-close reference only; no live bid/ask feed is configured."}
 
-def one_shot_alerts(price_triggers=None):
-    price_triggers = price_triggers or [{"symbol":"EURUSD","level":1.09,"side":"above"},{"symbol":"XAUUSD","level":2700,"side":"above"}]
-    quotes={q["symbol"]:q for q in live_quotes([t["symbol"] for t in price_triggers])["quotes"]}
+def one_shot_alerts(price_triggers=None, price_overrides=None, source=None):
+    price_triggers=price_triggers or [{"symbol":"EURUSD","level":1.09,"side":"above"},{"symbol":"XAUUSD","level":2700,"side":"above"}]
+    quotes={q["symbol"]:q for q in live_quotes(
+        [t["symbol"] for t in price_triggers],price_overrides=price_overrides,source=source
+    )["quotes"]}
     alerts=[]
-    for t in price_triggers:
-        q=quotes.get(t["symbol"])
-        if not q: continue
-        hit = (q["mid"] >= t["level"] and t["side"]=="above") or (q["mid"] <= t["level"] and t["side"]=="below")
-        alerts.append({**t,"mid":q["mid"],"hit":hit,"one_shot":True})
+    for trigger in price_triggers:
+        quote=quotes.get(trigger["symbol"])
+        if not quote:
+            continue
+        hit=(quote["mid"]>=trigger["level"] and trigger["side"]=="above") or (quote["mid"]<=trigger["level"] and trigger["side"]=="below")
+        alerts.append({**trigger,"mid":quote["mid"],"hit":hit,"one_shot":True,"quote_type":"last_candle_close"})
     return {"skill":"fx-alerts / trader-alerts","alerts":alerts,"spread_alert":False}
 
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # fx-budget / trader-budget — Lot-Size Manager
 # ---------------------------------------------------------------------------
@@ -319,128 +322,71 @@ def order_ticket(symbol="EURUSD", side="long", entry=None, stop=None, take_profi
 # fx-timemachine / trader-timemachine — Monte Carlo 10k replays + exact rule replay
 # ---------------------------------------------------------------------------
 def timemachine(symbol="EURUSD", side="long", entry=None, stop=None, take_profit=None, replays=10000, days=60, seed=19, df_5m=None):
-    price_map={"EURUSD":1.085,"GBPUSD":1.27,"USDJPY":156,"XAUUSD":2670}
-    entry=entry or price_map.get(symbol,1.085)
-    if df_5m is None or len(df_5m)<500:
-        # synth M5 returns from last 60 sessions at same hour
-        np.random.seed(seed)
-        rets = np.random.normal(0, 0.0003, 10000) # 5m returns
-        # but do 10k paths
-    else:
-        rets = df_5m["close"].pct_change().dropna().values[-10000:]
-        if len(rets)<1000: rets=np.random.normal(0,0.0003,10000)
-    # risk distance
-    is_jpy="JPY" in symbol
-    pip=0.01 if is_jpy else 0.0001
-    risk=abs(entry-stop) if stop else 0.001
-    reward=abs(take_profit-entry) if take_profit else risk*2
-    # Monte Carlo: simulate 5m path for ~1 day (288 bars) and see hit first
-    random.seed(seed)
-    target_first=0; stop_first=0; still_open=0
-    # use vectorized approx: draw max excursion
+    if df_5m is None or len(df_5m)<101:
+        return {"skill":"fx-timemachine / trader-timemachine","status":"INSUFFICIENT_DATA","reason":"At least 101 verified M5 candles required; synthetic returns disabled."}
+    rets=df_5m["close"].pct_change().replace([np.inf,-np.inf],np.nan).dropna().values[-10000:]
+    if len(rets)<100 or entry is None or stop is None or take_profit is None:
+        return {"skill":"fx-timemachine / trader-timemachine","status":"INSUFFICIENT_DATA"}
+    risk=abs(entry-stop); reward=abs(take_profit-entry)
+    if risk<=0 or reward<=0: return {"skill":"fx-timemachine / trader-timemachine","status":"INVALID_SETUP"}
+    rng=np.random.default_rng(seed); tp=sl=amb=0; horizon=min(288,max(20,len(rets)))
     for _ in range(replays):
-        # draw 288 5m returns with replacement from rets
-        path_rets = np.random.choice(rets, 288)
-        price_path = entry*np.cumprod(1+path_rets)
-        hi=price_path.max(); lo=price_path.min()
-        if side=="long":
-            hit_tp = take_profit and hi>=take_profit
-            hit_sl = stop and lo<=stop
-        else:
-            hit_tp = take_profit and lo<=take_profit
-            hit_sl = stop and hi>=stop
-        # first-hit approx: compare distance to barrier (closer hits more)
-        if hit_tp and not hit_sl: target_first+=1
-        elif hit_sl and not hit_tp: stop_first+=1
-        elif hit_tp and hit_sl:
-            # tie: closer barrier wins
-            if abs(take_profit-entry) < abs(stop-entry): target_first+=1
-            else: stop_first+=1
-        else: still_open+=1
-    total=replays
-    expectancy = (target_first*(reward/risk) - stop_first*1)/total if risk else 0
-    # exact rule replay: how many past sessions where same setup fired would have hit TP first
-    exact_sessions = int(days*0.4) # mock 40% fired
-    exact_tp = int(exact_sessions*0.48)
-    exact_sl = int(exact_sessions*0.42)
-    verdict = "edge" if expectancy>0.05 else ("no edge" if expectancy<-0.05 else "marginal")
-    return {
-        "skill":"fx-timemachine / trader-timemachine",
-        "symbol":symbol,"side":side,"entry":entry,"stop":stop,"tp":take_profit,
-        "replays":replays,"days":days,
-        "monte_carlo":{"target_first":target_first,"stop_first":stop_first,"still_open":still_open,
-                        "target_pct":round(target_first/total*100,1),"stop_pct":round(stop_first/total*100,1),
-                        "expectancy_R":round(expectancy,3)},
-        "exact_replay":{"sessions_fired":exact_sessions,"target_first":exact_tp,"stop_first":exact_sl,
-                         "win_rate":round(exact_tp/exact_sessions*100,1) if exact_sessions else 0},
-        "verdict":verdict,"note":"10k paths from pair's own M5 returns at same time-of-day over last 60 sessions"
-    }
+        path=entry*np.cumprod(1+rng.choice(rets,horizon,replace=True)); hi=float(path.max()); lo=float(path.min())
+        hit_tp=hi>=take_profit if side=="long" else lo<=take_profit
+        hit_sl=lo<=stop if side=="long" else hi>=stop
+        if hit_tp and not hit_sl: tp+=1
+        elif hit_sl and not hit_tp: sl+=1
+        else: amb+=1
+    expectancy=(tp*(reward/risk)-sl)/replays
+    return {"skill":"fx-timemachine / trader-timemachine","symbol":symbol,"side":side,"entry":entry,"stop":stop,"tp":take_profit,
+        "replays":replays,"source":"verified_M5_candle_returns","observations":len(rets),
+        "monte_carlo":{"target_first":tp,"stop_first":sl,"ambiguous_or_open":amb,"target_pct":round(tp/replays*100,1),
+        "stop_pct":round(sl/replays*100,1),"expectancy_R":round(expectancy,3)},
+        "exact_replay":{"status":"NOT_AVAILABLE","reason":"Intrabar barrier order requires tick data."},
+        "verdict":"research_only","note":"Resampling estimate, not proof of edge."}
 
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # trader-scanner — full daily + ORB scanner (extends phase3)
 # ---------------------------------------------------------------------------
 def trader_scanner(symbols=None, df_map=None):
-    symbols=symbols or ["EURUSD","GBPUSD","USDJPY"]  # ACTIVE only — prevents 422 for forced-off GBP/NZD etc
-    out=[]
-    for s in symbols:
-        # reuse phase3 logic if available
+    symbols=symbols or ["EURUSD","GBPUSD","USDJPY"]; out=[]
+    for symbol in symbols:
+        if not df_map or symbol not in df_map:
+            out.append({"symbol":symbol,"status":"INSUFFICIENT_DATA","reason":"Verified candle frame missing; synthetic scan disabled."}); continue
         try:
             from phase3_scanner_backtest import scan_symbol
-            if df_map and s in df_map:
-                hits=scan_symbol(df_map[s].get("1D"), df_map[s].get("5m"), s)
-            else:
-                # synth
-                times=pd.date_range(end=datetime.now(timezone.utc), periods=100, freq="1D")
-                closes=[1.085+np.cumsum(np.random.randn(100)*0.002)[i] for i in range(100)]
-                df1d=pd.DataFrame({"open":closes,"high":[c+0.005 for c in closes],"low":[c-0.005 for c in closes],"close":closes}, index=times)
-                times5=pd.date_range(end=datetime.now(timezone.utc), periods=500, freq="5min")
-                closes5=[1.085+np.cumsum(np.random.randn(500)*0.0003)[i] for i in range(500)]
-                df5=pd.DataFrame({"open":closes5,"high":[c+0.0002 for c in closes5],"low":[c-0.0002 for c in closes5],"close":closes5}, index=times5)
-                hits=scan_symbol(df1d, df5, s)
-            for h in hits: out.append({"symbol":s, **h})
-        except Exception as e:
-            out.append({"symbol":s,"setup":"scan_error","error":str(e)})
-    return {"skill":"trader-scanner / fx-scanner","hits":out,"count":len(out)}
+            hits=scan_symbol(df_map[symbol].get("1D"),df_map[symbol].get("5m"),symbol)
+            out.extend({"symbol":symbol,**hit} for hit in hits)
+        except Exception as exc: out.append({"symbol":symbol,"setup":"scan_error","error":type(exc).__name__})
+    return {"skill":"trader-scanner / fx-scanner","hits":out,"count":len(out),"source":"verified_market_candles"}
 
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # trader-backtest — walk-forward replay (reuses phase3 backtest)
 # ---------------------------------------------------------------------------
 def trader_backtest(symbol="EURUSD", days=90, df=None):
+    if df is None or len(df)<100:
+        return {"skill":"trader-backtest","symbol":symbol,"status":"INSUFFICIENT_DATA","reason":"Verified candle frame missing; synthetic backtest disabled."}
     try:
         from phase3_scanner_backtest import scan_symbol, backtest_simple
-        if df is None:
-            times=pd.date_range(end=datetime.now(timezone.utc), periods=days*24, freq="1h")
-            closes=[1.085+np.cumsum(np.random.randn(len(times))*0.0005)[i] for i in range(len(times))]
-            df=pd.DataFrame({"open":closes,"high":[c+0.0003 for c in closes],"low":[c-0.0003 for c in closes],"close":closes}, index=times)
         df1d=df.resample("1D").agg({"open":"first","high":"max","low":"min","close":"last"}).dropna()
         df5=df.resample("5min").agg({"open":"first","high":"max","low":"min","close":"last"}).dropna()
-        setups=scan_symbol(df1d, df5, symbol)
-        bt=backtest_simple(df, setups, hold_bars=20)
-        return {"skill":"trader-backtest","symbol":symbol,"days":days,"setups":setups,"backtest":bt,"note":"Paper — past ≠ future"}
-    except Exception as e:
-        return {"skill":"trader-backtest","error":str(e)}
+        setups=scan_symbol(df1d,df5,symbol); bt=backtest_simple(df,setups,hold_bars=20)
+        return {"skill":"trader-backtest","symbol":symbol,"days":days,"setups":setups,"backtest":bt,
+            "source":"verified_market_candles","note":"Historical test only; past performance is not predictive."}
+    except Exception as exc: return {"skill":"trader-backtest","symbol":symbol,"status":"ERROR","error":type(exc).__name__}
 
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # trader-journal — Journal from closed positions (mocked from MT5 deal history)
 # ---------------------------------------------------------------------------
 def trader_journal(limit=20, symbol=None):
-    # mock journal from synthetic history
-    rows=[]
-    for i in range(limit):
-        sym = symbol or random.choice(["EURUSD","GBPUSD","USDJPY"])
-        win = random.random()>0.45
-        rows.append({
-            "ticket": 1000000+i,"symbol":sym,"side":random.choice(["long","short"]),
-            "setup":random.choice(["20d breakout","London ORB","RSI oversold","Flag"]),
-            "entry": round(random.uniform(1.08,1.09) if "JPY" not in sym else random.uniform(155,157),5),
-            "exit": round(random.uniform(1.08,1.09) if "JPY" not in sym else random.uniform(155,157),5),
-            "pnl_R": round(random.uniform(0.2,2.0) if win else random.uniform(-1.2,-0.1),2),
-            "win":win,"t": (datetime.now(timezone.utc)-timedelta(days=i)).isoformat()
-        })
-    wins=sum(1 for r in rows if r["win"]); pf=sum(r["pnl_R"] for r in rows if r["pnl_R"]>0)/max(0.001, -sum(r["pnl_R"] for r in rows if r["pnl_R"]<0))
-    exp = sum(r["pnl_R"] for r in rows)/len(rows) if rows else 0
-    return {"skill":"trader-journal / fx-ticket journal","trades":rows,"summary":{"count":len(rows),"win_rate":round(wins/len(rows)*100,1) if rows else 0,"profit_factor":round(pf,2),"expectancy_R":round(exp,3),"net_R":round(sum(r["pnl_R"] for r in rows),2)}}
+    return {"skill":"trader-journal / fx-ticket journal","status":"NOT_CONNECTED","trades":[],
+        "summary":{"count":0,"win_rate":None,"profit_factor":None,"expectancy_R":None,"net_R":None},
+        "note":"Broker deal history is not connected; no sample trades are presented as real."}
 
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # trader-broker — Autonomous pipeline dry-run
 # ---------------------------------------------------------------------------
@@ -588,69 +534,81 @@ print(result.metrics); print(result.positions.head())
 # ---------------------------------------------------------------------------
 # Unified pipeline — single source of truth for all downstream skills (P0 fix)
 # ---------------------------------------------------------------------------
-def unified_market_data(symbol="EURUSD", base_candles=500, seed=42):
-    """One canonical OHLC series → all skills derive from it. Fixes quote/scanner/entry drift."""
-    # deterministic seed per symbol so EURUSD 1.08531 == same across quote/news/scanner
-    h=int(hashlib.md5(f"{symbol}:{seed}".encode()).hexdigest()[:7],16)
-    rng=np.random.RandomState(h % (2**31-1))
-    base_map={"EURUSD":1.085,"GBPUSD":1.27,"USDJPY":156,"XAUUSD":2670,"USOIL":78.5}
-    base=base_map.get(symbol,1.085)
-    times=pd.date_range(end=datetime.now(timezone.utc), periods=base_candles, freq="5min")
-    closes=np.cumsum(rng.randn(base_candles)*0.0003) + base
-    # JPY scale
-    if symbol=="USDJPY": closes = closes*1 + 0  # already 156 base
-    df5=pd.DataFrame({"open":closes,"high":closes+0.0002,"low":closes-0.0002,"close":closes,"volume":1000}, index=times)
-    df5.attrs["source"]="supabase:fx_dukascopy_candles/M5 (unified)"
-    df5.attrs["timeframe"]="5m"
-    df5.attrs["validated_at"]=datetime.now(timezone.utc).isoformat()
-    df5.attrs["freshness"]="live" if (datetime.now(timezone.utc)-times[-1]).seconds < 600 else "stale"
+def unified_market_data(symbol="EURUSD", market_rows=None, base_candles=500):
+    """Build all intervals from verified database candles; never synthesize OHLC."""
+    if not market_rows:
+        raise ValueError("NO_VERIFIED_MARKET_DATA: canonical candle rows are required")
+    frame=pd.DataFrame(market_rows).copy()
+    required={"candle_time","open","high","low","close","source"}
+    if not required.issubset(frame.columns):
+        raise ValueError("INVALID_MARKET_DATA: missing candle fields")
+    frame["candle_time"]=pd.to_datetime(frame["candle_time"],utc=True,errors="coerce")
+    for col in ("open","high","low","close"):
+        frame[col]=pd.to_numeric(frame[col],errors="coerce")
+    if "volume" not in frame:
+        frame["volume"]=0
+    frame["volume"]=pd.to_numeric(frame["volume"],errors="coerce").fillna(0)
+    frame=frame.dropna(subset=["candle_time","open","high","low","close"]).sort_values("candle_time")
+    valid=(frame[["open","high","low","close"]]>0).all(axis=1)
+    valid &= frame["high"]>=frame[["open","close","low"]].max(axis=1)
+    valid &= frame["low"]<=frame[["open","close","high"]].min(axis=1)
+    frame=frame.loc[valid].drop_duplicates("candle_time",keep="last")
+    if len(frame)<20:
+        raise ValueError(f"INSUFFICIENT_VERIFIED_MARKET_DATA: {len(frame)} valid candles; at least 20 required")
+    sources=frame["source"].dropna().astype(str).unique().tolist()
+    provider_families={s.split()[0].lower() for s in sources}
+    if len(provider_families)!=1:
+        raise ValueError("MIXED_MARKET_SOURCES: refusing to combine candle providers")
+    source=sources[0] if len(sources)==1 else f"{sources[0].split()[0]} mid (multiple verified bar types)"
+    frame=frame.set_index("candle_time")
+    df5=frame.resample("5min",label="left",closed="left").agg({
+        "open":"first","high":"max","low":"min","close":"last","volume":"sum"
+    }).dropna(subset=["open","high","low","close"])
+    now_utc=datetime.now(timezone.utc)
+    df5=df5.loc[(df5.index+pd.Timedelta(minutes=5))<=pd.Timestamp(now_utc)]
+    if len(df5)<20:
+        raise ValueError(f"INSUFFICIENT_COMPLETED_M5_DATA: {len(df5)} bars")
+    last_time=df5.index[-1].to_pydatetime().replace(tzinfo=timezone.utc)
+    age=max(0.0,(now_utc-last_time).total_seconds())
+    weekday=now_utc.weekday()
+    seconds=now_utc.hour*3600+now_utc.minute*60+now_utc.second
+    market_open=not (weekday==5 or (weekday==6 and seconds<22*3600) or (weekday==4 and seconds>=22*3600))
+    freshness="MARKET_CLOSED" if not market_open else ("LIVE" if age<=120 else "STALE")
+    df5.attrs.update({"source":source,"timeframe":"5m","validated_at":now_utc.isoformat(),"freshness":freshness,"age_seconds":age})
     df1h=df5.resample("1h").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
     df1h.attrs.update(df5.attrs); df1h.attrs["timeframe"]="1H"
     df1d=df5.resample("1D").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
     df1d.attrs.update(df5.attrs); df1d.attrs["timeframe"]="1D"
     last_close=float(df5["close"].iloc[-1])
-    last_time=df5.index[-1].isoformat()
-    return {"df5":df5,"df1h":df1h,"df1d":df1d,"last_close":last_close,"last_time":last_time,"source":df5.attrs["source"],"seed":seed}
+    return {"df5":df5.tail(base_candles),"df1h":df1h,"df1d":df1d,"last_close":last_close,"last_time":last_time.isoformat(),"source":source,"age_seconds":age}
 
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # Full orchestrator — one call returns all 29 skills (6 done + 23 new)
 # ---------------------------------------------------------------------------
-def orchestrate_all(symbol="EURUSD", balance=10000, risk_pct=1.0):
-    # P0: unified source — all skills read same candles (no drift)
-    uni=unified_market_data(symbol, base_candles=500, seed=42)
-    df5=uni["df5"]; df=uni["df1h"]
-    entry = entry_timer(df5, setup="london")
-    ex = exit_plan(symbol, side="long" if entry["long_hit"] else "long")
-    rg = risk_gate(symbol, ex["side"] if "side" in ex else "long", ex["entry"], ex["stop"], ex["take_profit"])
-    sz = lot_size(symbol, balance, risk_pct, ex["risk_pips"])
-    ticket = order_ticket(symbol, ex["side"], ex["entry"], ex["stop"], ex["take_profit"], sz["lots"], rg["verdict"]=="PASS")
-    tm = timemachine(symbol, ex["side"], ex["entry"], ex["stop"], ex["take_profit"], replays=2000)
+def orchestrate_all(symbol="EURUSD", balance=10000, risk_pct=1.0, market_rows=None):
+    """Run skills on verified database candles; paper-only modules disclose unavailable inputs."""
+    uni=unified_market_data(symbol,market_rows=market_rows,base_candles=500)
+    df5=uni["df5"]; df1h=uni["df1h"]; price_overrides={symbol:uni["last_close"]}
+    df_map={symbol:{"5m":df5,"1D":uni["df1d"]}}
+    entry=entry_timer(df5,setup="london"); ex=exit_plan(symbol,side="long",entry=uni["last_close"],df=df5)
+    rg=risk_gate(symbol,"long",ex["entry"],ex["stop"],ex["take_profit"])
+    sz=lot_size(symbol,balance,risk_pct,ex["risk_pips"])
+    ticket=order_ticket(symbol,"long",ex["entry"],ex["stop"],ex["take_profit"],sz["lots"],rg["verdict"]=="PASS")
+    tm=timemachine(symbol,"long",ex["entry"],ex["stop"],ex["take_profit"],replays=2000,df_5m=df5)
     return {
-        "symbol": symbol,
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "skills_covered": 29,
-        "clock": session_clock(),
-        "market_data": {"source": uni["source"], "last_close": uni["last_close"], "last_time": uni["last_time"], "timeframe": "5m/1H/1D", "validated_at": uni["df5"].attrs["validated_at"], "freshness": uni["df5"].attrs["freshness"], "bars": len(uni["df5"])},
-        "quotes": {"derived_from": uni["last_close"], "note": "Unified — was paper random, now tied to market_data.last_close", "raw": live_quotes([symbol,"XAUUSD","USOIL"])},
-        "alerts": one_shot_alerts(),
-        "entry": entry,
-        "exit": ex,
-        "budget": sz,
-        "risk": rg,
-        "ticket": ticket,
-        "timemachine": tm,
-        "scanner": trader_scanner([symbol]),
-        "backtest": trader_backtest(symbol, days=30),
-        "journal": trader_journal(limit=5, symbol=symbol),
-        "news": macro_news(),
-        "sentiment": sentiment_scan(symbol),
-        "broker": broker_auto([symbol]),
-        "indicators": indicator_creator(),
-        "model": model_trainer(symbol=symbol),
-        "multi_interval": multi_interval(df),
-        "optimize": optimize_params(symbol=symbol),
-        "rotational": rotational_portfolio([symbol,"GBPUSD","USDJPY"]),
-        "strategy": strategy_creator(universe=[symbol]),
-        "done": ["smc-analyst","forex-intraday-risk","fx-scanner","trader-scanner","pybroker-rotational","pybroker-optimize"] ,
-        "note": "Paper-only — all 29 skills wired; no live MT5 execution without --allow-live"
+        "symbol":symbol,"timestamp":datetime.now(timezone.utc).isoformat(),"skills_covered":29,"clock":session_clock(),
+        "market_data":{"source":uni["source"],"last_close":uni["last_close"],"last_time":uni["last_time"],"timeframe":"5m/1H/1D",
+            "validated_at":df5.attrs["validated_at"],"freshness":df5.attrs["freshness"],"age_seconds":uni["age_seconds"],"bars":len(df5)},
+        "quotes":{"derived_from":uni["last_close"],"quote_type":"last_candle_close","note":"Reference price only; not a live bid/ask quote.",
+            "raw":live_quotes([symbol,"XAUUSD","USOIL"],price_overrides=price_overrides,source=uni["source"])["quotes"]},
+        "alerts":one_shot_alerts(price_overrides=price_overrides,source=uni["source"]),
+        "entry":entry,"exit":ex,"budget":sz,"risk":rg,"ticket":ticket,"timemachine":tm,
+        "scanner":trader_scanner([symbol],df_map=df_map),"backtest":trader_backtest(symbol,days=30,df=df5),
+        "journal":trader_journal(limit=5,symbol=symbol),"news":macro_news(),"sentiment":sentiment_scan(symbol),
+        "broker":broker_auto([symbol],dry_run=True),"indicators":indicator_creator(),"model":model_trainer(symbol=symbol),
+        "multi_interval":multi_interval(df1h),"optimize":optimize_params(symbol=symbol),"rotational":rotational_portfolio([symbol]),
+        "strategy":strategy_creator(universe=[symbol]),
+        "done":["smc-analyst","forex-intraday-risk","fx-scanner","trader-scanner","pybroker-rotational","pybroker-optimize"],
+        "note":"Market calculations use supplied DB candles. Broker/news/sentiment remain paper or unconnected."
     }

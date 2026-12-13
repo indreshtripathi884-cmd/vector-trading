@@ -85,9 +85,9 @@ async def test_candles_keeps_canonical_rows_when_sufficient(monkeypatch):
 
 
 @pytest.mark.asyncio
-async def test_candles_rejects_non_eurusd_pair():
+async def test_candles_rejects_unsupported_pair():
     with pytest.raises(supabase_app.HTTPException) as exc:
-        await supabase_app.candles("GBP/USD", 20)
+        await supabase_app.candles("AUD/CHF", 20)
     assert exc.value.status_code == 422
 
 
