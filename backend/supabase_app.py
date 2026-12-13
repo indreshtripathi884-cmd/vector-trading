@@ -307,25 +307,104 @@ async def news_gate(symbol):
 async def root():
     return {"service":"Vektor Forex Intelligence API","status":"online","health":"/health","docs":"/docs"}
 
+def fx_market_is_open(at: Optional[datetime] = None) -> bool:
+    """FX spot market session in UTC: Sun 22:00 through Fri 22:00."""
+    at = at or now()
+    weekday = at.weekday()  # Mon=0 ... Sun=6
+    seconds = at.hour * 3600 + at.minute * 60 + at.second
+    if weekday == 5:  # Saturday
+        return False
+    if weekday == 6:  # Sunday opens at 22:00 UTC
+        return seconds >= 22 * 3600
+    if weekday == 4:  # Friday closes at 22:00 UTC
+        return seconds < 22 * 3600
+    return True
+
+
+def _provider_health_view(row: dict) -> dict:
+    """Do not trust a provider's label without an observed successful request."""
+    item = dict(row)
+    detail = item.get("detail")
+    if isinstance(detail, str):
+        try:
+            detail = json.loads(detail)
+        except (TypeError, ValueError):
+            detail = {"raw": detail}
+    detail = detail if isinstance(detail, dict) else {}
+    provider = str(item.get("provider", "")).lower()
+    last_success = detail.get("last_success") or detail.get("last_successful_import")
+    success_count = detail.get("success")
+    if success_count is None:
+        success_count = detail.get("successful_imports")
+    try:
+        success_count = int(success_count or 0)
+    except (TypeError, ValueError):
+        success_count = 0
+    circuit_open = str(detail.get("circuit_state", "")).lower() == "open"
+    verified = bool(last_success and success_count > 0 and not circuit_open)
+    reported = str(item.get("status", "UNKNOWN")).upper()
+    if provider == "twelvedata" and not verified:
+        effective = "UNVERIFIED"
+    elif provider == "dukascopy" and circuit_open:
+        effective = "DOWN"
+    elif not verified and reported == "HEALTHY":
+        effective = "UNVERIFIED"
+    else:
+        effective = reported
+    item["reported_status"] = reported
+    item["status"] = effective
+    item["verified"] = verified
+    item["detail"] = detail
+    item["last_success"] = last_success
+    return item
+
+
 @app.get("/health")
 async def health():
     try:
-        providers=await db_get("fx_provider_health",{"select":"provider,status,checked_at,detail","order":"checked_at.desc","limit":"10"})
-        latest=await db_get("fx_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
-        if not latest:
-            latest=await db_get("fx_dukascopy_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
-        live=await db_get("vektor_private_tick_bars",{
-            "select":"minute_ms,source","symbol":"eq.EURUSD","order":"minute_ms.desc","limit":"1"
+        # Use the exact same canonical candle selector as chart/prediction APIs.
+        # This prevents a one-row table probe from masquerading as a candle count
+        # and keeps source attribution consistent across endpoints.
+        rows = await candles("EUR/USD", 1000)
+        latest = rows[-1] if rows else None
+        latest_at = parse_time(latest["candle_time"]) if latest else None
+        age_seconds = max(0.0, (now() - latest_at).total_seconds()) if latest_at else None
+        market_open = fx_market_is_open()
+        if not latest_at:
+            freshness = "NO_DATA"
+        elif not market_open:
+            freshness = "MARKET_CLOSED"
+        elif age_seconds is not None and age_seconds <= MAX_CANDLE_AGE_SECONDS:
+            freshness = "LIVE"
+        else:
+            freshness = "STALE"
+        providers = await db_get("fx_provider_health", {
+            "select": "provider,status,checked_at,detail",
+            "order": "checked_at.desc",
+            "limit": "10"
         })
-        if live:
-            live_at=datetime.fromtimestamp(int(live[0]["minute_ms"])/1000.0,tz=timezone.utc).isoformat()
-            if not latest or live_at>latest[0]["candle_time"]:
-                latest=[{"candle_time":live_at}]
-        return {"status":"ok","database":"connected","market_candles":len(latest),
-                "last_candle_at":latest[0]["candle_time"] if latest else None,
-                "market_source":"SiftingIO tick mid" if live and latest and latest[0]["candle_time"]==live_at else (None if not latest else "historical"),
-                "providers":providers}
-    except HTTPException: raise
+        provider_views = [_provider_health_view(p) for p in providers]
+        return {
+            "status": "ok" if freshness in ("LIVE", "MARKET_CLOSED") else "degraded",
+            "database": "connected",
+            "market": {
+                "symbol": "EUR/USD",
+                "open": market_open,
+                "freshness": freshness,
+                "candles": len(rows),
+                "last_candle_at": latest.get("candle_time") if latest else None,
+                "age_seconds": round(age_seconds, 1) if age_seconds is not None else None,
+                "source": latest.get("source") if latest else None,
+                "timeframe": "M1"
+            },
+            "market_candles": len(rows),
+            "last_candle_at": latest.get("candle_time") if latest else None,
+            "market_source": latest.get("source") if latest else None,
+            "providers": provider_views
+        }
+    except HTTPException:
+        raise
+
 
 @app.get("/market/{symbol:path}/candles")
 async def market_chart(symbol:str,limit:int=Query(300,ge=20,le=1000)):
