@@ -14,7 +14,8 @@ Deno.serve(async(req)=>{
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
  try{
   const url=new URL('https://api.twelvedata.com/time_series');
-  for(const [k,v] of Object.entries({symbol:'EUR/USD',interval:'1min',outputsize:'5',timezone:'UTC',apikey:key}))url.searchParams.set(k,v);
+  const pollSymbol='EUR/USD'; // TODO: expand to all 12 after TwelveData quota check
+  for(const [k,v] of Object.entries({symbol:pollSymbol,interval:'1min',outputsize:'5',timezone:'UTC',apikey:key}))url.searchParams.set(k,v);
   const res=await fetch(url,{signal:ctrl.signal,redirect:'error'});
   if(!res.ok)return json({status:'PROVIDER UNAVAILABLE',http_status:res.status},502);
   const data=await res.json();
