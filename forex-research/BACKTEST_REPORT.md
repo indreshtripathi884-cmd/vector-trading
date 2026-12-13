@@ -142,6 +142,48 @@ years. Baaki saal flat hain.
 
 ---
 
+## 5b. ROBUSTNESS — same rules, three timeframes
+
+ICT/SMC ko asli me **intraday** par sikhaya jaata hai (Silver Bullet, London
+open, session liquidity). Isliye yeh zaroori tha: kya daily par edge hai ya
+intraday par? Script: `forex-research/backtest_multitf.py`
+Bias = same-timeframe fractal BOS/CHoCH. Prior level = previous completed
+candle (D1) / **previous day's H-L aggregated from the same file** (H1, H4).
+Entry = next candle's open. Spread 0.30 constant across all TFs.
+
+| TF | bars | dev n | dev PF | dev E[R] | dev p | holdout n | **holdout PF** | holdout E[R] | holdout p |
+|---|---|---|---|---|---|---|---|---|---|
+| **D1** | 5,021 | 233 | 1.23 | +0.172 | 0.074 | 159 | **0.99** | +0.014 | 0.902 |
+| **H4** | 25,901 | 509 | 1.07 | +0.067 | 0.294 | 351 | **0.85** | −0.086 | 0.247 |
+| **H1** | 100,208 | 497 | 1.05 | +0.074 | 0.249 | 347 | **0.88** | −0.049 | 0.514 |
+
+### Do baatein saaf nikal kar aayi hain
+
+**(1) Timeframe kam karo, edge kam hota jata hai — monotonic.**
+Development PF: `D1 1.23 → H4 1.07 → H1 1.05`. Daily se intraday jaate hi
+edge lagbhag khatam ho jaata hai.
+
+**(2) Out-of-sample TINNO timeframes par PF < 1 = paisa khone wala system.**
+`D1 0.99, H4 0.85, H1 0.88`. H4 ka −32.59% return aur −42.37% drawdown
+sabse bura hai.
+
+### Cost pressure scales exactly as theory predicts
+
+| TF | avg stop | spread as % of stop |
+|---|---|---|
+| D1 | 18.11 | **1.7%** |
+| H4 | 9.09 | **3.3%** |
+| H1 | 5.86 | **5.1%** |
+
+Jitna chhota timeframe, utna stop chhota → fixed 0.30 spread uska **3 guna
+bada hissa** kha jaata hai. Yeh mathematical hai, koi opinion nahi — aur yehi
+wajah hai ki intraday retail setups paper par profitable lagte hain aur real
+me nahi.
+
+**Bias filter rejection counts:** D1 356, H4 1,555, H1 5,471 signals rejected.
+
+---
+
 ## 6. Kya is test NE nahi kiya (scope limits)
 
 Yeh report **"SMC fraud hai"** prove NAHI karti. Isne sirf ek specific cheez
@@ -177,18 +219,25 @@ PF 0.98–0.99 out-of-sample is exactly "edge gone after costs".
 ## 8. Bottom line
 
 1. **Out-of-sample (2017–2023) the strategy is breakeven-to-losing**
-   after spread: PF 0.98–0.99, return −0.66% to −2.58%.
-2. **No variant reaches statistical significance** (best p = 0.051).
-3. **The bias filter did not demonstrably help** — it cost return in-sample
+   after spread — and this holds on **every timeframe tested**:
+   `D1 PF 0.99, H4 PF 0.85, H1 PF 0.88`.
+2. **No variant reaches statistical significance** (best p = 0.051 on V2;
+   D1 bias-ON p = 0.074). H4/H1 dev p = 0.29 / 0.25 — far from significant.
+3. **Edge decays as timeframe shrinks** (dev PF 1.23 → 1.07 → 1.05), and
+   spread's share of the stop distance triples from daily to H1
+   (1.7% → 5.1%).
+4. **The bias filter did not demonstrably help** — it cost return in-sample
    and saved a little out-of-sample. Net verdict: unproven.
-4. **Year-by-year edge is unstable** (9/17 positive years), concentrated in
+5. **Year-by-year edge is unstable** (9/17 positive years), concentrated in
    2007 and 2011.
-5. **Spread eats 11–18% of the gross edge.** Any retail setup that looks
-   marginal on paper becomes negative after realistic costs.
+6. **Spread eats 11–18% of the gross edge** on daily, and far more intraday.
+   Any retail setup that looks marginal on paper becomes negative after
+   realistic costs.
 
 ### What would make this test stronger
 - Same rules on **EURUSD, GBPUSD, USDJPY** (the pairs the user actually watches).
-- **H1/H4 timeframes** — where ICT/SMC content is actually taught to be used.
+- **Session-aware** variants (London open / Silver Bullet timing windows),
+  which are time-of-day rules this test does not model at all.
 - **Multiple setups**, not just PDH/PDL sweep (FVG + OTE + CHoCH together).
 - Longer/more recent data including 2023–2025 gold regime.
 - Costs sensitivity across 0.10 / 0.30 / 0.50 spread.
