@@ -369,10 +369,18 @@ def risk_gate(candles, pair, tf, entry, stop, atr_val):
 
 
 # ------------------------------------------------------------- main API -----
-def predict(pair, tf_minutes, min_conf=60):
-    """Full skills-based prediction. Returns a dict the UI can render."""
-    if not tf_is_real(pair, tf_minutes):
+def predict(pair, tf_minutes, min_conf=60, candles=None, source=None):
+    """Full skills-based prediction. Returns a dict the UI can render.
+
+    `candles` lets a caller inject live bars from an external feed; when it is
+    None the historical replay is used. `source` is the label reported back
+    ("real_replay" or "live:<provider>") so the UI can say which it got.
+    """
+    live_input = candles is not None
+    if not live_input and not tf_is_real(pair, tf_minutes):
         # Refuse rather than silently serve daily bars labelled as intraday.
+        # (A live feed supplies genuine intraday bars for every pair, so this
+        # check only applies to the historical sources.)
         return {
             "ok": False, "status": "no_data", "dir": None, "conf": 0,
             "reasons": ["unsupported_timeframe"],
@@ -381,7 +389,8 @@ def predict(pair, tf_minutes, min_conf=60):
             "supported_tfs": list(supported_tfs(pair)),
             "data": "insufficient", "skills": [],
         }
-    candles = candles_for(pair, tf_minutes, limit=320)
+    if candles is None:
+        candles = candles_for(pair, tf_minutes, limit=320)
     if len(candles) < 60:
         return {"ok": False, "status": "no_setup", "dir": None,
                 "reasons": ["insufficient_history"], "data": "none",
@@ -532,7 +541,7 @@ def predict(pair, tf_minutes, min_conf=60):
         "session": session_state((ts // 60000) % 1440),
         "why": why,
         "tests": pat["tests"] if pat else [],
-        "data": "real_replay",
+        "data": source or ("live" if live_input else "real_replay"),
         "ts": ts,
         "ist": ist.strftime("%d %b %Y %H:%M:%S"),
         "utc": utc.strftime("%Y-%m-%d %H:%M:%S"),

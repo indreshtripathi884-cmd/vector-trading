@@ -14,7 +14,12 @@
   const CACHE = {};                     // 'pair|tfMinutes' -> candles[]
   const CURSOR = {};                    // replay position
   const TF_NOTE = {};                   // 'pair|tf' -> honesty note from server
-  const state = { ready: false, live: false, source: 'loading…', err: null };
+  const state = { ready: false, live: false, mode: 'replay', provider: null,
+                  source: 'loading…', err: null };
+  let LIVE_POLL_AT = 0;                 // last live-quote fetch (ms epoch)
+  let LIVE_POLL_BUSY = false;
+  let LIVE_SRC = null;                  // 'live:twelvedata' | null
+  let CANDLE_REFRESH_AT = 0;            // last live candle refresh (ms epoch)
 
   // ---- helpers ------------------------------------------------------------
   const mins = tf => (tf < 1 ? 1 : Math.round(tf));   // 10s -> 1m (no real 10s data)
@@ -56,11 +61,19 @@
     //    One request -> badge + chart appear immediately (~50 ms post-prewarm).
     try { await loadPair(pair, interval); } catch (e) { state.err = String(e); }
 
-    // engine provenance (one small call)
+    // engine provenance + live-feed probe (one small call)
     try {
       const s = await (await fetch(`${API}/api/status`)).json();
-      state.source = (s.mode || '') + ' · ' + Object.keys(s.sources || {}).join(' · ');
-      state.live = false;
+      state.mode = s.live_feed ? 'live' : 'replay';
+      state.live = !!s.live_feed;
+      const feeds = s.feeds || {};
+      state.provider = ['twelvedata', 'dukascopy']
+        .find(k => feeds[k] && feeds[k].usable) || null;
+      state.source = (s.live_feed
+        ? 'LIVE via ' + (state.provider || 'feed')
+        : 'historical replay') + ' · ' +
+        Object.keys(s.sources || {}).join(' · ');
+      state.note = s.note || null;
     } catch (e) { state.source = 'engine status unavailable'; }
 
     state.ready = true;
@@ -139,11 +152,46 @@
           }
         }
       }
-      // quote = current replay close of the visible pair's frame
+      // quote = live mid price when a feed is up, otherwise the replay cursor
       const arr = CACHE[key(i, interval)];
       if (arr && arr.length) {
         const c = arr[CURSOR[key(i, interval)] || 0];
         if (c) quotes[i] = Math.round(c.c * 10) / 10;
+      }
+    }
+
+    // LIVE mode: overwrite the visible pair's quote with the provider's
+    // current price. Throttled to one request per 5s and only for the pair
+    // on screen, so we stay inside Twelve Data's free-tier credit limit.
+    if (state.live && !LIVE_POLL_BUSY) {
+      const nowMs = Date.now();
+      if (nowMs - LIVE_POLL_AT > 5000) {
+        LIVE_POLL_AT = nowMs;
+        LIVE_POLL_BUSY = true;
+        fetch(`${API}/api/quote?pair=${encodeURIComponent(pairs[pair])}`)
+          .then(r => r.json())
+          .then(j => {
+            if (j && j.mode === 'live' && typeof j.price === 'number') {
+              // convert absolute price -> Q-BOT's pip-offset units
+              quotes[pair] = Math.round(((j.price - prices[pair]) / pip(pair)) * 10) / 10;
+              if (LIVE_SRC !== j.data) { LIVE_SRC = j.data; renderBridgeBadge(); }
+            } else if (j && j.mode && LIVE_SRC) {
+              LIVE_SRC = null;   // feed dropped back to replay
+              renderBridgeBadge();
+            }
+          })
+          .catch(() => { LIVE_SRC = null; })
+          .finally(() => { LIVE_POLL_BUSY = false; });
+      }
+      // refresh the visible pair's bars every 60s so new candles appear
+      if (nowMs - CANDLE_REFRESH_AT > 60000) {
+        CANDLE_REFRESH_AT = nowMs;
+        const k = key(pair, interval);
+        delete CACHE[k];
+        loadPair(pair, interval).then(() => {
+          if (typeof render === 'function') render();
+          renderBridgeBadge();
+        });
       }
     }
 
@@ -220,23 +268,32 @@
   let lastNoSignal = null;
 
   function renderBridgeBadge() {
-    if (document.querySelector('#qbotBridge')) return;
-    const el = document.createElement('div');
-    el.id = 'qbotBridge';
-    el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;' +
-      'font:11px/1.4 system-ui,sans-serif;color:#9fb3c8;background:rgba(10,18,32,.92);' +
-      'border:1px solid #24344d;border-radius:8px;padding:6px 9px;max-width:320px;' +
-      'backdrop-filter:blur(6px)';
+    let el = document.querySelector('#qbotBridge');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'qbotBridge';
+      el.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:9999;' +
+        'font:11px/1.4 system-ui,sans-serif;color:#9fb3c8;background:rgba(10,18,32,.92);' +
+        'border:1px solid #24344d;border-radius:8px;padding:6px 9px;max-width:320px;' +
+        'backdrop-filter:blur(6px)';
+      document.body.appendChild(el);
+    }
     const pend = state.pending ? '<br><span style="color:#fbbf24">' +
       state.pending + ' timeframe(s) still loading…</span>' : '';
     const note = TF_NOTE[key(pair, interval)];
     const noteHtml = note ? '<br><span style="color:#fbbf24">⚠ ' + note + '</span>' : '';
-    el.innerHTML = '<b style="color:#5eead4">REAL DATA REPLAY</b> · skills engine<br>' +
+    const liveBadge = state.live
+      ? '<b style="color:#4ade80">● LIVE</b> · ' + (state.provider || 'feed') +
+        (LIVE_SRC ? ' <span style="opacity:.6">(' + LIVE_SRC + ')</span>' : '')
+      : '<b style="color:#5eead4">HISTORICAL REPLAY</b>';
+    el.innerHTML = liveBadge + ' · skills engine<br>' +
       '<span style="opacity:.75">' + state.source + '</span>' +
       pend + noteHtml + '<br>' +
-      '<span style="opacity:.6">not a live feed · not a broker<br>' +
-      '10s view shows 1m bars — no real 10s data exists</span>';
-    document.body.appendChild(el);
+      '<span style="opacity:.6">' +
+      (state.live
+        ? 'live prices · still NOT a broker — no fills, no execution'
+        : 'not a live feed · not a broker') +
+      '<br>10s view shows 1m bars — no real 10s data exists</span>';
   }
 
   function renderNoSignal() {
