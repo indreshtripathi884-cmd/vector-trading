@@ -62,3 +62,11 @@ dialog[open]{opacity:1;transform:translateY(0) scale(1);transition:opacity .2s e
 @media(orientation:landscape) and (max-height:540px) and (max-width:540px){.market .top .flags,.market .foot .live{display:none}.market .tools{gap:0}.market .top{padding-left:4px}.market .drawAuto{font-size:0;gap:0}.market .tools button{min-width:27px;padding:4px}}
 .badgeArt{width:20px;height:20px;object-fit:contain;flex:none;pointer-events:none}.flashBolt{background:#29b6f218}.flashBolt .bolt{width:18px;height:18px}.market .drawAuto{color:#88dbff;border-color:#528abe6b;background:#278ce912}.market .drawAuto.enabled{background:#125885;border-color:#65d3ff;color:white}.drawAuto .pen{width:16px;height:16px}.signal .chip{width:23px;height:23px}@media(max-width:370px){.drawAuto .pen{width:14px;height:14px}.market .badgeArt.fav,.market .badgeArt.empty{width:18px;height:18px}}
 .signal .chip{width:34px;height:35px;object-fit:contain}.aiHeading{display:grid;gap:3px;line-height:1.2}.aiHeading small{font:500 11px/1.4 Inter,sans-serif;color:#bbc4d3;letter-spacing:0}@media(max-width:350px){.signal .chip{width:29px;height:30px}.aiHeading small{font-size:10px}}
+
+.plotOverlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#0f1d2ef2,#0b1627f5);backdrop-filter:blur(4px);z-index:2;text-align:center;padding:18px}
+.plotOverlay>div{display:flex;flex-direction:column;align-items:center;gap:10px}
+.plotOverlay b{font-size:20px;letter-spacing:-.5px;color:#fff}
+.plotOverlay small{color:#c8d6ea;font-size:13px}
+.plotOverlay.connecting .spin{width:32px;height:32px;border:3px solid #ffffff22;border-top-color:#42dda8;border-radius:50%;animation:rot .8s linear infinite;margin-bottom:6px}
+.plotOverlay.closed b{color:#ff9aa3}
+.plotOverlay.closed svg{width:38px;height:38px;color:#ff7a86;opacity:.9}

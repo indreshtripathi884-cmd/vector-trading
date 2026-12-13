@@ -22,7 +22,7 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
         if (dead) return
         const candles = toChartCandles(res.candles as any, symbol).map((c: any, i: number) => ({ ...c, source: (res.candles[i] as any).source }))
         // Only EUR/USD respects weekend staleness — all other OTC stay live
-        const effectiveStale = symbol === 'EUR/USD' ? !!res.stale : false
+        const effectiveStale = !!res.stale
         setData((d) => ({ ...d, candles, raw: res, stale: effectiveStale, loading: false, error: null }))
       } catch (e: any) {
         if (dead) return
@@ -44,7 +44,7 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
         if (dead) return
         const pricePts = toPoints(symbol, Number(a.price))
         setData((d) => {
-          if (!d.candles.length) return { ...d, livePrice: pricePts, analysis: a, stale: symbol === 'EUR/USD' ? !!a.stale : false }
+          if (!d.candles.length) return { ...d, livePrice: pricePts, analysis: a, stale: !!a.stale }
           const last = d.candles[d.candles.length - 1]
           const updated = {
             ...last,
@@ -53,7 +53,7 @@ export function useLiveCandles(symbol: string, interval: string, enabled = true)
             low: Math.min(last.low, pricePts),
           }
           const candles = [...d.candles.slice(0, -1), updated]
-          return { ...d, candles, livePrice: pricePts, analysis: a, stale: symbol === 'EUR/USD' ? !!a.stale : false }
+          return { ...d, candles, livePrice: pricePts, analysis: a, stale: !!a.stale }
         })
       } catch {}
     }

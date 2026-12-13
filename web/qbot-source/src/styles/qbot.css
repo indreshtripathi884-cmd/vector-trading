@@ -937,3 +937,6 @@
   font-size: 18px;
   color: var(--text);
 }
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.plotOverlay.connecting b{color:#fff}

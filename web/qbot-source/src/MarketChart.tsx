@@ -639,7 +639,11 @@ function ChartCard({
   }, [liveInfo?.livePrice, liveInfo?.candles])
   // momentum for smooth walk — avoids hang-like jitter
   const driftRef = useRef(0)
+  const isClosed = !!liveInfo?.stale
+  const hasLiveData = !!(liveInfo && liveInfo.candles.length)
+  const isConnecting = !!LIVE_MODE && !hasLiveData && !isClosed && !liveInfo?.error
   useEffect(() => {
+    if (isClosed || isConnecting) return
     if (isOffChart && liveInfo?.stale) return
     // FIX khisak: real interval pe hi naya candle, beech me sirf last candle 100ms jiggle (vertical wick)
     const intervalMs = intervalMsMap[options.interval] ?? 60000
@@ -723,8 +727,10 @@ function ChartCard({
           <strong>{headerPriceStr}</strong>
           <span className={(() => { const a = (raw.at(-1) as any)?.close; const b = (raw.at(-2) as any)?.close; if (a != null && b != null) return a >= b ? 'positive' : 'negative'; return m.change > 0 ? 'positive' : 'negative' })()} style={{ display:'inline-flex', alignItems:'center', gap:6 }}>
             {(() => { const a = (raw.at(-1) as any)?.close; const b = (raw.at(-2) as any)?.close; if (a != null && b != null) return formatPrice(m.pair, a - b); return (m.change > 0 ? '+' : '') + formatPrice(m.pair, m.change) })()}
-            {isOffChart && liveInfo?.stale ? (
-              <span style={{ background:'rgba(255,200,50,0.15)', color:'#ffcc33', padding:'2px 6px', borderRadius:999, fontSize:10, fontWeight:700 }}>● OFF</span>
+            {isClosed ? (
+              <span style={{ background:'rgba(255,180,90,0.16)', color:'#ffcc66', padding:'2px 7px', borderRadius:999, fontSize:10, fontWeight:700 }}>● Market closed</span>
+            ) : isConnecting ? (
+              <span style={{ background:'rgba(255,255,255,0.10)', color:'#c8d6ea', padding:'2px 7px', borderRadius:999, fontSize:10, fontWeight:700, display:'inline-flex', alignItems:'center', gap:6 }}><span style={{ width:8, height:8, border:'2px solid rgba(255,255,255,0.2)', borderTopColor:'#fff', borderRadius:'50%', display:'inline-block', animation:'spin 0.8s linear infinite' }} /> Connecting…</span>
             ) : (
               <span style={{ background:'rgba(32,228,154,0.18)', color:'#1de9a6', padding:'2px 7px', borderRadius:999, fontSize:10, fontWeight:800, display:'inline-flex', alignItems:'center', gap:4 }}>
                 <span style={{ width:7, height:7, background:'#1de9a6', borderRadius:'50%', display:'inline-block', boxShadow:'0 0 6px #1de9a6' }} />
@@ -758,20 +764,42 @@ function ChartCard({
           OTC simulated feed — live backend has no isolated feed for this asset, chart moves with smooth 2s simulated ticks. AI prediction still runs on real pattern.
         </div>
       )}
-      {liveInfo?.stale && m.pair === 'EUR/USD' && (
+      {liveInfo?.stale && (
         <div className="notice" style={{ margin: '8px 12px', fontSize: 11, background:'rgba(255,204,51,0.09)', border:'1px solid rgba(255,204,51,0.18)', borderLeft:'3px solid #ffcc33', lineHeight:1.5, padding:'8px 10px', borderRadius:8 }}>
-          ⏸ <b>EUR/USD weekend — market closed.</b> Chart shows last verified candles from <b>{liveInfo.raw?.latest_at ? new Date(liveInfo.raw.latest_at).toUTCString() : 'Fri 22:00 UTC'}</b>. Other OTC pairs stay live. Live ticks resume at market open — not an error.
+          ⏸ <b>{m.pair} — market closed.</b> Chart shows last verified candles from <b>{liveInfo.raw?.latest_at ? new Date(liveInfo.raw.latest_at).toUTCString() : 'Fri 22:00 UTC'}</b>. Other OTC pairs stay live. Live ticks resume at market open — not an error.
         </div>
       )}
-      <SnapshotPlot
-        raw={raw}
-        controls={controls}
-        expanded={expanded}
-        liveAnalysis={liveInfo?.analysis}
-        key={`${m.pair}${options.interval}-${liveInfo?.raw?.latest_at || 'mock'}`}
-        market={m}
-        options={options}
-      />
+      <div style={{ position:'relative' }}>
+        <SnapshotPlot
+          raw={raw}
+          controls={controls}
+          expanded={expanded}
+          liveAnalysis={liveInfo?.analysis}
+          key={`${m.pair}${options.interval}-${liveInfo?.raw?.latest_at || 'mock'}`}
+          market={m}
+          options={options}
+        />
+        {isConnecting && (
+          <div className="plotOverlay connecting" style={{ position:'absolute', inset:0, display:'grid', placeItems:'center', background:'linear-gradient(180deg,rgba(15,29,46,0.96),rgba(11,22,39,0.98))', backdropFilter:'blur(4px)', zIndex:5, textAlign:'center', padding:18 }}>
+            <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:10 }}>
+              <span style={{ width:34, height:34, border:'3px solid rgba(255,255,255,0.14)', borderTopColor:'#1de9a6', borderRadius:'50%', display:'inline-block', animation:'spin 0.9s linear infinite' }} />
+              <b style={{ fontSize:19, color:'#fff', letterSpacing:-0.3 }}>Please wait,</b>
+              <span style={{ color:'#c8d6ea', fontSize:13 }}>While we are connecting...</span>
+              <small style={{ color:'#8fa0b8', fontSize:11, marginTop:4 }}>{m.pair} · Live feed</small>
+            </div>
+          </div>
+        )}
+        {isClosed && (
+          <div className="plotOverlay closed" style={{ position:'absolute', inset:0, display:'grid', placeItems:'center', background:'linear-gradient(180deg,rgba(20,14,30,0.96),rgba(12,18,31,0.98))', backdropFilter:'blur(4px)', zIndex:5, textAlign:'center', padding:18 }}>
+            <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:10 }}>
+              <span style={{ fontSize:32 }}>⏸</span>
+              <b style={{ fontSize:18, color:'#ffb3bd' }}>Market is closed</b>
+              <span style={{ color:'#c8d6ea', fontSize:13 }}>{m.pair} OTC is currently closed</span>
+              <small style={{ color:'#8fa0b8', fontSize:11 }}>Last verified {liveInfo?.raw?.latest_at ? new Date(liveInfo.raw.latest_at).toLocaleString() : ''} UTC</small>
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   )
 }
