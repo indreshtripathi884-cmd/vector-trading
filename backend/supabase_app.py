@@ -1363,12 +1363,13 @@ async def ai_skills(symbol: str = "EURUSD", balance: float = 10000, risk_pct: fl
         rows = await candles(canonical_symbol, limit=1000)
         result = orchestrate_all(normalized, balance, risk_pct, market_rows=rows)
         freshness = result.get("market_data", {}).get("freshness")
+        result["quote_status"] = "NO_VERIFIED_LIVE_BID_ASK"
         if freshness == "STALE":
             result["prediction_status"] = "BLOCKED_STALE_MARKET_DATA"
         elif freshness == "MARKET_CLOSED":
             result["prediction_status"] = "MARKET_CLOSED_HISTORICAL_CONTEXT_ONLY"
         else:
-            result["prediction_status"] = "DATA_VALIDATION_PASSED"
+            result["prediction_status"] = "CANDLE_DATA_VALIDATED_NO_LIVE_QUOTE"
         return result
     except HTTPException:
         raise
