@@ -331,7 +331,7 @@ def _day_block_accuracy_interval(y_true: np.ndarray, predictions: np.ndarray,
     }
 
 
-def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: int = 2500, source: str = "TwelveData"):
+def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: int = 2500, source: str = "TwelveData", symbol: str = "EUR/USD"):
     if horizon not in HORIZONS:
         raise ValueError("Unsupported prediction horizon")
     if source not in ("TwelveData", "SiftingIO tick mid"):
@@ -425,7 +425,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
     artifact = {
         "format": artifact_format,
         "model_type": model_type,
-        "symbol": "EUR/USD",
+        "symbol": symbol,
         "source": source,
         "timeframe": "M1",
         "duration_minutes": horizon,
@@ -498,7 +498,7 @@ def train_horizon(rows: list[dict[str, Any]], horizon: int, min_training_rows: i
 
 def predict(artifact: dict[str, Any], features: dict[str, float]):
     artifact_format = artifact.get("format")
-    if artifact_format not in ("vektor-logistic-v1", "vektor-logistic-v2", "vektor-randomforest-v1") or artifact.get("symbol") != "EUR/USD":
+    if artifact_format not in ("vektor-logistic-v1", "vektor-logistic-v2", "vektor-randomforest-v1") or artifact.get("symbol") not in ("EUR/USD", "GBP/USD", "USD/JPY"):
         raise ValueError("Unsupported model artifact")
     feature_names = artifact.get("feature_names")
     if feature_names not in (FEATURE_NAMES, LEGACY_FEATURE_NAMES):

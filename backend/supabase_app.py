@@ -43,8 +43,8 @@ async def startup():
     worker_task=asyncio.create_task(periodic_jobs())
     async def _initial_live_prediction_cycle():
         try:
-            result=await generate_live_predictions()
-            log.info("initial live EURUSD prediction cycle generated=%s",result.get("generated",0))
+            result=await generate_all_live_predictions()
+            log.info("initial live prediction cycle result=%s",str(result)[:300])
         except Exception as exc:
             log.exception("initial live EURUSD prediction cycle failed: %s",type(exc).__name__)
     asyncio.create_task(_initial_live_prediction_cycle())
@@ -55,14 +55,15 @@ async def startup():
         await asyncio.sleep(5)
         try:
             from model_runtime import FEATURE_VERSION
+            symbol="EUR/USD"; compact="EURUSD"
             latest=await db_get("fx_model_artifacts",{
-                "select":"version,artifact","symbol":"eq.EUR/USD",
+                "select":"version,artifact","symbol":f"eq.{symbol}",
                 "source":"eq.SiftingIO tick mid","order":"created_at.desc","limit":"1"
             })
             if latest:
                 artifact=latest[0].get("artifact") or {}
                 oldest_history=await db_get("vektor_private_siftingio_history_bars",{
-                    "select":"minute_ms","symbol":"eq.EURUSD","order":"minute_ms.asc","limit":"1"
+                    "select":"minute_ms","symbol":f"eq.{compact}","order":"minute_ms.asc","limit":"1"
                 })
                 current_start=(datetime.fromtimestamp(int(oldest_history[0]["minute_ms"])/1000.0,tz=timezone.utc)
                                if oldest_history else None)
@@ -83,8 +84,9 @@ async def startup():
         async def _initial_model_training():
             try:
                 from model_runtime import HORIZONS
+                symbol="EUR/USD"; compact="EURUSD"
                 active=await db_get("fx_model_artifacts",{
-                    "select":"duration_minutes","symbol":"eq.EUR/USD","source":"eq.SiftingIO tick mid",
+                    "select":"duration_minutes","symbol":f"eq.{symbol}","source":"eq.SiftingIO tick mid",
                     "status":"eq.ACTIVE","limit":"20"
                 })
                 active_horizons={int(x["duration_minutes"]) for x in active}
@@ -114,13 +116,13 @@ async def periodic_jobs():
         await asyncio.sleep(60)
         jobs = []
         if AUTO_PREDICTIONS_ENABLED:
-            jobs.append(("prediction", generate_live_predictions))
+            jobs.append(("prediction", generate_all_live_predictions))
         jobs.append(("training_recovery", recover_stale_model_training_runs))
         jobs.append(("expiry_evaluation", evaluate_expired_internal))
         jobs.append(("shadow_settlement", settle_shadow_predictions))
-        jobs.append(("shadow_prediction", run_shadow_predictions))
+        jobs.append(("shadow_prediction", run_all_shadow_predictions))
         if AUTO_MODEL_TRAINING_ENABLED:
-            jobs.append(("model_training", maybe_train_models_from_new_data))
+            jobs.append(("model_training", train_all_pairs))
         if ADMIN_TOKEN and os.getenv("NOTIFICATION_WEBHOOK_URL"):
             jobs.append(("notifications", lambda: dispatch_notifications("Bearer "+ADMIN_TOKEN)))
         for job_name, job in jobs:
@@ -171,7 +173,13 @@ async def db_write(table,payload,prefer="return=representation"):
                   (response.text[:500] if response is not None else ""))
         raise HTTPException(503,"Database write failed")
 def pair_ok(symbol):
-    if symbol not in PAIRS: raise HTTPException(422,"Vektor currently supports EUR/USD only")
+    if symbol not in PAIRS: raise HTTPException(422,"Unsupported pair")
+def compact_symbol(symbol):
+    pair_ok(symbol); return symbol.replace("/","").upper()
+def slashed_symbol(symbol):
+    x=str(symbol).upper().replace(" ","").strip()
+    if "/" not in x and len(x)==6: x=x[:3]+"/"+x[3:]
+    pair_ok(x); return x
 def parse_time(v): return datetime.fromisoformat(v.replace("Z","+00:00"))
 
 def relation_one(value):
@@ -198,17 +206,7 @@ async def candles(symbol,limit=500):
         rows=sorted(rows,key=lambda r:r["candle_time"])
         if not rows: raise HTTPException(409,"No verified BTC/USD CEX tick candles available yet")
         return rows
-    if symbol != "EUR/USD":
-        # Extra pairs are served only from stored, verified Dukascopy M1
-        # history. No live tick feed exists for them yet, so they are never
-        # labelled live.
-        pair_ok(symbol)
-        compact_extra=symbol.replace("/","")
-        duka=await db_get("fx_dukascopy_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{compact_extra}","timeframe":"eq.M1","order":"candle_time.desc","limit":str(bounded)})
-        if not duka: raise HTTPException(409,"No verified candles stored for this pair yet")
-        extra=[{"symbol":symbol,"candle_time":item["candle_time"],"open":item["open"],"high":item["high"],"low":item["low"],"close":item["close"],"volume":item.get("volume"),"source":item["source"]} for item in duka]
-        return sorted(extra,key=lambda r:r["candle_time"])
-    pair_ok(symbol)
+    symbol=slashed_symbol(symbol)
     # The legacy market table stores slash symbols (EUR/USD); the historical
     # ingestion table stores compact symbols (EURUSD) and an explicit M1 frame.
     # Query the canonical API table first, then fall back to the validated
@@ -318,13 +316,14 @@ async def root():
 
 @app.get("/health")
 async def health():
+    compact="EURUSD"
     try:
         providers=await db_get("fx_provider_health",{"select":"provider,status,checked_at,detail","order":"checked_at.desc","limit":"10"})
         latest=await db_get("fx_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
         if not latest:
             latest=await db_get("fx_dukascopy_candles",{"select":"candle_time","order":"candle_time.desc","limit":"1"})
         live=await db_get("vektor_private_tick_bars",{
-            "select":"minute_ms,source","symbol":"eq.EURUSD","order":"minute_ms.desc","limit":"1"
+            "select":"minute_ms,source","symbol":f"eq.{compact}","order":"minute_ms.desc","limit":"1"
         })
         if live:
             live_at=datetime.fromtimestamp(int(live[0]["minute_ms"])/1000.0,tz=timezone.utc).isoformat()
@@ -338,6 +337,7 @@ async def health():
 
 @app.get("/market/{symbol:path}/candles")
 async def market_chart(symbol:str,limit:int=Query(300,ge=20,le=1000)):
+    symbol=slashed_symbol(symbol)
     rows=await candles(symbol,limit)
     last=parse_time(rows[-1]["candle_time"])
     # Frontend chart contract: expose a numeric epoch-ms `time` alongside canonical candle_time.
@@ -346,12 +346,13 @@ async def market_chart(symbol:str,limit:int=Query(300,ge=20,le=1000)):
 
 @app.get("/market/{symbol:path}/analysis")
 async def market_analysis(symbol:str):
+    symbol=slashed_symbol(symbol)
     rows=await candles(symbol,240); last=rows[-1]; stale=(now()-parse_time(last["candle_time"])).total_seconds()>MAX_CANDLE_AGE_SECONDS
     return {"symbol":symbol,"price":float(last["close"]),"timestamp":last["candle_time"],"source":last["source"],"stale":stale,**indicators(rows)}
 
 @app.get("/news/status")
 async def news_status(symbol:str="EUR/USD"):
-    pair_ok(symbol); return await news_gate(symbol)
+    symbol=slashed_symbol(symbol); return await news_gate(symbol)
 
 class ManualSignal(BaseModel):
     model_config=ConfigDict(extra="forbid")
@@ -428,9 +429,9 @@ async def recover_stale_model_training_runs():
     return {"status": "RECOVERED" if recovered else "CLEAN", "recovered": recovered}
 
 
-async def record_model_training_run(status: str, **values):
+async def record_model_training_run(status: str, symbol: str = "EUR/USD", **values):
     """Persist training readiness/state without exposing model artifacts or secrets."""
-    payload={"symbol":"EUR/USD","source":"SiftingIO tick mid","status":status,
+    payload={"symbol":symbol,"source":values.pop("source","SiftingIO tick mid"),"status":status,
              "required_bars":3500,"details":{}}
     payload.update(values)
     try:
@@ -449,12 +450,13 @@ async def record_model_training_run(status: str, **values):
         log.exception("Could not persist model training status=%s",status)
 
 
-async def maybe_train_models_from_new_data():
+async def maybe_train_models_from_new_data(symbol: str = "EUR/USD"):
+    symbol=slashed_symbol(symbol); compact=compact_symbol(symbol)
     """Train/retrain SiftingIO models only after enough source-pure data has accumulated."""
     global last_model_training_attempt_at
     from model_runtime import FEATURE_VERSION
     if last_model_training_attempt_at and now()-last_model_training_attempt_at < timedelta(hours=MODEL_TRAINING_COOLDOWN_HOURS):
-        await record_model_training_run("COOLDOWN",details={"cooldown_hours":MODEL_TRAINING_COOLDOWN_HOURS})
+        await record_model_training_run("COOLDOWN",symbol,details={"cooldown_hours":MODEL_TRAINING_COOLDOWN_HOURS})
         return {"status":"COOLDOWN"}
 
     # Count unique SiftingIO mid-price minutes from both the historical
@@ -463,7 +465,7 @@ async def maybe_train_models_from_new_data():
     available_minutes=set(); offset=0
     while True:
         batch=await db_get("vektor_private_tick_bars",{
-            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+            "select":"minute_ms","symbol":f"eq.{compact}","source":"eq.SiftingIO tick mid",
             "order":"minute_ms.asc","limit":"1000","offset":str(offset)
         })
         available_minutes.update(int(x["minute_ms"]) for x in batch)
@@ -472,7 +474,7 @@ async def maybe_train_models_from_new_data():
     offset=0
     while True:
         batch=await db_get("vektor_private_siftingio_history_bars",{
-            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO historical mid",
+            "select":"minute_ms","symbol":f"eq.{compact}","source":"eq.SiftingIO historical mid",
             "order":"minute_ms.asc","limit":"1000","offset":str(offset)
         })
         available_minutes.update(int(x["minute_ms"]) for x in batch)
@@ -480,12 +482,12 @@ async def maybe_train_models_from_new_data():
         offset += 1000
     available=len(available_minutes)
     if available < 3500:
-        await record_model_training_run("WAITING_FOR_DATA",available_bars=available,
+        await record_model_training_run("WAITING_FOR_DATA",symbol,available_bars=available,
                                         details={"remaining_bars":3500-available})
         return {"status":"WAITING_FOR_DATA","available":available,"required":3500}
 
     latest_model=await db_get("fx_model_artifacts",{
-        "select":"created_at,version,status,artifact","symbol":"eq.EUR/USD",
+        "select":"created_at,version,status,artifact","symbol":f"eq.{symbol}",
         "source":"eq.SiftingIO tick mid","order":"created_at.desc","limit":"1"
     })
     if latest_model and (latest_model[0].get("artifact") or {}).get("feature_version")==FEATURE_VERSION:
@@ -495,12 +497,12 @@ async def maybe_train_models_from_new_data():
         current_start=datetime.fromtimestamp(min(available_minutes)/1000.0,tz=timezone.utc)
         older_history_added=bool(trained_start and current_start < trained_start-timedelta(minutes=1))
         new_rows=await db_get("vektor_private_tick_bars",{
-            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+            "select":"minute_ms","symbol":f"eq.{compact}","source":"eq.SiftingIO tick mid",
             "minute_ms":f"gt.{int(trained_at.timestamp()*1000)}",
             "order":"minute_ms.asc","limit":str(MODEL_RETRAIN_MIN_NEW_BARS+1)
         })
         if len(new_rows)<MODEL_RETRAIN_MIN_NEW_BARS and not older_history_added:
-            await record_model_training_run("WAITING_FOR_NEW_DATA",available_bars=available,
+            await record_model_training_run("WAITING_FOR_NEW_DATA",symbol,available_bars=available,
                 new_bars=len(new_rows),required_new_bars=MODEL_RETRAIN_MIN_NEW_BARS,
                 details={"reason":"CURRENT_DATASET_UNCHANGED","older_history_added":False})
             return {"status":"WAITING_FOR_NEW_DATA","available":available,
@@ -512,29 +514,29 @@ async def maybe_train_models_from_new_data():
         log.info("Model feature version changed; retraining all four independent horizons without waiting for new bars old=%s new=%s",
                  (latest_model[0].get("artifact") or {}).get("feature_version"),FEATURE_VERSION)
     last_model_training_attempt_at=now()
-    await record_model_training_run("RUNNING",available_bars=available,started_at=now().isoformat())
+    await record_model_training_run("RUNNING",symbol,available_bars=available,started_at=now().isoformat())
     log.info("Starting scheduled source-pure EURUSD model training bars=%s",available)
     try:
-        result=await _train_models_from_market_data("SiftingIO tick mid")
+        result=await _train_models_from_market_data("SiftingIO tick mid",symbol)
         active=result.get("active_models",0)
-        await record_model_training_run("COMPLETED",available_bars=available,active_models=active,
+        await record_model_training_run("COMPLETED",symbol,available_bars=available,active_models=active,
             completed_at=now().isoformat(),details={"models":result.get("models",[])})
         log.info("Scheduled EURUSD model training finished active=%s",active)
         return {"status":"COMPLETED","result":result}
     except Exception as exc:
-        await record_model_training_run("FAILED",available_bars=available,
+        await record_model_training_run("FAILED",symbol,available_bars=available,
             completed_at=now().isoformat(),error_code=type(exc).__name__,
             details={"message":str(exc)[:500]})
         raise
 
 
-async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
+async def _train_models_from_market_data(source: str = "SiftingIO tick mid", symbol: str = "EUR/USD"):
     """Run one source-pure training job under a database-wide lease.
 
     The lock is shared across API replicas and covers admin, startup and
     scheduled training entry points. Its expiry recovers from process crashes.
     """
-    lock_key = "eurusd_model_training_" + ("siftingio" if source == "SiftingIO tick mid" else "twelvedata")
+    lock_key = symbol.replace("/","").lower() + "_model_training_" + ("siftingio" if source == "SiftingIO tick mid" else "twelvedata")
     acquired = False
     try:
         response = await client.post(
@@ -545,7 +547,7 @@ async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
         acquired = response.json() is True
         if not acquired:
             raise HTTPException(409, "Model training is already running for this source")
-        return await _train_models_from_market_data_unlocked(source)
+        return await _train_models_from_market_data_unlocked(source, symbol)
     except HTTPException:
         raise
     except httpx.HTTPError as exc:
@@ -564,7 +566,16 @@ async def _train_models_from_market_data(source: str = "SiftingIO tick mid"):
                 log.exception("Model training lock release failed source=%s", source)
 
 
-async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick mid"):
+async def train_all_pairs():
+    results={}
+    for _sym in sorted(PAIRS):
+        try: results[_sym]=await maybe_train_models_from_new_data(_sym)
+        except Exception as exc: results[_sym]={"status":"ERROR","error":type(exc).__name__}
+    return results
+
+
+async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick mid", symbol: str = "EUR/USD"):
+    symbol=slashed_symbol(symbol); compact=compact_symbol(symbol)
     """Train EUR/USD models on one explicitly selected and source-pure M1 feed."""
     from model_runtime import HORIZONS, FEATURE_VERSION, train_horizon
     if source not in ("SiftingIO tick mid", "TwelveData"):
@@ -575,7 +586,7 @@ async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick 
         if source == "SiftingIO tick mid":
             batch=await db_get("vektor_private_tick_bars",{
                 "select":"minute_ms,o,h,l,c,source",
-                "symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+                "symbol":f"eq.{compact}","source":"eq.SiftingIO tick mid",
                 "order":"minute_ms.asc","limit":str(page),"offset":str(offset)
             })
             rows.extend([{
@@ -586,7 +597,7 @@ async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick 
         else:
             batch=await db_get("fx_dukascopy_candles",{
                 "select":"candle_time,open,high,low,close,source",
-                "symbol":"eq.EURUSD","timeframe":"eq.M1","source":"eq.TwelveData",
+                "symbol":f"eq.{compact}","timeframe":"eq.M1","source":"eq.TwelveData",
                 "order":"candle_time.asc","limit":str(page),"offset":str(offset)
             })
             rows.extend(batch)
@@ -603,7 +614,7 @@ async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick 
         while True:
             hist_batch=await db_get("vektor_private_siftingio_history_bars",{
                 "select":"minute_ms,o,h,l,c,source",
-                "symbol":"eq.EURUSD","source":"eq.SiftingIO historical mid",
+                "symbol":f"eq.{compact}","source":"eq.SiftingIO historical mid",
                 "order":"minute_ms.asc","limit":str(page),"offset":str(history_offset)
             })
             history.extend([{
@@ -624,17 +635,17 @@ async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick 
     min_samples=3400
     if len(rows)<3500:
         raise HTTPException(409,
-            f"Insufficient {source} EUR/USD M1 bars: {len(rows)} available; at least 3500 raw bars required")
+            f"Insufficient {source} {symbol} M1 bars: {len(rows)} available; at least 3500 raw bars required")
 
     results=[]
     for horizon in HORIZONS:
-        result=train_horizon(rows,horizon,min_training_rows=min_samples,source=source)
+        result=train_horizon(rows,horizon,min_training_rows=min_samples,source=source,symbol=symbol)
         status=result.get("status")
         if status in ("ACTIVE","REJECTED"):
             source_tag="siftingio" if source=="SiftingIO tick mid" else "twelvedata"
-            version=f"eurusd-{source_tag}-{horizon}-{now().strftime('%Y%m%d%H%M%S')}"
+            version=f"{compact.lower()}-{source_tag}-{horizon}-{now().strftime('%Y%m%d%H%M%S')}"
             payload={
-                "symbol":"EUR/USD","duration_minutes":horizon,"version":version,
+                "symbol":symbol,"duration_minutes":horizon,"version":version,
                 "artifact":result["artifact"],"artifact_sha256":result["artifact_sha256"],
                 "source":source,"training_rows":result["training_rows"],
                 "test_samples":result["test_samples"],"test_accuracy":result["test_accuracy"],
@@ -652,7 +663,7 @@ async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick 
             if status=="ACTIVE":
                 try:
                     retired=await client.patch("fx_model_artifacts",params={
-                        "symbol":"eq.EUR/USD","duration_minutes":f"eq.{horizon}",
+                        "symbol":f"eq.{symbol}","duration_minutes":f"eq.{horizon}",
                         "source":f"eq.{source}","status":"eq.ACTIVE","version":f"neq.{version}"
                     },json={"status":"RETIRED"},headers={"Prefer":"return=minimal"})
                     retired.raise_for_status()
@@ -660,40 +671,42 @@ async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick 
                     log.exception("Previous same-source model retirement failed horizon=%s",horizon)
                     raise HTTPException(503,"New model saved but previous same-source model retirement failed")
         results.append({k:v for k,v in result.items() if k not in ("artifact","artifact_sha256")})
-    return {"symbol":"EUR/USD","source":source,"candles":len(rows),"models":results,
+    return {"symbol":symbol,"source":source,"candles":len(rows),"models":results,
             "active_models":sum(x.get("status")=="ACTIVE" for x in results)}
 
 
 @app.post("/admin/models/train")
 async def train_models(authorization:str|None=Header(default=None),
-                       source:str=Query("SiftingIO tick mid")):
+                       source:str=Query("SiftingIO tick mid"), symbol:str=Query("EUR/USD")):
     """Admin-only trigger; defaults to the live SiftingIO source."""
     auth(authorization,True)
     if source == "SiftingIO tick mid":
         # Reuse the same data-readiness and cooldown gate as scheduled runs.
-        return await maybe_train_models_from_new_data()
-    return await _train_models_from_market_data(source)
+        return await maybe_train_models_from_new_data(slashed_symbol(symbol))
+    return await _train_models_from_market_data(source, slashed_symbol(symbol))
 
 
 @app.get("/models/training/status")
-async def model_training_status(limit:int=Query(20,ge=1,le=100)):
+async def model_training_status(limit:int=Query(20,ge=1,le=100), symbol:str=Query("EUR/USD")):
+    symbol=slashed_symbol(symbol)
     """Return persisted readiness and training execution history."""
-    rows=await db_get("vektor_model_training_runs",{
+    rows=await db_get("vektor_model_training_runs",{"symbol":f"eq.{symbol}",
         "select":"id,source,status,available_bars,required_bars,new_bars,required_new_bars,active_models,details,error_code,started_at,completed_at,created_at",
         "order":"created_at.desc","limit":str(limit)})
     latest=rows[0] if rows else None
-    return {"symbol":"EUR/USD","latest":latest,"runs":rows}
+    return {"symbol":symbol,"latest":latest,"runs":rows}
 
 
 @app.get("/predictions/diagnostics")
-async def prediction_diagnostics():
+async def prediction_diagnostics(symbol:str=Query("EUR/USD")):
+    symbol=slashed_symbol(symbol); compact=compact_symbol(symbol)
     """Explain each horizon's feed/model readiness without inventing a forecast."""
     latest_rows=await db_get("vektor_private_tick_bars",{
         "select":"minute_ms,last_tick_ms,source,o,h,l,c,tick_count",
-        "symbol":"eq.EURUSD","order":"minute_ms.desc","limit":"1"
+        "symbol":f"eq.{compact}","order":"minute_ms.desc","limit":"1"
     })
     if not latest_rows:
-        return {"symbol":"EUR/USD","market":{"status":"UNAVAILABLE","reason":"NO_LIVE_TICK_OBSERVED"},
+        return {"symbol":symbol,"market":{"status":"UNAVAILABLE","reason":"NO_LIVE_TICK_OBSERVED"},
                 "horizons":[{"duration_minutes":h,"status":"BLOCKED","reason":"NO_LIVE_TICK_OBSERVED"} for h in (3,5,15,30)]}
     live=latest_rows[0]
     observed_ms=int(live.get("last_tick_ms") or live["minute_ms"])
@@ -701,23 +714,23 @@ async def prediction_diagnostics():
     fresh=lag<=MAX_CANDLE_AGE_SECONDS
     source=live["source"]
     try:
-        market_rows=await candles("EUR/USD",240)
+        market_rows=await candles(symbol,240)
         feat=indicators(market_rows)
         features_ok=all(feat.get(k) is not None and np.isfinite(float(feat[k])) for k in ("rsi","ema9","ema21","momentum_10","volatility_20","return_1","return_5","return_15","return_30","volatility_30","weekday_sin","weekday_cos","rsi_curvature","ema_momentum","return_1x5","return_5x15","momentum_volatility","candle_body_range"))
     except Exception:
         feat={}; features_ok=False
     all_active=await db_get("fx_model_artifacts",{
         "select":"duration_minutes,source,version,training_rows,test_samples,test_accuracy,test_brier,status",
-        "symbol":"eq.EUR/USD","status":"eq.ACTIVE","order":"duration_minutes.asc","limit":"50"
+        "symbol":f"eq.{symbol}","status":"eq.ACTIVE","order":"duration_minutes.asc","limit":"50"
     })
     candidates=await db_get("fx_model_artifacts",{
         "select":"duration_minutes,source,version,training_rows,test_samples,test_accuracy,test_brier,status,created_at",
-        "symbol":"eq.EUR/USD","source":f"eq.{source}","order":"created_at.desc","limit":"100"
+        "symbol":f"eq.{symbol}","source":f"eq.{source}","order":"created_at.desc","limit":"100"
     })
     training_minutes=set(); offset=0
     while True:
         batch=await db_get("vektor_private_tick_bars",{
-            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+            "select":"minute_ms","symbol":f"eq.{compact}","source":"eq.SiftingIO tick mid",
             "order":"minute_ms.asc","limit":"1000","offset":str(offset)
         })
         training_minutes.update(int(x["minute_ms"]) for x in batch)
@@ -726,7 +739,7 @@ async def prediction_diagnostics():
     offset=0
     while True:
         batch=await db_get("vektor_private_siftingio_history_bars",{
-            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO historical mid",
+            "select":"minute_ms","symbol":f"eq.{compact}","source":"eq.SiftingIO historical mid",
             "order":"minute_ms.asc","limit":"1000","offset":str(offset)
         })
         training_minutes.update(int(x["minute_ms"]) for x in batch)
@@ -758,7 +771,7 @@ async def prediction_diagnostics():
             "test_accuracy":selected.get("test_accuracy") if selected else None,
             "test_brier":selected.get("test_brier") if selected else None,
             "features_available":features_ok})
-    return {"symbol":"EUR/USD","market":{"status":"FRESH" if fresh else "STALE",
+    return {"symbol":symbol,"market":{"status":"FRESH" if fresh else "STALE",
         "provider_source":source,"last_provider_observation":datetime.fromtimestamp(observed_ms/1000.0,tz=timezone.utc).isoformat(),
         "last_bar_at":datetime.fromtimestamp(int(live["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
         "lag_seconds":lag,"tick_count":live.get("tick_count"),"features_available":features_ok,
@@ -819,9 +832,10 @@ async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
     params={"select":"*,fx_prediction_results(actual_price,outcome,evaluated_at,reason),fx_prediction_manual_reviews(outcome,reviewed_at,note)","order":"created_at.desc","limit":str(limit)}
     if symbol: pair_ok(symbol); params["symbol"]=f"eq.{symbol}"
     rows=await db_get("fx_predictions",params)
-    artifacts=await db_get("fx_model_artifacts",{
-        "select":"version,source","symbol":"eq.EUR/USD","limit":"1000"
-    })
+    _ap={"select":"version,source,symbol","limit":"2000"}
+    if symbol: _ap["symbol"]=f"eq.{symbol}"
+    else: _ap["symbol"]=f"in.({','.join(sorted(PAIRS))})"
+    artifacts=await db_get("fx_model_artifacts",_ap)
     model_sources={item["version"]:item["source"] for item in artifacts}
     for row in rows:
         row["model_training_source"]=model_sources.get(row.get("model_version"))
@@ -880,12 +894,13 @@ async def model_monitoring():
     return await db_get("fx_model_monitoring",{"select":"*","order":"updated_at.desc","limit":"200"})
 
 @app.get("/analytics/by-horizon")
-async def analytics_by_horizon(window_hours:int=Query(24,ge=1,le=720)):
+async def analytics_by_horizon(window_hours:int=Query(24,ge=1,le=720), symbol:str=Query("EUR/USD")):
+    symbol=slashed_symbol(symbol)
     """Objective settlement accuracy split by each independent prediction horizon."""
     since=(now()-timedelta(hours=window_hours)).isoformat()
     rows=await db_get("fx_predictions",{
         "select":"id,duration_minutes,direction,fx_prediction_results(outcome,evaluated_at)",
-        "created_at":f"gte.{since}","order":"created_at.desc","limit":"10000"
+        "symbol":f"eq.{symbol}","created_at":f"gte.{since}","order":"created_at.desc","limit":"10000"
     })
     report=[]
     for horizon in (3,5,15,30):
@@ -907,9 +922,10 @@ async def analytics_by_horizon(window_hours:int=Query(24,ge=1,le=720)):
             "pending":pending,"resolved_directional":resolved,
             "accuracy":counts["CORRECT"]/resolved if resolved else None
         })
-    return {"symbol":"EUR/USD","window_hours":window_hours,"horizons":report}
+    return {"symbol":symbol,"window_hours":window_hours,"horizons":report}
 
 async def build_prediction(symbol:str,duration_minutes:int):
+    symbol=slashed_symbol(symbol)
     """Trusted internal inference path shared by API requests and scheduler."""
     rows=await candles(symbol,240); latest=rows[-1]; stamp=parse_time(latest["candle_time"])
     feat=indicators(rows); fresh=(now()-stamp).total_seconds()<=MAX_CANDLE_AGE_SECONDS
@@ -934,7 +950,7 @@ async def build_prediction(symbol:str,duration_minutes:int):
     up_probability=0.5; down_probability=0.5; version="abstain-v1"
     model_rows=await db_get("fx_model_artifacts",{
         "select":"version,source,artifact,artifact_sha256,test_samples,test_accuracy,test_brier,status",
-        "symbol":"eq.EUR/USD","duration_minutes":f"eq.{duration_minutes}",
+        "symbol":f"eq.{symbol}","duration_minutes":f"eq.{duration_minutes}",
         "source":f"eq.{latest['source']}","status":"eq.ACTIVE",
         "order":"created_at.desc","limit":"1"
     })
@@ -999,16 +1015,17 @@ async def build_prediction(symbol:str,duration_minutes:int):
         "duration_minutes":duration_minutes,"reason":reason}})
     return {**prediction,"prediction":prediction,"reason":reason,"features":feat,"news":news}
 
-async def run_shadow_predictions():
+async def run_shadow_predictions(symbol: str = "EUR/USD"):
+    symbol=slashed_symbol(symbol)
     """Paper-test latest rejected candidates without publishing user-facing signals."""
-    rows=await candles("EUR/USD",240)
+    rows=await candles(symbol,240)
     latest=rows[-1]
     stamp=parse_time(latest["candle_time"])
     if latest["source"]!="SiftingIO tick mid" or (now()-stamp).total_seconds()>MAX_CANDLE_AGE_SECONDS:
         return {"created":0,"reason":"LIVE_SOURCE_NOT_FRESH"}
     candidates=await db_get("fx_model_artifacts",{
         "select":"version,duration_minutes,source,artifact,artifact_sha256",
-        "symbol":"eq.EUR/USD","source":"eq.SiftingIO tick mid",
+        "symbol":f"eq.{symbol}","source":"eq.SiftingIO tick mid",
         "status":"eq.REJECTED","order":"created_at.desc","limit":"100"
     })
     newest={}
@@ -1051,7 +1068,7 @@ async def run_shadow_predictions():
         direction,probability=predict(artifact,model_features)
         issued=now()
         await db_write("fx_prediction_shadow_runs",{
-            "model_version":item["version"],"symbol":"EUR/USD",
+            "model_version":item["version"],"symbol":symbol,
             "duration_minutes":horizon,"direction":direction,
             "up_probability":round(probability,6),"entry_price":float(latest["close"]),
             "created_at":issued.isoformat(),
@@ -1065,7 +1082,7 @@ async def run_shadow_predictions():
 async def settle_shadow_predictions():
     """Settle shadow runs only against same-provider observed expiry bars."""
     pending=await db_get("fx_prediction_shadow_runs",{
-        "select":"id,direction,entry_price,expires_at,source,model_version",
+        "select":"id,direction,entry_price,expires_at,source,model_version,symbol",
         "outcome":"is.null","expires_at":f"lte.{now().isoformat()}",
         "order":"expires_at.asc","limit":"300"
     })
@@ -1077,7 +1094,7 @@ async def settle_shadow_predictions():
             unresolved+=1; continue
         minute_ms=int(expiry.timestamp()*1000)
         quotes=await db_get("vektor_private_tick_bars",{
-            "select":"minute_ms,c,source","symbol":"eq.EURUSD",
+            "select":"minute_ms,c,source","symbol":f"eq.{run['symbol'].replace('/','')}",
             "source":"eq.SiftingIO tick mid",
             "and":f"(minute_ms.gte.{minute_ms},minute_ms.lte.{minute_ms+120000})",
             "order":"minute_ms.asc","limit":"1"
@@ -1095,11 +1112,12 @@ async def settle_shadow_predictions():
 
 
 @app.get("/models/shadow")
-async def shadow_model_results(window_hours:int=Query(168,ge=1,le=2160)):
+async def shadow_model_results(window_hours:int=Query(168,ge=1,le=2160), symbol:str=Query("EUR/USD")):
+    symbol=slashed_symbol(symbol)
     since=(now()-timedelta(hours=window_hours)).isoformat()
     rows=await db_get("fx_prediction_shadow_runs",{
         "select":"model_version,duration_minutes,direction,outcome,created_at,settled_at",
-        "created_at":f"gte.{since}","order":"created_at.desc","limit":"10000"
+        "symbol":f"eq.{symbol}","created_at":f"gte.{since}","order":"created_at.desc","limit":"10000"
     })
     report=[]
     for version in sorted({r["model_version"] for r in rows}):
@@ -1113,38 +1131,54 @@ async def shadow_model_results(window_hours:int=Query(168,ge=1,le=2160)):
             "accuracy":correct/len(resolved) if resolved else None,
             "pending":sum(r.get("outcome") is None for r in group)
         })
-    return {"symbol":"EUR/USD","window_hours":window_hours,"models":report}
+    return {"symbol":symbol,"window_hours":window_hours,"models":report}
 
 
-async def generate_live_predictions():
+async def generate_all_live_predictions():
+    out={}
+    for _sym in sorted(PAIRS):
+        try: out[_sym]=await generate_live_predictions(_sym)
+        except Exception as exc: out[_sym]={"symbol":_sym,"generated":0,"blocked_reason":type(exc).__name__}
+    return {"pairs":out}
+
+async def run_all_shadow_predictions():
+    total=0; details={}
+    for _sym in sorted(PAIRS):
+        try:
+            r=await run_shadow_predictions(_sym); details[_sym]=r; total+=int(r.get("created",0))
+        except Exception as exc: details[_sym]={"created":0,"reason":type(exc).__name__}
+    return {"created":total,"pairs":details}
+
+async def generate_live_predictions(symbol: str = "EUR/USD"):
+    symbol=slashed_symbol(symbol)
     """Generate only when a fresh feed has an ACTIVE model trained on that exact source."""
-    rows=await candles("EUR/USD",240)
+    rows=await candles(symbol,240)
     latest=rows[-1]
     stamp=parse_time(latest["candle_time"])
     if (now()-stamp).total_seconds()>MAX_CANDLE_AGE_SECONDS:
-        return {"symbol":"EUR/USD","generated":0,"blocked_reason":"STALE_MARKET_DATA","source":latest["source"]}
+        return {"symbol":symbol,"generated":0,"blocked_reason":"STALE_MARKET_DATA","source":latest["source"]}
     active=await db_get("fx_model_artifacts",{
-        "select":"duration_minutes,source","symbol":"eq.EUR/USD",
+        "select":"duration_minutes,source","symbol":f"eq.{symbol}",
         "source":f"eq.{latest['source']}","status":"eq.ACTIVE",
         "order":"duration_minutes.asc","limit":"20"
     })
     horizons=sorted({int(row["duration_minutes"]) for row in active if int(row["duration_minutes"]) in DURATIONS})
     if not horizons:
-        return {"symbol":"EUR/USD","generated":0,"blocked_reason":"NO_MATCHING_ACTIVE_MODEL",
-                "market_source":latest["source"],"active_model_sources":sorted({m["source"] for m in await db_get("fx_model_artifacts",{"select":"source","symbol":"eq.EUR/USD","status":"eq.ACTIVE","limit":"50"})})}
+        return {"symbol":symbol,"generated":0,"blocked_reason":"NO_MATCHING_ACTIVE_MODEL",
+                "market_source":latest["source"],"active_model_sources":sorted({m["source"] for m in await db_get("fx_model_artifacts",{"select":"source","symbol":f"eq.{symbol}","status":"eq.ACTIVE","limit":"50"})})}
     results=[]
     for horizon in horizons:
         try:
-            results.append(await build_prediction("EUR/USD",horizon))
+            results.append(await build_prediction(symbol,horizon))
         except Exception as exc:
             log.warning("live prediction failed horizon=%s error=%s",horizon,type(exc).__name__)
             results.append({"duration_minutes":horizon,"error":type(exc).__name__})
-    return {"symbol":"EUR/USD","generated":sum(1 for row in results if not row.get("skipped") and not row.get("error")),
+    return {"symbol":symbol,"generated":sum(1 for row in results if not row.get("skipped") and not row.get("error")),
             "market_source":latest["source"],"horizons":results}
 
 @app.post("/predictions/auto/{symbol:path}")
 async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(3)):
-    await auth_user(authorization); pair_ok(symbol)
+    await auth_user(authorization); symbol=slashed_symbol(symbol)
     if chart_frame!=1 or duration_minutes not in DURATIONS:
         raise HTTPException(409,"Only 1-minute chart candles and validated 3/5/15/30-minute prediction horizons are supported")
     return await build_prediction(symbol,duration_minutes)
