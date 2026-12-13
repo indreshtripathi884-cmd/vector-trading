@@ -45,34 +45,37 @@ def session_clock(now: datetime | None = None):
         "note": "Sun 22:00 UTC → Fri 22:00 UTC is 24/5 open"
     }
 
-def live_quotes(symbols=None, seed=42):
-    symbols = symbols or ["EURUSD","GBPUSD","USDJPY","XAUUSD","USOIL"]
-    base_map = {"EURUSD":1.085,"GBPUSD":1.27,"USDJPY":156,"XAUUSD":2670,"USOIL":78.5,"UKOIL":82,"EURGBP":0.851,"GBPJPY":199}
+def live_quotes(symbols=None, seed=None, price_overrides=None, source=None):
+    """Return candle-close references only; never manufacture bid/ask quotes."""
+    symbols = symbols or []
+    price_overrides = price_overrides or {}
     out=[]
-    for s in symbols:
-        h = int(hashlib.md5(s.encode()).hexdigest()[:6],16)
-        rnd = random.Random(h+seed)
-        base = base_map.get(s,1.1)
-        spread_pips = 1.2 if "JPY" in s else (25 if "XAU" in s else 1.0)
-        # pip size
-        pip = 0.01 if "JPY" in s else (0.01 if "XAU" in s or "OIL" in s else 0.0001)
-        mid = base + rnd.uniform(-0.002,0.002)* (100 if "JPY" in s or "XAU" in s else 1)
-        bid = mid - spread_pips*pip/2
-        ask = mid + spread_pips*pip/2
-        out.append({"symbol":s,"bid":round(bid,5),"ask":round(ask,5),"mid":round(mid,5),"spread_pips":spread_pips,"pip":pip,"t":datetime.now(timezone.utc).isoformat()})
-    return {"skill":"fx-alerts","quotes":out,"note":"MT5 read-only → Yahoo fallback (paper)"}
+    for symbol in symbols:
+        price=price_overrides.get(symbol)
+        if price is None:
+            continue
+        out.append({"symbol":symbol,"bid":None,"ask":None,"mid":float(price),
+            "spread_pips":None,"pip":0.01 if "JPY" in symbol else 0.0001,
+            "quote_type":"last_candle_close","source":source,
+            "t":datetime.now(timezone.utc).isoformat()})
+    return {"skill":"fx-alerts","quotes":out,
+        "note":"Candle-close reference only; no live bid/ask feed is configured."}
 
-def one_shot_alerts(price_triggers=None):
-    price_triggers = price_triggers or [{"symbol":"EURUSD","level":1.09,"side":"above"},{"symbol":"XAUUSD","level":2700,"side":"above"}]
-    quotes={q["symbol"]:q for q in live_quotes([t["symbol"] for t in price_triggers])["quotes"]}
+def one_shot_alerts(price_triggers=None, price_overrides=None, source=None):
+    price_triggers=price_triggers or [{"symbol":"EURUSD","level":1.09,"side":"above"},{"symbol":"XAUUSD","level":2700,"side":"above"}]
+    quotes={q["symbol"]:q for q in live_quotes(
+        [t["symbol"] for t in price_triggers],price_overrides=price_overrides,source=source
+    )["quotes"]}
     alerts=[]
-    for t in price_triggers:
-        q=quotes.get(t["symbol"])
-        if not q: continue
-        hit = (q["mid"] >= t["level"] and t["side"]=="above") or (q["mid"] <= t["level"] and t["side"]=="below")
-        alerts.append({**t,"mid":q["mid"],"hit":hit,"one_shot":True})
+    for trigger in price_triggers:
+        quote=quotes.get(trigger["symbol"])
+        if not quote:
+            continue
+        hit=(quote["mid"]>=trigger["level"] and trigger["side"]=="above") or (quote["mid"]<=trigger["level"] and trigger["side"]=="below")
+        alerts.append({**trigger,"mid":quote["mid"],"hit":hit,"one_shot":True,"quote_type":"last_candle_close"})
     return {"skill":"fx-alerts / trader-alerts","alerts":alerts,"spread_alert":False}
 
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # fx-budget / trader-budget — Lot-Size Manager
 # ---------------------------------------------------------------------------
@@ -588,30 +591,54 @@ print(result.metrics); print(result.positions.head())
 # ---------------------------------------------------------------------------
 # Unified pipeline — single source of truth for all downstream skills (P0 fix)
 # ---------------------------------------------------------------------------
-def unified_market_data(symbol="EURUSD", base_candles=500, seed=42):
-    """One canonical OHLC series → all skills derive from it. Fixes quote/scanner/entry drift."""
-    # deterministic seed per symbol so EURUSD 1.08531 == same across quote/news/scanner
-    h=int(hashlib.md5(f"{symbol}:{seed}".encode()).hexdigest()[:7],16)
-    rng=np.random.RandomState(h % (2**31-1))
-    base_map={"EURUSD":1.085,"GBPUSD":1.27,"USDJPY":156,"XAUUSD":2670,"USOIL":78.5}
-    base=base_map.get(symbol,1.085)
-    times=pd.date_range(end=datetime.now(timezone.utc), periods=base_candles, freq="5min")
-    closes=np.cumsum(rng.randn(base_candles)*0.0003) + base
-    # JPY scale
-    if symbol=="USDJPY": closes = closes*1 + 0  # already 156 base
-    df5=pd.DataFrame({"open":closes,"high":closes+0.0002,"low":closes-0.0002,"close":closes,"volume":1000}, index=times)
-    df5.attrs["source"]="supabase:fx_dukascopy_candles/M5 (unified)"
-    df5.attrs["timeframe"]="5m"
-    df5.attrs["validated_at"]=datetime.now(timezone.utc).isoformat()
-    df5.attrs["freshness"]="live" if (datetime.now(timezone.utc)-times[-1]).seconds < 600 else "stale"
+def unified_market_data(symbol="EURUSD", market_rows=None, base_candles=500):
+    """Build all intervals from verified database candles; never synthesize OHLC."""
+    if not market_rows:
+        raise ValueError("NO_VERIFIED_MARKET_DATA: canonical candle rows are required")
+    frame=pd.DataFrame(market_rows).copy()
+    required={"candle_time","open","high","low","close","source"}
+    if not required.issubset(frame.columns):
+        raise ValueError("INVALID_MARKET_DATA: missing candle fields")
+    frame["candle_time"]=pd.to_datetime(frame["candle_time"],utc=True,errors="coerce")
+    for col in ("open","high","low","close"):
+        frame[col]=pd.to_numeric(frame[col],errors="coerce")
+    if "volume" not in frame:
+        frame["volume"]=0
+    frame["volume"]=pd.to_numeric(frame["volume"],errors="coerce").fillna(0)
+    frame=frame.dropna(subset=["candle_time","open","high","low","close"]).sort_values("candle_time")
+    valid=(frame[["open","high","low","close"]]>0).all(axis=1)
+    valid &= frame["high"]>=frame[["open","close","low"]].max(axis=1)
+    valid &= frame["low"]<=frame[["open","close","high"]].min(axis=1)
+    frame=frame.loc[valid].drop_duplicates("candle_time",keep="last")
+    if len(frame)<20:
+        raise ValueError(f"INSUFFICIENT_VERIFIED_MARKET_DATA: {len(frame)} valid candles; at least 20 required")
+    sources=frame["source"].dropna().astype(str).unique().tolist()
+    if len(sources)!=1:
+        raise ValueError("MIXED_MARKET_SOURCES: refusing to combine candle providers")
+    frame=frame.set_index("candle_time")
+    df5=frame.resample("5min",label="left",closed="left").agg({
+        "open":"first","high":"max","low":"min","close":"last","volume":"sum"
+    }).dropna(subset=["open","high","low","close"])
+    now_utc=datetime.now(timezone.utc)
+    df5=df5.loc[(df5.index+pd.Timedelta(minutes=5))<=pd.Timestamp(now_utc)]
+    if len(df5)<20:
+        raise ValueError(f"INSUFFICIENT_COMPLETED_M5_DATA: {len(df5)} bars")
+    source=sources[0]
+    last_time=df5.index[-1].to_pydatetime().replace(tzinfo=timezone.utc)
+    age=max(0.0,(now_utc-last_time).total_seconds())
+    weekday=now_utc.weekday()
+    seconds=now_utc.hour*3600+now_utc.minute*60+now_utc.second
+    market_open=not (weekday==5 or (weekday==6 and seconds<22*3600) or (weekday==4 and seconds>=22*3600))
+    freshness="MARKET_CLOSED" if not market_open else ("LIVE" if age<=120 else "STALE")
+    df5.attrs.update({"source":source,"timeframe":"5m","validated_at":now_utc.isoformat(),"freshness":freshness,"age_seconds":age})
     df1h=df5.resample("1h").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
     df1h.attrs.update(df5.attrs); df1h.attrs["timeframe"]="1H"
     df1d=df5.resample("1D").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
     df1d.attrs.update(df5.attrs); df1d.attrs["timeframe"]="1D"
     last_close=float(df5["close"].iloc[-1])
-    last_time=df5.index[-1].isoformat()
-    return {"df5":df5,"df1h":df1h,"df1d":df1d,"last_close":last_close,"last_time":last_time,"source":df5.attrs["source"],"seed":seed}
+    return {"df5":df5.tail(base_candles),"df1h":df1h,"df1d":df1d,"last_close":last_close,"last_time":last_time.isoformat(),"source":source,"age_seconds":age}
 
+# ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
 # Full orchestrator — one call returns all 29 skills (6 done + 23 new)
 # ---------------------------------------------------------------------------
@@ -630,9 +657,9 @@ def orchestrate_all(symbol="EURUSD", balance=10000, risk_pct=1.0):
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "skills_covered": 29,
         "clock": session_clock(),
-        "market_data": {"source": uni["source"], "last_close": uni["last_close"], "last_time": uni["last_time"], "timeframe": "5m/1H/1D", "validated_at": uni["df5"].attrs["validated_at"], "freshness": uni["df5"].attrs["freshness"], "bars": len(uni["df5"])},
-        "quotes": {"derived_from": uni["last_close"], "note": "Unified — was paper random, now tied to market_data.last_close", "raw": live_quotes([symbol,"XAUUSD","USOIL"])},
-        "alerts": one_shot_alerts(),
+        "market_data": {"source": uni["source"], "last_close": uni["last_close"], "last_time": uni["last_time"], "timeframe": "5m/1H/1D", "validated_at": uni["df5"].attrs["validated_at"], "freshness": uni["df5"].attrs["freshness"], "age_seconds": uni["age_seconds"], "bars": len(uni["df5"])},
+        "quotes": {"derived_from": uni["last_close"], "note": "Last completed candle close; not a live bid/ask quote", "raw": live_quotes([symbol,"XAUUSD","USOIL"], price_overrides=price_overrides, source=uni["source"])["quotes"]},
+        "alerts": one_shot_alerts(price_overrides=price_overrides, source=uni["source"]),
         "entry": entry,
         "exit": ex,
         "budget": sz,
