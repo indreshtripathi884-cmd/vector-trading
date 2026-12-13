@@ -26,7 +26,7 @@ NEWS_BLACKOUT_MINUTES=int(os.getenv("NEWS_BLACKOUT_MINUTES","30"))
 NEWS_FILTER_MODE=os.getenv("NEWS_FILTER_MODE","market_only").strip().lower()
 MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
 ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
-PAIRS={"EUR/USD"}
+PAIRS={"EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CAD","EUR/GBP","GBP/JPY","CHF/JPY","EUR/CAD","GBP/CHF","GBP/NZD","NZD/USD","USD/JPY","BTC/USD"}
 DURATIONS={3,5,15,30}
 app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
 app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
@@ -171,7 +171,7 @@ async def db_write(table,payload,prefer="return=representation"):
                   (response.text[:500] if response is not None else ""))
         raise HTTPException(503,"Database write failed")
 def pair_ok(symbol):
-    if symbol not in PAIRS: raise HTTPException(422,"Vektor currently supports EUR/USD only")
+    if symbol not in PAIRS: raise HTTPException(422,f"Vektor supports {', '.join(sorted(PAIRS))} only")
 def parse_time(v): return datetime.fromisoformat(v.replace("Z","+00:00"))
 
 def relation_one(value):
@@ -198,8 +198,6 @@ async def candles(symbol,limit=500):
         rows=sorted(rows,key=lambda r:r["candle_time"])
         if not rows: raise HTTPException(409,"No verified BTC/USD CEX tick candles available yet")
         return rows
-    if symbol != "EUR/USD":
-        raise HTTPException(422,"This market has no isolated verified feed configured")
     pair_ok(symbol)
     # The legacy market table stores slash symbols (EUR/USD); the historical
     # ingestion table stores compact symbols (EURUSD) and an explicit M1 frame.
