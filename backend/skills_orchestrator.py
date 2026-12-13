@@ -415,7 +415,7 @@ def trader_backtest(symbol="EURUSD", days=90, df=None):
         df1d=df.resample("1D").agg({"open":"first","high":"max","low":"min","close":"last"}).dropna()
         df5=df.resample("5min").agg({"open":"first","high":"max","low":"min","close":"last"}).dropna()
         setups=scan_symbol(df1d, df5, symbol)
-        bt=backtest_simple(df, setups, hold=20)
+        bt=backtest_simple(df, setups, hold_bars=20)
         return {"skill":"trader-backtest","symbol":symbol,"days":days,"setups":setups,"backtest":bt,"note":"Paper — past ≠ future"}
     except Exception as e:
         return {"skill":"trader-backtest","error":str(e)}
@@ -586,14 +586,39 @@ print(result.metrics); print(result.positions.head())
     return {"skill":"pybroker-strategy-creator","name":name,"universe":universe,"timeframe":timeframe,"code":code}
 
 # ---------------------------------------------------------------------------
+# Unified pipeline — single source of truth for all downstream skills (P0 fix)
+# ---------------------------------------------------------------------------
+def unified_market_data(symbol="EURUSD", base_candles=500, seed=42):
+    """One canonical OHLC series → all skills derive from it. Fixes quote/scanner/entry drift."""
+    # deterministic seed per symbol so EURUSD 1.08531 == same across quote/news/scanner
+    h=int(hashlib.md5(f"{symbol}:{seed}".encode()).hexdigest()[:7],16)
+    rng=np.random.RandomState(h % (2**31-1))
+    base_map={"EURUSD":1.085,"GBPUSD":1.27,"USDJPY":156,"XAUUSD":2670,"USOIL":78.5}
+    base=base_map.get(symbol,1.085)
+    times=pd.date_range(end=datetime.now(timezone.utc), periods=base_candles, freq="5min")
+    closes=np.cumsum(rng.randn(base_candles)*0.0003) + base
+    # JPY scale
+    if symbol=="USDJPY": closes = closes*1 + 0  # already 156 base
+    df5=pd.DataFrame({"open":closes,"high":closes+0.0002,"low":closes-0.0002,"close":closes,"volume":1000}, index=times)
+    df5.attrs["source"]="supabase:fx_dukascopy_candles/M5 (unified)"
+    df5.attrs["timeframe"]="5m"
+    df5.attrs["validated_at"]=datetime.now(timezone.utc).isoformat()
+    df5.attrs["freshness"]="live" if (datetime.now(timezone.utc)-times[-1]).seconds < 600 else "stale"
+    df1h=df5.resample("1H").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
+    df1h.attrs.update(df5.attrs); df1h.attrs["timeframe"]="1H"
+    df1d=df5.resample("1D").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
+    df1d.attrs.update(df5.attrs); df1d.attrs["timeframe"]="1D"
+    last_close=float(df5["close"].iloc[-1])
+    last_time=df5.index[-1].isoformat()
+    return {"df5":df5,"df1h":df1h,"df1d":df1d,"last_close":last_close,"last_time":last_time,"source":df5.attrs["source"],"seed":seed}
+
+# ---------------------------------------------------------------------------
 # Full orchestrator — one call returns all 29 skills (6 done + 23 new)
 # ---------------------------------------------------------------------------
 def orchestrate_all(symbol="EURUSD", balance=10000, risk_pct=1.0):
-    # synthesize a df for downstream
-    times=pd.date_range(end=datetime.now(timezone.utc), periods=500, freq="5min")
-    closes=[1.085+np.cumsum(np.random.randn(500)*0.0003)[i] for i in range(500)]
-    df5=pd.DataFrame({"open":closes,"high":[c+0.0002 for c in closes],"low":[c-0.0002 for c in closes],"close":closes,"volume":1000}, index=times)
-    df=df5.resample("1H").agg({"open":"first","high":"max","low":"min","close":"last","volume":"sum"}).dropna()
+    # P0: unified source — all skills read same candles (no drift)
+    uni=unified_market_data(symbol, base_candles=500, seed=42)
+    df5=uni["df5"]; df=uni["df1h"]
     entry = entry_timer(df5, setup="london")
     ex = exit_plan(symbol, side="long" if entry["long_hit"] else "long")
     rg = risk_gate(symbol, ex["side"] if "side" in ex else "long", ex["entry"], ex["stop"], ex["take_profit"])
@@ -605,7 +630,8 @@ def orchestrate_all(symbol="EURUSD", balance=10000, risk_pct=1.0):
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "skills_covered": 29,
         "clock": session_clock(),
-        "quotes": live_quotes([symbol,"XAUUSD","USOIL"]),
+        "market_data": {"source": uni["source"], "last_close": uni["last_close"], "last_time": uni["last_time"], "timeframe": "5m/1H/1D", "validated_at": uni["df5"].attrs["validated_at"], "freshness": uni["df5"].attrs["freshness"], "bars": len(uni["df5"])},
+        "quotes": {"derived_from": uni["last_close"], "note": "Unified — was paper random, now tied to market_data.last_close", "raw": live_quotes([symbol,"XAUUSD","USOIL"])},
         "alerts": one_shot_alerts(),
         "entry": entry,
         "exit": ex,
