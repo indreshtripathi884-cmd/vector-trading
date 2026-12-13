@@ -1270,7 +1270,109 @@ async def ai_backtest(symbol: str = "GBPUSD"):
     except Exception as e:
         return {"error": type(e).__name__, "message": str(e)}
 
+
+@app.get("/api/ai/skills")
+async def ai_skills(symbol: str = "EURUSD", balance: float = 10000, risk_pct: float = 1.0):
+    """All 29 skills — one-call orchestrator."""
+    try:
+        import sys
+        sys.path.insert(0, "backend")
+        from skills_orchestrator import orchestrate_all
+        return orchestrate_all(symbol.replace("/",""), balance, risk_pct)
+    except Exception as e:
+        import traceback; traceback.print_exc()
+        return {"error": type(e).__name__, "message": str(e)}
+
+@app.get("/api/ai/clock")
+async def ai_clock():
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import session_clock, live_quotes, one_shot_alerts
+        return {"clock": session_clock(), "quotes": live_quotes(), "alerts": one_shot_alerts()}
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/budget")
+async def ai_budget(symbol: str = "EURUSD", balance: float = 10000, risk_pct: float = 1.0, stop_pips: float = 20):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import lot_size
+        return lot_size(symbol.replace("/",""), balance, risk_pct, stop_pips)
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/entry")
+async def ai_entry(symbol: str = "EURUSD", setup: str = "london", side: str = "both"):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import entry_timer
+        return entry_timer(setup=setup, side=side)
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/exit")
+async def ai_exit(symbol: str = "EURUSD", side: str = "long", stop: str = "atr:1.5", target: str = "2R"):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import exit_plan
+        return exit_plan(symbol.replace("/",""), side, stop=stop, target=target)
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/risk")
+async def ai_risk(symbol: str = "EURUSD", side: str = "long"):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import risk_gate
+        return risk_gate(symbol.replace("/",""), side)
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/timemachine")
+async def ai_timemachine(symbol: str = "EURUSD", side: str = "long", replays: int = 10000):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import timemachine
+        return timemachine(symbol.replace("/",""), side, replays=replays)
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/news")
+async def ai_news(hours: int = 12):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import macro_news
+        return macro_news(hours)
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/sentiment")
+async def ai_sentiment(symbol: str = "EURUSD"):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import sentiment_scan
+        return sentiment_scan(symbol.replace("/",""))
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/journal")
+async def ai_journal(limit: int = 20, symbol: str | None = None):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import trader_journal
+        return trader_journal(limit, symbol.replace("/","") if symbol else None)
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/broker")
+async def ai_broker(dry_run: bool = True):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import broker_auto
+        return broker_auto(dry_run=dry_run)
+    except Exception as e: return {"error":str(e)}
+
+@app.get("/api/ai/indicators")
+async def ai_indicators(name: str = "my_rsi", kind: str = "rsi"):
+    try:
+        import sys; sys.path.insert(0,"backend")
+        from skills_orchestrator import indicator_creator, model_trainer, multi_interval, optimize_params, rotational_portfolio, strategy_creator
+        return {"indicator": indicator_creator(name,kind), "model": model_trainer(), "multi_interval": multi_interval(), "optimize": optimize_params(), "rotational": rotational_portfolio(), "strategy": strategy_creator()}
+    except Exception as e: return {"error":str(e)}
+
 @app.get("/api/ai/predict")
+
 async def ai_predict(symbol: str = Query("EUR/USD"), force: bool = Query(False)):
     """Phase 1+2 AI — SMC + Intraday Risk Gate — no model artifact required."""
     pair_ok(symbol)
