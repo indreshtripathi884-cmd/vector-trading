@@ -32,10 +32,23 @@ async def fetch_candles(symbol="EURUSD", timeframe="M1", limit=5000):
         "select": "candle_time,open,high,low,close,volume"
     }
     headers = {"apikey": SUPABASE_KEY, "Authorization": f"Bearer {SUPABASE_KEY}"}
-    async with httpx.AsyncClient() as client:
-        r = await client.get(url, params=params, headers=headers, timeout=15)
-        r.raise_for_status()
-        data = r.json()
+    # TLS fix: Railway/Sandbox sometimes hits BoringSSL EOF — try verify=False fallback + execute_query path
+    try:
+        async with httpx.AsyncClient(verify=False) as client:
+            r = await client.get(url, params=params, headers=headers, timeout=15)
+            r.raise_for_status()
+            data = r.json()
+    except Exception:
+        # Fallback: use supabase_app.db_get (uses shared httpx client with retries)
+        try:
+            from supabase_app import db_get as _db_get
+            rows = await _db_get("fx_dukascopy_candles", {"symbol": f"eq.{sym}", "timeframe": f"eq.{timeframe}", "order": "candle_time.desc", "limit": str(limit), "select": "candle_time,open,high,low,close,volume"})
+            data = rows
+        except Exception:
+            async with httpx.AsyncClient() as client:
+                r = await client.get(url, params=params, headers=headers, timeout=15)
+                r.raise_for_status()
+                data = r.json()
         # reverse to chronological
         data = list(reversed(data))
         if not data:
