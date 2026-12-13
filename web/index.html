@@ -489,11 +489,11 @@ function flashPanel(){let a=flash,w=flashes.filter(z=>z.win).length,l=flashes.fi
 
 if(!AI_HOLD) flashStart();
 function tick(){let stamp=now(),rolled=false,ended=false; if(!AI_HOLD) flashTick(stamp); else if(flash) { /* AI hold: keep flash tick only if flash exists */ flashTick(stamp); }for(let a of Object.values(tickets)){if(stamp>=endOf(a)){settle(a,quotes[a.i]);finished[a.i]=a;delete tickets[a.i];ended=true;seen=false;if(a.i===pair){focusRow=a;if(dlg.open&&$('#activeModal'))details(historyRows.indexOf(a))}if(repeat[a.i])setTimeout(()=>{if(repeat[a.i])generate(a.i,true)},2500)}}
-quotes.forEach((v,i)=>{let useLive = LIVE_ENABLED && livePriceCache[i]!=null && !liveError[i]; if(useLive) return; velocity[i]=velocity[i]*.65+(Math.random()-.5)*.45-v*.004;let q=quotes[i]=Math.round((v+velocity[i]+(Math.random()-.5)*.85)*10)/10;
+quotes.forEach((v,i)=>{let useLive = LIVE_ENABLED && livePriceCache[i]!=null && !liveError[i] && !liveStale[i]; if(useLive) return; velocity[i]=velocity[i]*.65+(Math.random()-.5)*.45-v*.004;let q=quotes[i]=Math.round((v+velocity[i]+(Math.random()-.5)*.85)*10)/10;
 for(let m of frames){let h=book[i][m],ms=m*60000,t=Math.floor(stamp/ms)*ms,a=h.at(-1);if(a.t<t-320*ms){h.splice(0,h.length,...seed(i,m,stamp));a=h.at(-1)}while(a.t<t){let c=a.c;a={o:c,c,h:c,l:c,t:a.t+ms,vol:1,e:a.e,f:a.f};h.push(a);h.shift();if(i===pair&&m===interval)rolled=true}
 a.h=Math.max(a.h,q);a.l=Math.min(a.l,q);a.c=q;a.vol=Math.min(35,a.vol+Math.abs(q-v)*.35);let prev=h.at(-2);a.e=prev.e+.2*(q-prev.e);a.f=prev.f+(q-prev.f)/11;
 }});
-if($('#pulsePrice')){let liveTxt = (LIVE_ENABLED && livePriceCache[pair]!=null) ? fmt(pair, toLiveOffset(pair, livePriceCache[pair])) : livePrice(pair); $('#pulsePrice').textContent=liveTxt; $('#indDate').textContent=indiaDate.format(stamp);$('#indTime').textContent=indiaTime(stamp)}if(ended){render();return}
+if($('#pulsePrice')){let liveTxt = (LIVE_ENABLED && livePriceCache[pair]!=null && !liveStale[pair]) ? fmt(pair, toLiveOffset(pair, livePriceCache[pair])) : livePrice(pair); $('#pulsePrice').textContent=liveTxt; $('#indDate').textContent=indiaDate.format(stamp);$('#indTime').textContent=indiaTime(stamp)}if(ended){render();return}
 if(page<2){if(rolled){if(offset)offset++;}paint()}}
 setInterval(tick,390);
 window.onkeydown=e=>{if(e.key=='Escape'&&full&&!dlg.open){full=false;render()}};render();
