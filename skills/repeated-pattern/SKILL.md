@@ -158,7 +158,30 @@ for skill in 33_skills:
 
 ---
 
-## 6. Warnings
+## 6. 85% Se Zyada — Jo Pattern 85%+ Baar Same Gaya (NEW Note)
+
+> **User:** “Jo jo 85% se zyada he unko note kro” — **2 tarah ka 85%+ nikala**, har market me note kiya: `references/85PCT-PATTERNS-NOTE.md` (267L) + `85PCT-STATS.json` (446K, 1082+645 patterns) + `data/85PCT_*`
+
+**Summary:**
+
+| Market | 7-field Unique | ≥85% | 100% | <85% | 85%+ Rate | 6-field Unique | ≥85% | 100% | 85%+ Rate |
+|--------|---------------|------|------|------|-----------|---------------|------|------|-----------|
+| **EURUSD** | 284 | **275** | 275 | 9 | **96.8%** | 169 | **163** | 163 | **96.4%** |
+| **XAUUSD** | 281 | **277** | 277 | 4 | **98.6%** | 170 | **167** | 167 | **98.2%** |
+| **GBPUSD** | 280 | **264** | 264 | 16 | **94.3%** | 164 | **156** | 156 | **95.1%** |
+| **USDJPY** | 278 | **266** | 264 | 12 | **95.7%** | 168 | **159** | 159 | **94.6%** |
+
+**Total 4 markets:** 7-field **1082/1123 (96.3%) ≥85%**, 6-field **645/671 (96.1%) ≥85%** — **85%+ = 96% patterns, aur sab 100% hi nikle** (synthetic data ka kamaal)
+
+**85-99% wale (100% nahi par 85%+): Keval 2, dono JPY me:**
+- `('5','UP','45-55','1.0-1.3','0.4-0.6','-0.5 to 0.5','OTHER')` 28 bar → 26 WIN = **92.9% WIN**
+- `('5','DOWN','45-55','1.0-1.3','0.4-0.6','-0.5 to 0.5','OTHER')` 32 bar → 28 WIN = **87.5% WIN**
+
+**Top 85%+ patterns (EUR):** `('5','UP','55-65','1.0-1.3','>0.6 large','0.5 to 1.5','US')` 53× 0% WIN → **100% LOSS** (blacklist), `('5','DOWN','35-45','>1.6','0.4-0.6','-1.5 to -0.5','US')` 47× 100% LOSS, `('5','DOWN','45-55','<0.8','<0.2 doji','-1.5 to -0.5','US')` 27× **100% WIN** (copy) — poori list JSON me
+
+**Faisla:** 85% bolo to 100% milta hai is data me — isiliye 85%+ note = 100% wala REPEATED-PATTERN hi, + JPY ke 2 extra
+
+## 7. Warnings
 
 - Ye analysis **synthetic 21 din Dec1-21** par hai (seed13122025) — live market me re-validate karo, drawdown possible.
 - XAUUSD synthetic vol `0.0045` high — real gold me spread/slippage zyada, backtest me 98.2% ≠ live 98.2%.
@@ -166,4 +189,4 @@ for skill in 33_skills:
 
 ---
 
-*Skill 36 `repeated-pattern` — Generated 2025-12-14 — Data 30000×1m per market — Files `references/REPEATED-PATTERN-*` + `CONSENSUS-*` + `data/CONSENSUS_*` + `data/REPEATED_PATTERN_*` — Base commit d972649*
+*Skill 36 `repeated-pattern` — Generated 2025-12-14 — Data 30000×1m per market — Files `references/REPEATED-PATTERN-*` + `CONSENSUS-*` + `85PCT-*` + `data/85PCT_*` + `data/CONSENSUS_*` + `data/REPEATED_PATTERN_*` — Base commit d972649*
