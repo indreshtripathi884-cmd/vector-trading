@@ -164,4 +164,22 @@ else: → SKIP
 
 ---
 
-*Skill 37 `skill-prediction-pattern` — Generated 2025-12-14 — 1727 patterns (1082+645) + 33 skills ranking + consensus — Data `data/85PCT_*` + `data/SKILL_PERFORMANCE_*` — Base d972649*
+## 6. A to Z — All Skill × 21 Days = 13,200 Predictions (NEW)
+
+> **User:** *“a to Z jita data he tumhare pass un sab par, saare skill se predict karwao, i mean all skill×21days data= ??”* — **33 skills × 100 × 4 markets = 13,200 possible → 11,515 executed (87.2%) + 1,685 skipped (12.8%)** — details `references/A_TO_Z_PREDICTION_NOTE.md` + `A_TO_Z_STATS.json` (24K) + `data/A_TO_Z_*`
+
+| Market | Possible | Executed | Skipped | Rate | Bars 5m/10m |
+|--------|----------|----------|---------|------|-------------|
+| EURUSD | 3300 | **2869** | 431 | 86.9% | 6001 / 3001 |
+| XAUUSD | 3300 | **2885** | 415 | 87.4% | 6001 / 3001 |
+| GBPUSD | 3300 | **2869** | 431 | 86.9% | 6001 / 3001 |
+| USDJPY | 3300 | **2892** | 408 | 87.6% | 6001 / 3001 |
+| **Total** | **13,200** | **11,515** | **1,685** | **87.2%** | 120K 1m bars |
+
+**Har skill:** 400 possible (100×4) — Top executed `skill-34` & `trader-journal` 368/400 92% (TF10), sab 5m wale 364/400 91% (hour 0/1 skip 36), **LRA** 46/400 11.5% (88.5% skip — sweep/wick strict), `pybroker-indicator` 312/400 78% — full table A_TO_Z note me
+
+**Skip:** Hour 0/1 1176 (69.8% of skips), LRA no sweep/wick 244, RSI filters 148
+
+---
+
+*Skill 37 `skill-prediction-pattern` — Generated 2025-12-14 — 1727 patterns (1082+645) + 33 skills ranking + consensus + A to Z 13,200 predictions — Data `data/85PCT_*` + `data/SKILL_PERFORMANCE_*` + `data/A_TO_Z_*` — Base d972649*

@@ -1,0 +1,1123 @@
+{
+  "summary": {
+    "total_possible": 13200,
+    "total_executed": 11515,
+    "total_skipped": 1685,
+    "executed_rate": 87.2,
+    "formula": "33 skills x 100 predictions x 4 markets = 13200 possible, 11515 executed after filters",
+    "per_market": {
+      "EURUSD": {
+        "executed": 2869,
+        "skipped": 431,
+        "possible": 3300,
+        "bars_5m": 6001,
+        "bars_10m": 3001
+      },
+      "XAUUSD": {
+        "executed": 2885,
+        "skipped": 415,
+        "possible": 3300,
+        "bars_5m": 6001,
+        "bars_10m": 3001
+      },
+      "GBPUSD": {
+        "executed": 2869,
+        "skipped": 431,
+        "possible": 3300,
+        "bars_5m": 6001,
+        "bars_10m": 3001
+      },
+      "USDJPY": {
+        "executed": 2892,
+        "skipped": 408,
+        "possible": 3300,
+        "bars_5m": 6001,
+        "bars_10m": 3001
+      }
+    },
+    "per_skill": {
+      "backtest-auditor": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "fine-tune": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "forex-intraday-risk": {
+        "executed": 356,
+        "skipped": 44,
+        "possible": 400,
+        "rate": 89.0
+      },
+      "fx-alerts": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "fx-budget": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "fx-entry": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "fx-exit": {
+        "executed": 354,
+        "skipped": 46,
+        "possible": 400,
+        "rate": 88.5
+      },
+      "fx-news": {
+        "executed": 362,
+        "skipped": 38,
+        "possible": 400,
+        "rate": 90.5
+      },
+      "fx-risk": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "fx-scanner": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "fx-sentiment": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "fx-ticket": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "liquidity-reversal-trade-analyst": {
+        "executed": 46,
+        "skipped": 354,
+        "possible": 400,
+        "rate": 11.5
+      },
+      "post-mortem": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "pybroker-indicator-creator": {
+        "executed": 312,
+        "skipped": 88,
+        "possible": 400,
+        "rate": 78.0
+      },
+      "pybroker-model-trainer": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "pybroker-multi-interval": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "pybroker-optimize": {
+        "executed": 312,
+        "skipped": 88,
+        "possible": 400,
+        "rate": 78.0
+      },
+      "pybroker-rotational-trading": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "pybroker-strategy-creator": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "skill-34": {
+        "executed": 368,
+        "skipped": 32,
+        "possible": 400,
+        "rate": 92.0
+      },
+      "smc-analyst": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-alerts": {
+        "executed": 301,
+        "skipped": 99,
+        "possible": 400,
+        "rate": 75.2
+      },
+      "trader-backtest": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-broker": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-budget": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-entry": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-exit": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-journal": {
+        "executed": 368,
+        "skipped": 32,
+        "possible": 400,
+        "rate": 92.0
+      },
+      "trader-news": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-risk": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-scanner": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      },
+      "trader-timemachine": {
+        "executed": 364,
+        "skipped": 36,
+        "possible": 400,
+        "rate": 91.0
+      }
+    },
+    "matrix": {
+      "EURUSD": {
+        "backtest-auditor": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fine-tune": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "forex-intraday-risk": {
+          "executed": 90,
+          "skipped": 10,
+          "possible": 100
+        },
+        "fx-alerts": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-budget": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-entry": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-exit": {
+          "executed": 89,
+          "skipped": 11,
+          "possible": 100
+        },
+        "fx-news": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-risk": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-scanner": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-sentiment": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-ticket": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "liquidity-reversal-trade-analyst": {
+          "executed": 5,
+          "skipped": 95,
+          "possible": 100
+        },
+        "post-mortem": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-indicator-creator": {
+          "executed": 78,
+          "skipped": 22,
+          "possible": 100
+        },
+        "pybroker-model-trainer": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-multi-interval": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-optimize": {
+          "executed": 78,
+          "skipped": 22,
+          "possible": 100
+        },
+        "pybroker-rotational-trading": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-strategy-creator": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "skill-34": {
+          "executed": 92,
+          "skipped": 8,
+          "possible": 100
+        },
+        "smc-analyst": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-alerts": {
+          "executed": 70,
+          "skipped": 30,
+          "possible": 100
+        },
+        "trader-backtest": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-broker": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-budget": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-entry": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-exit": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-journal": {
+          "executed": 92,
+          "skipped": 8,
+          "possible": 100
+        },
+        "trader-news": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-risk": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-scanner": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-timemachine": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        }
+      },
+      "XAUUSD": {
+        "backtest-auditor": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fine-tune": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "forex-intraday-risk": {
+          "executed": 89,
+          "skipped": 11,
+          "possible": 100
+        },
+        "fx-alerts": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-budget": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-entry": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-exit": {
+          "executed": 90,
+          "skipped": 10,
+          "possible": 100
+        },
+        "fx-news": {
+          "executed": 90,
+          "skipped": 10,
+          "possible": 100
+        },
+        "fx-risk": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-scanner": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-sentiment": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-ticket": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "liquidity-reversal-trade-analyst": {
+          "executed": 8,
+          "skipped": 92,
+          "possible": 100
+        },
+        "post-mortem": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-indicator-creator": {
+          "executed": 80,
+          "skipped": 20,
+          "possible": 100
+        },
+        "pybroker-model-trainer": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-multi-interval": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-optimize": {
+          "executed": 80,
+          "skipped": 20,
+          "possible": 100
+        },
+        "pybroker-rotational-trading": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-strategy-creator": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "skill-34": {
+          "executed": 92,
+          "skipped": 8,
+          "possible": 100
+        },
+        "smc-analyst": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-alerts": {
+          "executed": 80,
+          "skipped": 20,
+          "possible": 100
+        },
+        "trader-backtest": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-broker": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-budget": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-entry": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-exit": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-journal": {
+          "executed": 92,
+          "skipped": 8,
+          "possible": 100
+        },
+        "trader-news": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-risk": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-scanner": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-timemachine": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        }
+      },
+      "GBPUSD": {
+        "backtest-auditor": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fine-tune": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "forex-intraday-risk": {
+          "executed": 90,
+          "skipped": 10,
+          "possible": 100
+        },
+        "fx-alerts": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-budget": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-entry": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-exit": {
+          "executed": 89,
+          "skipped": 11,
+          "possible": 100
+        },
+        "fx-news": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-risk": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-scanner": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-sentiment": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-ticket": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "liquidity-reversal-trade-analyst": {
+          "executed": 17,
+          "skipped": 83,
+          "possible": 100
+        },
+        "post-mortem": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-indicator-creator": {
+          "executed": 70,
+          "skipped": 30,
+          "possible": 100
+        },
+        "pybroker-model-trainer": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-multi-interval": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-optimize": {
+          "executed": 70,
+          "skipped": 30,
+          "possible": 100
+        },
+        "pybroker-rotational-trading": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-strategy-creator": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "skill-34": {
+          "executed": 92,
+          "skipped": 8,
+          "possible": 100
+        },
+        "smc-analyst": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-alerts": {
+          "executed": 74,
+          "skipped": 26,
+          "possible": 100
+        },
+        "trader-backtest": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-broker": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-budget": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-entry": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-exit": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-journal": {
+          "executed": 92,
+          "skipped": 8,
+          "possible": 100
+        },
+        "trader-news": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-risk": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-scanner": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-timemachine": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        }
+      },
+      "USDJPY": {
+        "backtest-auditor": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fine-tune": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "forex-intraday-risk": {
+          "executed": 87,
+          "skipped": 13,
+          "possible": 100
+        },
+        "fx-alerts": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-budget": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-entry": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-exit": {
+          "executed": 86,
+          "skipped": 14,
+          "possible": 100
+        },
+        "fx-news": {
+          "executed": 90,
+          "skipped": 10,
+          "possible": 100
+        },
+        "fx-risk": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-scanner": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-sentiment": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "fx-ticket": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "liquidity-reversal-trade-analyst": {
+          "executed": 16,
+          "skipped": 84,
+          "possible": 100
+        },
+        "post-mortem": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-indicator-creator": {
+          "executed": 84,
+          "skipped": 16,
+          "possible": 100
+        },
+        "pybroker-model-trainer": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-multi-interval": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-optimize": {
+          "executed": 84,
+          "skipped": 16,
+          "possible": 100
+        },
+        "pybroker-rotational-trading": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "pybroker-strategy-creator": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "skill-34": {
+          "executed": 92,
+          "skipped": 8,
+          "possible": 100
+        },
+        "smc-analyst": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-alerts": {
+          "executed": 77,
+          "skipped": 23,
+          "possible": 100
+        },
+        "trader-backtest": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-broker": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-budget": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-entry": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-exit": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-journal": {
+          "executed": 92,
+          "skipped": 8,
+          "possible": 100
+        },
+        "trader-news": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-risk": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-scanner": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        },
+        "trader-timemachine": {
+          "executed": 91,
+          "skipped": 9,
+          "possible": 100
+        }
+      }
+    },
+    "skip_reasons": {
+      "hour 0/1 skip": 1176,
+      "15h low vol skip": 2,
+      "7h low vol skip": 2,
+      "high vol skip": 14,
+      "no sweep/wick skip": 244,
+      "rsi<33 dist<-1.2 skip": 53,
+      "low vol skip": 25,
+      "rsi 38-48 low vol skip": 70,
+      "large body low vol skip": 34,
+      "low vol large body skip": 48,
+      "rsi 48-53 chop skip": 15,
+      "vol>2 skip": 2
+    }
+  },
+  "sorted_per_skill": [
+    {
+      "skill": "skill-34",
+      "executed": 368,
+      "skipped": 32,
+      "rate": 92.0
+    },
+    {
+      "skill": "trader-journal",
+      "executed": 368,
+      "skipped": 32,
+      "rate": 92.0
+    },
+    {
+      "skill": "backtest-auditor",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fine-tune",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fx-alerts",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fx-budget",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fx-entry",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fx-risk",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fx-scanner",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fx-sentiment",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fx-ticket",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "post-mortem",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "pybroker-model-trainer",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "pybroker-multi-interval",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "pybroker-rotational-trading",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "pybroker-strategy-creator",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "smc-analyst",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-backtest",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-broker",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-budget",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-entry",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-exit",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-news",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-risk",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-scanner",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "trader-timemachine",
+      "executed": 364,
+      "skipped": 36,
+      "rate": 91.0
+    },
+    {
+      "skill": "fx-news",
+      "executed": 362,
+      "skipped": 38,
+      "rate": 90.5
+    },
+    {
+      "skill": "forex-intraday-risk",
+      "executed": 356,
+      "skipped": 44,
+      "rate": 89.0
+    },
+    {
+      "skill": "fx-exit",
+      "executed": 354,
+      "skipped": 46,
+      "rate": 88.5
+    },
+    {
+      "skill": "pybroker-indicator-creator",
+      "executed": 312,
+      "skipped": 88,
+      "rate": 78.0
+    },
+    {
+      "skill": "pybroker-optimize",
+      "executed": 312,
+      "skipped": 88,
+      "rate": 78.0
+    },
+    {
+      "skill": "trader-alerts",
+      "executed": 301,
+      "skipped": 99,
+      "rate": 75.2
+    },
+    {
+      "skill": "liquidity-reversal-trade-analyst",
+      "executed": 46,
+      "skipped": 354,
+      "rate": 11.5
+    }
+  ]
+}
