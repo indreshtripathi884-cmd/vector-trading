@@ -264,8 +264,13 @@ async def candles(symbol,limit=500):
     # Use the SiftingIO series as one coherent chart only when its newest
     # observation is at least as recent as the legacy source. Historical and
     # websocket bars retain separate provenance; live ticks win duplicates.
-    if sifting_rows and (not rows or sifting_rows[-1]["candle_time"]>=rows[-1]["candle_time"]):
-        rows=sifting_rows
+    if sifting_rows:
+        # Merge the live tick bars over the historical candle series. The
+        # live source wins for matching minutes, while TwelveData history
+        # remains available for chart context and model feature windows.
+        by_time={r["candle_time"]:r for r in rows}
+        by_time.update({r["candle_time"]:r for r in sifting_rows})
+        rows=sorted(by_time.values(),key=lambda r:r["candle_time"],reverse=True)[:bounded]
     rows=sorted((r for r in rows if valid_fx_ohlc(r)),key=lambda r:r["candle_time"])
     if not rows: raise HTTPException(409,"No valid verified OHLC candles available for this pair")
     return rows
