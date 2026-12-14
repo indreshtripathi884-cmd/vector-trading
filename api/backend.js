@@ -65,17 +65,38 @@ export default async function handler(req, res) {
     headers["content-type"] = "application/json";
     body = typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
   }
-  try {
-    const upstream = await fetch(
-      "https://vektor-prediction-api-production.up.railway.app/" + path + suffix,
-      { method, headers, body, cache: "no-store" }
-    );
-    const responseBody = await upstream.text();
-    res.status(upstream.status);
-    res.setHeader("content-type", upstream.headers.get("content-type") || "application/json");
-    res.setHeader("cache-control", "no-store, max-age=0");
-    res.send(responseBody);
-  } catch {
-    res.status(502).json({ error: "Backend unavailable" });
+  const upstreamBase = "https://vektor-prediction-api-production.up.railway.app/";
+  const upstreamUrl = upstreamBase + path + suffix;
+  // Retry with timeout + backoff for Railway cold start / 5xx
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try {
+      const upstream = await fetch(upstreamUrl, { method, headers, body, cache: "no-store", signal: controller.signal });
+      clearTimeout(timer);
+      // Retry on 5xx
+      if (upstream.status >= 500 && attempt < 2) {
+        await new Promise(r => setTimeout(r, 600 * (attempt + 1)));
+        continue;
+      }
+      const responseBody = await upstream.text();
+      res.status(upstream.status);
+      res.setHeader("content-type", upstream.headers.get("content-type") || "application/json");
+      res.setHeader("cache-control", "no-store, max-age=0");
+      res.setHeader("access-control-allow-origin", "*");
+      res.setHeader("x-content-type-options", "nosniff");
+      res.send(responseBody);
+      return;
+    } catch (e) {
+      clearTimeout(timer);
+      const isAbort = e && e.name === "AbortError";
+      if (attempt < 2) {
+        await new Promise(r => setTimeout(r, 600 * (attempt + 1)));
+        continue;
+      }
+      res.setHeader("access-control-allow-origin", "*");
+      res.status(502).json({ error: isAbort ? "Upstream timeout" : "Backend unavailable" });
+      return;
+    }
   }
 }
