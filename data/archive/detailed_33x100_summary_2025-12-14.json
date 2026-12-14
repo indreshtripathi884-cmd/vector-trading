@@ -1,0 +1,1354 @@
+{
+  "backtest-auditor": {
+    "tf": 5,
+    "acc": 47.3,
+    "wins": 43,
+    "fails": 48,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.6,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "HTF vol ok + MA20 trend",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "fine-tune": {
+    "tf": 5,
+    "acc": 50.5,
+    "wins": 46,
+    "fails": 45,
+    "skips": 9,
+    "fail_hours": {
+      "9": 4,
+      "17": 3,
+      "13": 3
+    },
+    "fail_rsi_avg": 47.1,
+    "fail_vol_avg": 1.04,
+    "fail_body_avg": 0.47,
+    "past_caused_same": true,
+    "past_reason": "MA5>MA20 without RSI filter",
+    "top_fail": {
+      "idx": 30,
+      "pred": true,
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA5>MA20 + RSI>51 bullish",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "forex-intraday-risk": {
+    "tf": 5,
+    "acc": 48.9,
+    "wins": 44,
+    "fails": 46,
+    "skips": 10,
+    "fail_hours": {
+      "9": 4,
+      "15": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.8,
+    "fail_vol_avg": 1.03,
+    "fail_body_avg": 0.48,
+    "past_caused_same": true,
+    "past_reason": "ADR exhausted 132 skip ignore kiya",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20 trend",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "fx-alerts": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.7,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.49,
+    "past_caused_same": true,
+    "past_reason": "low vol chop me breakout liya",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "HTF MA20",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "fx-budget": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.7,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": true,
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "mom up + MA20 up",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "fx-entry": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "3": 4,
+      "15": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.0,
+    "fail_vol_avg": 1.03,
+    "fail_body_avg": 0.48,
+    "past_caused_same": true,
+    "past_reason": "wick threshold galat",
+    "top_fail": {
+      "idx": 89,
+      "pred": "False",
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 7,
+          "rsi": 36.3,
+          "vol_bar": 0.95,
+          "body_ratio": 0.29,
+          "dist_ma20": -1.86,
+          "atr": 0.000591,
+          "c": 1.08536,
+          "ma20": 1.08646,
+          "dt": "2025-12-01 07:25:00+00:00",
+          "v": 2008,
+          "vol_avg": 2051
+        }
+      },
+      "cur": 1.08536,
+      "nxt": 1.08557
+    }
+  },
+  "fx-exit": {
+    "tf": 5,
+    "acc": 51.7,
+    "wins": 46,
+    "fails": 43,
+    "skips": 11,
+    "fail_hours": {
+      "5": 5,
+      "10": 4,
+      "8": 3
+    },
+    "fail_rsi_avg": 50.9,
+    "fail_vol_avg": 0.96,
+    "fail_body_avg": 0.44,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 149,
+      "pred": false,
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "BB upper mean revert",
+        "feat": {
+          "hour": 12,
+          "rsi": 78.8,
+          "vol_bar": 0.85,
+          "body_ratio": 0.2,
+          "dist_ma20": 3.31,
+          "atr": 0.001106,
+          "c": 1.09228,
+          "ma20": 1.08862,
+          "dt": "2025-12-01 12:25:00+00:00",
+          "v": 1990,
+          "vol_avg": 2204
+        }
+      },
+      "cur": 1.09228,
+      "nxt": 1.09286
+    }
+  },
+  "fx-news": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "19": 5,
+      "3": 4,
+      "7": 3
+    },
+    "fail_rsi_avg": 48.1,
+    "fail_vol_avg": 1.04,
+    "fail_body_avg": 0.48,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 89,
+      "pred": "False",
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "momentum",
+        "feat": {
+          "hour": 7,
+          "rsi": 36.3,
+          "vol_bar": 0.95,
+          "body_ratio": 0.29,
+          "dist_ma20": -1.86,
+          "atr": 0.000591,
+          "c": 1.08536,
+          "ma20": 1.08646,
+          "dt": "2025-12-01 07:25:00+00:00",
+          "v": 2008,
+          "vol_avg": 2051
+        }
+      },
+      "cur": 1.08536,
+      "nxt": 1.08557
+    }
+  },
+  "fx-risk": {
+    "tf": 5,
+    "acc": 44.0,
+    "wins": 40,
+    "fails": 51,
+    "skips": 9,
+    "fail_hours": {
+      "19": 5,
+      "4": 4,
+      "14": 4
+    },
+    "fail_rsi_avg": 49.7,
+    "fail_vol_avg": 0.96,
+    "fail_body_avg": 0.45,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 89,
+      "pred": "False",
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "momentum",
+        "feat": {
+          "hour": 7,
+          "rsi": 36.3,
+          "vol_bar": 0.95,
+          "body_ratio": 0.29,
+          "dist_ma20": -1.86,
+          "atr": 0.000591,
+          "c": 1.08536,
+          "ma20": 1.08646,
+          "dt": "2025-12-01 07:25:00+00:00",
+          "v": 2008,
+          "vol_avg": 2051
+        }
+      },
+      "cur": 1.08536,
+      "nxt": 1.08557
+    }
+  },
+  "fx-scanner": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.7,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "fx-sentiment": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "9": 4,
+      "19": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 48.3,
+    "fail_vol_avg": 1.06,
+    "fail_body_avg": 0.47,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA50 sentiment",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "fx-ticket": {
+    "tf": 5,
+    "acc": 46.2,
+    "wins": 42,
+    "fails": 49,
+    "skips": 9,
+    "fail_hours": {
+      "19": 5,
+      "15": 5,
+      "17": 4
+    },
+    "fail_rsi_avg": 47.7,
+    "fail_vol_avg": 1.04,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 89,
+      "pred": "False",
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "body + MA20",
+        "feat": {
+          "hour": 7,
+          "rsi": 36.3,
+          "vol_bar": 0.95,
+          "body_ratio": 0.29,
+          "dist_ma20": -1.86,
+          "atr": 0.000591,
+          "c": 1.08536,
+          "ma20": 1.08646,
+          "dt": "2025-12-01 07:25:00+00:00",
+          "v": 2008,
+          "vol_avg": 2051
+        }
+      },
+      "cur": 1.08536,
+      "nxt": 1.08557
+    }
+  },
+  "liquidity-reversal-trade-analyst": {
+    "tf": 10,
+    "acc": 60.0,
+    "wins": 3,
+    "fails": 2,
+    "skips": 95,
+    "fail_hours": {
+      "9": 1,
+      "2": 1
+    },
+    "fail_rsi_avg": 53.6,
+    "fail_vol_avg": 0.87,
+    "fail_body_avg": 0.44,
+    "past_caused_same": true,
+    "past_reason": "RSI 48-52 chop me sweep liya",
+    "top_fail": {
+      "idx": 918,
+      "pred": false,
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "sweep/wick bearish RSI>48",
+        "feat": {
+          "hour": 9,
+          "rsi": 66.4,
+          "vol_bar": 0.84,
+          "body_ratio": 0.41,
+          "dist_ma20": 1.11,
+          "atr": 0.000926,
+          "c": 1.08355,
+          "ma20": 1.08253,
+          "dt": "2025-12-07 09:00:00+00:00",
+          "v": 4510,
+          "vol_avg": 4351
+        }
+      },
+      "cur": 1.08355,
+      "nxt": 1.08385
+    }
+  },
+  "post-mortem": {
+    "tf": 5,
+    "acc": 44.0,
+    "wins": 40,
+    "fails": 51,
+    "skips": 9,
+    "fail_hours": {
+      "19": 4,
+      "15": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 48.7,
+    "fail_vol_avg": 1.03,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 89,
+      "pred": false,
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "1 green continuation down",
+        "feat": {
+          "hour": 7,
+          "rsi": 36.3,
+          "vol_bar": 0.95,
+          "body_ratio": 0.29,
+          "dist_ma20": -1.86,
+          "atr": 0.000591,
+          "c": 1.08536,
+          "ma20": 1.08646,
+          "dt": "2025-12-01 07:25:00+00:00",
+          "v": 2008,
+          "vol_avg": 2051
+        }
+      },
+      "cur": 1.08536,
+      "nxt": 1.08557
+    }
+  },
+  "pybroker-indicator-creator": {
+    "tf": 5,
+    "acc": 52.6,
+    "wins": 41,
+    "fails": 37,
+    "skips": 22,
+    "fail_hours": {
+      "10": 4,
+      "8": 3,
+      "23": 3
+    },
+    "fail_rsi_avg": 51.9,
+    "fail_vol_avg": 0.98,
+    "fail_body_avg": 0.43,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 149,
+      "pred": "False",
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "RSI 78.8<50",
+        "feat": {
+          "hour": 12,
+          "rsi": 78.8,
+          "vol_bar": 0.85,
+          "body_ratio": 0.2,
+          "dist_ma20": 3.31,
+          "atr": 0.001106,
+          "c": 1.09228,
+          "ma20": 1.08862,
+          "dt": "2025-12-01 12:25:00+00:00",
+          "v": 1990,
+          "vol_avg": 2204
+        }
+      },
+      "cur": 1.09228,
+      "nxt": 1.09286
+    }
+  },
+  "pybroker-model-trainer": {
+    "tf": 5,
+    "acc": 51.6,
+    "wins": 47,
+    "fails": 44,
+    "skips": 9,
+    "fail_hours": {
+      "14": 4,
+      "17": 3,
+      "13": 3
+    },
+    "fail_rsi_avg": 48.2,
+    "fail_vol_avg": 1.06,
+    "fail_body_avg": 0.5,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": true,
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "ensemble 4/4 up",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "pybroker-multi-interval": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.7,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.49,
+    "past_caused_same": true,
+    "past_reason": "3-way alignment strict",
+    "top_fail": {
+      "idx": 30,
+      "pred": true,
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "2/3 up (3)",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "pybroker-optimize": {
+    "tf": 5,
+    "acc": 52.6,
+    "wins": 41,
+    "fails": 37,
+    "skips": 22,
+    "fail_hours": {
+      "10": 4,
+      "8": 3,
+      "23": 3
+    },
+    "fail_rsi_avg": 51.9,
+    "fail_vol_avg": 0.98,
+    "fail_body_avg": 0.43,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 149,
+      "pred": false,
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "RSI>65 fade",
+        "feat": {
+          "hour": 12,
+          "rsi": 78.8,
+          "vol_bar": 0.85,
+          "body_ratio": 0.2,
+          "dist_ma20": 3.31,
+          "atr": 0.001106,
+          "c": 1.09228,
+          "ma20": 1.08862,
+          "dt": "2025-12-01 12:25:00+00:00",
+          "v": 1990,
+          "vol_avg": 2204
+        }
+      },
+      "cur": 1.09228,
+      "nxt": 1.09286
+    }
+  },
+  "pybroker-rotational-trading": {
+    "tf": 5,
+    "acc": 41.8,
+    "wins": 38,
+    "fails": 53,
+    "skips": 9,
+    "fail_hours": {
+      "17": 4,
+      "3": 4,
+      "19": 4
+    },
+    "fail_rsi_avg": 48.7,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.47,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "6-bar mom",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "pybroker-strategy-creator": {
+    "tf": 5,
+    "acc": 49.5,
+    "wins": 45,
+    "fails": 46,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "5": 4
+    },
+    "fail_rsi_avg": 51.6,
+    "fail_vol_avg": 0.97,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "skill-34": {
+    "tf": 10,
+    "acc": 39.1,
+    "wins": 36,
+    "fails": 56,
+    "skips": 8,
+    "fail_hours": {
+      "5": 4,
+      "10": 4,
+      "21": 4
+    },
+    "fail_rsi_avg": 47.9,
+    "fail_vol_avg": 1.1,
+    "fail_body_avg": 0.45,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "False",
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 5,
+          "rsi": 55.4,
+          "vol_bar": 1.09,
+          "body_ratio": 0.7,
+          "dist_ma20": -0.38,
+          "atr": 0.000812,
+          "c": 1.08652,
+          "ma20": 1.08683,
+          "dt": "2025-12-01 05:00:00+00:00",
+          "v": 4003,
+          "vol_avg": 4167
+        }
+      },
+      "cur": 1.08652,
+      "nxt": 1.08705
+    }
+  },
+  "smc-analyst": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "9": 4,
+      "19": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 48.3,
+    "fail_vol_avg": 1.06,
+    "fail_body_avg": 0.47,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA50",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-alerts": {
+    "tf": 5,
+    "acc": 40.0,
+    "wins": 28,
+    "fails": 42,
+    "skips": 30,
+    "fail_hours": {
+      "12": 4,
+      "19": 4,
+      "10": 4
+    },
+    "fail_rsi_avg": 50.3,
+    "fail_vol_avg": 0.97,
+    "fail_body_avg": 0.39,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 149,
+      "pred": false,
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "RSI>62 overbought",
+        "feat": {
+          "hour": 12,
+          "rsi": 78.8,
+          "vol_bar": 0.85,
+          "body_ratio": 0.2,
+          "dist_ma20": 3.31,
+          "atr": 0.001106,
+          "c": 1.09228,
+          "ma20": 1.08862,
+          "dt": "2025-12-01 12:25:00+00:00",
+          "v": 1990,
+          "vol_avg": 2204
+        }
+      },
+      "cur": 1.09228,
+      "nxt": 1.09286
+    }
+  },
+  "trader-backtest": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "9": 4,
+      "19": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 48.3,
+    "fail_vol_avg": 1.06,
+    "fail_body_avg": 0.47,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA50",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-broker": {
+    "tf": 5,
+    "acc": 49.5,
+    "wins": 45,
+    "fails": 46,
+    "skips": 9,
+    "fail_hours": {
+      "19": 5,
+      "20": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 49.5,
+    "fail_vol_avg": 1.03,
+    "fail_body_avg": 0.48,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "small body MA50",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-budget": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "9": 4,
+      "14": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 49.1,
+    "fail_vol_avg": 1.05,
+    "fail_body_avg": 0.51,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA10",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-entry": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.7,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-exit": {
+    "tf": 5,
+    "acc": 49.5,
+    "wins": 45,
+    "fails": 46,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "12": 3
+    },
+    "fail_rsi_avg": 49.9,
+    "fail_vol_avg": 1.0,
+    "fail_body_avg": 0.48,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-journal": {
+    "tf": 10,
+    "acc": 42.4,
+    "wins": 39,
+    "fails": 53,
+    "skips": 8,
+    "fail_hours": {
+      "22": 4,
+      "8": 4,
+      "13": 4
+    },
+    "fail_rsi_avg": 48.7,
+    "fail_vol_avg": 1.09,
+    "fail_body_avg": 0.43,
+    "past_caused_same": true,
+    "past_reason": "high vol 1.25+ me trade kiya",
+    "top_fail": {
+      "idx": 30,
+      "pred": "False",
+      "actual": "True",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 5,
+          "rsi": 55.4,
+          "vol_bar": 1.09,
+          "body_ratio": 0.7,
+          "dist_ma20": -0.38,
+          "atr": 0.000812,
+          "c": 1.08652,
+          "ma20": 1.08683,
+          "dt": "2025-12-01 05:00:00+00:00",
+          "v": 4003,
+          "vol_avg": 4167
+        }
+      },
+      "cur": 1.08652,
+      "nxt": 1.08705
+    }
+  },
+  "trader-news": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.7,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-risk": {
+    "tf": 5,
+    "acc": 49.5,
+    "wins": 45,
+    "fails": 46,
+    "skips": 9,
+    "fail_hours": {
+      "19": 5,
+      "17": 3,
+      "14": 3
+    },
+    "fail_rsi_avg": 49.0,
+    "fail_vol_avg": 1.03,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "small body MA20",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-scanner": {
+    "tf": 5,
+    "acc": 48.4,
+    "wins": 44,
+    "fails": 47,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "9": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.7,
+    "fail_vol_avg": 1.02,
+    "fail_body_avg": 0.49,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "MA20",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  },
+  "trader-timemachine": {
+    "tf": 5,
+    "acc": 51.6,
+    "wins": 47,
+    "fails": 44,
+    "skips": 9,
+    "fail_hours": {
+      "15": 5,
+      "14": 4,
+      "17": 3
+    },
+    "fail_rsi_avg": 47.3,
+    "fail_vol_avg": 1.04,
+    "fail_body_avg": 0.52,
+    "past_caused_same": false,
+    "past_reason": "n/a",
+    "top_fail": {
+      "idx": 30,
+      "pred": "True",
+      "actual": "False",
+      "hit": "False",
+      "meta": {
+        "reason": "10-bar mom",
+        "feat": {
+          "hour": 2,
+          "rsi": 78.1,
+          "vol_bar": 0.89,
+          "body_ratio": 0.18,
+          "dist_ma20": 2.26,
+          "atr": 0.00045,
+          "c": 1.08594,
+          "ma20": 1.08492,
+          "dt": "2025-12-01 02:30:00+00:00",
+          "v": 2226,
+          "vol_avg": 2044
+        }
+      },
+      "cur": 1.08594,
+      "nxt": 1.08585
+    }
+  }
+}
