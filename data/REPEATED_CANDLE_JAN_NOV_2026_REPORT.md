@@ -11,6 +11,8 @@
 | GBPUSD | 323,228 | 314,875 | 7,220 | 745 | 2,065 | 2,106 | 2,494 |
 | USDJPY | 323,963 | 317,245 | 5,753 | 617 | 1,730 | 1,691 | 1,936 |
 
+
+> **Note:** 100% ka matlab *directional moves me* 100% — agar agla candle Doji (open==close) tha to wo alag gina hai. Example: `1.16226 flat 7 baar bna, 4 up + 0 down + 3 doji = 100% UP (down 0)` — isliye Bani_Kitni_Baar = Up+Down+Doji.
 > **Matlab:** ~97% candles unique the, bas 2-3% hi repeat hue. Har repeat ka agla move ~50/50 tha, isliye simple shape pe 90% edge nahi mila.
 
 ## 2. Repeated Candle Jo Sirf Upar Gaye (100% UP) — Top Examples
