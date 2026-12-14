@@ -576,5 +576,5 @@ el.onpointerdown=e=>{if(locked||!e.isPrimary||e.button!==0)return;ignore=false;p
 el.onpointermove=e=>{if(pointer!==e.pointerId)return;let d=e.clientX-origin;if(Math.abs(d)>5)ignore=true;if(ignore)move(d/travel)};
 el.onpointerup=e=>{if(pointer!==e.pointerId)return;pointer=null;el.classList.remove('moving');if(ignore){if(pos>=.8)finish();else move(0)}};
 el.onlostpointercapture=el.onpointercancel=()=>{if(pointer===null)return;pointer=null;ignore=true;el.classList.remove('moving');move(0)};
-el.onclick=e=>{if(!ignore||!e.detail)finish();ignore=false}}
+el.onclick=e=>{if(!ignore||!e.detail)finish();ignore=false}}}
 </script></body></html>
