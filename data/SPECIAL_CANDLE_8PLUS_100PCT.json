@@ -1,0 +1,1429 @@
+{
+  "total_special_candles": 79,
+  "period": "2024-2026 Jan-Nov (3.2M M1)",
+  "criteria": "\u22658 times same OHLC and 100% same direction (doji excluded)",
+  "special_candles": [
+    {
+      "special_name": "SPECIAL_CANDLE_001_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.0669,
+        1.0669,
+        1.0669,
+        1.0669
+      ],
+      "candle_str": "1.0669,1.0669,1.0669,1.0669",
+      "formed_count": 17,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 15,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_002_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.09704,
+        1.09704,
+        1.09704,
+        1.09704
+      ],
+      "candle_str": "1.09704,1.09704,1.09704,1.09704",
+      "formed_count": 16,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 14,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_003_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.08538,
+        1.08538,
+        1.08538,
+        1.08538
+      ],
+      "candle_str": "1.08538,1.08538,1.08538,1.08538",
+      "formed_count": 16,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 14,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_004_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.02628,
+        1.02628,
+        1.02628,
+        1.02628
+      ],
+      "candle_str": "1.02628,1.02628,1.02628,1.02628",
+      "formed_count": 16,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 14,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_005_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.08453,
+        1.08453,
+        1.08453,
+        1.08453
+      ],
+      "candle_str": "1.08453,1.08453,1.08453,1.08453",
+      "formed_count": 14,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 12,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_006_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17192,
+        1.17192,
+        1.17192,
+        1.17192
+      ],
+      "candle_str": "1.17192,1.17192,1.17192,1.17192",
+      "formed_count": 14,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 11,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_007_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.0565,
+        1.0565,
+        1.0565,
+        1.0565
+      ],
+      "candle_str": "1.0565,1.0565,1.0565,1.0565",
+      "formed_count": 13,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 12,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_008_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16438,
+        1.16438,
+        1.16438,
+        1.16438
+      ],
+      "candle_str": "1.16438,1.16438,1.16438,1.16438",
+      "formed_count": 13,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_009_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.08712,
+        1.08712,
+        1.08712,
+        1.08712
+      ],
+      "candle_str": "1.08712,1.08712,1.08712,1.08712",
+      "formed_count": 12,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 9,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_010_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.07691,
+        1.07691,
+        1.07691,
+        1.07691
+      ],
+      "candle_str": "1.07691,1.07691,1.07691,1.07691",
+      "formed_count": 12,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 9,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_011_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.07026,
+        1.07026,
+        1.07026,
+        1.07026
+      ],
+      "candle_str": "1.07026,1.07026,1.07026,1.07026",
+      "formed_count": 12,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 11,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_012_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15364,
+        1.15364,
+        1.15364,
+        1.15364
+      ],
+      "candle_str": "1.15364,1.15364,1.15364,1.15364",
+      "formed_count": 12,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 9,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_013_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.08145,
+        1.08145,
+        1.08145,
+        1.08145
+      ],
+      "candle_str": "1.08145,1.08145,1.08145,1.08145",
+      "formed_count": 11,
+      "next_up": 6,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_014_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.07397,
+        1.07397,
+        1.07397,
+        1.07397
+      ],
+      "candle_str": "1.07397,1.07397,1.07397,1.07397",
+      "formed_count": 10,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_015_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.04025,
+        1.04025,
+        1.04025,
+        1.04025
+      ],
+      "candle_str": "1.04025,1.04025,1.04025,1.04025",
+      "formed_count": 10,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_016_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.08573,
+        1.08573,
+        1.08572,
+        1.08572
+      ],
+      "candle_str": "1.08573,1.08573,1.08572,1.08572",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 8,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Normal"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_017_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.07436,
+        1.07436,
+        1.07436,
+        1.07436
+      ],
+      "candle_str": "1.07436,1.07436,1.07436,1.07436",
+      "formed_count": 9,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_018_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.07033,
+        1.07033,
+        1.07033,
+        1.07033
+      ],
+      "candle_str": "1.07033,1.07033,1.07033,1.07033",
+      "formed_count": 9,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_019_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.07029,
+        1.07029,
+        1.07029,
+        1.07029
+      ],
+      "candle_str": "1.07029,1.07029,1.07029,1.07029",
+      "formed_count": 9,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_020_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.08948,
+        1.08948,
+        1.08948,
+        1.08948
+      ],
+      "candle_str": "1.08948,1.08948,1.08948,1.08948",
+      "formed_count": 9,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_021_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.10717,
+        1.10717,
+        1.10717,
+        1.10717
+      ],
+      "candle_str": "1.10717,1.10717,1.10717,1.10717",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_022_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1114,
+        1.1114,
+        1.1114,
+        1.1114
+      ],
+      "candle_str": "1.1114,1.1114,1.1114,1.1114",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_023_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.11786,
+        1.11786,
+        1.11786,
+        1.11786
+      ],
+      "candle_str": "1.11786,1.11786,1.11786,1.11786",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_024_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.04135,
+        1.04135,
+        1.04135,
+        1.04135
+      ],
+      "candle_str": "1.04135,1.04135,1.04135,1.04135",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_025_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15649,
+        1.15649,
+        1.15649,
+        1.15649
+      ],
+      "candle_str": "1.15649,1.15649,1.15649,1.15649",
+      "formed_count": 9,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_026_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17767,
+        1.17767,
+        1.17767,
+        1.17767
+      ],
+      "candle_str": "1.17767,1.17767,1.17767,1.17767",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_027_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.09267,
+        1.09267,
+        1.09267,
+        1.09267
+      ],
+      "candle_str": "1.09267,1.09267,1.09267,1.09267",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_028_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.08334,
+        1.08334,
+        1.08334,
+        1.08334
+      ],
+      "candle_str": "1.08334,1.08334,1.08334,1.08334",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_029_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.04009,
+        1.04009,
+        1.04009,
+        1.04009
+      ],
+      "candle_str": "1.04009,1.04009,1.04009,1.04009",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_030_EURUSD_UP",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14189,
+        1.14189,
+        1.14189,
+        1.14189
+      ],
+      "candle_str": "1.14189,1.14189,1.14189,1.14189",
+      "formed_count": 8,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_031_EURUSD_DOWN",
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16251,
+        1.16251,
+        1.16251,
+        1.16251
+      ],
+      "candle_str": "1.16251,1.16251,1.16251,1.16251",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_032_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35191,
+        1.35191,
+        1.35191,
+        1.35191
+      ],
+      "candle_str": "1.35191,1.35191,1.35191,1.35191",
+      "formed_count": 18,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 17,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_033_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.27383,
+        1.27383,
+        1.27383,
+        1.27383
+      ],
+      "candle_str": "1.27383,1.27383,1.27383,1.27383",
+      "formed_count": 16,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 12,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_034_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.27596,
+        1.27596,
+        1.27596,
+        1.27596
+      ],
+      "candle_str": "1.27596,1.27596,1.27596,1.27596",
+      "formed_count": 16,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 15,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_035_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.26244,
+        1.26244,
+        1.26244,
+        1.26244
+      ],
+      "candle_str": "1.26244,1.26244,1.26244,1.26244",
+      "formed_count": 14,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 13,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_036_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32811,
+        1.32811,
+        1.32811,
+        1.32811
+      ],
+      "candle_str": "1.32811,1.32811,1.32811,1.32811",
+      "formed_count": 14,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 13,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_037_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34096,
+        1.34096,
+        1.34096,
+        1.34096
+      ],
+      "candle_str": "1.34096,1.34096,1.34096,1.34096",
+      "formed_count": 14,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 12,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_038_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.27371,
+        1.27371,
+        1.27371,
+        1.27371
+      ],
+      "candle_str": "1.27371,1.27371,1.27371,1.27371",
+      "formed_count": 12,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 11,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_039_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.26201,
+        1.26201,
+        1.26201,
+        1.26201
+      ],
+      "candle_str": "1.26201,1.26201,1.26201,1.26201",
+      "formed_count": 12,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_040_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32017,
+        1.32017,
+        1.32017,
+        1.32017
+      ],
+      "candle_str": "1.32017,1.32017,1.32017,1.32017",
+      "formed_count": 12,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_041_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.25954,
+        1.25954,
+        1.25954,
+        1.25954
+      ],
+      "candle_str": "1.25954,1.25954,1.25954,1.25954",
+      "formed_count": 11,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 9,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_042_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.26615,
+        1.26615,
+        1.26615,
+        1.26615
+      ],
+      "candle_str": "1.26615,1.26615,1.26615,1.26615",
+      "formed_count": 11,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_043_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.31251,
+        1.31251,
+        1.31251,
+        1.31251
+      ],
+      "candle_str": "1.31251,1.31251,1.31251,1.31251",
+      "formed_count": 11,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 9,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_044_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.31345,
+        1.31345,
+        1.31345,
+        1.31345
+      ],
+      "candle_str": "1.31345,1.31345,1.31345,1.31345",
+      "formed_count": 11,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_045_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.26749,
+        1.26749,
+        1.26749,
+        1.26749
+      ],
+      "candle_str": "1.26749,1.26749,1.26749,1.26749",
+      "formed_count": 10,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_046_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.26143,
+        1.26143,
+        1.26143,
+        1.26143
+      ],
+      "candle_str": "1.26143,1.26143,1.26143,1.26143",
+      "formed_count": 9,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_047_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.30684,
+        1.30684,
+        1.30684,
+        1.30684
+      ],
+      "candle_str": "1.30684,1.30684,1.30684,1.30684",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_048_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.28777,
+        1.28777,
+        1.28777,
+        1.28777
+      ],
+      "candle_str": "1.28777,1.28777,1.28777,1.28777",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_049_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35147,
+        1.35147,
+        1.35147,
+        1.35147
+      ],
+      "candle_str": "1.35147,1.35147,1.35147,1.35147",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_050_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35634,
+        1.35634,
+        1.35633,
+        1.35634
+      ],
+      "candle_str": "1.35634,1.35634,1.35633,1.35634",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Normal"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_051_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.2617,
+        1.2617,
+        1.2617,
+        1.2617
+      ],
+      "candle_str": "1.2617,1.2617,1.2617,1.2617",
+      "formed_count": 8,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_052_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.27582,
+        1.27582,
+        1.27582,
+        1.27582
+      ],
+      "candle_str": "1.27582,1.27582,1.27582,1.27582",
+      "formed_count": 8,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_053_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.25935,
+        1.25935,
+        1.25935,
+        1.25935
+      ],
+      "candle_str": "1.25935,1.25935,1.25935,1.25935",
+      "formed_count": 8,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_054_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.26698,
+        1.26698,
+        1.26698,
+        1.26698
+      ],
+      "candle_str": "1.26698,1.26698,1.26698,1.26698",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_055_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.26346,
+        1.26346,
+        1.26346,
+        1.26346
+      ],
+      "candle_str": "1.26346,1.26346,1.26346,1.26346",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_056_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32116,
+        1.32116,
+        1.32116,
+        1.32116
+      ],
+      "candle_str": "1.32116,1.32116,1.32116,1.32116",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_057_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.31452,
+        1.31452,
+        1.31452,
+        1.31452
+      ],
+      "candle_str": "1.31452,1.31452,1.31452,1.31452",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_058_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33177,
+        1.33177,
+        1.33177,
+        1.33177
+      ],
+      "candle_str": "1.33177,1.33177,1.33177,1.33177",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_059_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.30545,
+        1.30545,
+        1.30545,
+        1.30545
+      ],
+      "candle_str": "1.30545,1.30545,1.30545,1.30545",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_060_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.29533,
+        1.29533,
+        1.29533,
+        1.29533
+      ],
+      "candle_str": "1.29533,1.29533,1.29533,1.29533",
+      "formed_count": 8,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_061_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.37194,
+        1.37194,
+        1.37194,
+        1.37194
+      ],
+      "candle_str": "1.37194,1.37194,1.37194,1.37194",
+      "formed_count": 8,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_062_GBPUSD_UP",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35458,
+        1.35458,
+        1.35458,
+        1.35458
+      ],
+      "candle_str": "1.35458,1.35458,1.35458,1.35458",
+      "formed_count": 8,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_063_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34975,
+        1.34975,
+        1.34975,
+        1.34975
+      ],
+      "candle_str": "1.34975,1.34975,1.34975,1.34975",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_064_GBPUSD_DOWN",
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33216,
+        1.33216,
+        1.33216,
+        1.33216
+      ],
+      "candle_str": "1.33216,1.33216,1.33216,1.33216",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_065_USDJPY_UP",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        142.156,
+        142.156,
+        142.156,
+        142.156
+      ],
+      "candle_str": "142.156,142.156,142.156,142.156",
+      "formed_count": 13,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_066_USDJPY_UP",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        151.13,
+        151.13,
+        151.13,
+        151.13
+      ],
+      "candle_str": "151.13,151.13,151.13,151.13",
+      "formed_count": 12,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 11,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_067_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        148.213,
+        148.213,
+        148.213,
+        148.213
+      ],
+      "candle_str": "148.213,148.213,148.213,148.213",
+      "formed_count": 11,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 10,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_068_USDJPY_UP",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        155.799,
+        155.799,
+        155.799,
+        155.799
+      ],
+      "candle_str": "155.799,155.799,155.799,155.799",
+      "formed_count": 10,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_069_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        151.407,
+        151.407,
+        151.407,
+        151.407
+      ],
+      "candle_str": "151.407,151.407,151.407,151.407",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_070_USDJPY_UP",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.145,
+        158.145,
+        158.145,
+        158.145
+      ],
+      "candle_str": "158.145,158.145,158.145,158.145",
+      "formed_count": 9,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_071_USDJPY_UP",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        147.709,
+        147.709,
+        147.709,
+        147.709
+      ],
+      "candle_str": "147.709,147.709,147.709,147.709",
+      "formed_count": 9,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_072_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        144.782,
+        144.782,
+        144.782,
+        144.782
+      ],
+      "candle_str": "144.782,144.782,144.782,144.782",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_073_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        147.912,
+        147.912,
+        147.912,
+        147.912
+      ],
+      "candle_str": "147.912,147.912,147.912,147.912",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_074_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        149.444,
+        149.444,
+        149.444,
+        149.444
+      ],
+      "candle_str": "149.444,149.444,149.444,149.444",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_075_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        157.26,
+        157.26,
+        157.26,
+        157.26
+      ],
+      "candle_str": "157.26,157.26,157.26,157.26",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_076_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        146.008,
+        146.008,
+        146.008,
+        146.008
+      ],
+      "candle_str": "146.008,146.008,146.008,146.008",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_077_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        152.852,
+        152.852,
+        152.852,
+        152.852
+      ],
+      "candle_str": "152.852,152.852,152.852,152.852",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_078_USDJPY_UP",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.901,
+        158.901,
+        158.901,
+        158.901
+      ],
+      "candle_str": "158.901,158.901,158.901,158.901",
+      "formed_count": 8,
+      "next_up": 6,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    },
+    {
+      "special_name": "SPECIAL_CANDLE_079_USDJPY_DOWN",
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        160.012,
+        160.012,
+        160.012,
+        160.012
+      ],
+      "candle_str": "160.012,160.012,160.012,160.012",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "confidence": 100.0,
+      "type": "Zero-range"
+    }
+  ]
+}
