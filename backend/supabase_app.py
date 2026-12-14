@@ -219,6 +219,20 @@ async def candles(symbol,limit=500):
     for row in rows:
         if row.get("source") == "Twelve Data":
             row["source"] = "TwelveData"
+    def valid_fx_ohlc(row):
+        try:
+            o,h,l,c=(float(row[k]) for k in ("open","high","low","close"))
+        except (TypeError,ValueError,KeyError):
+            return False
+        values=(o,h,l,c)
+        if not all(np.isfinite(v) and v>0 for v in values):
+            return False
+        if h+1e-9<max(o,c) or l-1e-9>min(o,c) or h<l:
+            return False
+        # A 1-minute FX candle with a >2% high-low range is corrupt/outlier data.
+        return (h-l)/max(o,c)<=0.02
+    rows=[r for r in rows if valid_fx_ohlc(r)]
+    rows=sorted(rows,key=lambda r:r["candle_time"])
     # Prefer the live SiftingIO tick-mid minute bars when they are newer.
     # Keep source attribution; never relabel one provider as another.
     compact=symbol.replace("/","")
@@ -243,14 +257,14 @@ async def candles(symbol,limit=500):
         sifting[stamp.isoformat()]={"symbol":symbol,"candle_time":stamp.isoformat(),
             "open":item["o"],"high":item["h"],"low":item["l"],"close":item["c"],
             "volume":item["tick_count"],"source":item["source"]}
-    sifting_rows=sorted(sifting.values(),key=lambda r:r["candle_time"])[-bounded:]
+    sifting_rows=sorted((r for r in sifting.values() if valid_fx_ohlc(r)),key=lambda r:r["candle_time"])[-bounded:]
     # Use the SiftingIO series as one coherent chart only when its newest
     # observation is at least as recent as the legacy source. Historical and
     # websocket bars retain separate provenance; live ticks win duplicates.
     if sifting_rows and (not rows or sifting_rows[-1]["candle_time"]>=rows[-1]["candle_time"]):
         rows=sifting_rows
-    rows=sorted(rows,key=lambda r:r["candle_time"])
-    if not rows: raise HTTPException(409,"No candles available for this pair")
+    rows=sorted((r for r in rows if valid_fx_ohlc(r)),key=lambda r:r["candle_time"])
+    if not rows: raise HTTPException(409,"No valid verified OHLC candles available for this pair")
     return rows
 
 def indicators(rows):
