@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI Prediction — SiftingIO live tick collector (Railway worker).
+"""Vektor Forex AI — SiftingIO live tick collector (Railway worker).
 
 Connects to the SiftingIO WebSocket stream, subscribes to EURUSD live
 market ticks, aggregates them into 1-minute OHLC bars in memory, and
@@ -7,7 +7,7 @@ persists each completed minute to Supabase via the existing RPC
 ``vektor_merge_private_tick_bar``.
 
 Architecture (see README.md):
-  * Vercel      -> Q BOT LIVE interface (untouched by this worker)
+  * Vercel      -> existing Vektor website (untouched by this worker)
   * Railway     -> THIS worker (service: siftingio-tick-collector)
   * Supabase    -> database (table: vektor_private_tick_bars)
 
@@ -220,39 +220,16 @@ def parse_tick(msg: dict[str, Any], cfg: Config, now_ms: Optional[int] = None) -
         log.debug("Dropping tick for unsubscribed symbol: %r", symbol)
         return None
 
-    # FX frames must carry a valid bid/ask book. Prefer its midpoint over
-    # the provider's reference-price field: observed SiftingIO frames have
-    # occasionally put another subscribed pair's value in "p".
-    bid, ask = _to_float(msg.get("b")), _to_float(msg.get("a"))
-    if cfg.product == "fx":
-        if bid is None or ask is None or bid <= 0 or ask < bid:
-            log.debug("Dropping FX tick without a valid bid/ask book: %s", msg)
-            return None
-        price = (bid + ask) / 2.0
-        spread = (ask - bid) / price
-        if spread > 0.005:
-            log.debug("Dropping FX tick with implausible spread %.4f: %s", spread, msg)
-            return None
-        # Broad sanity bounds prevent a JPY quote being stored under a
-        # non-JPY symbol (and vice versa) if a provider frame is malformed.
-        if symbol.endswith("JPY"):
-            plausible = 20.0 <= price <= 500.0
+    price = _to_float(msg.get("p"))
+    if price is None or price <= 0:
+        # Fall back to the bid/ask midpoint when the reference price is
+        # absent or zero (some venues emit 0.0 placeholders).
+        bid, ask = _to_float(msg.get("b")), _to_float(msg.get("a"))
+        if bid is not None and ask is not None and bid > 0 and ask > 0 and ask >= bid:
+            price = (bid + ask) / 2.0
         else:
-            plausible = 0.05 <= price <= 10.0
-        if not plausible:
-            log.debug("Dropping FX tick with implausible symbol price %s=%s", symbol, price)
+            log.debug("Dropping tick with no usable price: %s", msg)
             return None
-        reference = _to_float(msg.get("p"))
-        if reference is not None and reference > 0 and abs(reference - price) / price > 0.005:
-            log.debug("Ignoring mismatched SiftingIO reference price symbol=%s p=%s mid=%s", symbol, reference, price)
-    else:
-        price = _to_float(msg.get("p"))
-        if price is None or price <= 0:
-            if bid is not None and ask is not None and bid > 0 and ask >= bid:
-                price = (bid + ask) / 2.0
-            else:
-                log.debug("Dropping tick with no usable price: %s", msg)
-                return None
 
     ts_ms = _to_int_ms(msg.get("t"))
     if ts_ms is None or ts_ms <= 0:
@@ -316,13 +293,13 @@ class BarAggregator:
     """Buffers ticks per minute; completed minutes are flushed once."""
 
     def __init__(self) -> None:
-        self._bars: dict[int, MinuteBar] = {}
-        self._flushed: set[int] = set()
+        self._bars: dict[tuple[str, int], MinuteBar] = {}
+        self._flushed: set[tuple[str, int]] = set()
 
     def add(self, tick: Tick) -> list[MinuteBar]:
         """Add a tick; return any completed bars that should be flushed."""
         minute_ms = (tick.ts_ms // MINUTE_MS) * MINUTE_MS
-        if minute_ms in self._flushed:
+        if (tick.symbol, minute_ms) in self._flushed:
             # Late tick for an already-flushed minute: flush it as a
             # single-tick delta bar (the RPC merges it correctly).
             delta = MinuteBar(
@@ -336,7 +313,7 @@ class BarAggregator:
                 count=1,
             )
             return [delta]
-        bar = self._bars.get(minute_ms)
+        bar = self._bars.get((tick.symbol, minute_ms))
         if bar is None:
             bar = MinuteBar(
                 minute_ms=minute_ms,
@@ -347,20 +324,20 @@ class BarAggregator:
                 l=tick.price,
                 c=tick.price,
             )
-            self._bars[minute_ms] = bar
+            self._bars[(tick.symbol, minute_ms)] = bar
         bar.add(tick)
         return self.pop_completed(before_minute=minute_ms)
 
     def pop_completed(self, before_minute: int) -> list[MinuteBar]:
-        done = [m for m in sorted(self._bars) if m < before_minute]
-        return [self._pop(m) for m in done]
+        done = [k for k in sorted(self._bars) if k[1] < before_minute]
+        return [self._pop(k) for k in done]
 
     def pop_all(self) -> list[MinuteBar]:
-        return [self._pop(m) for m in sorted(self._bars)]
+        return [self._pop(k) for k in sorted(self._bars)]
 
-    def _pop(self, minute_ms: int) -> MinuteBar:
-        bar = self._bars.pop(minute_ms)
-        self._flushed.add(minute_ms)
+    def _pop(self, key: tuple[str, int]) -> MinuteBar:
+        bar = self._bars.pop(key)
+        self._flushed.add(key)
         return bar
 
 
