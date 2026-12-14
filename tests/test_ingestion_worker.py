@@ -66,6 +66,30 @@ class TestParseTick(unittest.TestCase):
         self.assertIsNotNone(tick)
         self.assertAlmostEqual(tick.price, 1.1001)
 
+    def test_fx_tick_uses_bid_ask_mid_when_reference_price_is_wrong(self):
+        tick = w.parse_tick(
+            tick_msg(p=208.677, b=1.0780, a=1.0782),
+            self.cfg,
+            now_ms=NOW_MS,
+        )
+        self.assertIsNotNone(tick)
+        self.assertAlmostEqual(tick.price, 1.0781)
+
+    def test_fx_tick_requires_bid_ask_even_if_reference_price_exists(self):
+        self.assertIsNone(
+            w.parse_tick(tick_msg(p=1.1000, b=None, a=None), self.cfg, now_ms=NOW_MS)
+        )
+
+    def test_fx_tick_drops_implausibly_wide_spread(self):
+        self.assertIsNone(
+            w.parse_tick(tick_msg(p=1.1000, b=1.0, a=1.1), self.cfg, now_ms=NOW_MS)
+        )
+
+    def test_fx_tick_drops_non_jpy_price_under_eurusd_symbol(self):
+        self.assertIsNone(
+            w.parse_tick(tick_msg(p=161.5, b=161.49, a=161.51), self.cfg, now_ms=NOW_MS)
+        )
+
     def test_missing_price_dropped(self):
         self.assertIsNone(w.parse_tick(tick_msg(p=None, b=None, a=None), self.cfg, now_ms=NOW_MS))
 
