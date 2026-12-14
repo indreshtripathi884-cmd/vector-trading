@@ -243,45 +243,19 @@ async function fetchMarketData(symbol, interval='1m', limit=800, force=false){
 }
 function seed(){return []}
 async function loadLiveBook(){
-  for(let i=0;i<pairs.length;i++){
-    book[i]={};
-    for(let m of frames){
-      try{
-        let intervalName = m<1?'10s':m<60?m+'m':m/60+'h';
-        let intervalParam = intervalName==='10s'?'1m':intervalName;
-        let limit = m===1/6?800:320;
-        let arr = await fetchMarketData(pairs[i], intervalParam, limit);
-        // map already done in fetchMarketData
-        book[i][m]=arr;
-        if(arr.length) quotes[i]=arr.at(-1).c;
-      }catch(e){
-        book[i][m]=[];
-        liveError = e.message;
-      }
-    }
-  }
-  liveReady = book[0][1] && book[0][1].length>60;
-  if(liveReady){ historyFromLive(); render(); setupLivePolling(); }
-  else { renderLiveStatus(); }
+ liveError='';
+ for(let i=0;i<pairs.length;i++){book[i]={};for(let m of frames){try{const name=m<60?m+'m':m/60+'h';const arr=await fetchMarketData(pairs[i],name,800);book[i][m]=arr;if(arr.length)quotes[i]=arr[arr.length-1].c}catch(e){book[i][m]=[];liveError=String(e.message||e)}}}
+ liveReady=!!(book[pair]&&book[pair][interval]&&book[pair][interval].length>1);
+ await historyFromLive();render();setupLivePolling();if(!liveReady)renderLiveStatus();
 }
 function renderLiveStatus(){
-  // Real-only: show Reconnect overlay if live fails
-  let msg = liveError ? 'Live feed: ' + liveError : 'Connecting to live feed...';
-  let el = document.querySelector('.marketPulse small');
-  if(el) el.textContent = 'Live market prediction · ' + msg;
-  let plot = document.querySelector('.plot');
-  if(!plot) return;
-  // Remove old overlay if present and we now have data
-  let existing = document.getElementById('liveStatus');
-  if(existing && liveReady) { existing.remove(); return; }
-  if(plot && !existing && !liveReady){
-    let div = document.createElement('div');
-    div.id='liveStatus';
-    div.style.cssText='position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,21,32,.92);z-index:5;color:#fff;font-size:14px;text-align:center;padding:16px';
-    div.innerHTML=`<div><div style="font-size:22px;margin-bottom:8px">● Live</div><div style="font-weight:600">${msg}</div><small style="opacity:.8">Real-time via SiftingIO → Supabase · TwelveData history · TWELVEDATA_API_KEY set in backend vault (never in frontend)</small><br><button onclick="loadLiveBook()" style="margin-top:12px;padding:8px 16px;background:#c0fa59;color:#111;border:none;border-radius:999px;font-weight:600">Reconnect Live</button></div>`;
-    plot.style.position='relative';
-    plot.appendChild(div);
-  }
+ const current=book[pair]&&book[pair][interval]||[],meta=liveMeta[pairs[pair]];
+ const msg=current.length?(meta&&meta.stale?'STALE · '+meta.ageSeconds+'s ago · '+meta.source:'Verified · '+(meta&&meta.source||'market feed')):(interval<1?'Sub-minute candles unavailable. Select 1m.':liveError||'No verified candles available · Reconnect');
+ const el=document.querySelector('.marketPulse small');if(el)el.textContent=pairs[pair]+' · '+msg;
+ const plot=document.querySelector('.plot');if(!plot)return;let existing=document.getElementById('liveStatus');
+ if(existing&&current.length&&!(meta&&meta.stale)){existing.remove();return}
+ if(!existing&&(!current.length||(meta&&meta.stale))){const div=document.createElement('div');div.id='liveStatus';div.style.cssText='position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,21,32,.92);z-index:5;color:#fff;font-size:14px;text-align:center;padding:16px';
+ div.innerHTML='<div><div style="font-size:20px;margin-bottom:8px">'+(current.length?'STALE MARKET DATA':'LIVE FEED UNAVAILABLE')+'</div><div style="font-weight:600">'+msg+'</div><small style="opacity:.8">Verified candles only. Synthetic prices and candles are disabled.</small><br><button onclick="loadLiveBook()" style="margin-top:12px;padding:8px 16px;background:#c0fa59;color:#111;border:none;border-radius:999px;font-weight:600">Reconnect</button></div>';plot.style.position='relative';plot.appendChild(div)}
 }
 async function historyFromLive(){
  try {
