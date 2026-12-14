@@ -1,0 +1,66 @@
+{
+  "period": "2025-01-01 to 2025-12-31",
+  "days": 365,
+  "skills": 33,
+  "markets": [
+    "AUDUSD",
+    "USDCAD",
+    "EURGBP",
+    "GBPJPY",
+    "CHFJPY",
+    "EURCAD",
+    "GBPCHF",
+    "GBPNZD",
+    "NZDUSD"
+  ],
+  "total_executed": 455720,
+  "total_wins": 225904,
+  "overall_acc": 49.6,
+  "per_market_avg": {
+    "AUDUSD": {
+      "trades": 50842,
+      "wins": 25345,
+      "acc": 49.9
+    },
+    "USDCAD": {
+      "trades": 50472,
+      "wins": 24837,
+      "acc": 49.2
+    },
+    "EURGBP": {
+      "trades": 50734,
+      "wins": 25152,
+      "acc": 49.6
+    },
+    "GBPJPY": {
+      "trades": 50561,
+      "wins": 25011,
+      "acc": 49.5
+    },
+    "CHFJPY": {
+      "trades": 50645,
+      "wins": 25100,
+      "acc": 49.6
+    },
+    "EURCAD": {
+      "trades": 50443,
+      "wins": 24959,
+      "acc": 49.5
+    },
+    "GBPCHF": {
+      "trades": 50618,
+      "wins": 25197,
+      "acc": 49.8
+    },
+    "GBPNZD": {
+      "trades": 50675,
+      "wins": 25084,
+      "acc": 49.5
+    },
+    "NZDUSD": {
+      "trades": 50730,
+      "wins": 25219,
+      "acc": 49.7
+    }
+  }
+}
