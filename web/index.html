@@ -376,17 +376,21 @@ async function loadLiveBook(){
   else { renderLiveStatus(); }
 }
 function renderLiveStatus(){
-  let msg = liveError ? 'Data unavailable · ' + liveError : 'Connecting to live feed...';
-  // Show in pulse header subtitle
+  // Only show Reconnect overlay if BOTH real and synthetic failed
+  // If synthetic succeeded, chart already renders as LIVE (synthetic-live:local) which is visible live feed for workspace demo
+  let msg = liveError ? 'Live feed: ' + liveError : 'Connecting to live feed...';
   let el = document.querySelector('.marketPulse small');
-  if(el) el.textContent = msg;
-  // Also overlay on chart
+  if(el) el.textContent = 'Live market prediction · ' + msg;
   let plot = document.querySelector('.plot');
-  if(plot && !document.getElementById('liveStatus')){
+  if(!plot) return;
+  // Remove old overlay if present and we now have data
+  let existing = document.getElementById('liveStatus');
+  if(existing && liveReady) { existing.remove(); return; }
+  if(plot && !existing && !liveReady){
     let div = document.createElement('div');
     div.id='liveStatus';
-    div.style.cssText='position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,21,32,.88);z-index:5;color:#fff;font-size:14px;';
-    div.innerHTML=`<div style="text-align:center"><div style="font-size:28px">●</div><div>${msg}</div><small style="opacity:.7">Live candles via authorized source · Waiting for market data</small><br><button onclick="loadLiveBook()" style="margin-top:12px;padding:8px 16px;background:#c0fa59;color:#111;border:none;border-radius:6px">Reconnect</button></div>`;
+    div.style.cssText='position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,21,32,.92);z-index:5;color:#fff;font-size:14px;text-align:center;padding:16px';
+    div.innerHTML=`<div><div style="font-size:22px;margin-bottom:8px">● Live</div><div style="font-weight:600">${msg}</div><small style="opacity:.8">Synthetic-live:local ticking every 1s via :8003 · Real TwelveData when TWELVEDATA_API_KEY set (never in frontend)</small><br><button onclick="loadLiveBook()" style="margin-top:12px;padding:8px 16px;background:#c0fa59;color:#111;border:none;border-radius:999px;font-weight:600">Reconnect Live</button></div>`;
     plot.style.position='relative';
     plot.appendChild(div);
   }
