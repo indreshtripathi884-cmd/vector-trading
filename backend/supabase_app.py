@@ -205,16 +205,19 @@ async def candles(symbol,limit=500):
     # Query the canonical API table first, then fall back to the validated
     # ingestion table for pairs not yet copied into the legacy table.
     rows=await db_get("fx_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{symbol}","order":"candle_time.desc","limit":str(bounded)})
-    if len(rows)<20:
-        compact=symbol.replace("/","")
-        fallback=await db_get("fx_dukascopy_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{compact}","timeframe":"eq.M1","order":"candle_time.desc","limit":str(bounded)})
+    compact=symbol.replace("/","")
+    fallback_params={"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{compact}","timeframe":"eq.M1","order":"candle_time.desc"}
+    fallback_head=await db_get("fx_dukascopy_candles",{**fallback_params,"limit":"1"})
+    fallback_is_newer=bool(fallback_head and (not rows or fallback_head[0]["candle_time"]>rows[0]["candle_time"]))
+    if len(rows)<20 or fallback_is_newer:
+        fallback=await db_get("fx_dukascopy_candles",{**fallback_params,"limit":str(bounded)})
         if fallback:
-            # Prefer the canonical table on duplicate timestamps, and preserve
-            # source attribution so result evaluation can reject mixed feeds.
+            # Canonical fx_candles wins duplicate timestamps; the validated
+            # TwelveData/Dukascopy ingestion table may supply newer minutes.
             by_time={r["candle_time"]:r for r in fallback}
             by_time.update({r["candle_time"]:r for r in rows})
             rows=sorted(by_time.values(),key=lambda r:r["candle_time"],reverse=True)[:bounded]
-    # Canonicalize the same Twelve Data provider spelling used by validated model artifacts.
+        # Canonicalize the same Twelve Data provider spelling used by validated model artifacts.
     # This is a name normalization only; it does not change candle values or provider provenance.
     for row in rows:
         if row.get("source") == "Twelve Data":
