@@ -1,0 +1,22 @@
+EURUSD: trades 2869 unique_no_dir 169 repeat 169 UP100 79 DOWN100 84 mixed 6
+  Top UP100: [(('5', '35-45', '>1.6', '0.4-0.6', '-1.5 to -0.5', 'US'), 60), (('5', '35-45', '<0.8', '>0.6 large', '-1.5 to -0.5', 'EU'), 54), (('5', '35-45', '0.8-1.0', '0.2-0.4', '<-1.5', 'EU'), 30)]
+  Top DOWN100: [(('5', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'US'), 60), (('5', '>75', '0.8-1.0', '<0.2 doji', '>1.5', 'ASIA'), 30), (('5', '<35', '<0.8', '<0.2 doji', '<-1.5', 'OTHER'), 30)]
+XAUUSD: trades 2885 unique_no_dir 170 repeat 170 UP100 83 DOWN100 84 mixed 3
+  Top UP100: [(('5', '55-65', '1.3-1.6', '0.2-0.4', '0.5 to 1.5', 'ASIA'), 60), (('5', '35-45', '1.0-1.3', '0.4-0.6', '-1.5 to -0.5', 'EU'), 60), (('5', '35-45', '0.8-1.0', '0.4-0.6', '-1.5 to -0.5', 'EU'), 58)]
+  Top DOWN100: [(('5', '55-65', '0.8-1.0', '0.2-0.4', '0.5 to 1.5', 'US'), 60), (('5', '35-45', '0.8-1.0', '>0.6 large', '-1.5 to -0.5', 'EU'), 58), (('5', '55-65', '<0.8', '<0.2 doji', '0.5 to 1.5', 'EU'), 30)]
+GBPUSD: trades 2869 unique_no_dir 164 repeat 164 UP100 75 DOWN100 81 mixed 8
+  Top UP100: [(('5', '35-45', '0.8-1.0', '>0.6 large', '-1.5 to -0.5', 'OTHER'), 58), (('5', '45-55', '<0.8', '<0.2 doji', '-0.5 to 0.5', 'ASIA'), 58), (('5', '65-75', '1.3-1.6', '>0.6 large', '>1.5', 'ASIA'), 30)]
+  Top DOWN100: [(('5', '45-55', '1.3-1.6', '0.2-0.4', '-0.5 to 0.5', 'ASIA'), 60), (('5', '35-45', '1.3-1.6', '>0.6 large', '-0.5 to 0.5', 'US'), 60), (('5', '35-45', '<0.8', '<0.2 doji', '-1.5 to -0.5', 'EU'), 56)]
+USDJPY: trades 2892 unique_no_dir 168 repeat 168 UP100 77 DOWN100 82 mixed 9
+  Top UP100: [(('5', '45-55', '1.0-1.3', '>0.6 large', '-0.5 to 0.5', 'US'), 30), (('5', '<35', '1.0-1.3', '>0.6 large', '<-1.5', 'EU'), 30), (('5', '65-75', '1.0-1.3', '>0.6 large', '>1.5', 'US'), 30)]
+  Top DOWN100: [(('5', '35-45', '1.0-1.3', '0.4-0.6', '-1.5 to -0.5', 'EU'), 60), (('5', '55-65', '>1.6', '>0.6 large', '0.5 to 1.5', 'ASIA'), 57), (('5', '45-55', '1.3-1.6', '0.4-0.6', '-0.5 to 0.5', 'ASIA'), 30)]
+
+Common UP100 across all 4: 0
+Common DOWN100 across all 4: 0
+EURUSD&XAUUSD up common 3 down common 5
+EURUSD&GBPUSD up common 4 down common 7
+EURUSD&USDJPY up common 8 down common 10
+XAUUSD&GBPUSD up common 9 down common 3
+XAUUSD&USDJPY up common 8 down common 2
+GBPUSD&USDJPY up common 6 down common 0
+Saved /tmp/all_markets_100pct_dir.json
