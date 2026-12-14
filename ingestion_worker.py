@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vektor Forex AI — SiftingIO live tick collector (Railway worker).
+"""AI Prediction — SiftingIO live tick collector (Railway worker).
 
 Connects to the SiftingIO WebSocket stream, subscribes to EURUSD live
 market ticks, aggregates them into 1-minute OHLC bars in memory, and
@@ -7,7 +7,7 @@ persists each completed minute to Supabase via the existing RPC
 ``vektor_merge_private_tick_bar``.
 
 Architecture (see README.md):
-  * Vercel      -> existing Vektor website (untouched by this worker)
+  * Vercel      -> Q BOT LIVE interface (untouched by this worker)
   * Railway     -> THIS worker (service: siftingio-tick-collector)
   * Supabase    -> database (table: vektor_private_tick_bars)
 
