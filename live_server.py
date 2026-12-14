@@ -63,10 +63,10 @@ def init_candles():
             l = min(l, o, c)
             candles.append({
                 "candle_time": ts.isoformat().replace("+00:00","Z"),
-                "open": round(o, 5 if not pair.endswith("JPY") else 3),
-                "high": round(h, 5 if not pair.endswith("JPY") else 3),
-                "low": round(l, 5 if not pair.endswith("JPY") else 3),
-                "close": round(c, 5 if not pair.endswith("JPY") else 3),
+                "open": round(o, 2 if pair=="BTC/USD" else (3 if pair.endswith("JPY") else 5)),
+                "high": round(h, 2 if pair=="BTC/USD" else (3 if pair.endswith("JPY") else 5)),
+                "low": round(l, 2 if pair=="BTC/USD" else (3 if pair.endswith("JPY") else 5)),
+                "close": round(c, 2 if pair=="BTC/USD" else (3 if pair.endswith("JPY") else 5)),
                 "volume": int(random.uniform(80, 200)),
                 "isOpen": False
             })
@@ -119,7 +119,7 @@ def live_tick():
                     # Update last candle tick
                     vol = VOL_BASE[pair]
                     # Small tick movement
-                    tick = random.gauss(0, vol*0.15)
+                    tick = random.gauss(0, vol*0.45)
                     prec = 2 if pair=="BTC/USD" else (3 if pair.endswith("JPY") else 5)
                     new_close = last["close"] * (1 + tick)
                     new_close = round(new_close, prec)
@@ -150,10 +150,27 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.end_headers()
 
+    def do_HEAD(self):
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+        self.send_header("Pragma", "no-cache")
+        self.send_header("Expires", "0")
+        self.end_headers()
+
     def do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path
         qs = parse_qs(parsed.query)
+        # Force cache bust for root - redirect to /live with version
+        if path == "/" and "v" not in qs and "live" not in qs:
+            self.send_response(302)
+            self.send_header("Location", f"/live?v={int(time.time())}")
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
+            self.end_headers()
+            return
+        if path == "/live":
+            path = "/index.html"
 
         # API backend proxy: /api/backend?path=market/EUR/USD/candles&limit=1000
         if path == "/api/backend":
