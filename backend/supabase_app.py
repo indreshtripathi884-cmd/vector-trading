@@ -546,6 +546,17 @@ async def record_model_training_run(status: str, **values):
         log.exception("Could not persist model training status=%s",status)
 
 
+def _valid_fx_ohlc_values(open_value, high_value, low_value, close_value):
+    try:
+        o,h,l,c=(float(v) for v in (open_value,high_value,low_value,close_value))
+    except (TypeError,ValueError):
+        return False
+    if not all(np.isfinite(v) and v>0 for v in (o,h,l,c)):
+        return False
+    if h+1e-9<max(o,c) or l-1e-9>min(o,c) or h<l:
+        return False
+    return (h-l)/max(o,c)<=0.02
+
 async def maybe_train_models_from_new_data():
     """Train/retrain SiftingIO models only after enough source-pure data has accumulated."""
     global last_model_training_attempt_at
@@ -554,25 +565,15 @@ async def maybe_train_models_from_new_data():
         await record_model_training_run("COOLDOWN",details={"cooldown_hours":MODEL_TRAINING_COOLDOWN_HOURS})
         return {"status":"COOLDOWN"}
 
-    # Count unique SiftingIO mid-price minutes from both the historical
-    # OHLC endpoint and the live websocket. Keep the tables separate so
-    # historical bars are never misrepresented as observed ticks.
+    # Count only validated live tick bars; historical endpoint bars remain
+    # separately attributed and are not relabelled as observed ticks.
     available_minutes=set(); offset=0
     while True:
         batch=await db_get("vektor_private_tick_bars",{
-            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
+            "select":"minute_ms,o,h,l,c","symbol":"eq.EURUSD","source":"eq.SiftingIO tick mid",
             "order":"minute_ms.asc","limit":"1000","offset":str(offset)
         })
-        available_minutes.update(int(x["minute_ms"]) for x in batch)
-        if len(batch)<1000: break
-        offset += 1000
-    offset=0
-    while True:
-        batch=await db_get("vektor_private_siftingio_history_bars",{
-            "select":"minute_ms","symbol":"eq.EURUSD","source":"eq.SiftingIO historical mid",
-            "order":"minute_ms.asc","limit":"1000","offset":str(offset)
-        })
-        available_minutes.update(int(x["minute_ms"]) for x in batch)
+        available_minutes.update(int(x["minute_ms"]) for x in batch if _valid_fx_ohlc_values(x.get("o"),x.get("h"),x.get("l"),x.get("c")))
         if len(batch)<1000: break
         offset += 1000
     available=len(available_minutes)
@@ -679,41 +680,17 @@ async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick 
                 "candle_time":datetime.fromtimestamp(int(row["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
                 "open":row["o"],"high":row["h"],"low":row["l"],"close":row["c"],
                 "source":row["source"]
-            } for row in batch])
+            } for row in batch if _valid_fx_ohlc_values(row.get("o"),row.get("h"),row.get("l"),row.get("c"))])
         else:
             batch=await db_get("fx_dukascopy_candles",{
                 "select":"candle_time,open,high,low,close,source",
                 "symbol":"eq.EURUSD","timeframe":"eq.M1","source":"eq.TwelveData",
                 "order":"candle_time.asc","limit":str(page),"offset":str(offset)
             })
-            rows.extend(batch)
+            rows.extend([row for row in batch if _valid_fx_ohlc_values(row.get("open"),row.get("high"),row.get("low"),row.get("close"))])
         if len(batch)<page: break
         offset+=page
         if offset>=100000: break
-
-    if source == "SiftingIO tick mid":
-        # Same SiftingIO EURUSD aggregated mid-price basis, fetched from the
-        # historical OHLC endpoint. Historical rows remain separately
-        # attributed in storage; live tick rows take precedence on duplicate
-        # minute buckets.
-        history=[]; history_offset=0
-        while True:
-            hist_batch=await db_get("vektor_private_siftingio_history_bars",{
-                "select":"minute_ms,o,h,l,c,source",
-                "symbol":"eq.EURUSD","source":"eq.SiftingIO historical mid",
-                "order":"minute_ms.asc","limit":str(page),"offset":str(history_offset)
-            })
-            history.extend([{
-                "candle_time":datetime.fromtimestamp(int(row["minute_ms"])/1000.0,tz=timezone.utc).isoformat(),
-                "open":row["o"],"high":row["h"],"low":row["l"],"close":row["c"],
-                "source":row["source"]
-            } for row in hist_batch])
-            if len(hist_batch)<page: break
-            history_offset+=page
-            if history_offset>=100000: break
-        merged={row["candle_time"]:row for row in history}
-        merged.update({row["candle_time"]:row for row in rows})
-        rows=sorted(merged.values(),key=lambda row:row["candle_time"])
 
     # A 65/15/20 chronological split plus horizon embargo must leave >=500
     # samples in validation and untouched test partitions.
