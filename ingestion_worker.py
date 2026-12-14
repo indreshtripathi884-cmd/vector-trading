@@ -459,7 +459,7 @@ class TickCollector:
         elif frame == "error":
             log.warning("Stream error frame: %s", msg)
         else:
-            log.debug("Ignoring frame: %s", msg)
+            log.info("Stream frame: %s", msg)
 
     async def _ping_loop(self, ws: Any) -> None:
         while not self._stop.is_set():
@@ -483,12 +483,25 @@ class TickCollector:
         async with websockets.connect(url, ping_interval=None, close_timeout=5) as ws:
             if self.cfg.auth_mode == "frame":
                 await ws.send(json.dumps({"op": "auth", "key": self.cfg.siftingio_api_key}))
+                log.info("FRAME auth sent — waiting for ack (5s) before subscribe")
+                try:
+                    raw = await asyncio.wait_for(ws.recv(), timeout=5.0)
+                    log.info("Auth response: %s", raw[:800])
+                    # If server sends error here, surface it immediately
+                    try:
+                        m = json.loads(raw)
+                        if m.get("f") == "error" or m.get("op") == "error" or m.get("status") == "error":
+                            log.warning("Auth error frame: %s — will still try subscribe", m)
+                    except Exception:
+                        pass
+                except asyncio.TimeoutError:
+                    log.warning("No auth ack in 5s — proceeding to subscribe anyway (will log all frames)")
             await ws.send(
                 json.dumps(
                     {"op": "subscribe", "product": self.cfg.product, "symbols": list(self.cfg.symbols)}
                 )
             )
-            log.info("Subscribed to %s/%s", self.cfg.product, ",".join(self.cfg.symbols))
+            log.info("Subscribed to %s/%s — waiting for ack/ticks (all frames will be logged at INFO for debug)", self.cfg.product, ",".join(self.cfg.symbols))
             ping_task = asyncio.create_task(self._ping_loop(ws))
             try:
                 async for raw in ws:
