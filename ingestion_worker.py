@@ -220,16 +220,39 @@ def parse_tick(msg: dict[str, Any], cfg: Config, now_ms: Optional[int] = None) -
         log.debug("Dropping tick for unsubscribed symbol: %r", symbol)
         return None
 
-    price = _to_float(msg.get("p"))
-    if price is None or price <= 0:
-        # Fall back to the bid/ask midpoint when the reference price is
-        # absent or zero (some venues emit 0.0 placeholders).
-        bid, ask = _to_float(msg.get("b")), _to_float(msg.get("a"))
-        if bid is not None and ask is not None and bid > 0 and ask > 0 and ask >= bid:
-            price = (bid + ask) / 2.0
-        else:
-            log.debug("Dropping tick with no usable price: %s", msg)
+    # FX frames must carry a valid bid/ask book. Prefer its midpoint over
+    # the provider's reference-price field: observed SiftingIO frames have
+    # occasionally put another subscribed pair's value in "p".
+    bid, ask = _to_float(msg.get("b")), _to_float(msg.get("a"))
+    if cfg.product == "fx":
+        if bid is None or ask is None or bid <= 0 or ask < bid:
+            log.debug("Dropping FX tick without a valid bid/ask book: %s", msg)
             return None
+        price = (bid + ask) / 2.0
+        spread = (ask - bid) / price
+        if spread > 0.005:
+            log.debug("Dropping FX tick with implausible spread %.4f: %s", spread, msg)
+            return None
+        # Broad sanity bounds prevent a JPY quote being stored under a
+        # non-JPY symbol (and vice versa) if a provider frame is malformed.
+        if symbol.endswith("JPY"):
+            plausible = 20.0 <= price <= 500.0
+        else:
+            plausible = 0.05 <= price <= 10.0
+        if not plausible:
+            log.debug("Dropping FX tick with implausible symbol price %s=%s", symbol, price)
+            return None
+        reference = _to_float(msg.get("p"))
+        if reference is not None and reference > 0 and abs(reference - price) / price > 0.005:
+            log.debug("Ignoring mismatched SiftingIO reference price symbol=%s p=%s mid=%s", symbol, reference, price)
+    else:
+        price = _to_float(msg.get("p"))
+        if price is None or price <= 0:
+            if bid is not None and ask is not None and bid > 0 and ask >= bid:
+                price = (bid + ask) / 2.0
+            else:
+                log.debug("Dropping tick with no usable price: %s", msg)
+                return None
 
     ts_ms = _to_int_ms(msg.get("t"))
     if ts_ms is None or ts_ms <= 0:
