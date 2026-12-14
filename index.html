@@ -211,39 +211,37 @@ function openSkillStore(){
   modal('Skill Store','<p>All 34 skills (1-33 + 39) are in <code>backend/skills.def.json</code> and <code>skills/</code> (42 folders). Each has SKILL.md + implementation. Backend orchestrates via <code>skills_orchestrator.py</code> + <code>prediction_engine.py</code>.</p><p>Install: <code>pip install -r backend/requirements.txt</code> → <code>uvicorn backend.app:app</code></p>' + bt('View Manifest','window.open("00_MANIFEST.txt")','outline') + bt('Close','dlg.close()','primary'));
 }
 
-const LIVE_API = (path) => (window.API_BASE || '') + path;
-// Live: fetch real candles from backend (fail-closed, no synthetic)
-async function fetchMarketData(symbol, interval, limit=800){
-  try{
-    const res = await fetch(LIVE_API(`/api/market/${encodeURIComponent(symbol)}/candles?interval=${interval}&limit=${limit}`));
-    if(!res.ok) throw new Error('Market data unavailable: '+res.status);
-    const data = await res.json();
-    if(!data.candles || !data.candles.length) throw new Error('No historical data');
-    return data.candles.map(c=>({o:c.open,c:c.close,h:c.high,l:c.low,e:c.ema9||c.close,f:c.ema21||c.close,vol:c.volume||0,t:new Date(c.candle_time).getTime()}));
-  }catch(e){
-    throw e;
-  }
+const LIVE_API = (path, params={}) => { const u=new URL('/api/backend',location.origin); u.searchParams.set('path',path); Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,String(v))); return u.toString(); };
+const liveRawCache=new Map(), liveMeta={};
+let liveError='', liveReady=false, livePollTimer=null, historyPollTimer=null, historyError='';
+async function backendRequest(path, opts={}) {
+ const params=opts.params||{}, method=opts.method||'GET', headers={accept:'application/json'};
+ let token=''; try{token=localStorage.getItem('qpoxy_qbot_access_token')||localStorage.getItem('vektor_access_token')||localStorage.getItem('sb-access-token')||''}catch{}
+ if(token) headers.authorization='Bearer '+token;
+ if(method!=='GET') headers['content-type']='application/json';
+ const res=await fetch(LIVE_API(path,params),{method,headers,cache:'no-store',...(method==='GET'?{}:{body:JSON.stringify(opts.body||{})})});
+ const raw=await res.text(); let data={}; try{data=raw?JSON.parse(raw):{}}catch{data={detail:raw}};
+ if(!res.ok) throw new Error(String(data.detail||data.error||raw||'Backend request failed').slice(0,220)+' ('+res.status+')');
+ return data;
 }
-function seed(pair,interval,stamp){
-  // DEPRECATED: No fake data in production. Returns empty and triggers status UI.
-  console.warn('seed() called in production - should fetch real data via fetchMarketData');
-  // Return empty to trigger "Insufficient historical data" status, never fabricate
-  return [];
+function intervalMinutes(value){const v=String(value).toLowerCase();if(v.endsWith('h'))return Number(v.slice(0,-1))*60;if(v.endsWith('m'))return Number(v.slice(0,-1));return Number(v)}
+async function fetchMarketData(symbol, interval='1m', limit=800, force=false){
+ const minutes=intervalMinutes(interval); if(!Number.isFinite(minutes)||minutes<1)return [];
+ let cached=liveRawCache.get(symbol);
+ if(force||!cached||Date.now()-cached.at>4000){const data=await backendRequest('market/'+symbol+'/candles',{params:{limit}});if(!Array.isArray(data.candles)||!data.candles.length)throw new Error('No verified candles returned');cached={data,at:Date.now()};liveRawCache.set(symbol,cached)}
+ const data=cached.data, idx=pairs.indexOf(symbol); if(idx<0)throw new Error('Unsupported market symbol');
+ const off=v=>(Number(v)-prices[idx])/pip(idx);
+ const raw=data.candles.map(c=>({o:off(c.open),h:off(c.high),l:off(c.low),c:off(c.close),e:off(c.close),f:off(c.close),vol:Number(c.volume||0),t:Number(c.time)||new Date(c.candle_time).getTime(),source:c.source||data.source})).filter(c=>Number.isFinite(c.t)&&Number.isFinite(c.c));
+ raw.sort((a,b)=>a.t-b.t); if(!raw.length)throw new Error('No valid verified candles');
+ const first=raw[0],last=raw[raw.length-1],age=Math.max(0,Math.floor((Date.now()-last.t)/1000));
+ liveMeta[symbol]={source:last.source||data.source||'verified database candles',latest_at:data.latest_at||new Date(last.t).toISOString(),ageSeconds:age,stale:!!data.stale||age>120};
+ quotes[idx]=last.c; if(first.c!==0)pct[idx]=((last.c-first.c)*pip(idx)/(prices[idx]+first.c*pip(idx)))*100;
+ if(minutes===1)return raw;
+ const bucket=minutes*60000,groups=new Map();
+ for(const c of raw){const key=Math.floor(c.t/bucket)*bucket;let g=groups.get(key);if(!g)groups.set(key,{o:c.o,h:c.h,l:c.l,c:c.c,e:c.e,f:c.f,vol:c.vol,t:key,source:c.source});else{g.h=Math.max(g.h,c.h);g.l=Math.min(g.l,c.l);g.c=c.c;g.e=c.e;g.f=c.f;g.vol+=c.vol}}
+ return Array.from(groups.values()).sort((a,b)=>a.t-b.t);
 }
-function reset(){focusRow=null;more=10;offset=0;zoom=1;lines=[];render()}function scale(k){zoom=Math.max(.55,Math.min(3,zoom*k));paint()}
-function setup(){data=series();let el=$('canvas'),ctx=el.getContext('2d'),tip=$('#tip'),dx,first,ys,y0,start,drag,cursor,temp;
-paint=()=>{if(!el.isConnected)return;let W=el.clientWidth,H=el.clientHeight,R=devicePixelRatio||1;el.width=W*R;el.height=H*R;ctx.scale(R,R);let w=W-(W<500?68:80),n=Math.max(15,Math.floor(Math.min(109,w/7.5)/zoom)),end=data.length-(offset=Math.max(0,Math.min(data.length-n,offset)));first=end-n;let arr=data.slice(first,end),ticket=tickets[pair],ref=ticket&&!offset?ticket.d:arr[0].c,max=Math.max(ref,...arr.map(a=>a.h)),min=Math.min(ref,...arr.map(a=>a.l)),range=max-min||1;dx=w/(n+2);const short=H<265,volScale=short?Math.min(.55,H/360):1,pinY=H-(short?48+Math.ceil(volume?35*volScale:0):volume?108:70),pad=short?(ticket?28:18):48;el.parentElement.classList.toggle('short',short);ys=Math.max(8,(markers||ticket||focusRow?pinY-6:H-33-(volume?35*volScale:0))-pad)/range;y0=pad+max*ys;let x=i=>(i+.65)*dx,y=v=>y0-v*ys,line=(a,b,c,d,col,width=1)=>{ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=width;ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()},text=(t,a,b,col='#9096a2')=>{ctx.fillStyle=col;ctx.fillText(t,a,b)};ctx.font='11px Inter, sans-serif';ctx.textBaseline='middle';const quote=v=>(prices[pair]+v*pip(pair)).toFixed(jp(pair)?3:6), currentY=y(arr.at(-1).c);
-let raw=(W<500?32:43)/Math.max(ys,.01),unit=10**Math.floor(Math.log10(raw)),step=Math.max(.1,unit*[1,1.5,2,2.5,3,4,5,6,8,10].find(t=>t>=raw/unit)),origin=prices[pair]/pip(pair),start=Math.floor((origin+max+7/ys)/step)*step-origin;
-ctx.save();ctx.textAlign='right';ctx.setLineDash([3,4]);ctx.font=(W<500?'10.5':'11.5')+'px Inter,sans-serif';for(let v=start;v>=min-6/ys;v-=step){let py=y(v);if(grid)line(0,py,w,py,'#2b2e35');if(Math.abs(py-currentY)>17&&(offset||py<currentY||py>currentY+31))text(quote(v),W-7,py,'#959aa5')}ctx.restore();for(let i=3;i<n;i+=Math.ceil(81/dx)){if(grid)line(x(i),32,x(i),H-25,'#24272d');text(time(arr[i].t).slice(0,5),x(i)-13,H-13)}
-ctx.save();ctx.beginPath();ctx.rect(0,0,w,H-24);ctx.clip();let g='#32d6a1',red='#fa6778';arr.forEach(({o,c,h,l,vol},i)=>{let col=c>=o?g:red;ctx.fillStyle=col;{line(x(i),y(h),x(i),y(l),col,1.15);ctx.fillRect(x(i)-dx*.36,y(Math.max(c,o)),dx*.72,Math.max(1.4,Math.abs(y(c)-y(o))))}if(volume){ctx.fillStyle=col+'55';ctx.fillRect(x(i)-dx*.36,H-26-vol*volScale,dx*.72,vol*volScale)}});
-function trace(key,col){ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=1.65;arr.forEach((a,i)=>ctx.lineTo(x(i),y(a[key])));ctx.stroke();if(key=='c'){ctx.lineTo(x(n-1),H);ctx.lineTo(0,H);let grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,g+'56');grad.addColorStop(1,g+'00');ctx.fillStyle=grad;ctx.fill()}}
-if(ema){trace('e','#b698ff');trace('f','#ffb75a')}if(levels&&!autoDraw){ctx.setLineDash([5,4]);line(0,y(min),w,y(min),g);line(0,y(max),w,y(max),red);text('Resistance',12,y(max)-8,red);text('Support',12,y(min)+10,g);ctx.setLineDash([])}illustrations(ctx,arr,x,y,w,line,first,temp);ctx.restore();let last=arr.at(-1),Y=y(last.c),col=last.c>=last.o?g:red;ctx.save();line(0,Y,w,Y,'#737986',1);ctx.fillStyle='#535965';ctx.beginPath();ctx.moveTo(w-4,Y);ctx.lineTo(w+1,Y-10);ctx.lineTo(W,Y-10);ctx.lineTo(W,Y+10);ctx.lineTo(w+1,Y+10);ctx.closePath();ctx.fill();ctx.textAlign='right';ctx.font='650 '+(W<500?'11':'12')+'px Inter,sans-serif';text(quote(last.c),W-7,Y,'#fff');if(!offset){ctx.beginPath();ctx.arc(x(n-1),Y,3.2,0,Math.PI*2);ctx.fillStyle='#58acee';ctx.fill();ctx.font='550 10px Inter,sans-serif';text(remaining(last.t),W-7,Y+20,col)}ctx.restore();ctx.setLineDash([4,4]);
-if(ticket&&!offset){let entry=y(ticket.d),pos=x(Math.floor((ticket.t-arr[0].t)/(interval*60000))),tint=ticket.b?g:red;ctx.save();ctx.setLineDash([7,4]);line(0,entry,w,entry,'#c0fa59',1.6);ctx.setLineDash([]);let X=Math.max(0,pos);line(X,entry,w,entry,'#c0fa59',2);if(pos>=0){ctx.beginPath();ctx.arc(pos,entry,5.5,0,Math.PI*2);ctx.fillStyle='#c0fa59';ctx.fill();ctx.strokeStyle='#111';ctx.lineWidth=2;ctx.stroke();let dir=ticket.b?-1:1;line(pos,entry+dir*8,pos,entry+dir*23,tint,2);line(pos-5,entry+dir*18,pos,entry+dir*23,tint,2);line(pos+5,entry+dir*18,pos,entry+dir*23,tint,2)}ctx.beginPath();ctx.roundRect(5,entry-10,90,20,4);ctx.fillStyle='#c0fa59';ctx.fill();ctx.font='650 11px Inter';text('AI · '+fmt(pair,ticket.d),12,entry,'#10150a');ctx.restore()}
-placePins(arr,x,y,w,H,dx,line,pinY,short);if(cursor&&!drag&&!draw){let [a,b]=cursor,j=Math.max(0,Math.min(n-1,Math.floor(a/dx))),c=arr[j];line(x(j),25,x(j),H-24,'#9999');line(0,b,w,b,'#9999');tip.hidden=false;tip.style.left=(a>w/2?10:w-135)+'px';tip.innerHTML=`${time(c.t)} UTC<br>${c.c>c.o?'Up':c.c<c.o?'Down':'Flat'} · ${Math.abs(c.c-c.o).toFixed(1)} pips`}else tip.hidden=true};observer?.disconnect();observer=new ResizeObserver(paint);observer.observe(el);paint();let coord=e=>[data[first].t+(e.offsetX/dx-.65)*interval*60000,(y0-e.offsetY)/ys];el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);start=coord(e);drag=[e.offsetX,offset]};el.onpointermove=e=>{cursor=[e.offsetX,e.offsetY];if(drag){if(draw){if(temp&&pen===5)temp.pts.push(coord(e));else temp={type:pen,pts:[start,coord(e)]}}else offset=drag[1]+Math.round((e.offsetX-drag[0])/dx)}paint()};el.onpointercancel=()=>{temp=drag=cursor=null;paint()};el.onpointerup=e=>{if(draw&&drag&&!temp&&[1,2].includes(pen))temp={type:pen,pts:[start,start]};if(temp)lines.push(temp);let added=!!temp;temp=drag=null;if(added)render();else paint()};el.onpointerleave=()=>{cursor=null;paint()};el.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.12:.89)}}
-function remaining(t){let sec=Math.max(0,Math.ceil((t+interval*60000-now())/1000));return (sec>=3600?Math.floor(sec/3600)+':':'')+String(Math.floor(sec/60)%60).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-function series(){return book[pair][interval]}
-// LIVE: initialize book via backend, fail-closed with status if unavailable
-let liveReady=false, liveError='';
+function seed(){return []}
 async function loadLiveBook(){
   for(let i=0;i<pairs.length;i++){
     book[i]={};
@@ -302,14 +300,14 @@ function setupLivePolling(){
     }catch(e){ liveError=e.message; }
   }, 5000);
 }
-loadLiveBook();
+// Live initialization is deferred until all market state is declared.
 
 let watch=read('watch',[1,0,2,3,4]);if(JSON.stringify(watch)==='[0,1,2,3,4]'&&!read('watchOrderSet',false))watch=[1,0,2,3,4];
 const homeMarket=()=>watch[0]??1;
 function switchMarket(i){if(i===pair)return;pair=i;focusRow=null;offset=0;version=0;expiry=0;lines=[];draw=false}
-let page=0,pair=homeMarket(),seen=false,interval=1/6,ema=true,grid=true,volume=true,levels=false,draw=false,lines=[],zoom=1,offset=0,full=false,auto=false,expiry=0,version=0,busy=false,filter='All results',asset='All pairs',limit=10,period=5;
+let page=0,pair=homeMarket(),seen=false,interval=1,ema=true,grid=true,volume=true,levels=false,draw=false,lines=[],zoom=1,offset=0,full=false,auto=false,expiry=0,version=0,busy=false,filter='All results',asset='All pairs',limit=10,period=5;
 function rand(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
-const frames=[1/6,1,5,15,30,60,240],frameName=v=>v<1?'10s':v<60?v+'m':v/60+'h',book={},quotes=pairs.map(()=>0),velocity=pairs.map(()=>0),livePrice=i=>fmt(i,quotes[i]);let signalEntry=0,barColor='#32d6a1';
+const frames=[1,5,15,30,60,240],frameName=v=>v<1?'10s':v<60?v+'m':v/60+'h',book={},quotes=pairs.map(()=>0),velocity=pairs.map(()=>0),livePrice=i=>fmt(i,quotes[i]);let signalEntry=0,barColor='#32d6a1';
 let historyRows=[],tickets={},markers=true,focusRow=null,viewed;period=1;
 const dur=v=>v===.5?'30s':v+'m',endOf=a=>a.t+a.p*60000,outcome=a=>a.cancelled?'Cancelled':a.win===null?'Flat':a.win?'Win':'Loss',tone=a=>a.cancelled?'cancelled':a.win===null?'muted':cl(a.win),rate=rows=>{let z=rows.filter(a=>!a.cancelled&&a.win!==null);return z.length?Math.round(100*z.filter(a=>a.win).length/z.length)+'%':'—'},move=a=>a.cancelled?'—':a.exit===a.d?'Flat':a.exit>a.d?'Up':'Down';
 function settle(a,v){a.exit=v;a.win=v===a.d?null:(v>a.d)===a.b;historyRows.unshift(a)}
