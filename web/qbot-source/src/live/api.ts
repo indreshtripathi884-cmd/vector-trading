@@ -26,7 +26,7 @@ async function api<T>(path: string, opts: RequestInit & FetchOpts = {}): Promise
   const headers: Record<string, string> = { accept: 'application/json', ...(opts.headers as any || {}) }
   if (isPost && !headers['content-type']) headers['content-type'] = 'application/json'
   try {
-    const tok = localStorage.getItem('vektor_access_token') || localStorage.getItem('sb-access-token') || ''
+    const tok = localStorage.getItem('qpoxy_qbot_access_token') || localStorage.getItem('vektor_access_token') || localStorage.getItem('sb-access-token') || ''
     if (tok && !headers['authorization'] && !headers['Authorization']) headers['authorization'] = `Bearer ${tok}`
   } catch {}
   const res = await fetch(url, { ...opts, headers } as any)
