@@ -1,0 +1,5094 @@
+{
+  "skill_name": "repeated-candle-4plus-predictor",
+  "description": "Jan-Nov 2026 me 4+ baar same bani aur 100% same direction gayi wali 254 candles \u2014 AI iske base per next candle UP/DOWN predict karega",
+  "period": "2026-01-01 to 2026-11-13 (970k M1)",
+  "total_patterns": 254,
+  "per_pair_count": {
+    "EURUSD": 101,
+    "GBPUSD": 83,
+    "USDJPY": 70
+  },
+  "prediction_logic": "Agar current candle ka exact OHLC is list me mile, to predicted_direction me trade lo (confidence 100% directional, avg streak ~0.5min). Zero-range wali flat candles tradable nahi \u2014 filter karna.",
+  "patterns": [
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17192,
+        1.17192,
+        1.17192,
+        1.17192
+      ],
+      "candle_str": "1.17192,1.17192,1.17192,1.17192",
+      "formed_count": 14,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 11,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.21,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15364,
+        1.15364,
+        1.15364,
+        1.15364
+      ],
+      "candle_str": "1.15364,1.15364,1.15364,1.15364",
+      "formed_count": 12,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 9,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16226,
+        1.16226,
+        1.16226,
+        1.16226
+      ],
+      "candle_str": "1.16226,1.16226,1.16226,1.16226",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.29,
+      "max_streak_min": 4,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16448,
+        1.16448,
+        1.16448,
+        1.16448
+      ],
+      "candle_str": "1.16448,1.16448,1.16448,1.16448",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.83,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.18167,
+        1.18167,
+        1.18167,
+        1.18167
+      ],
+      "candle_str": "1.18167,1.18167,1.18167,1.18167",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.17,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17676,
+        1.17676,
+        1.17676,
+        1.17676
+      ],
+      "candle_str": "1.17676,1.17676,1.17676,1.17676",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.17,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1773,
+        1.1773,
+        1.1773,
+        1.1773
+      ],
+      "candle_str": "1.1773,1.1773,1.1773,1.1773",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.33,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15007,
+        1.15007,
+        1.15007,
+        1.15007
+      ],
+      "candle_str": "1.15007,1.15007,1.15007,1.15007",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.17,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15148,
+        1.15148,
+        1.15148,
+        1.15148
+      ],
+      "candle_str": "1.15148,1.15148,1.15148,1.15148",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16142,
+        1.16142,
+        1.16141,
+        1.16141
+      ],
+      "candle_str": "1.16142,1.16142,1.16141,1.16141",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14273,
+        1.14273,
+        1.14273,
+        1.14273
+      ],
+      "candle_str": "1.14273,1.14273,1.14273,1.14273",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.33,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16152,
+        1.16152,
+        1.16152,
+        1.16152
+      ],
+      "candle_str": "1.16152,1.16152,1.16152,1.16152",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16762,
+        1.16762,
+        1.16762,
+        1.16762
+      ],
+      "candle_str": "1.16762,1.16762,1.16762,1.16762",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.18498,
+        1.18498,
+        1.18498,
+        1.18498
+      ],
+      "candle_str": "1.18498,1.18498,1.18498,1.18498",
+      "formed_count": 5,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.178,
+        1.178,
+        1.178,
+        1.178
+      ],
+      "candle_str": "1.178,1.178,1.178,1.178",
+      "formed_count": 5,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1554,
+        1.1554,
+        1.1554,
+        1.1554
+      ],
+      "candle_str": "1.1554,1.1554,1.1554,1.1554",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15391,
+        1.15391,
+        1.15391,
+        1.15391
+      ],
+      "candle_str": "1.15391,1.15391,1.15391,1.15391",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.6,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1612,
+        1.1612,
+        1.16116,
+        1.16116
+      ],
+      "candle_str": "1.1612,1.1612,1.16116,1.16116",
+      "formed_count": 5,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.2,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15544,
+        1.15544,
+        1.15544,
+        1.15544
+      ],
+      "candle_str": "1.15544,1.15544,1.15544,1.15544",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1536,
+        1.1536,
+        1.15359,
+        1.15359
+      ],
+      "candle_str": "1.1536,1.1536,1.15359,1.15359",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16928,
+        1.16928,
+        1.16928,
+        1.16928
+      ],
+      "candle_str": "1.16928,1.16928,1.16928,1.16928",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16346,
+        1.16346,
+        1.16346,
+        1.16346
+      ],
+      "candle_str": "1.16346,1.16346,1.16346,1.16346",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16513,
+        1.16513,
+        1.16513,
+        1.16513
+      ],
+      "candle_str": "1.16513,1.16513,1.16513,1.16513",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16505,
+        1.16505,
+        1.16505,
+        1.16505
+      ],
+      "candle_str": "1.16505,1.16505,1.16505,1.16505",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16123,
+        1.16123,
+        1.16122,
+        1.16122
+      ],
+      "candle_str": "1.16123,1.16123,1.16122,1.16122",
+      "formed_count": 5,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14617,
+        1.14617,
+        1.14617,
+        1.14617
+      ],
+      "candle_str": "1.14617,1.14617,1.14617,1.14617",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14258,
+        1.14259,
+        1.14258,
+        1.14259
+      ],
+      "candle_str": "1.14258,1.14259,1.14258,1.14259",
+      "formed_count": 5,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.13711,
+        1.13711,
+        1.13711,
+        1.13711
+      ],
+      "candle_str": "1.13711,1.13711,1.13711,1.13711",
+      "formed_count": 5,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 0,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.6,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14438,
+        1.14438,
+        1.14438,
+        1.14438
+      ],
+      "candle_str": "1.14438,1.14438,1.14438,1.14438",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16763,
+        1.16763,
+        1.16763,
+        1.16763
+      ],
+      "candle_str": "1.16763,1.16763,1.16763,1.16763",
+      "formed_count": 5,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16645,
+        1.16645,
+        1.16645,
+        1.16645
+      ],
+      "candle_str": "1.16645,1.16645,1.16645,1.16645",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15926,
+        1.15926,
+        1.15926,
+        1.15926
+      ],
+      "candle_str": "1.15926,1.15926,1.15926,1.15926",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16225,
+        1.16226,
+        1.16225,
+        1.16226
+      ],
+      "candle_str": "1.16225,1.16226,1.16225,1.16226",
+      "formed_count": 5,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.4,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14645,
+        1.14645,
+        1.14645,
+        1.14645
+      ],
+      "candle_str": "1.14645,1.14645,1.14645,1.14645",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16852,
+        1.16852,
+        1.16852,
+        1.16852
+      ],
+      "candle_str": "1.16852,1.16852,1.16852,1.16852",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16767,
+        1.16767,
+        1.16767,
+        1.16767
+      ],
+      "candle_str": "1.16767,1.16767,1.16767,1.16767",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 4,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16591,
+        1.16591,
+        1.16591,
+        1.16591
+      ],
+      "candle_str": "1.16591,1.16591,1.16591,1.16591",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16524,
+        1.16525,
+        1.16523,
+        1.16523
+      ],
+      "candle_str": "1.16524,1.16525,1.16523,1.16523",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 2.75,
+      "max_streak_min": 5,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16442,
+        1.16442,
+        1.16441,
+        1.16441
+      ],
+      "candle_str": "1.16442,1.16442,1.16441,1.16441",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16418,
+        1.16418,
+        1.16418,
+        1.16418
+      ],
+      "candle_str": "1.16418,1.16418,1.16418,1.16418",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16438,
+        1.16438,
+        1.16438,
+        1.16438
+      ],
+      "candle_str": "1.16438,1.16438,1.16438,1.16438",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16433,
+        1.16433,
+        1.1643,
+        1.1643
+      ],
+      "candle_str": "1.16433,1.16433,1.1643,1.1643",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16452,
+        1.16452,
+        1.16452,
+        1.16452
+      ],
+      "candle_str": "1.16452,1.16452,1.16452,1.16452",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16098,
+        1.16098,
+        1.16089,
+        1.16089
+      ],
+      "candle_str": "1.16098,1.16098,1.16089,1.16089",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16078,
+        1.16078,
+        1.16078,
+        1.16078
+      ],
+      "candle_str": "1.16078,1.16078,1.16078,1.16078",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16232,
+        1.16235,
+        1.16232,
+        1.16234
+      ],
+      "candle_str": "1.16232,1.16235,1.16232,1.16234",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16457,
+        1.16457,
+        1.16457,
+        1.16457
+      ],
+      "candle_str": "1.16457,1.16457,1.16457,1.16457",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16427,
+        1.16427,
+        1.16427,
+        1.16427
+      ],
+      "candle_str": "1.16427,1.16427,1.16427,1.16427",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.18061,
+        1.18061,
+        1.18061,
+        1.18061
+      ],
+      "candle_str": "1.18061,1.18061,1.18061,1.18061",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15354,
+        1.15354,
+        1.15352,
+        1.15352
+      ],
+      "candle_str": "1.15354,1.15354,1.15352,1.15352",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 5,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15383,
+        1.15384,
+        1.15383,
+        1.15383
+      ],
+      "candle_str": "1.15383,1.15384,1.15383,1.15383",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 2.25,
+      "max_streak_min": 5,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15379,
+        1.15379,
+        1.15371,
+        1.15373
+      ],
+      "candle_str": "1.15379,1.15379,1.15371,1.15373",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15006,
+        1.15006,
+        1.15006,
+        1.15006
+      ],
+      "candle_str": "1.15006,1.15006,1.15006,1.15006",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15005,
+        1.15005,
+        1.15005,
+        1.15005
+      ],
+      "candle_str": "1.15005,1.15005,1.15005,1.15005",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15351,
+        1.15351,
+        1.15351,
+        1.15351
+      ],
+      "candle_str": "1.15351,1.15351,1.15351,1.15351",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15414,
+        1.15414,
+        1.15414,
+        1.15414
+      ],
+      "candle_str": "1.15414,1.15414,1.15414,1.15414",
+      "formed_count": 4,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 0,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 2.0,
+      "max_streak_min": 4,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15363,
+        1.15364,
+        1.15363,
+        1.15363
+      ],
+      "candle_str": "1.15363,1.15364,1.15363,1.15363",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15433,
+        1.15433,
+        1.15431,
+        1.15431
+      ],
+      "candle_str": "1.15433,1.15433,1.15431,1.15431",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15434,
+        1.15434,
+        1.15434,
+        1.15434
+      ],
+      "candle_str": "1.15434,1.15434,1.15434,1.15434",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15146,
+        1.15147,
+        1.15146,
+        1.15147
+      ],
+      "candle_str": "1.15146,1.15147,1.15146,1.15147",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15426,
+        1.15426,
+        1.1542,
+        1.1542
+      ],
+      "candle_str": "1.15426,1.15426,1.1542,1.1542",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15425,
+        1.15426,
+        1.15423,
+        1.15425
+      ],
+      "candle_str": "1.15425,1.15426,1.15423,1.15425",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15428,
+        1.15428,
+        1.15425,
+        1.15425
+      ],
+      "candle_str": "1.15428,1.15428,1.15425,1.15425",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16752,
+        1.16753,
+        1.16751,
+        1.16753
+      ],
+      "candle_str": "1.16752,1.16753,1.16751,1.16753",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16927,
+        1.16927,
+        1.16927,
+        1.16927
+      ],
+      "candle_str": "1.16927,1.16927,1.16927,1.16927",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16098,
+        1.16098,
+        1.16098,
+        1.16098
+      ],
+      "candle_str": "1.16098,1.16098,1.16098,1.16098",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16247,
+        1.16247,
+        1.16241,
+        1.16242
+      ],
+      "candle_str": "1.16247,1.16247,1.16241,1.16242",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16156,
+        1.16156,
+        1.16156,
+        1.16156
+      ],
+      "candle_str": "1.16156,1.16156,1.16156,1.16156",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16423,
+        1.16423,
+        1.16422,
+        1.16422
+      ],
+      "candle_str": "1.16423,1.16423,1.16422,1.16422",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 2.0,
+      "max_streak_min": 4,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16251,
+        1.16251,
+        1.16251,
+        1.16251
+      ],
+      "candle_str": "1.16251,1.16251,1.16251,1.16251",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16122,
+        1.16123,
+        1.16122,
+        1.16122
+      ],
+      "candle_str": "1.16122,1.16123,1.16122,1.16122",
+      "formed_count": 4,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 0,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16128,
+        1.16128,
+        1.16128,
+        1.16128
+      ],
+      "candle_str": "1.16128,1.16128,1.16128,1.16128",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 4,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14268,
+        1.14268,
+        1.14268,
+        1.14268
+      ],
+      "candle_str": "1.14268,1.14268,1.14268,1.14268",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14269,
+        1.14269,
+        1.14269,
+        1.14269
+      ],
+      "candle_str": "1.14269,1.14269,1.14269,1.14269",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.13824,
+        1.13825,
+        1.13824,
+        1.13825
+      ],
+      "candle_str": "1.13824,1.13825,1.13824,1.13825",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14188,
+        1.14188,
+        1.14188,
+        1.14188
+      ],
+      "candle_str": "1.14188,1.14188,1.14188,1.14188",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.13792,
+        1.13792,
+        1.13792,
+        1.13792
+      ],
+      "candle_str": "1.13792,1.13792,1.13792,1.13792",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14328,
+        1.14328,
+        1.14328,
+        1.14328
+      ],
+      "candle_str": "1.14328,1.14328,1.14328,1.14328",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14343,
+        1.14344,
+        1.14343,
+        1.14344
+      ],
+      "candle_str": "1.14343,1.14344,1.14343,1.14344",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 4,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14332,
+        1.14332,
+        1.14331,
+        1.14332
+      ],
+      "candle_str": "1.14332,1.14332,1.14331,1.14332",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14349,
+        1.14349,
+        1.14349,
+        1.14349
+      ],
+      "candle_str": "1.14349,1.14349,1.14349,1.14349",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14437,
+        1.14437,
+        1.14437,
+        1.14437
+      ],
+      "candle_str": "1.14437,1.14437,1.14437,1.14437",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14443,
+        1.14443,
+        1.14443,
+        1.14443
+      ],
+      "candle_str": "1.14443,1.14443,1.14443,1.14443",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.13972,
+        1.13972,
+        1.13972,
+        1.13972
+      ],
+      "candle_str": "1.13972,1.13972,1.13972,1.13972",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14071,
+        1.14072,
+        1.14071,
+        1.14072
+      ],
+      "candle_str": "1.14071,1.14072,1.14071,1.14072",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15244,
+        1.15244,
+        1.15243,
+        1.15243
+      ],
+      "candle_str": "1.15244,1.15244,1.15243,1.15243",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15224,
+        1.15224,
+        1.15224,
+        1.15224
+      ],
+      "candle_str": "1.15224,1.15224,1.15224,1.15224",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15615,
+        1.15615,
+        1.15615,
+        1.15615
+      ],
+      "candle_str": "1.15615,1.15615,1.15615,1.15615",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15428,
+        1.15428,
+        1.15428,
+        1.15428
+      ],
+      "candle_str": "1.15428,1.15428,1.15428,1.15428",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15629,
+        1.15629,
+        1.15629,
+        1.15629
+      ],
+      "candle_str": "1.15629,1.15629,1.15629,1.15629",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16753,
+        1.16753,
+        1.16752,
+        1.16752
+      ],
+      "candle_str": "1.16753,1.16753,1.16752,1.16752",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16518,
+        1.16519,
+        1.16518,
+        1.16519
+      ],
+      "candle_str": "1.16518,1.16519,1.16518,1.16519",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16151,
+        1.16151,
+        1.16151,
+        1.16151
+      ],
+      "candle_str": "1.16151,1.16151,1.16151,1.16151",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15925,
+        1.15925,
+        1.15925,
+        1.15925
+      ],
+      "candle_str": "1.15925,1.15925,1.15925,1.15925",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16251,
+        1.16252,
+        1.1625,
+        1.16252
+      ],
+      "candle_str": "1.16251,1.16252,1.1625,1.16252",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 2.0,
+      "max_streak_min": 4,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16125,
+        1.16125,
+        1.16125,
+        1.16125
+      ],
+      "candle_str": "1.16125,1.16125,1.16125,1.16125",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16097,
+        1.16097,
+        1.16097,
+        1.16097
+      ],
+      "candle_str": "1.16097,1.16097,1.16097,1.16097",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14753,
+        1.14753,
+        1.14753,
+        1.14753
+      ],
+      "candle_str": "1.14753,1.14753,1.14753,1.14753",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.11548,
+        1.11549,
+        1.11548,
+        1.11548
+      ],
+      "candle_str": "1.11548,1.11549,1.11548,1.11548",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.11738,
+        1.11739,
+        1.11738,
+        1.11739
+      ],
+      "candle_str": "1.11738,1.11739,1.11738,1.11739",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.11739,
+        1.11739,
+        1.11738,
+        1.11738
+      ],
+      "candle_str": "1.11739,1.11739,1.11738,1.11738",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32017,
+        1.32017,
+        1.32017,
+        1.32017
+      ],
+      "candle_str": "1.32017,1.32017,1.32017,1.32017",
+      "formed_count": 11,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.18,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35634,
+        1.35634,
+        1.35633,
+        1.35634
+      ],
+      "candle_str": "1.35634,1.35634,1.35633,1.35634",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.44,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34975,
+        1.34975,
+        1.34975,
+        1.34975
+      ],
+      "candle_str": "1.34975,1.34975,1.34975,1.34975",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33216,
+        1.33216,
+        1.33216,
+        1.33216
+      ],
+      "candle_str": "1.33216,1.33216,1.33216,1.33216",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34438,
+        1.34438,
+        1.34438,
+        1.34438
+      ],
+      "candle_str": "1.34438,1.34438,1.34438,1.34438",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.88,
+      "max_streak_min": 5,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.31913,
+        1.31913,
+        1.31913,
+        1.31913
+      ],
+      "candle_str": "1.31913,1.31913,1.31913,1.31913",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.57,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35178,
+        1.35178,
+        1.35178,
+        1.35178
+      ],
+      "candle_str": "1.35178,1.35178,1.35178,1.35178",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.14,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34036,
+        1.34036,
+        1.34036,
+        1.34036
+      ],
+      "candle_str": "1.34036,1.34036,1.34036,1.34036",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.14,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33061,
+        1.33061,
+        1.33061,
+        1.33061
+      ],
+      "candle_str": "1.33061,1.33061,1.33061,1.33061",
+      "formed_count": 7,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.29,
+      "max_streak_min": 7,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33747,
+        1.33748,
+        1.33747,
+        1.33748
+      ],
+      "candle_str": "1.33747,1.33748,1.33747,1.33748",
+      "formed_count": 7,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.57,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32533,
+        1.32533,
+        1.32533,
+        1.32533
+      ],
+      "candle_str": "1.32533,1.32533,1.32533,1.32533",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.33,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32238,
+        1.32238,
+        1.32238,
+        1.32238
+      ],
+      "candle_str": "1.32238,1.32238,1.32238,1.32238",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33688,
+        1.33688,
+        1.33687,
+        1.33688
+      ],
+      "candle_str": "1.33688,1.33688,1.33687,1.33688",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.33,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33748,
+        1.33748,
+        1.33748,
+        1.33748
+      ],
+      "candle_str": "1.33748,1.33748,1.33748,1.33748",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.67,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34592,
+        1.34592,
+        1.34592,
+        1.34592
+      ],
+      "candle_str": "1.34592,1.34592,1.34592,1.34592",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33897,
+        1.33897,
+        1.33897,
+        1.33897
+      ],
+      "candle_str": "1.33897,1.33897,1.33897,1.33897",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33803,
+        1.33805,
+        1.33801,
+        1.33803
+      ],
+      "candle_str": "1.33803,1.33805,1.33801,1.33803",
+      "formed_count": 5,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 0,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.8,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34264,
+        1.34264,
+        1.34264,
+        1.34264
+      ],
+      "candle_str": "1.34264,1.34264,1.34264,1.34264",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34304,
+        1.34304,
+        1.34304,
+        1.34304
+      ],
+      "candle_str": "1.34304,1.34304,1.34304,1.34304",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35024,
+        1.35025,
+        1.35024,
+        1.35025
+      ],
+      "candle_str": "1.35024,1.35025,1.35024,1.35025",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.4,
+      "max_streak_min": 4,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34349,
+        1.34349,
+        1.34349,
+        1.34349
+      ],
+      "candle_str": "1.34349,1.34349,1.34349,1.34349",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34369,
+        1.34369,
+        1.34369,
+        1.34369
+      ],
+      "candle_str": "1.34369,1.34369,1.34369,1.34369",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32285,
+        1.32285,
+        1.32285,
+        1.32285
+      ],
+      "candle_str": "1.32285,1.32285,1.32285,1.32285",
+      "formed_count": 5,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34334,
+        1.34334,
+        1.34333,
+        1.34333
+      ],
+      "candle_str": "1.34334,1.34334,1.34333,1.34333",
+      "formed_count": 5,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32576,
+        1.32576,
+        1.32576,
+        1.32576
+      ],
+      "candle_str": "1.32576,1.32576,1.32576,1.32576",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35025,
+        1.35025,
+        1.35024,
+        1.35025
+      ],
+      "candle_str": "1.35025,1.35025,1.35024,1.35025",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35143,
+        1.35143,
+        1.35143,
+        1.35143
+      ],
+      "candle_str": "1.35143,1.35143,1.35143,1.35143",
+      "formed_count": 5,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35394,
+        1.35394,
+        1.35394,
+        1.35394
+      ],
+      "candle_str": "1.35394,1.35394,1.35394,1.35394",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.4,
+      "max_streak_min": 5,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34032,
+        1.34032,
+        1.34032,
+        1.34032
+      ],
+      "candle_str": "1.34032,1.34032,1.34032,1.34032",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33708,
+        1.33708,
+        1.33708,
+        1.33708
+      ],
+      "candle_str": "1.33708,1.33708,1.33708,1.33708",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.36468,
+        1.36468,
+        1.36467,
+        1.36468
+      ],
+      "candle_str": "1.36468,1.36468,1.36467,1.36468",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34819,
+        1.34819,
+        1.34819,
+        1.34819
+      ],
+      "candle_str": "1.34819,1.34819,1.34819,1.34819",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.2,
+      "max_streak_min": 6,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35311,
+        1.35311,
+        1.35311,
+        1.35311
+      ],
+      "candle_str": "1.35311,1.35311,1.35311,1.35311",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32699,
+        1.32699,
+        1.32699,
+        1.32699
+      ],
+      "candle_str": "1.32699,1.32699,1.32699,1.32699",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33748,
+        1.33748,
+        1.33747,
+        1.33747
+      ],
+      "candle_str": "1.33748,1.33748,1.33747,1.33747",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34624,
+        1.34624,
+        1.34624,
+        1.34624
+      ],
+      "candle_str": "1.34624,1.34624,1.34624,1.34624",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3448,
+        1.3448,
+        1.3448,
+        1.3448
+      ],
+      "candle_str": "1.3448,1.3448,1.3448,1.3448",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 6,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35405,
+        1.35405,
+        1.35405,
+        1.35405
+      ],
+      "candle_str": "1.35405,1.35405,1.35405,1.35405",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34566,
+        1.34566,
+        1.34566,
+        1.34566
+      ],
+      "candle_str": "1.34566,1.34566,1.34566,1.34566",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34655,
+        1.34655,
+        1.34655,
+        1.34655
+      ],
+      "candle_str": "1.34655,1.34655,1.34655,1.34655",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34262,
+        1.34262,
+        1.34262,
+        1.34262
+      ],
+      "candle_str": "1.34262,1.34262,1.34262,1.34262",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33834,
+        1.33834,
+        1.33824,
+        1.33824
+      ],
+      "candle_str": "1.33834,1.33834,1.33824,1.33824",
+      "formed_count": 4,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 0,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 2.5,
+      "max_streak_min": 7,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34209,
+        1.34209,
+        1.34209,
+        1.34209
+      ],
+      "candle_str": "1.34209,1.34209,1.34209,1.34209",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.36934,
+        1.36934,
+        1.36933,
+        1.36934
+      ],
+      "candle_str": "1.36934,1.36934,1.36933,1.36934",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.36002,
+        1.36002,
+        1.36002,
+        1.36002
+      ],
+      "candle_str": "1.36002,1.36002,1.36002,1.36002",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34415,
+        1.34416,
+        1.34414,
+        1.34414
+      ],
+      "candle_str": "1.34415,1.34416,1.34414,1.34414",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33507,
+        1.33507,
+        1.33506,
+        1.33506
+      ],
+      "candle_str": "1.33507,1.33507,1.33506,1.33506",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33556,
+        1.33556,
+        1.33556,
+        1.33556
+      ],
+      "candle_str": "1.33556,1.33556,1.33556,1.33556",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34293,
+        1.34293,
+        1.34293,
+        1.34293
+      ],
+      "candle_str": "1.34293,1.34293,1.34293,1.34293",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34333,
+        1.34334,
+        1.34333,
+        1.34333
+      ],
+      "candle_str": "1.34333,1.34334,1.34333,1.34333",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33892,
+        1.33892,
+        1.3389,
+        1.3389
+      ],
+      "candle_str": "1.33892,1.33892,1.3389,1.3389",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32578,
+        1.32578,
+        1.32578,
+        1.32578
+      ],
+      "candle_str": "1.32578,1.32578,1.32578,1.32578",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3531,
+        1.3531,
+        1.3531,
+        1.3531
+      ],
+      "candle_str": "1.3531,1.3531,1.3531,1.3531",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35085,
+        1.35087,
+        1.35084,
+        1.35085
+      ],
+      "candle_str": "1.35085,1.35087,1.35084,1.35085",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35216,
+        1.35216,
+        1.35214,
+        1.35214
+      ],
+      "candle_str": "1.35216,1.35216,1.35214,1.35214",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3445,
+        1.3445,
+        1.3445,
+        1.3445
+      ],
+      "candle_str": "1.3445,1.3445,1.3445,1.3445",
+      "formed_count": 4,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 0,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34194,
+        1.34194,
+        1.34194,
+        1.34194
+      ],
+      "candle_str": "1.34194,1.34194,1.34194,1.34194",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34223,
+        1.34223,
+        1.34223,
+        1.34223
+      ],
+      "candle_str": "1.34223,1.34223,1.34223,1.34223",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33222,
+        1.33222,
+        1.33221,
+        1.33221
+      ],
+      "candle_str": "1.33222,1.33222,1.33221,1.33221",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3369,
+        1.3369,
+        1.3369,
+        1.3369
+      ],
+      "candle_str": "1.3369,1.3369,1.3369,1.3369",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34144,
+        1.34144,
+        1.34143,
+        1.34144
+      ],
+      "candle_str": "1.34144,1.34144,1.34143,1.34144",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.31635,
+        1.31635,
+        1.31635,
+        1.31635
+      ],
+      "candle_str": "1.31635,1.31635,1.31635,1.31635",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 4,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33874,
+        1.33875,
+        1.33874,
+        1.33875
+      ],
+      "candle_str": "1.33874,1.33875,1.33874,1.33875",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3386,
+        1.3386,
+        1.3386,
+        1.3386
+      ],
+      "candle_str": "1.3386,1.3386,1.3386,1.3386",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3314,
+        1.3314,
+        1.3314,
+        1.3314
+      ],
+      "candle_str": "1.3314,1.3314,1.3314,1.3314",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3533,
+        1.3533,
+        1.3533,
+        1.3533
+      ],
+      "candle_str": "1.3533,1.3533,1.3533,1.3533",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35434,
+        1.35435,
+        1.35434,
+        1.35435
+      ],
+      "candle_str": "1.35434,1.35435,1.35434,1.35435",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35405,
+        1.35405,
+        1.35404,
+        1.35404
+      ],
+      "candle_str": "1.35405,1.35405,1.35404,1.35404",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35417,
+        1.35417,
+        1.35417,
+        1.35417
+      ],
+      "candle_str": "1.35417,1.35417,1.35417,1.35417",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35401,
+        1.35403,
+        1.35401,
+        1.35403
+      ],
+      "candle_str": "1.35401,1.35403,1.35401,1.35403",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35418,
+        1.35418,
+        1.35417,
+        1.35417
+      ],
+      "candle_str": "1.35418,1.35418,1.35417,1.35417",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33537,
+        1.33538,
+        1.33537,
+        1.33538
+      ],
+      "candle_str": "1.33537,1.33538,1.33537,1.33538",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32537,
+        1.32538,
+        1.32537,
+        1.32537
+      ],
+      "candle_str": "1.32537,1.32538,1.32537,1.32537",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32234,
+        1.32234,
+        1.32234,
+        1.32234
+      ],
+      "candle_str": "1.32234,1.32234,1.32234,1.32234",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32268,
+        1.32268,
+        1.32267,
+        1.32267
+      ],
+      "candle_str": "1.32268,1.32268,1.32267,1.32267",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32268,
+        1.32268,
+        1.32268,
+        1.32268
+      ],
+      "candle_str": "1.32268,1.32268,1.32268,1.32268",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 4,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32649,
+        1.32649,
+        1.32649,
+        1.32649
+      ],
+      "candle_str": "1.32649,1.32649,1.32649,1.32649",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32183,
+        1.32183,
+        1.32182,
+        1.32182
+      ],
+      "candle_str": "1.32183,1.32183,1.32182,1.32182",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32625,
+        1.32625,
+        1.32625,
+        1.32625
+      ],
+      "candle_str": "1.32625,1.32625,1.32625,1.32625",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32695,
+        1.32696,
+        1.32695,
+        1.32696
+      ],
+      "candle_str": "1.32695,1.32696,1.32695,1.32696",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32696,
+        1.32696,
+        1.32695,
+        1.32696
+      ],
+      "candle_str": "1.32696,1.32696,1.32695,1.32696",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33052,
+        1.33052,
+        1.33051,
+        1.33051
+      ],
+      "candle_str": "1.33052,1.33052,1.33051,1.33051",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3306,
+        1.3306,
+        1.3306,
+        1.3306
+      ],
+      "candle_str": "1.3306,1.3306,1.3306,1.3306",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.901,
+        158.901,
+        158.901,
+        158.901
+      ],
+      "candle_str": "158.901,158.901,158.901,158.901",
+      "formed_count": 8,
+      "next_up": 6,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.88,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        160.012,
+        160.012,
+        160.012,
+        160.012
+      ],
+      "candle_str": "160.012,160.012,160.012,160.012",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.38,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.89,
+        158.89,
+        158.89,
+        158.89
+      ],
+      "candle_str": "158.89,158.89,158.89,158.89",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.86,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.595,
+        159.595,
+        159.594,
+        159.595
+      ],
+      "candle_str": "159.595,159.595,159.594,159.595",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.71,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.09,
+        158.09,
+        158.09,
+        158.09
+      ],
+      "candle_str": "158.09,158.09,158.09,158.09",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.83,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.535,
+        159.535,
+        159.535,
+        159.535
+      ],
+      "candle_str": "159.535,159.535,159.535,159.535",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.17,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.638,
+        159.638,
+        159.638,
+        159.638
+      ],
+      "candle_str": "159.638,159.638,159.638,159.638",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.33,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.903,
+        158.903,
+        158.903,
+        158.903
+      ],
+      "candle_str": "158.903,158.903,158.903,158.903",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.062,
+        159.062,
+        159.062,
+        159.062
+      ],
+      "candle_str": "159.062,159.062,159.062,159.062",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.67,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.064,
+        159.064,
+        159.064,
+        159.064
+      ],
+      "candle_str": "159.064,159.064,159.064,159.064",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.17,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        157.678,
+        157.678,
+        157.678,
+        157.678
+      ],
+      "candle_str": "157.678,157.678,157.678,157.678",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.927,
+        158.927,
+        158.927,
+        158.927
+      ],
+      "candle_str": "158.927,158.927,158.927,158.927",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.379,
+        159.38,
+        159.379,
+        159.38
+      ],
+      "candle_str": "159.379,159.38,159.379,159.38",
+      "formed_count": 5,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.2,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        160.113,
+        160.113,
+        160.113,
+        160.113
+      ],
+      "candle_str": "160.113,160.113,160.113,160.113",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.4,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.641,
+        159.641,
+        159.64,
+        159.64
+      ],
+      "candle_str": "159.641,159.641,159.64,159.64",
+      "formed_count": 5,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.2,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.119,
+        159.119,
+        159.118,
+        159.119
+      ],
+      "candle_str": "159.119,159.119,159.118,159.119",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.768,
+        158.768,
+        158.768,
+        158.768
+      ],
+      "candle_str": "158.768,158.768,158.768,158.768",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        160.279,
+        160.281,
+        160.279,
+        160.281
+      ],
+      "candle_str": "160.279,160.281,160.279,160.281",
+      "formed_count": 5,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.6,
+      "max_streak_min": 4,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        161.264,
+        161.264,
+        161.264,
+        161.264
+      ],
+      "candle_str": "161.264,161.264,161.264,161.264",
+      "formed_count": 5,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.6,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        161.272,
+        161.324,
+        161.272,
+        161.324
+      ],
+      "candle_str": "161.272,161.324,161.272,161.324",
+      "formed_count": 5,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 0,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 7.0,
+      "max_streak_min": 9,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        162.354,
+        162.354,
+        162.354,
+        162.354
+      ],
+      "candle_str": "162.354,162.354,162.354,162.354",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        162.414,
+        162.414,
+        162.414,
+        162.414
+      ],
+      "candle_str": "162.414,162.414,162.414,162.414",
+      "formed_count": 5,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.8,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        162.419,
+        162.419,
+        162.419,
+        162.419
+      ],
+      "candle_str": "162.419,162.419,162.419,162.419",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        162.162,
+        162.162,
+        162.162,
+        162.162
+      ],
+      "candle_str": "162.162,162.162,162.162,162.162",
+      "formed_count": 5,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        156.772,
+        156.772,
+        156.772,
+        156.772
+      ],
+      "candle_str": "156.772,156.772,156.772,156.772",
+      "formed_count": 5,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.2,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        156.767,
+        156.767,
+        156.767,
+        156.767
+      ],
+      "candle_str": "156.767,156.767,156.767,156.767",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 2.25,
+      "max_streak_min": 7,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        156.721,
+        156.721,
+        156.721,
+        156.721
+      ],
+      "candle_str": "156.721,156.721,156.721,156.721",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        157.943,
+        157.943,
+        157.943,
+        157.943
+      ],
+      "candle_str": "157.943,157.943,157.943,157.943",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.089,
+        158.089,
+        158.089,
+        158.089
+      ],
+      "candle_str": "158.089,158.089,158.089,158.089",
+      "formed_count": 4,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 0,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.08,
+        158.08,
+        158.08,
+        158.08
+      ],
+      "candle_str": "158.08,158.08,158.08,158.08",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.114,
+        158.114,
+        158.114,
+        158.114
+      ],
+      "candle_str": "158.114,158.114,158.114,158.114",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.059,
+        158.059,
+        158.059,
+        158.059
+      ],
+      "candle_str": "158.059,158.059,158.059,158.059",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        153.407,
+        153.407,
+        153.407,
+        153.407
+      ],
+      "candle_str": "153.407,153.407,153.407,153.407",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        153.485,
+        153.485,
+        153.485,
+        153.485
+      ],
+      "candle_str": "153.485,153.485,153.485,153.485",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        157.677,
+        157.677,
+        157.677,
+        157.677
+      ],
+      "candle_str": "157.677,157.677,157.677,157.677",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.52,
+        159.52,
+        159.52,
+        159.52
+      ],
+      "candle_str": "159.52,159.52,159.52,159.52",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.254,
+        159.254,
+        159.254,
+        159.254
+      ],
+      "candle_str": "159.254,159.254,159.254,159.254",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.26,
+        159.26,
+        159.26,
+        159.26
+      ],
+      "candle_str": "159.26,159.26,159.26,159.26",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.364,
+        159.364,
+        159.364,
+        159.364
+      ],
+      "candle_str": "159.364,159.364,159.364,159.364",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.395,
+        159.395,
+        159.394,
+        159.394
+      ],
+      "candle_str": "159.395,159.395,159.394,159.394",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.816,
+        158.816,
+        158.816,
+        158.816
+      ],
+      "candle_str": "158.816,158.816,158.816,158.816",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.85,
+        158.85,
+        158.85,
+        158.85
+      ],
+      "candle_str": "158.85,158.85,158.85,158.85",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.836,
+        158.836,
+        158.836,
+        158.836
+      ],
+      "candle_str": "158.836,158.836,158.836,158.836",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.951,
+        158.951,
+        158.951,
+        158.951
+      ],
+      "candle_str": "158.951,158.951,158.951,158.951",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.448,
+        159.448,
+        159.448,
+        159.448
+      ],
+      "candle_str": "159.448,159.448,159.448,159.448",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.409,
+        159.409,
+        159.409,
+        159.409
+      ],
+      "candle_str": "159.409,159.409,159.409,159.409",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.352,
+        159.352,
+        159.352,
+        159.352
+      ],
+      "candle_str": "159.352,159.352,159.352,159.352",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.589,
+        159.59,
+        159.589,
+        159.59
+      ],
+      "candle_str": "159.589,159.59,159.589,159.59",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        156.677,
+        156.677,
+        156.677,
+        156.677
+      ],
+      "candle_str": "156.677,156.677,156.677,156.677",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        157.208,
+        157.208,
+        157.208,
+        157.208
+      ],
+      "candle_str": "157.208,157.208,157.208,157.208",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.316,
+        159.316,
+        159.316,
+        159.316
+      ],
+      "candle_str": "159.316,159.316,159.316,159.316",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.287,
+        159.287,
+        159.286,
+        159.286
+      ],
+      "candle_str": "159.287,159.287,159.286,159.286",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 2,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.284,
+        159.284,
+        159.284,
+        159.284
+      ],
+      "candle_str": "159.284,159.284,159.284,159.284",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.282,
+        159.282,
+        159.282,
+        159.282
+      ],
+      "candle_str": "159.282,159.282,159.282,159.282",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.261,
+        159.261,
+        159.259,
+        159.259
+      ],
+      "candle_str": "159.261,159.261,159.259,159.259",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.75,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.273,
+        159.274,
+        159.273,
+        159.274
+      ],
+      "candle_str": "159.273,159.274,159.273,159.274",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.972,
+        159.972,
+        159.972,
+        159.972
+      ],
+      "candle_str": "159.972,159.972,159.972,159.972",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 4,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        160.314,
+        160.314,
+        160.314,
+        160.314
+      ],
+      "candle_str": "160.314,160.314,160.314,160.314",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        161.336,
+        161.336,
+        161.336,
+        161.336
+      ],
+      "candle_str": "161.336,161.336,161.336,161.336",
+      "formed_count": 4,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.25,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        161.225,
+        161.225,
+        161.225,
+        161.225
+      ],
+      "candle_str": "161.225,161.225,161.225,161.225",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        161.783,
+        161.784,
+        161.782,
+        161.784
+      ],
+      "candle_str": "161.783,161.784,161.782,161.784",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 3,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        162.541,
+        162.541,
+        162.541,
+        162.541
+      ],
+      "candle_str": "162.541,162.541,162.541,162.541",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        162.109,
+        162.109,
+        162.109,
+        162.109
+      ],
+      "candle_str": "162.109,162.109,162.109,162.109",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.5,
+      "max_streak_min": 3,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        162.468,
+        162.468,
+        162.468,
+        162.468
+      ],
+      "candle_str": "162.468,162.468,162.468,162.468",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 1.0,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        163.634,
+        163.634,
+        163.634,
+        163.634
+      ],
+      "candle_str": "163.634,163.634,163.634,163.634",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 2,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        157.165,
+        157.165,
+        157.165,
+        157.165
+      ],
+      "candle_str": "157.165,157.165,157.165,157.165",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        156.034,
+        156.034,
+        156.034,
+        156.034
+      ],
+      "candle_str": "156.034,156.034,156.034,156.034",
+      "formed_count": 4,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.25,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        154.357,
+        154.357,
+        154.357,
+        154.357
+      ],
+      "candle_str": "154.357,154.357,154.357,154.357",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.75,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        154.359,
+        154.36,
+        154.359,
+        154.359
+      ],
+      "candle_str": "154.359,154.36,154.359,154.359",
+      "formed_count": 4,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "prediction_note": "Is candle ke baad DOWN gayi \u2014 agla candle DOWN (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Normal"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        156.77,
+        156.77,
+        156.77,
+        156.77
+      ],
+      "candle_str": "156.77,156.77,156.77,156.77",
+      "formed_count": 4,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "prediction_note": "Is candle ke baad UP gayi \u2014 agla candle UP (100% directional, doji alag)",
+      "confidence": 100.0,
+      "avg_streak_min": 0.5,
+      "max_streak_min": 1,
+      "type": "Zero-range"
+    }
+  ]
+}
