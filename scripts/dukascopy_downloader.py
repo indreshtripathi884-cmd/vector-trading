@@ -1279,7 +1279,7 @@ async def run_incremental(
                          symbol, _iso(overall_start), _iso(overall_end), pending_tfs)
             else:
                 overall_report: list[FetchOutcome] = []
-                overall_ticks = await fetch_range(symbol, overall_start, overall_end, rate_ms=rate_ms, max_retries=5, report=overall_report)
+                overall_ticks = await fetch_range(symbol, overall_start, overall_end, rate_ms=rate_ms, max_retries=_env_int("DUKASCOPY_MAX_ATTEMPTS", 4), report=overall_report)
                 for outcome in overall_report:
                     hour_iso = outcome.hour.isoformat() if outcome.hour else "?"
                     if outcome.kind == KIND_FAILED:
