@@ -81,7 +81,7 @@ async def test_candles_keeps_canonical_rows_when_sufficient(monkeypatch):
     rows = await supabase_app.candles("EUR/USD", 20)
 
     assert len(rows) == 25
-    assert calls == ["fx_candles", "vektor_private_tick_bars", "vektor_private_siftingio_history_bars"]
+    assert calls == ["fx_candles", "fx_dukascopy_candles", "vektor_private_tick_bars", "vektor_private_siftingio_history_bars"]
 
 
 @pytest.mark.asyncio
@@ -99,6 +99,8 @@ async def test_candles_prefers_newer_live_tick_bars(monkeypatch):
 
     async def fake_db_get(table, params):
         calls.append(table)
+        if table == "fx_dukascopy_candles":
+            return []
         if table == "fx_candles":
             return [{
                 "symbol": "EUR/USD", "candle_time": f"2026-12-11T09:{i:02d}:00+00:00",
