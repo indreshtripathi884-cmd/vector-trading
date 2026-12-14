@@ -130,7 +130,35 @@ for skill in 33_skills:
 
 ---
 
-## 5. Warnings
+## 5. Same Prediction → Same Outcome — Kai Skills Ne Same Bola Aur Waisa Hi Hua (NEW Note Added)
+
+> **Naya:** User ne kaha “jaha kuch skill ne same prediction diya aur chize same to same prediction per hui, note banao” — **91 bars/market (30 TF5 skills)** ka consensus analysis kiya, **4 markets = 364 bars**, details `references/CONSENSUS-SAME-PREDICTION-NOTE.md` + `CONSENSUS-SAME-PREDICTION-STATS.json` (253K) + `data/CONSENSUS_*`
+
+**Summary (30 skills, TF5):**
+
+| Market | Consensus ≥50% Hit | ≥70% | ≥80% | ≥90% | 30/30 Unanimous | Best Bucket | Worst |
+|--------|-------------------|------|------|------|-----------------|-------------|-------|
+| **EURUSD** | 43/91 47.3% | 31/69 44.9% | 20/41 48.8% | 1/5 20% | 0 | 18-20 63.2% | 15-17 20% |
+| **XAUUSD** | 43/91 47.3% | 35/78 44.9% | 23/47 48.9% | 5/11 45.5% | 0 | 15-17 66.7% | 21-23 33.3% |
+| **GBPUSD** | 35/91 38.5% | 25/66 37.9% | 12/43 27.9% | 7/18 38.9% | 0 | 21-23 52.2% | 24-26 25.9% |
+| **USDJPY** | 55/91 60.4% | 43/72 59.7% | 27/49 55.1% | 6/11 54.5% | 0 | 21-23 72.7% | 15-17 50% |
+
+**Add kiye hue candles (same bola + same hua):**
+
+- **EUR WIN:** `2025-12-12 16:40 DOWN 27/30 hit DOWN fp ('5','DOWN','45-55','<0.8','<0.2 doji','-1.5 to -0.5','US')` — yehi `REPEATED-PATTERN` me 60× DOWN wala! `2025-12-04 05:00 UP 26/30 hit UP ('5','UP','55-65','1.0-1.3','>0.6 large','0.5 to 1.5','ASIA')` — `2025-12-13 12:30 DOWN 26/30 hit DOWN`
+- **XAU WIN:** `2025-12-14 13:20 UP 28/30 hit UP ('5','UP','45-55','1.0-1.3','0.4-0.6','-0.5 to 0.5','US')` `2025-12-07 07:30 UP 27/30` — XAU ke 43 WIN me se 28/30 max
+- **GBP WIN:** `2025-12-18 11:45 UP 29/30 hit UP ('5','UP','45-55','0.8-1.0','<0.2 doji','-0.5 to 0.5','EU')` — sabse zyada agreement 29/30 — `2025-12-16 20:00 DOWN 27/30`
+- **JPY WIN:** `2025-12-07 07:30 DOWN 29/30 hit DOWN ('5','DOWN','45-55','1.0-1.3','0.2-0.4','-1.5 to -0.5','EU')` — JPY best 55/91 60.4% — `2025-12-02 23:10 DOWN 28/30`
+
+**LOSS wale (same bola par opposite):** EUR `2025-12-01 17:20 UP 27/30 actual DOWN` — GBP `2025-12-17 05:55 DOWN 29/30 actual UP` — ye 176 LOSS candles ko blacklist me add kiya.
+
+**Sabak:** **Zyada skills same bolne se sahi nahi hota — 27/30 par bhi 25-50% fail.** Edge sirf **fingerprint 96%+** me hai (Section 0-4). Consensus ko filter nahi signal samjho — fingerprint + consensus 24+/30 mile to double confirm.
+
+**Files:** `CONSENSUS-SAME-PREDICTION-NOTE.md` (190L, per-bar tables + per-market top 8 WIN/LOSS) + `STATS.json` (364 bars × votes, fp, price, hit)
+
+---
+
+## 6. Warnings
 
 - Ye analysis **synthetic 21 din Dec1-21** par hai (seed13122025) — live market me re-validate karo, drawdown possible.
 - XAUUSD synthetic vol `0.0045` high — real gold me spread/slippage zyada, backtest me 98.2% ≠ live 98.2%.
@@ -138,4 +166,4 @@ for skill in 33_skills:
 
 ---
 
-*Skill 36 `repeated-pattern` — Generated 2025-12-14 — Data 30000×1m per market — Files `references/REPEATED-PATTERN-*` + `data/REPEATED_PATTERN_*` — Base commit d972649*
+*Skill 36 `repeated-pattern` — Generated 2025-12-14 — Data 30000×1m per market — Files `references/REPEATED-PATTERN-*` + `CONSENSUS-*` + `data/CONSENSUS_*` + `data/REPEATED_PATTERN_*` — Base commit d972649*
