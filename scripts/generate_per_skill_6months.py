@@ -166,7 +166,7 @@ note_md = f"""# Per Skill × 6 Months Data — Har Skill Ka 6 Mahine Ka Hisab (X
 |---|-------|---------------|---------------|---------------|-----------------|----|
 """
 
-# Load 21d TF info for TF column
+# Load 21d TF info for TF column — fix off-by-one (leading | creates empty first part)
 import json as _j
 _tf_map = {}
 try:
@@ -174,9 +174,10 @@ try:
     for line in _note21.splitlines():
         if "|" in line and "%" in line:
             parts = [p.strip() for p in line.split("|")]
-            if len(parts) >= 8 and parts[1] and parts[1][0].isdigit():
+            # "| 1 | skill | EUR | XAU | GBP | JPY | Total | TF |" -> TF is second-last element (index -2)
+            if len(parts) >= 9 and parts[1] and parts[1][0].isdigit():
                 skill = parts[2].strip()
-                tf = parts[7].strip() if len(parts)>7 else "5"
+                tf = parts[-2].strip() if parts[-2].strip() in ("5","10") else "5"
                 _tf_map[skill] = tf
 except: pass
 
@@ -197,10 +198,10 @@ note_md += f"""
 """
 for skill, data in sorted_skills[:5]:
     pm = data["per_market"]
-    note_md += f"- **{skill}** — {data['total']['wins']}/{data['total']['trades']} **{data['total']['acc']}%** — per market EUR {pm['EURUSD']['acc']}% GBP {pm['GBPUSD']['acc']}% JPY {pm['USDJPY']['acc']}%\\n"
-note_md += "\\n**Bottom 5 (Worst accuracy):**\\n"
+    note_md += f"- **{skill}** — {data['total']['wins']}/{data['total']['trades']} **{data['total']['acc']}%** — per market EUR {pm['EURUSD']['acc']}% GBP {pm['GBPUSD']['acc']}% JPY {pm['USDJPY']['acc']}%\n"
+note_md += "\n**Bottom 5 (Worst accuracy):**\n"
 for skill, data in sorted_skills[-5:]:
-    note_md += f"- **{skill}** — {data['total']['wins']}/{data['total']['trades']} **{data['total']['acc']}%**\\n"
+    note_md += f"- **{skill}** — {data['total']['wins']}/{data['total']['trades']} **{data['total']['acc']}%**\n"
 
 note_md += """
 ## 4. Kami / Adjustment Jo Bata Rahe Ho
