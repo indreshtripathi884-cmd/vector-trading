@@ -1,0 +1,89 @@
+{
+  "period_train": "2025-01-01 to 2025-10-31 (flat excluded)",
+  "period_test": "2025-11-01 to 2026-01-31 (all fixes: flat out, HTF MA20, spread, FADE)",
+  "per_market": {
+    "EURUSD": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "GBPUSD": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "USDJPY": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "AUDUSD": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "USDCAD": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "EURGBP": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "GBPJPY": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "CHFJPY": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "EURCAD": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "GBPCHF": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "GBPNZD": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 0
+    },
+    "NZDUSD": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "lookup_size": 1
+    }
+  },
+  "total": {
+    "signals": 0,
+    "wins": 0,
+    "acc": 0
+  },
+  "baseline_comparison": {
+    "baseline_acc": 32.3,
+    "baseline_signals": 158,
+    "improved_acc": 0,
+    "improved_signals": 0
+  }
+}
