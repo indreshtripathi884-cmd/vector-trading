@@ -1,0 +1,7266 @@
+{
+  "skill_name": "special-candle-6plus-100pct",
+  "description": "2025-Nov2026 me 6+ baar same bani aur 100% same direction gayi wali 426 special candles",
+  "period": "2025-2026 Nov (8.33M M1, 12 markets)",
+  "criteria": "\u22656 times same OHLC and 100% same direction (doji excluded)",
+  "total_special_candles": 426,
+  "per_pair_count": {
+    "EURUSD": 42,
+    "GBPUSD": 39,
+    "USDJPY": 30,
+    "AUDUSD": 46,
+    "USDCAD": 38,
+    "EURGBP": 146,
+    "GBPJPY": 3,
+    "CHFJPY": 5,
+    "EURCAD": 20,
+    "GBPCHF": 14,
+    "GBPNZD": 3,
+    "NZDUSD": 40
+  },
+  "prediction_logic": "Exact OHLC match mile to predicted_direction me trade lo (100% directional, doji alag). Zero-range flat not tradable.",
+  "special_candles": [
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.55847,
+        0.55847,
+        0.55847,
+        0.55847
+      ],
+      "candle_str": "0.55847,0.55847,0.55847,0.55847",
+      "formed_count": 26,
+      "next_up": 6,
+      "next_down": 0,
+      "next_doji": 20,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_001_NZDUSD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.44472,
+        1.44472,
+        1.44472,
+        1.44472
+      ],
+      "candle_str": "1.44472,1.44472,1.44472,1.44472",
+      "formed_count": 21,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 20,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_002_USDCAD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35191,
+        1.35191,
+        1.35191,
+        1.35191
+      ],
+      "candle_str": "1.35191,1.35191,1.35191,1.35191",
+      "formed_count": 18,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 17,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_003_GBPUSD_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        146.874,
+        146.874,
+        146.874,
+        146.874
+      ],
+      "candle_str": "146.874,146.874,146.874,146.874",
+      "formed_count": 17,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 16,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_004_USDJPY_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64162,
+        0.64162,
+        0.64162,
+        0.64162
+      ],
+      "candle_str": "0.64162,0.64162,0.64162,0.64162",
+      "formed_count": 17,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 16,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_005_AUDUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.02628,
+        1.02628,
+        1.02628,
+        1.02628
+      ],
+      "candle_str": "1.02628,1.02628,1.02628,1.02628",
+      "formed_count": 16,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 14,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_006_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17192,
+        1.17192,
+        1.17192,
+        1.17192
+      ],
+      "candle_str": "1.17192,1.17192,1.17192,1.17192",
+      "formed_count": 14,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 11,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_007_EURUSD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.41752,
+        1.41752,
+        1.41752,
+        1.41752
+      ],
+      "candle_str": "1.41752,1.41752,1.41752,1.41752",
+      "formed_count": 14,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 12,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_008_USDCAD_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.61391,
+        1.61391,
+        1.61391,
+        1.61391
+      ],
+      "candle_str": "1.61391,1.61391,1.61391,1.61391",
+      "formed_count": 14,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 11,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_009_EURCAD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16438,
+        1.16438,
+        1.16438,
+        1.16438
+      ],
+      "candle_str": "1.16438,1.16438,1.16438,1.16438",
+      "formed_count": 13,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_010_EURUSD_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        142.156,
+        142.156,
+        142.156,
+        142.156
+      ],
+      "candle_str": "142.156,142.156,142.156,142.156",
+      "formed_count": 13,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_011_USDJPY_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.48587,
+        1.48587,
+        1.48586,
+        1.48587
+      ],
+      "candle_str": "1.48587,1.48587,1.48586,1.48587",
+      "formed_count": 13,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 12,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_012_EURCAD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15364,
+        1.15364,
+        1.15364,
+        1.15364
+      ],
+      "candle_str": "1.15364,1.15364,1.15364,1.15364",
+      "formed_count": 12,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 9,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_013_EURUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.71665,
+        0.71665,
+        0.71665,
+        0.71665
+      ],
+      "candle_str": "0.71665,0.71665,0.71665,0.71665",
+      "formed_count": 12,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 9,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_014_AUDUSD_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87137,
+        0.87137,
+        0.87137,
+        0.87137
+      ],
+      "candle_str": "0.87137,0.87137,0.87137,0.87137",
+      "formed_count": 12,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_015_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87128,
+        0.87128,
+        0.87128,
+        0.87128
+      ],
+      "candle_str": "0.87128,0.87128,0.87128,0.87128",
+      "formed_count": 12,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_016_EURGBP_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.59585,
+        1.59585,
+        1.59585,
+        1.59585
+      ],
+      "candle_str": "1.59585,1.59585,1.59585,1.59585",
+      "formed_count": 12,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_017_EURCAD_UP"
+    },
+    {
+      "pair": "GBPNZD",
+      "candle_ohlc": [
+        2.40139,
+        2.40139,
+        2.40139,
+        2.40139
+      ],
+      "candle_str": "2.40139,2.40139,2.40139,2.40139",
+      "formed_count": 12,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 11,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_018_GBPNZD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.31345,
+        1.31345,
+        1.31345,
+        1.31345
+      ],
+      "candle_str": "1.31345,1.31345,1.31345,1.31345",
+      "formed_count": 11,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_019_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32017,
+        1.32017,
+        1.32017,
+        1.32017
+      ],
+      "candle_str": "1.32017,1.32017,1.32017,1.32017",
+      "formed_count": 11,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 10,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_020_GBPUSD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.36663,
+        1.36663,
+        1.36663,
+        1.36663
+      ],
+      "candle_str": "1.36663,1.36663,1.36663,1.36663",
+      "formed_count": 11,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 9,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_021_USDCAD_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87157,
+        0.87157,
+        0.87157,
+        0.87157
+      ],
+      "candle_str": "0.87157,0.87157,0.87157,0.87157",
+      "formed_count": 11,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_022_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86275,
+        0.86276,
+        0.86275,
+        0.86275
+      ],
+      "candle_str": "0.86275,0.86276,0.86275,0.86275",
+      "formed_count": 11,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_023_EURGBP_DOWN"
+    },
+    {
+      "pair": "CHFJPY",
+      "candle_ohlc": [
+        198.939,
+        198.939,
+        198.939,
+        198.939
+      ],
+      "candle_str": "198.939,198.939,198.939,198.939",
+      "formed_count": 11,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 10,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_024_CHFJPY_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.26615,
+        1.26615,
+        1.26615,
+        1.26615
+      ],
+      "candle_str": "1.26615,1.26615,1.26615,1.26615",
+      "formed_count": 10,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_025_GBPUSD_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        155.799,
+        155.799,
+        155.799,
+        155.799
+      ],
+      "candle_str": "155.799,155.799,155.799,155.799",
+      "formed_count": 10,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_026_USDJPY_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.67089,
+        0.67089,
+        0.67089,
+        0.67089
+      ],
+      "candle_str": "0.67089,0.67089,0.67089,0.67089",
+      "formed_count": 10,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 9,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_027_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.71844,
+        0.71844,
+        0.71844,
+        0.71844
+      ],
+      "candle_str": "0.71844,0.71844,0.71844,0.71844",
+      "formed_count": 10,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_028_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.70408,
+        0.70408,
+        0.70408,
+        0.70408
+      ],
+      "candle_str": "0.70408,0.70408,0.70408,0.70408",
+      "formed_count": 10,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 9,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_029_AUDUSD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.39743,
+        1.39744,
+        1.39743,
+        1.39743
+      ],
+      "candle_str": "1.39743,1.39744,1.39743,1.39743",
+      "formed_count": 10,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 9,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_030_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.41303,
+        1.41303,
+        1.41303,
+        1.41303
+      ],
+      "candle_str": "1.41303,1.41303,1.41303,1.41303",
+      "formed_count": 10,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_031_USDCAD_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85541,
+        0.85541,
+        0.85541,
+        0.85541
+      ],
+      "candle_str": "0.85541,0.85541,0.85541,0.85541",
+      "formed_count": 10,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_032_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85774,
+        0.85774,
+        0.85774,
+        0.85774
+      ],
+      "candle_str": "0.85774,0.85774,0.85774,0.85774",
+      "formed_count": 10,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_033_EURGBP_DOWN"
+    },
+    {
+      "pair": "CHFJPY",
+      "candle_ohlc": [
+        200.586,
+        200.586,
+        200.586,
+        200.586
+      ],
+      "candle_str": "200.586,200.586,200.586,200.586",
+      "formed_count": 10,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_034_CHFJPY_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.60579,
+        1.60579,
+        1.60579,
+        1.60579
+      ],
+      "candle_str": "1.60579,1.60579,1.60579,1.60579",
+      "formed_count": 10,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_035_EURCAD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.558,
+        0.558,
+        0.558,
+        0.558
+      ],
+      "candle_str": "0.558,0.558,0.558,0.558",
+      "formed_count": 10,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_036_NZDUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.04135,
+        1.04135,
+        1.04135,
+        1.04135
+      ],
+      "candle_str": "1.04135,1.04135,1.04135,1.04135",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_037_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15649,
+        1.15649,
+        1.15649,
+        1.15649
+      ],
+      "candle_str": "1.15649,1.15649,1.15649,1.15649",
+      "formed_count": 9,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_038_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17767,
+        1.17767,
+        1.17767,
+        1.17767
+      ],
+      "candle_str": "1.17767,1.17767,1.17767,1.17767",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_039_EURUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35147,
+        1.35147,
+        1.35147,
+        1.35147
+      ],
+      "candle_str": "1.35147,1.35147,1.35147,1.35147",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_040_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35634,
+        1.35634,
+        1.35633,
+        1.35634
+      ],
+      "candle_str": "1.35634,1.35634,1.35633,1.35634",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_041_GBPUSD_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        147.709,
+        147.709,
+        147.709,
+        147.709
+      ],
+      "candle_str": "147.709,147.709,147.709,147.709",
+      "formed_count": 9,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_042_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        144.782,
+        144.782,
+        144.782,
+        144.782
+      ],
+      "candle_str": "144.782,144.782,144.782,144.782",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_043_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        147.912,
+        147.912,
+        147.912,
+        147.912
+      ],
+      "candle_str": "147.912,147.912,147.912,147.912",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_044_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.3593,
+        1.3593,
+        1.3593,
+        1.3593
+      ],
+      "candle_str": "1.3593,1.3593,1.3593,1.3593",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_045_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.39242,
+        1.39243,
+        1.39242,
+        1.39243
+      ],
+      "candle_str": "1.39242,1.39243,1.39242,1.39243",
+      "formed_count": 9,
+      "next_up": 6,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_046_USDCAD_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86438,
+        0.86438,
+        0.86437,
+        0.86437
+      ],
+      "candle_str": "0.86438,0.86438,0.86437,0.86437",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_047_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86749,
+        0.86749,
+        0.86748,
+        0.86748
+      ],
+      "candle_str": "0.86749,0.86749,0.86748,0.86748",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_048_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86483,
+        0.86485,
+        0.86483,
+        0.86484
+      ],
+      "candle_str": "0.86483,0.86485,0.86483,0.86484",
+      "formed_count": 9,
+      "next_up": 7,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_049_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87141,
+        0.87141,
+        0.87141,
+        0.87141
+      ],
+      "candle_str": "0.87141,0.87141,0.87141,0.87141",
+      "formed_count": 9,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_050_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87217,
+        0.87217,
+        0.87217,
+        0.87217
+      ],
+      "candle_str": "0.87217,0.87217,0.87217,0.87217",
+      "formed_count": 9,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_051_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86745,
+        0.86745,
+        0.86744,
+        0.86744
+      ],
+      "candle_str": "0.86745,0.86745,0.86744,0.86744",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_052_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85557,
+        0.85558,
+        0.85557,
+        0.85558
+      ],
+      "candle_str": "0.85557,0.85558,0.85557,0.85558",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_053_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.60934,
+        1.60934,
+        1.60934,
+        1.60934
+      ],
+      "candle_str": "1.60934,1.60934,1.60934,1.60934",
+      "formed_count": 9,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_054_EURCAD_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.60943,
+        1.60943,
+        1.60943,
+        1.60943
+      ],
+      "candle_str": "1.60943,1.60943,1.60943,1.60943",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 8,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_055_EURCAD_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.60931,
+        1.60931,
+        1.60931,
+        1.60931
+      ],
+      "candle_str": "1.60931,1.60931,1.60931,1.60931",
+      "formed_count": 9,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 8,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_056_EURCAD_UP"
+    },
+    {
+      "pair": "GBPNZD",
+      "candle_ohlc": [
+        2.3725,
+        2.3725,
+        2.3725,
+        2.3725
+      ],
+      "candle_str": "2.3725,2.3725,2.3725,2.3725",
+      "formed_count": 9,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_057_GBPNZD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57156,
+        0.57156,
+        0.57156,
+        0.57156
+      ],
+      "candle_str": "0.57156,0.57156,0.57156,0.57156",
+      "formed_count": 9,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_058_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.59337,
+        0.59337,
+        0.59337,
+        0.59337
+      ],
+      "candle_str": "0.59337,0.59337,0.59337,0.59337",
+      "formed_count": 9,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_059_NZDUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14189,
+        1.14189,
+        1.14189,
+        1.14189
+      ],
+      "candle_str": "1.14189,1.14189,1.14189,1.14189",
+      "formed_count": 8,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_060_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16251,
+        1.16251,
+        1.16251,
+        1.16251
+      ],
+      "candle_str": "1.16251,1.16251,1.16251,1.16251",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_061_EURUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.37194,
+        1.37194,
+        1.37194,
+        1.37194
+      ],
+      "candle_str": "1.37194,1.37194,1.37194,1.37194",
+      "formed_count": 8,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_062_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35458,
+        1.35458,
+        1.35458,
+        1.35458
+      ],
+      "candle_str": "1.35458,1.35458,1.35458,1.35458",
+      "formed_count": 8,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_063_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34975,
+        1.34975,
+        1.34975,
+        1.34975
+      ],
+      "candle_str": "1.34975,1.34975,1.34975,1.34975",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_064_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33216,
+        1.33216,
+        1.33216,
+        1.33216
+      ],
+      "candle_str": "1.33216,1.33216,1.33216,1.33216",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_065_GBPUSD_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        151.415,
+        151.415,
+        151.415,
+        151.415
+      ],
+      "candle_str": "151.415,151.415,151.415,151.415",
+      "formed_count": 8,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_066_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        146.008,
+        146.008,
+        146.008,
+        146.008
+      ],
+      "candle_str": "146.008,146.008,146.008,146.008",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_067_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        152.852,
+        152.852,
+        152.852,
+        152.852
+      ],
+      "candle_str": "152.852,152.852,152.852,152.852",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_068_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.901,
+        158.901,
+        158.901,
+        158.901
+      ],
+      "candle_str": "158.901,158.901,158.901,158.901",
+      "formed_count": 8,
+      "next_up": 6,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_069_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        160.012,
+        160.012,
+        160.012,
+        160.012
+      ],
+      "candle_str": "160.012,160.012,160.012,160.012",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_070_USDJPY_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.63757,
+        0.63758,
+        0.63756,
+        0.63757
+      ],
+      "candle_str": "0.63757,0.63758,0.63756,0.63757",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_071_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.65145,
+        0.65145,
+        0.65145,
+        0.65145
+      ],
+      "candle_str": "0.65145,0.65145,0.65145,0.65145",
+      "formed_count": 8,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_072_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.69975,
+        0.69975,
+        0.69975,
+        0.69975
+      ],
+      "candle_str": "0.69975,0.69975,0.69975,0.69975",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_073_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.71843,
+        0.71843,
+        0.71843,
+        0.71843
+      ],
+      "candle_str": "0.71843,0.71843,0.71843,0.71843",
+      "formed_count": 8,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_074_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.69694,
+        0.69694,
+        0.69694,
+        0.69694
+      ],
+      "candle_str": "0.69694,0.69694,0.69694,0.69694",
+      "formed_count": 8,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_075_AUDUSD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.37334,
+        1.37335,
+        1.37334,
+        1.37335
+      ],
+      "candle_str": "1.37334,1.37335,1.37334,1.37335",
+      "formed_count": 8,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_076_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.36731,
+        1.36731,
+        1.36731,
+        1.36731
+      ],
+      "candle_str": "1.36731,1.36731,1.36731,1.36731",
+      "formed_count": 8,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_077_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.37901,
+        1.37901,
+        1.37901,
+        1.37901
+      ],
+      "candle_str": "1.37901,1.37901,1.37901,1.37901",
+      "formed_count": 8,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_078_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.40111,
+        1.40111,
+        1.40111,
+        1.40111
+      ],
+      "candle_str": "1.40111,1.40111,1.40111,1.40111",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_079_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.40405,
+        1.40405,
+        1.40405,
+        1.40405
+      ],
+      "candle_str": "1.40405,1.40405,1.40405,1.40405",
+      "formed_count": 8,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_080_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.36656,
+        1.36656,
+        1.36656,
+        1.36656
+      ],
+      "candle_str": "1.36656,1.36656,1.36656,1.36656",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_081_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38666,
+        1.38666,
+        1.38666,
+        1.38666
+      ],
+      "candle_str": "1.38666,1.38666,1.38666,1.38666",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_082_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.37342,
+        1.37343,
+        1.37342,
+        1.37342
+      ],
+      "candle_str": "1.37342,1.37343,1.37342,1.37342",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_083_USDCAD_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85771,
+        0.85771,
+        0.85771,
+        0.85771
+      ],
+      "candle_str": "0.85771,0.85771,0.85771,0.85771",
+      "formed_count": 8,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_084_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86641,
+        0.86641,
+        0.86641,
+        0.86641
+      ],
+      "candle_str": "0.86641,0.86641,0.86641,0.86641",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_085_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86545,
+        0.86545,
+        0.86544,
+        0.86544
+      ],
+      "candle_str": "0.86545,0.86545,0.86544,0.86544",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_086_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86696,
+        0.86696,
+        0.86695,
+        0.86695
+      ],
+      "candle_str": "0.86696,0.86696,0.86695,0.86695",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_087_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86453,
+        0.86453,
+        0.86453,
+        0.86453
+      ],
+      "candle_str": "0.86453,0.86453,0.86453,0.86453",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_088_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86834,
+        0.86834,
+        0.86834,
+        0.86834
+      ],
+      "candle_str": "0.86834,0.86834,0.86834,0.86834",
+      "formed_count": 8,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_089_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87114,
+        0.87114,
+        0.87114,
+        0.87114
+      ],
+      "candle_str": "0.87114,0.87114,0.87114,0.87114",
+      "formed_count": 8,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_090_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86765,
+        0.86765,
+        0.86763,
+        0.86763
+      ],
+      "candle_str": "0.86765,0.86765,0.86763,0.86763",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_091_EURGBP_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.09459,
+        1.09459,
+        1.09459,
+        1.09459
+      ],
+      "candle_str": "1.09459,1.09459,1.09459,1.09459",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_092_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.09353,
+        1.09353,
+        1.09353,
+        1.09353
+      ],
+      "candle_str": "1.09353,1.09353,1.09353,1.09353",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 7,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_093_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.09536,
+        1.09536,
+        1.09536,
+        1.09536
+      ],
+      "candle_str": "1.09536,1.09536,1.09536,1.09536",
+      "formed_count": 8,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 7,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_094_GBPCHF_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58852,
+        0.58852,
+        0.58852,
+        0.58852
+      ],
+      "candle_str": "0.58852,0.58852,0.58852,0.58852",
+      "formed_count": 8,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_095_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.5898,
+        0.5898,
+        0.5898,
+        0.5898
+      ],
+      "candle_str": "0.5898,0.5898,0.5898,0.5898",
+      "formed_count": 8,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_096_NZDUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.03971,
+        1.03971,
+        1.03971,
+        1.03971
+      ],
+      "candle_str": "1.03971,1.03971,1.03971,1.03971",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_097_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16629,
+        1.16629,
+        1.16629,
+        1.16629
+      ],
+      "candle_str": "1.16629,1.16629,1.16629,1.16629",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_098_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17431,
+        1.17431,
+        1.17431,
+        1.17431
+      ],
+      "candle_str": "1.17431,1.17431,1.17431,1.17431",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_099_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16435,
+        1.16435,
+        1.16435,
+        1.16435
+      ],
+      "candle_str": "1.16435,1.16435,1.16435,1.16435",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_100_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16152,
+        1.16152,
+        1.16152,
+        1.16152
+      ],
+      "candle_str": "1.16152,1.16152,1.16152,1.16152",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_101_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15384,
+        1.15384,
+        1.15384,
+        1.15384
+      ],
+      "candle_str": "1.15384,1.15384,1.15384,1.15384",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_102_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17766,
+        1.17766,
+        1.17766,
+        1.17766
+      ],
+      "candle_str": "1.17766,1.17766,1.17766,1.17766",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_103_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16226,
+        1.16226,
+        1.16226,
+        1.16226
+      ],
+      "candle_str": "1.16226,1.16226,1.16226,1.16226",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_104_EURUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.2314,
+        1.2314,
+        1.2314,
+        1.2314
+      ],
+      "candle_str": "1.2314,1.2314,1.2314,1.2314",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_105_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.24305,
+        1.24305,
+        1.24305,
+        1.24305
+      ],
+      "candle_str": "1.24305,1.24305,1.24305,1.24305",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_106_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35851,
+        1.35851,
+        1.35851,
+        1.35851
+      ],
+      "candle_str": "1.35851,1.35851,1.35851,1.35851",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_107_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34401,
+        1.34401,
+        1.34401,
+        1.34401
+      ],
+      "candle_str": "1.34401,1.34401,1.34401,1.34401",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_108_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33748,
+        1.33748,
+        1.33747,
+        1.33747
+      ],
+      "candle_str": "1.33748,1.33748,1.33747,1.33747",
+      "formed_count": 7,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_109_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32361,
+        1.32361,
+        1.32361,
+        1.32361
+      ],
+      "candle_str": "1.32361,1.32361,1.32361,1.32361",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_110_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35165,
+        1.35165,
+        1.35165,
+        1.35165
+      ],
+      "candle_str": "1.35165,1.35165,1.35165,1.35165",
+      "formed_count": 7,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_111_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.31913,
+        1.31913,
+        1.31913,
+        1.31913
+      ],
+      "candle_str": "1.31913,1.31913,1.31913,1.31913",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_112_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34036,
+        1.34036,
+        1.34036,
+        1.34036
+      ],
+      "candle_str": "1.34036,1.34036,1.34036,1.34036",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_113_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33061,
+        1.33061,
+        1.33061,
+        1.33061
+      ],
+      "candle_str": "1.33061,1.33061,1.33061,1.33061",
+      "formed_count": 7,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_114_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33747,
+        1.33748,
+        1.33747,
+        1.33748
+      ],
+      "candle_str": "1.33747,1.33748,1.33747,1.33748",
+      "formed_count": 7,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_115_GBPUSD_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        157.154,
+        157.154,
+        157.154,
+        157.154
+      ],
+      "candle_str": "157.154,157.154,157.154,157.154",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_116_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        146.517,
+        146.517,
+        146.516,
+        146.517
+      ],
+      "candle_str": "146.517,146.517,146.516,146.517",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_117_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        147.695,
+        147.695,
+        147.695,
+        147.695
+      ],
+      "candle_str": "147.695,147.695,147.695,147.695",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_118_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        149.445,
+        149.445,
+        149.445,
+        149.445
+      ],
+      "candle_str": "149.445,149.445,149.445,149.445",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_119_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        148.407,
+        148.407,
+        148.407,
+        148.407
+      ],
+      "candle_str": "148.407,148.407,148.407,148.407",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_120_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.89,
+        158.89,
+        158.89,
+        158.89
+      ],
+      "candle_str": "158.89,158.89,158.89,158.89",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_121_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.595,
+        159.595,
+        159.594,
+        159.595
+      ],
+      "candle_str": "159.595,159.595,159.594,159.595",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_122_USDJPY_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.63591,
+        0.63591,
+        0.63591,
+        0.63591
+      ],
+      "candle_str": "0.63591,0.63591,0.63591,0.63591",
+      "formed_count": 7,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_123_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.63855,
+        0.63855,
+        0.63855,
+        0.63855
+      ],
+      "candle_str": "0.63855,0.63855,0.63855,0.63855",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_124_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.63737,
+        0.63737,
+        0.63736,
+        0.63737
+      ],
+      "candle_str": "0.63737,0.63737,0.63736,0.63737",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_125_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.65627,
+        0.65627,
+        0.65627,
+        0.65627
+      ],
+      "candle_str": "0.65627,0.65627,0.65627,0.65627",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_126_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.65134,
+        0.65134,
+        0.65134,
+        0.65134
+      ],
+      "candle_str": "0.65134,0.65134,0.65134,0.65134",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_127_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.65169,
+        0.65169,
+        0.65169,
+        0.65169
+      ],
+      "candle_str": "0.65169,0.65169,0.65169,0.65169",
+      "formed_count": 7,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_128_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.66086,
+        0.66086,
+        0.66086,
+        0.66086
+      ],
+      "candle_str": "0.66086,0.66086,0.66086,0.66086",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_129_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.69976,
+        0.69976,
+        0.69975,
+        0.69975
+      ],
+      "candle_str": "0.69976,0.69976,0.69975,0.69975",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_130_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.7114,
+        0.7114,
+        0.7114,
+        0.7114
+      ],
+      "candle_str": "0.7114,0.7114,0.7114,0.7114",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_131_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.71095,
+        0.71095,
+        0.71095,
+        0.71095
+      ],
+      "candle_str": "0.71095,0.71095,0.71095,0.71095",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_132_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.69818,
+        0.69818,
+        0.69818,
+        0.69818
+      ],
+      "candle_str": "0.69818,0.69818,0.69818,0.69818",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_133_AUDUSD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38102,
+        1.38102,
+        1.38102,
+        1.38102
+      ],
+      "candle_str": "1.38102,1.38102,1.38102,1.38102",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_134_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38587,
+        1.38587,
+        1.38587,
+        1.38587
+      ],
+      "candle_str": "1.38587,1.38587,1.38587,1.38587",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_135_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.39743,
+        1.39744,
+        1.39743,
+        1.39744
+      ],
+      "candle_str": "1.39743,1.39744,1.39743,1.39744",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_136_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.37344,
+        1.37344,
+        1.37344,
+        1.37344
+      ],
+      "candle_str": "1.37344,1.37344,1.37344,1.37344",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_137_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.36003,
+        1.36003,
+        1.36003,
+        1.36003
+      ],
+      "candle_str": "1.36003,1.36003,1.36003,1.36003",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_138_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.36648,
+        1.36648,
+        1.36648,
+        1.36648
+      ],
+      "candle_str": "1.36648,1.36648,1.36648,1.36648",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_139_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.39231,
+        1.39231,
+        1.39231,
+        1.39231
+      ],
+      "candle_str": "1.39231,1.39231,1.39231,1.39231",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_140_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38713,
+        1.38713,
+        1.38713,
+        1.38713
+      ],
+      "candle_str": "1.38713,1.38713,1.38713,1.38713",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_141_USDCAD_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85771,
+        0.85772,
+        0.85771,
+        0.85772
+      ],
+      "candle_str": "0.85771,0.85772,0.85771,0.85772",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_142_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85753,
+        0.85755,
+        0.85753,
+        0.85754
+      ],
+      "candle_str": "0.85753,0.85755,0.85753,0.85754",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_143_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86503,
+        0.86504,
+        0.865,
+        0.865
+      ],
+      "candle_str": "0.86503,0.86504,0.865,0.865",
+      "formed_count": 7,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_144_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86405,
+        0.86405,
+        0.86403,
+        0.86403
+      ],
+      "candle_str": "0.86405,0.86405,0.86403,0.86403",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_145_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86501,
+        0.86503,
+        0.865,
+        0.86501
+      ],
+      "candle_str": "0.86501,0.86503,0.865,0.86501",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 7,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_146_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86799,
+        0.868,
+        0.86796,
+        0.86798
+      ],
+      "candle_str": "0.86799,0.868,0.86796,0.86798",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 7,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_147_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86852,
+        0.86852,
+        0.86852,
+        0.86852
+      ],
+      "candle_str": "0.86852,0.86852,0.86852,0.86852",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_148_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86478,
+        0.86478,
+        0.86476,
+        0.86476
+      ],
+      "candle_str": "0.86478,0.86478,0.86476,0.86476",
+      "formed_count": 7,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_149_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86424,
+        0.86427,
+        0.86424,
+        0.86426
+      ],
+      "candle_str": "0.86424,0.86427,0.86424,0.86426",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_150_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86751,
+        0.86751,
+        0.86751,
+        0.86751
+      ],
+      "candle_str": "0.86751,0.86751,0.86751,0.86751",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_151_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86475,
+        0.86475,
+        0.86475,
+        0.86475
+      ],
+      "candle_str": "0.86475,0.86475,0.86475,0.86475",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_152_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8676,
+        0.8676,
+        0.86758,
+        0.86758
+      ],
+      "candle_str": "0.8676,0.8676,0.86758,0.86758",
+      "formed_count": 7,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_153_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8693,
+        0.8693,
+        0.8693,
+        0.8693
+      ],
+      "candle_str": "0.8693,0.8693,0.8693,0.8693",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_154_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87668,
+        0.87668,
+        0.87668,
+        0.87668
+      ],
+      "candle_str": "0.87668,0.87668,0.87668,0.87668",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_155_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86283,
+        0.86285,
+        0.86283,
+        0.86284
+      ],
+      "candle_str": "0.86283,0.86285,0.86283,0.86284",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_156_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86264,
+        0.86266,
+        0.86263,
+        0.86265
+      ],
+      "candle_str": "0.86264,0.86266,0.86263,0.86265",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_157_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86399,
+        0.864,
+        0.86399,
+        0.864
+      ],
+      "candle_str": "0.86399,0.864,0.86399,0.864",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_158_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86246,
+        0.86246,
+        0.86246,
+        0.86246
+      ],
+      "candle_str": "0.86246,0.86246,0.86246,0.86246",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_159_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85673,
+        0.85674,
+        0.85673,
+        0.85674
+      ],
+      "candle_str": "0.85673,0.85674,0.85673,0.85674",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_160_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85552,
+        0.85553,
+        0.85551,
+        0.85553
+      ],
+      "candle_str": "0.85552,0.85553,0.85551,0.85553",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_161_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85558,
+        0.85559,
+        0.85558,
+        0.85558
+      ],
+      "candle_str": "0.85558,0.85559,0.85558,0.85558",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_162_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85723,
+        0.85725,
+        0.85722,
+        0.85723
+      ],
+      "candle_str": "0.85723,0.85725,0.85722,0.85723",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_163_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85794,
+        0.85795,
+        0.85794,
+        0.85794
+      ],
+      "candle_str": "0.85794,0.85795,0.85794,0.85794",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_164_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85791,
+        0.85792,
+        0.85789,
+        0.85789
+      ],
+      "candle_str": "0.85791,0.85792,0.85789,0.85789",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_165_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85544,
+        0.85544,
+        0.85544,
+        0.85544
+      ],
+      "candle_str": "0.85544,0.85544,0.85544,0.85544",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_166_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85709,
+        0.85709,
+        0.85708,
+        0.85708
+      ],
+      "candle_str": "0.85709,0.85709,0.85708,0.85708",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_167_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85742,
+        0.85743,
+        0.85742,
+        0.85743
+      ],
+      "candle_str": "0.85742,0.85743,0.85742,0.85743",
+      "formed_count": 7,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_168_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8565,
+        0.8565,
+        0.85648,
+        0.85649
+      ],
+      "candle_str": "0.8565,0.8565,0.85648,0.85649",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_169_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85539,
+        0.85539,
+        0.85539,
+        0.85539
+      ],
+      "candle_str": "0.85539,0.85539,0.85539,0.85539",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_170_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85724,
+        0.85724,
+        0.85723,
+        0.85723
+      ],
+      "candle_str": "0.85724,0.85724,0.85723,0.85723",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_171_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85723,
+        0.85723,
+        0.85721,
+        0.85721
+      ],
+      "candle_str": "0.85723,0.85723,0.85721,0.85721",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_172_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85937,
+        0.85937,
+        0.85935,
+        0.85935
+      ],
+      "candle_str": "0.85937,0.85937,0.85935,0.85935",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_173_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8584,
+        0.8584,
+        0.85839,
+        0.85839
+      ],
+      "candle_str": "0.8584,0.8584,0.85839,0.85839",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_174_EURGBP_DOWN"
+    },
+    {
+      "pair": "GBPJPY",
+      "candle_ohlc": [
+        191.835,
+        191.835,
+        191.835,
+        191.835
+      ],
+      "candle_str": "191.835,191.835,191.835,191.835",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_175_GBPJPY_UP"
+    },
+    {
+      "pair": "CHFJPY",
+      "candle_ohlc": [
+        198.934,
+        198.934,
+        198.934,
+        198.934
+      ],
+      "candle_str": "198.934,198.934,198.934,198.934",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_176_CHFJPY_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.57007,
+        1.57007,
+        1.57007,
+        1.57007
+      ],
+      "candle_str": "1.57007,1.57007,1.57007,1.57007",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_177_EURCAD_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.6093,
+        1.6093,
+        1.6093,
+        1.6093
+      ],
+      "candle_str": "1.6093,1.6093,1.6093,1.6093",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_178_EURCAD_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.6232,
+        1.62321,
+        1.6232,
+        1.62321
+      ],
+      "candle_str": "1.6232,1.62321,1.6232,1.62321",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_179_EURCAD_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.60932,
+        1.60932,
+        1.60932,
+        1.60932
+      ],
+      "candle_str": "1.60932,1.60932,1.60932,1.60932",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_180_EURCAD_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.60861,
+        1.60861,
+        1.60861,
+        1.60861
+      ],
+      "candle_str": "1.60861,1.60861,1.60861,1.60861",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_181_EURCAD_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.09293,
+        1.09293,
+        1.09293,
+        1.09293
+      ],
+      "candle_str": "1.09293,1.09293,1.09293,1.09293",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_182_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.07345,
+        1.07346,
+        1.07345,
+        1.07345
+      ],
+      "candle_str": "1.07345,1.07346,1.07345,1.07345",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_183_GBPCHF_UP"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.10209,
+        1.10209,
+        1.10209,
+        1.10209
+      ],
+      "candle_str": "1.10209,1.10209,1.10209,1.10209",
+      "formed_count": 7,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 6,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_184_GBPCHF_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.55559,
+        0.5556,
+        0.55559,
+        0.55559
+      ],
+      "candle_str": "0.55559,0.5556,0.55559,0.55559",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_185_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.56968,
+        0.56968,
+        0.56968,
+        0.56968
+      ],
+      "candle_str": "0.56968,0.56968,0.56968,0.56968",
+      "formed_count": 7,
+      "next_up": 6,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_186_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57147,
+        0.57147,
+        0.57147,
+        0.57147
+      ],
+      "candle_str": "0.57147,0.57147,0.57147,0.57147",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_187_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57261,
+        0.57261,
+        0.57261,
+        0.57261
+      ],
+      "candle_str": "0.57261,0.57261,0.57261,0.57261",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_188_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58684,
+        0.58684,
+        0.58684,
+        0.58684
+      ],
+      "candle_str": "0.58684,0.58684,0.58684,0.58684",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 6,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_189_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58212,
+        0.58212,
+        0.58212,
+        0.58212
+      ],
+      "candle_str": "0.58212,0.58212,0.58212,0.58212",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_190_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58639,
+        0.58639,
+        0.58639,
+        0.58639
+      ],
+      "candle_str": "0.58639,0.58639,0.58639,0.58639",
+      "formed_count": 7,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_191_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.5881,
+        0.5881,
+        0.5881,
+        0.5881
+      ],
+      "candle_str": "0.5881,0.5881,0.5881,0.5881",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_192_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58811,
+        0.58811,
+        0.5881,
+        0.5881
+      ],
+      "candle_str": "0.58811,0.58811,0.5881,0.5881",
+      "formed_count": 7,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_193_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.5859,
+        0.5859,
+        0.5859,
+        0.5859
+      ],
+      "candle_str": "0.5859,0.5859,0.5859,0.5859",
+      "formed_count": 7,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_194_NZDUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.039,
+        1.039,
+        1.039,
+        1.039
+      ],
+      "candle_str": "1.039,1.039,1.039,1.039",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_195_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.03965,
+        1.03965,
+        1.03965,
+        1.03965
+      ],
+      "candle_str": "1.03965,1.03965,1.03965,1.03965",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_196_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.13599,
+        1.13599,
+        1.13599,
+        1.13599
+      ],
+      "candle_str": "1.13599,1.13599,1.13599,1.13599",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_197_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1612,
+        1.1612,
+        1.16116,
+        1.16116
+      ],
+      "candle_str": "1.1612,1.1612,1.16116,1.16116",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_198_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16544,
+        1.16544,
+        1.16544,
+        1.16544
+      ],
+      "candle_str": "1.16544,1.16544,1.16544,1.16544",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_199_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17492,
+        1.17492,
+        1.17492,
+        1.17492
+      ],
+      "candle_str": "1.17492,1.17492,1.17492,1.17492",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_200_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1593,
+        1.1593,
+        1.1593,
+        1.1593
+      ],
+      "candle_str": "1.1593,1.1593,1.1593,1.1593",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_201_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15452,
+        1.15452,
+        1.15452,
+        1.15452
+      ],
+      "candle_str": "1.15452,1.15452,1.15452,1.15452",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_202_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15544,
+        1.15544,
+        1.15544,
+        1.15544
+      ],
+      "candle_str": "1.15544,1.15544,1.15544,1.15544",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_203_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16549,
+        1.16549,
+        1.16549,
+        1.16549
+      ],
+      "candle_str": "1.16549,1.16549,1.16549,1.16549",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_204_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16531,
+        1.16531,
+        1.16531,
+        1.16531
+      ],
+      "candle_str": "1.16531,1.16531,1.16531,1.16531",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_205_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16071,
+        1.16073,
+        1.16071,
+        1.16072
+      ],
+      "candle_str": "1.16071,1.16073,1.16071,1.16072",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_206_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16123,
+        1.16123,
+        1.16122,
+        1.16122
+      ],
+      "candle_str": "1.16123,1.16123,1.16122,1.16122",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_207_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16951,
+        1.16951,
+        1.16951,
+        1.16951
+      ],
+      "candle_str": "1.16951,1.16951,1.16951,1.16951",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_208_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16959,
+        1.16959,
+        1.16959,
+        1.16959
+      ],
+      "candle_str": "1.16959,1.16959,1.16959,1.16959",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_209_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1709,
+        1.1709,
+        1.1709,
+        1.1709
+      ],
+      "candle_str": "1.1709,1.1709,1.1709,1.1709",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_210_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16431,
+        1.16431,
+        1.16431,
+        1.16431
+      ],
+      "candle_str": "1.16431,1.16431,1.16431,1.16431",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_211_EURUSD_UP"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15224,
+        1.15224,
+        1.15224,
+        1.15224
+      ],
+      "candle_str": "1.15224,1.15224,1.15224,1.15224",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_212_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.17739,
+        1.17739,
+        1.17739,
+        1.17739
+      ],
+      "candle_str": "1.17739,1.17739,1.17739,1.17739",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_213_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.18167,
+        1.18167,
+        1.18167,
+        1.18167
+      ],
+      "candle_str": "1.18167,1.18167,1.18167,1.18167",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_214_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.1773,
+        1.1773,
+        1.1773,
+        1.1773
+      ],
+      "candle_str": "1.1773,1.1773,1.1773,1.1773",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_215_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15007,
+        1.15007,
+        1.15007,
+        1.15007
+      ],
+      "candle_str": "1.15007,1.15007,1.15007,1.15007",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_216_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.15148,
+        1.15148,
+        1.15148,
+        1.15148
+      ],
+      "candle_str": "1.15148,1.15148,1.15148,1.15148",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_217_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.16142,
+        1.16142,
+        1.16141,
+        1.16141
+      ],
+      "candle_str": "1.16142,1.16142,1.16141,1.16141",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_218_EURUSD_DOWN"
+    },
+    {
+      "pair": "EURUSD",
+      "candle_ohlc": [
+        1.14273,
+        1.14273,
+        1.14273,
+        1.14273
+      ],
+      "candle_str": "1.14273,1.14273,1.14273,1.14273",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_219_EURUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.25168,
+        1.25168,
+        1.25168,
+        1.25168
+      ],
+      "candle_str": "1.25168,1.25168,1.25168,1.25168",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_220_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.22363,
+        1.22363,
+        1.22363,
+        1.22363
+      ],
+      "candle_str": "1.22363,1.22363,1.22363,1.22363",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_221_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.24311,
+        1.24311,
+        1.24311,
+        1.24311
+      ],
+      "candle_str": "1.24311,1.24311,1.24311,1.24311",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_222_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.23644,
+        1.23644,
+        1.23644,
+        1.23644
+      ],
+      "candle_str": "1.23644,1.23644,1.23644,1.23644",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_223_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34022,
+        1.34022,
+        1.34022,
+        1.34022
+      ],
+      "candle_str": "1.34022,1.34022,1.34022,1.34022",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_224_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.3362,
+        1.3362,
+        1.3362,
+        1.3362
+      ],
+      "candle_str": "1.3362,1.3362,1.3362,1.3362",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_225_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32699,
+        1.32699,
+        1.32699,
+        1.32699
+      ],
+      "candle_str": "1.32699,1.32699,1.32699,1.32699",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_226_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34152,
+        1.34152,
+        1.34152,
+        1.34152
+      ],
+      "candle_str": "1.34152,1.34152,1.34152,1.34152",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_227_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35508,
+        1.35508,
+        1.35508,
+        1.35508
+      ],
+      "candle_str": "1.35508,1.35508,1.35508,1.35508",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_228_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35226,
+        1.35226,
+        1.35226,
+        1.35226
+      ],
+      "candle_str": "1.35226,1.35226,1.35226,1.35226",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_229_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34869,
+        1.34869,
+        1.34869,
+        1.34869
+      ],
+      "candle_str": "1.34869,1.34869,1.34869,1.34869",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_230_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35419,
+        1.35419,
+        1.35418,
+        1.35418
+      ],
+      "candle_str": "1.35419,1.35419,1.35418,1.35418",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_231_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34032,
+        1.34032,
+        1.34032,
+        1.34032
+      ],
+      "candle_str": "1.34032,1.34032,1.34032,1.34032",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_232_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.34335,
+        1.34335,
+        1.34335,
+        1.34335
+      ],
+      "candle_str": "1.34335,1.34335,1.34335,1.34335",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_233_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.35065,
+        1.35065,
+        1.35065,
+        1.35065
+      ],
+      "candle_str": "1.35065,1.35065,1.35065,1.35065",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_234_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32533,
+        1.32533,
+        1.32533,
+        1.32533
+      ],
+      "candle_str": "1.32533,1.32533,1.32533,1.32533",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_235_GBPUSD_UP"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.32238,
+        1.32238,
+        1.32238,
+        1.32238
+      ],
+      "candle_str": "1.32238,1.32238,1.32238,1.32238",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_236_GBPUSD_DOWN"
+    },
+    {
+      "pair": "GBPUSD",
+      "candle_ohlc": [
+        1.33688,
+        1.33688,
+        1.33687,
+        1.33688
+      ],
+      "candle_str": "1.33688,1.33688,1.33687,1.33688",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_237_GBPUSD_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        142.057,
+        142.057,
+        142.057,
+        142.057
+      ],
+      "candle_str": "142.057,142.057,142.057,142.057",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_238_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        144.356,
+        144.356,
+        144.356,
+        144.356
+      ],
+      "candle_str": "144.356,144.356,144.356,144.356",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_239_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        144.49,
+        144.49,
+        144.489,
+        144.49
+      ],
+      "candle_str": "144.49,144.49,144.489,144.49",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_240_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        144.487,
+        144.487,
+        144.487,
+        144.487
+      ],
+      "candle_str": "144.487,144.487,144.487,144.487",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_241_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        146.517,
+        146.517,
+        146.517,
+        146.517
+      ],
+      "candle_str": "146.517,146.517,146.517,146.517",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_242_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        155.9,
+        155.9,
+        155.9,
+        155.9
+      ],
+      "candle_str": "155.9,155.9,155.9,155.9",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_243_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.09,
+        158.09,
+        158.09,
+        158.09
+      ],
+      "candle_str": "158.09,158.09,158.09,158.09",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_244_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.535,
+        159.535,
+        159.535,
+        159.535
+      ],
+      "candle_str": "159.535,159.535,159.535,159.535",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_245_USDJPY_UP"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.638,
+        159.638,
+        159.638,
+        159.638
+      ],
+      "candle_str": "159.638,159.638,159.638,159.638",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_246_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        158.903,
+        158.903,
+        158.903,
+        158.903
+      ],
+      "candle_str": "158.903,158.903,158.903,158.903",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_247_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.062,
+        159.062,
+        159.062,
+        159.062
+      ],
+      "candle_str": "159.062,159.062,159.062,159.062",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_248_USDJPY_DOWN"
+    },
+    {
+      "pair": "USDJPY",
+      "candle_ohlc": [
+        159.064,
+        159.064,
+        159.064,
+        159.064
+      ],
+      "candle_str": "159.064,159.064,159.064,159.064",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_249_USDJPY_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.62842,
+        0.62842,
+        0.62842,
+        0.62842
+      ],
+      "candle_str": "0.62842,0.62842,0.62842,0.62842",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_250_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.6359,
+        0.6359,
+        0.6359,
+        0.6359
+      ],
+      "candle_str": "0.6359,0.6359,0.6359,0.6359",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_251_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.63738,
+        0.63738,
+        0.63737,
+        0.63738
+      ],
+      "candle_str": "0.63738,0.63738,0.63737,0.63738",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_252_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64275,
+        0.64275,
+        0.64275,
+        0.64275
+      ],
+      "candle_str": "0.64275,0.64275,0.64275,0.64275",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_253_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64098,
+        0.64098,
+        0.64098,
+        0.64098
+      ],
+      "candle_str": "0.64098,0.64098,0.64098,0.64098",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_254_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64833,
+        0.64833,
+        0.64833,
+        0.64833
+      ],
+      "candle_str": "0.64833,0.64833,0.64833,0.64833",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_255_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64232,
+        0.64232,
+        0.64231,
+        0.64232
+      ],
+      "candle_str": "0.64232,0.64232,0.64231,0.64232",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_256_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64641,
+        0.64641,
+        0.64641,
+        0.64641
+      ],
+      "candle_str": "0.64641,0.64641,0.64641,0.64641",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_257_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64937,
+        0.64937,
+        0.64937,
+        0.64937
+      ],
+      "candle_str": "0.64937,0.64937,0.64937,0.64937",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_258_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.65202,
+        0.65202,
+        0.65202,
+        0.65202
+      ],
+      "candle_str": "0.65202,0.65202,0.65202,0.65202",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_259_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.65239,
+        0.65239,
+        0.65239,
+        0.65239
+      ],
+      "candle_str": "0.65239,0.65239,0.65239,0.65239",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_260_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64895,
+        0.64895,
+        0.64895,
+        0.64895
+      ],
+      "candle_str": "0.64895,0.64895,0.64895,0.64895",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_261_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.64841,
+        0.64841,
+        0.64841,
+        0.64841
+      ],
+      "candle_str": "0.64841,0.64841,0.64841,0.64841",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_262_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.6518,
+        0.6518,
+        0.6518,
+        0.6518
+      ],
+      "candle_str": "0.6518,0.6518,0.6518,0.6518",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_263_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.67202,
+        0.67202,
+        0.67202,
+        0.67202
+      ],
+      "candle_str": "0.67202,0.67202,0.67202,0.67202",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_264_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.67145,
+        0.67145,
+        0.67145,
+        0.67145
+      ],
+      "candle_str": "0.67145,0.67145,0.67145,0.67145",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_265_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.69977,
+        0.69977,
+        0.69977,
+        0.69977
+      ],
+      "candle_str": "0.69977,0.69977,0.69977,0.69977",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_266_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.70709,
+        0.70709,
+        0.70709,
+        0.70709
+      ],
+      "candle_str": "0.70709,0.70709,0.70709,0.70709",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_267_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.71675,
+        0.71675,
+        0.71675,
+        0.71675
+      ],
+      "candle_str": "0.71675,0.71675,0.71675,0.71675",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_268_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.69673,
+        0.69673,
+        0.69673,
+        0.69673
+      ],
+      "candle_str": "0.69673,0.69673,0.69673,0.69673",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_269_AUDUSD_DOWN"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.69995,
+        0.69995,
+        0.69995,
+        0.69995
+      ],
+      "candle_str": "0.69995,0.69995,0.69995,0.69995",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_270_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.70531,
+        0.70531,
+        0.70531,
+        0.70531
+      ],
+      "candle_str": "0.70531,0.70531,0.70531,0.70531",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_271_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.70626,
+        0.70626,
+        0.70626,
+        0.70626
+      ],
+      "candle_str": "0.70626,0.70626,0.70626,0.70626",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_272_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.71656,
+        0.71656,
+        0.71656,
+        0.71656
+      ],
+      "candle_str": "0.71656,0.71656,0.71656,0.71656",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_273_AUDUSD_UP"
+    },
+    {
+      "pair": "AUDUSD",
+      "candle_ohlc": [
+        0.72169,
+        0.72169,
+        0.72169,
+        0.72169
+      ],
+      "candle_str": "0.72169,0.72169,0.72169,0.72169",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_274_AUDUSD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.44411,
+        1.44411,
+        1.44411,
+        1.44411
+      ],
+      "candle_str": "1.44411,1.44411,1.44411,1.44411",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_275_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38378,
+        1.38378,
+        1.38378,
+        1.38378
+      ],
+      "candle_str": "1.38378,1.38378,1.38378,1.38378",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_276_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38494,
+        1.38494,
+        1.38494,
+        1.38494
+      ],
+      "candle_str": "1.38494,1.38494,1.38494,1.38494",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_277_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38992,
+        1.38992,
+        1.38992,
+        1.38992
+      ],
+      "candle_str": "1.38992,1.38992,1.38992,1.38992",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_278_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38075,
+        1.38075,
+        1.38075,
+        1.38075
+      ],
+      "candle_str": "1.38075,1.38075,1.38075,1.38075",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_279_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.3698,
+        1.3698,
+        1.3698,
+        1.3698
+      ],
+      "candle_str": "1.3698,1.3698,1.3698,1.3698",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_280_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.36716,
+        1.36717,
+        1.36716,
+        1.36716
+      ],
+      "candle_str": "1.36716,1.36717,1.36716,1.36716",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_281_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.36637,
+        1.36637,
+        1.36637,
+        1.36637
+      ],
+      "candle_str": "1.36637,1.36637,1.36637,1.36637",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_282_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.37784,
+        1.37785,
+        1.37784,
+        1.37784
+      ],
+      "candle_str": "1.37784,1.37785,1.37784,1.37784",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_283_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38158,
+        1.38158,
+        1.38158,
+        1.38158
+      ],
+      "candle_str": "1.38158,1.38158,1.38158,1.38158",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_284_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.40375,
+        1.40375,
+        1.40375,
+        1.40375
+      ],
+      "candle_str": "1.40375,1.40375,1.40375,1.40375",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_285_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.36665,
+        1.36665,
+        1.36665,
+        1.36665
+      ],
+      "candle_str": "1.36665,1.36665,1.36665,1.36665",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_286_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.38036,
+        1.38036,
+        1.38036,
+        1.38036
+      ],
+      "candle_str": "1.38036,1.38036,1.38036,1.38036",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_287_USDCAD_DOWN"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.39514,
+        1.39515,
+        1.39514,
+        1.39514
+      ],
+      "candle_str": "1.39514,1.39515,1.39514,1.39514",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_288_USDCAD_UP"
+    },
+    {
+      "pair": "USDCAD",
+      "candle_ohlc": [
+        1.40052,
+        1.40053,
+        1.40052,
+        1.40052
+      ],
+      "candle_str": "1.40052,1.40053,1.40052,1.40052",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_289_USDCAD_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.83714,
+        0.83715,
+        0.83712,
+        0.83714
+      ],
+      "candle_str": "0.83714,0.83715,0.83712,0.83714",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_290_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85725,
+        0.85725,
+        0.85725,
+        0.85725
+      ],
+      "candle_str": "0.85725,0.85725,0.85725,0.85725",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_291_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86273,
+        0.86273,
+        0.86271,
+        0.86271
+      ],
+      "candle_str": "0.86273,0.86273,0.86271,0.86271",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_292_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.84246,
+        0.84246,
+        0.84243,
+        0.84243
+      ],
+      "candle_str": "0.84246,0.84246,0.84243,0.84243",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_293_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.84263,
+        0.84263,
+        0.84262,
+        0.84262
+      ],
+      "candle_str": "0.84263,0.84263,0.84262,0.84262",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_294_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8548,
+        0.8548,
+        0.8548,
+        0.8548
+      ],
+      "candle_str": "0.8548,0.8548,0.8548,0.8548",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_295_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85775,
+        0.85775,
+        0.85775,
+        0.85775
+      ],
+      "candle_str": "0.85775,0.85775,0.85775,0.85775",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_296_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86529,
+        0.86529,
+        0.86527,
+        0.86528
+      ],
+      "candle_str": "0.86529,0.86529,0.86527,0.86528",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_297_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86255,
+        0.86256,
+        0.86253,
+        0.86255
+      ],
+      "candle_str": "0.86255,0.86256,0.86253,0.86255",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_298_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86269,
+        0.86271,
+        0.86267,
+        0.86267
+      ],
+      "candle_str": "0.86269,0.86271,0.86267,0.86267",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_299_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86249,
+        0.8625,
+        0.86249,
+        0.86249
+      ],
+      "candle_str": "0.86249,0.8625,0.86249,0.86249",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_300_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86158,
+        0.86158,
+        0.86158,
+        0.86158
+      ],
+      "candle_str": "0.86158,0.86158,0.86158,0.86158",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_301_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86938,
+        0.86938,
+        0.86938,
+        0.86938
+      ],
+      "candle_str": "0.86938,0.86938,0.86938,0.86938",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_302_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86689,
+        0.86692,
+        0.86689,
+        0.86692
+      ],
+      "candle_str": "0.86689,0.86692,0.86689,0.86692",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_303_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86733,
+        0.86733,
+        0.86732,
+        0.86732
+      ],
+      "candle_str": "0.86733,0.86733,0.86732,0.86732",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_304_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86771,
+        0.86772,
+        0.86769,
+        0.8677
+      ],
+      "candle_str": "0.86771,0.86772,0.86769,0.8677",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_305_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8675,
+        0.8675,
+        0.86747,
+        0.86749
+      ],
+      "candle_str": "0.8675,0.8675,0.86747,0.86749",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_306_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86785,
+        0.86785,
+        0.86785,
+        0.86785
+      ],
+      "candle_str": "0.86785,0.86785,0.86785,0.86785",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_307_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86664,
+        0.86664,
+        0.86664,
+        0.86664
+      ],
+      "candle_str": "0.86664,0.86664,0.86664,0.86664",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_308_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86694,
+        0.86695,
+        0.86694,
+        0.86695
+      ],
+      "candle_str": "0.86694,0.86695,0.86694,0.86695",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_309_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86699,
+        0.86701,
+        0.86698,
+        0.867
+      ],
+      "candle_str": "0.86699,0.86701,0.86698,0.867",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_310_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87406,
+        0.87406,
+        0.87404,
+        0.87404
+      ],
+      "candle_str": "0.87406,0.87406,0.87404,0.87404",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_311_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86791,
+        0.86792,
+        0.86791,
+        0.86791
+      ],
+      "candle_str": "0.86791,0.86792,0.86791,0.86791",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_312_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86775,
+        0.86775,
+        0.86775,
+        0.86775
+      ],
+      "candle_str": "0.86775,0.86775,0.86775,0.86775",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_313_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86469,
+        0.86469,
+        0.86468,
+        0.86468
+      ],
+      "candle_str": "0.86469,0.86469,0.86468,0.86468",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_314_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86493,
+        0.86493,
+        0.86493,
+        0.86493
+      ],
+      "candle_str": "0.86493,0.86493,0.86493,0.86493",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_315_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86483,
+        0.86484,
+        0.86483,
+        0.86484
+      ],
+      "candle_str": "0.86483,0.86484,0.86483,0.86484",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_316_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8677,
+        0.8677,
+        0.86769,
+        0.86769
+      ],
+      "candle_str": "0.8677,0.8677,0.86769,0.86769",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_317_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8644,
+        0.8644,
+        0.86439,
+        0.86439
+      ],
+      "candle_str": "0.8644,0.8644,0.86439,0.86439",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_318_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86499,
+        0.86502,
+        0.86499,
+        0.86502
+      ],
+      "candle_str": "0.86499,0.86502,0.86499,0.86502",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_319_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86366,
+        0.86366,
+        0.86364,
+        0.86364
+      ],
+      "candle_str": "0.86366,0.86366,0.86364,0.86364",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_320_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8633,
+        0.8633,
+        0.8633,
+        0.8633
+      ],
+      "candle_str": "0.8633,0.8633,0.8633,0.8633",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_321_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86523,
+        0.86525,
+        0.8652,
+        0.86523
+      ],
+      "candle_str": "0.86523,0.86525,0.8652,0.86523",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_322_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86476,
+        0.86479,
+        0.86476,
+        0.86478
+      ],
+      "candle_str": "0.86476,0.86479,0.86476,0.86478",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_323_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86467,
+        0.86469,
+        0.86466,
+        0.86468
+      ],
+      "candle_str": "0.86467,0.86469,0.86466,0.86468",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_324_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8635,
+        0.86352,
+        0.8635,
+        0.86352
+      ],
+      "candle_str": "0.8635,0.86352,0.8635,0.86352",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_325_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86368,
+        0.86369,
+        0.86367,
+        0.86367
+      ],
+      "candle_str": "0.86368,0.86369,0.86367,0.86367",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_326_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86365,
+        0.86366,
+        0.86365,
+        0.86366
+      ],
+      "candle_str": "0.86365,0.86366,0.86365,0.86366",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_327_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86249,
+        0.86249,
+        0.86249,
+        0.86249
+      ],
+      "candle_str": "0.86249,0.86249,0.86249,0.86249",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_328_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86561,
+        0.86561,
+        0.86561,
+        0.86561
+      ],
+      "candle_str": "0.86561,0.86561,0.86561,0.86561",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_329_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86417,
+        0.86417,
+        0.86417,
+        0.86417
+      ],
+      "candle_str": "0.86417,0.86417,0.86417,0.86417",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_330_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86451,
+        0.86451,
+        0.8645,
+        0.86451
+      ],
+      "candle_str": "0.86451,0.86451,0.8645,0.86451",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_331_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86463,
+        0.86464,
+        0.86463,
+        0.86464
+      ],
+      "candle_str": "0.86463,0.86464,0.86463,0.86464",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_332_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86768,
+        0.86768,
+        0.86763,
+        0.86765
+      ],
+      "candle_str": "0.86768,0.86768,0.86763,0.86765",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_333_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86759,
+        0.86759,
+        0.86758,
+        0.86758
+      ],
+      "candle_str": "0.86759,0.86759,0.86758,0.86758",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_334_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86513,
+        0.86513,
+        0.86512,
+        0.86512
+      ],
+      "candle_str": "0.86513,0.86513,0.86512,0.86512",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_335_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86457,
+        0.86458,
+        0.86457,
+        0.86458
+      ],
+      "candle_str": "0.86457,0.86458,0.86457,0.86458",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_336_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86948,
+        0.86948,
+        0.86948,
+        0.86948
+      ],
+      "candle_str": "0.86948,0.86948,0.86948,0.86948",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_337_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87287,
+        0.87287,
+        0.87284,
+        0.87284
+      ],
+      "candle_str": "0.87287,0.87287,0.87284,0.87284",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_338_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86858,
+        0.86858,
+        0.86858,
+        0.86858
+      ],
+      "candle_str": "0.86858,0.86858,0.86858,0.86858",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_339_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86793,
+        0.86796,
+        0.86793,
+        0.86796
+      ],
+      "candle_str": "0.86793,0.86796,0.86793,0.86796",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_340_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87095,
+        0.87096,
+        0.87095,
+        0.87095
+      ],
+      "candle_str": "0.87095,0.87096,0.87095,0.87095",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_341_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86946,
+        0.86946,
+        0.86946,
+        0.86946
+      ],
+      "candle_str": "0.86946,0.86946,0.86946,0.86946",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_342_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87144,
+        0.87145,
+        0.87143,
+        0.87143
+      ],
+      "candle_str": "0.87144,0.87145,0.87143,0.87143",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_343_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87136,
+        0.87136,
+        0.87136,
+        0.87136
+      ],
+      "candle_str": "0.87136,0.87136,0.87136,0.87136",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_344_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87332,
+        0.87332,
+        0.87332,
+        0.87332
+      ],
+      "candle_str": "0.87332,0.87332,0.87332,0.87332",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_345_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87399,
+        0.87399,
+        0.87399,
+        0.87399
+      ],
+      "candle_str": "0.87399,0.87399,0.87399,0.87399",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_346_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87354,
+        0.87355,
+        0.87354,
+        0.87355
+      ],
+      "candle_str": "0.87354,0.87355,0.87354,0.87355",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_347_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87393,
+        0.87395,
+        0.87392,
+        0.87392
+      ],
+      "candle_str": "0.87393,0.87395,0.87392,0.87392",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_348_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87214,
+        0.87215,
+        0.87214,
+        0.87215
+      ],
+      "candle_str": "0.87214,0.87215,0.87214,0.87215",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_349_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87204,
+        0.87204,
+        0.87204,
+        0.87204
+      ],
+      "candle_str": "0.87204,0.87204,0.87204,0.87204",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_350_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.866,
+        0.86601,
+        0.866,
+        0.866
+      ],
+      "candle_str": "0.866,0.86601,0.866,0.866",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_351_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.87079,
+        0.8708,
+        0.87078,
+        0.87078
+      ],
+      "candle_str": "0.87079,0.8708,0.87078,0.87078",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_352_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86254,
+        0.86254,
+        0.86252,
+        0.86252
+      ],
+      "candle_str": "0.86254,0.86254,0.86252,0.86252",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_353_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86911,
+        0.86912,
+        0.86911,
+        0.86911
+      ],
+      "candle_str": "0.86911,0.86912,0.86911,0.86911",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_354_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86243,
+        0.86244,
+        0.86241,
+        0.86242
+      ],
+      "candle_str": "0.86243,0.86244,0.86241,0.86242",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_355_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.86285,
+        0.86287,
+        0.86285,
+        0.86286
+      ],
+      "candle_str": "0.86285,0.86287,0.86285,0.86286",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_356_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85691,
+        0.85691,
+        0.85691,
+        0.85691
+      ],
+      "candle_str": "0.85691,0.85691,0.85691,0.85691",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_357_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85687,
+        0.85687,
+        0.85687,
+        0.85687
+      ],
+      "candle_str": "0.85687,0.85687,0.85687,0.85687",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_358_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85624,
+        0.85625,
+        0.85622,
+        0.85623
+      ],
+      "candle_str": "0.85624,0.85625,0.85622,0.85623",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_359_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85624,
+        0.85625,
+        0.85623,
+        0.85624
+      ],
+      "candle_str": "0.85624,0.85625,0.85623,0.85624",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_360_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85493,
+        0.85494,
+        0.85491,
+        0.85491
+      ],
+      "candle_str": "0.85493,0.85494,0.85491,0.85491",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_361_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85406,
+        0.85406,
+        0.85406,
+        0.85406
+      ],
+      "candle_str": "0.85406,0.85406,0.85406,0.85406",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_362_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.8545,
+        0.85451,
+        0.85448,
+        0.85449
+      ],
+      "candle_str": "0.8545,0.85451,0.85448,0.85449",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_363_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85242,
+        0.85243,
+        0.85241,
+        0.85241
+      ],
+      "candle_str": "0.85242,0.85243,0.85241,0.85241",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_364_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85533,
+        0.85533,
+        0.85532,
+        0.85532
+      ],
+      "candle_str": "0.85533,0.85533,0.85532,0.85532",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_365_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85783,
+        0.85785,
+        0.85783,
+        0.85784
+      ],
+      "candle_str": "0.85783,0.85785,0.85783,0.85784",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_366_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85795,
+        0.85795,
+        0.85794,
+        0.85794
+      ],
+      "candle_str": "0.85795,0.85795,0.85794,0.85794",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_367_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85723,
+        0.85723,
+        0.85722,
+        0.85722
+      ],
+      "candle_str": "0.85723,0.85723,0.85722,0.85722",
+      "formed_count": 6,
+      "next_up": 5,
+      "next_down": 0,
+      "next_doji": 1,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_368_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85721,
+        0.85721,
+        0.85721,
+        0.85721
+      ],
+      "candle_str": "0.85721,0.85721,0.85721,0.85721",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_369_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85793,
+        0.85795,
+        0.85792,
+        0.85793
+      ],
+      "candle_str": "0.85793,0.85795,0.85792,0.85793",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_370_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85793,
+        0.85793,
+        0.85793,
+        0.85793
+      ],
+      "candle_str": "0.85793,0.85793,0.85793,0.85793",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_371_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85795,
+        0.85797,
+        0.85794,
+        0.85794
+      ],
+      "candle_str": "0.85795,0.85797,0.85794,0.85794",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_372_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85545,
+        0.85545,
+        0.85545,
+        0.85545
+      ],
+      "candle_str": "0.85545,0.85545,0.85545,0.85545",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_373_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85544,
+        0.85544,
+        0.85543,
+        0.85543
+      ],
+      "candle_str": "0.85544,0.85544,0.85543,0.85543",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_374_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85739,
+        0.8574,
+        0.85739,
+        0.8574
+      ],
+      "candle_str": "0.85739,0.8574,0.85739,0.8574",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_375_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85743,
+        0.85743,
+        0.85743,
+        0.85743
+      ],
+      "candle_str": "0.85743,0.85743,0.85743,0.85743",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_376_EURGBP_UP"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85746,
+        0.85746,
+        0.85746,
+        0.85746
+      ],
+      "candle_str": "0.85746,0.85746,0.85746,0.85746",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_377_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85918,
+        0.8592,
+        0.85918,
+        0.85919
+      ],
+      "candle_str": "0.85918,0.8592,0.85918,0.85919",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_378_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85867,
+        0.85868,
+        0.85866,
+        0.85866
+      ],
+      "candle_str": "0.85867,0.85868,0.85866,0.85866",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_379_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85863,
+        0.85863,
+        0.85863,
+        0.85863
+      ],
+      "candle_str": "0.85863,0.85863,0.85863,0.85863",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_380_EURGBP_DOWN"
+    },
+    {
+      "pair": "EURGBP",
+      "candle_ohlc": [
+        0.85744,
+        0.85744,
+        0.85744,
+        0.85744
+      ],
+      "candle_str": "0.85744,0.85744,0.85744,0.85744",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_381_EURGBP_DOWN"
+    },
+    {
+      "pair": "GBPJPY",
+      "candle_ohlc": [
+        211.98,
+        211.98,
+        211.98,
+        211.98
+      ],
+      "candle_str": "211.98,211.98,211.98,211.98",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_382_GBPJPY_UP"
+    },
+    {
+      "pair": "GBPJPY",
+      "candle_ohlc": [
+        216.432,
+        216.432,
+        216.432,
+        216.432
+      ],
+      "candle_str": "216.432,216.432,216.432,216.432",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_383_GBPJPY_DOWN"
+    },
+    {
+      "pair": "CHFJPY",
+      "candle_ohlc": [
+        168.206,
+        168.207,
+        168.206,
+        168.206
+      ],
+      "candle_str": "168.206,168.207,168.206,168.206",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_384_CHFJPY_UP"
+    },
+    {
+      "pair": "CHFJPY",
+      "candle_ohlc": [
+        202.872,
+        202.872,
+        202.872,
+        202.872
+      ],
+      "candle_str": "202.872,202.872,202.872,202.872",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_385_CHFJPY_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.61969,
+        1.61969,
+        1.61969,
+        1.61969
+      ],
+      "candle_str": "1.61969,1.61969,1.61969,1.61969",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_386_EURCAD_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.61757,
+        1.61757,
+        1.61757,
+        1.61757
+      ],
+      "candle_str": "1.61757,1.61757,1.61757,1.61757",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_387_EURCAD_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.61751,
+        1.61751,
+        1.61751,
+        1.61751
+      ],
+      "candle_str": "1.61751,1.61751,1.61751,1.61751",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_388_EURCAD_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.62048,
+        1.62048,
+        1.62048,
+        1.62048
+      ],
+      "candle_str": "1.62048,1.62048,1.62048,1.62048",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_389_EURCAD_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.61608,
+        1.61608,
+        1.61608,
+        1.61608
+      ],
+      "candle_str": "1.61608,1.61608,1.61608,1.61608",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_390_EURCAD_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.61073,
+        1.61073,
+        1.61073,
+        1.61073
+      ],
+      "candle_str": "1.61073,1.61073,1.61073,1.61073",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_391_EURCAD_UP"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.6044,
+        1.6044,
+        1.6044,
+        1.6044
+      ],
+      "candle_str": "1.6044,1.6044,1.6044,1.6044",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_392_EURCAD_DOWN"
+    },
+    {
+      "pair": "EURCAD",
+      "candle_ohlc": [
+        1.60797,
+        1.60797,
+        1.60797,
+        1.60797
+      ],
+      "candle_str": "1.60797,1.60797,1.60797,1.60797",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_393_EURCAD_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.12494,
+        1.12494,
+        1.12493,
+        1.12494
+      ],
+      "candle_str": "1.12494,1.12494,1.12493,1.12494",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_394_GBPCHF_UP"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.10895,
+        1.10895,
+        1.10895,
+        1.10895
+      ],
+      "candle_str": "1.10895,1.10895,1.10895,1.10895",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_395_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.08755,
+        1.08755,
+        1.08755,
+        1.08755
+      ],
+      "candle_str": "1.08755,1.08755,1.08755,1.08755",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_396_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.06897,
+        1.06897,
+        1.06897,
+        1.06897
+      ],
+      "candle_str": "1.06897,1.06897,1.06897,1.06897",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_397_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.06272,
+        1.06272,
+        1.06242,
+        1.06243
+      ],
+      "candle_str": "1.06272,1.06272,1.06242,1.06243",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_398_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.06288,
+        1.06288,
+        1.06259,
+        1.0626
+      ],
+      "candle_str": "1.06288,1.06288,1.06259,1.0626",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_399_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.06439,
+        1.06439,
+        1.06439,
+        1.06439
+      ],
+      "candle_str": "1.06439,1.06439,1.06439,1.06439",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_400_GBPCHF_DOWN"
+    },
+    {
+      "pair": "GBPCHF",
+      "candle_ohlc": [
+        1.09636,
+        1.09636,
+        1.09636,
+        1.09636
+      ],
+      "candle_str": "1.09636,1.09636,1.09636,1.09636",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_401_GBPCHF_UP"
+    },
+    {
+      "pair": "GBPNZD",
+      "candle_ohlc": [
+        2.35733,
+        2.35733,
+        2.35733,
+        2.35733
+      ],
+      "candle_str": "2.35733,2.35733,2.35733,2.35733",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_402_GBPNZD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.5633,
+        0.56331,
+        0.5633,
+        0.56331
+      ],
+      "candle_str": "0.5633,0.56331,0.5633,0.56331",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_403_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.5646,
+        0.5646,
+        0.5646,
+        0.5646
+      ],
+      "candle_str": "0.5646,0.5646,0.5646,0.5646",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_404_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.56581,
+        0.56581,
+        0.56581,
+        0.56581
+      ],
+      "candle_str": "0.56581,0.56581,0.56581,0.56581",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 6,
+      "next_doji": 0,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_405_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57839,
+        0.57841,
+        0.57839,
+        0.57841
+      ],
+      "candle_str": "0.57839,0.57841,0.57839,0.57841",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_406_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57843,
+        0.57843,
+        0.57843,
+        0.57843
+      ],
+      "candle_str": "0.57843,0.57843,0.57843,0.57843",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_407_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58683,
+        0.58683,
+        0.58683,
+        0.58683
+      ],
+      "candle_str": "0.58683,0.58683,0.58683,0.58683",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_408_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.59323,
+        0.59323,
+        0.59323,
+        0.59323
+      ],
+      "candle_str": "0.59323,0.59323,0.59323,0.59323",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_409_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.59333,
+        0.59334,
+        0.59332,
+        0.59333
+      ],
+      "candle_str": "0.59333,0.59334,0.59332,0.59333",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_410_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58737,
+        0.58737,
+        0.58737,
+        0.58737
+      ],
+      "candle_str": "0.58737,0.58737,0.58737,0.58737",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_411_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58897,
+        0.58897,
+        0.58897,
+        0.58897
+      ],
+      "candle_str": "0.58897,0.58897,0.58897,0.58897",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 5,
+      "next_doji": 1,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_412_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.59807,
+        0.59807,
+        0.59807,
+        0.59807
+      ],
+      "candle_str": "0.59807,0.59807,0.59807,0.59807",
+      "formed_count": 6,
+      "next_up": 4,
+      "next_down": 0,
+      "next_doji": 2,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_413_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.60662,
+        0.60662,
+        0.60662,
+        0.60662
+      ],
+      "candle_str": "0.60662,0.60662,0.60662,0.60662",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_414_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.59275,
+        0.59275,
+        0.59275,
+        0.59275
+      ],
+      "candle_str": "0.59275,0.59275,0.59275,0.59275",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_415_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58592,
+        0.58592,
+        0.58591,
+        0.58591
+      ],
+      "candle_str": "0.58592,0.58592,0.58591,0.58591",
+      "formed_count": 6,
+      "next_up": 2,
+      "next_down": 0,
+      "next_doji": 4,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_416_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58679,
+        0.58679,
+        0.58679,
+        0.58679
+      ],
+      "candle_str": "0.58679,0.58679,0.58679,0.58679",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 2,
+      "next_doji": 4,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_417_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57736,
+        0.57736,
+        0.57736,
+        0.57736
+      ],
+      "candle_str": "0.57736,0.57736,0.57736,0.57736",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_418_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57056,
+        0.57056,
+        0.57056,
+        0.57056
+      ],
+      "candle_str": "0.57056,0.57056,0.57056,0.57056",
+      "formed_count": 6,
+      "next_up": 1,
+      "next_down": 0,
+      "next_doji": 5,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_419_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57955,
+        0.57955,
+        0.57955,
+        0.57955
+      ],
+      "candle_str": "0.57955,0.57955,0.57955,0.57955",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_420_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58356,
+        0.58356,
+        0.58355,
+        0.58355
+      ],
+      "candle_str": "0.58356,0.58356,0.58355,0.58355",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 3,
+      "next_doji": 3,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_421_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.57515,
+        0.57516,
+        0.57515,
+        0.57515
+      ],
+      "candle_str": "0.57515,0.57516,0.57515,0.57515",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 1,
+      "next_doji": 5,
+      "predicted_direction": "DOWN",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_422_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58705,
+        0.58707,
+        0.58705,
+        0.58707
+      ],
+      "candle_str": "0.58705,0.58707,0.58705,0.58707",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Normal",
+      "special_name": "SPECIAL_CANDLE_6PLUS_423_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58716,
+        0.58716,
+        0.58716,
+        0.58716
+      ],
+      "candle_str": "0.58716,0.58716,0.58716,0.58716",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_424_NZDUSD_DOWN"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.58707,
+        0.58707,
+        0.58707,
+        0.58707
+      ],
+      "candle_str": "0.58707,0.58707,0.58707,0.58707",
+      "formed_count": 6,
+      "next_up": 3,
+      "next_down": 0,
+      "next_doji": 3,
+      "predicted_direction": "UP",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_425_NZDUSD_UP"
+    },
+    {
+      "pair": "NZDUSD",
+      "candle_ohlc": [
+        0.5952,
+        0.5952,
+        0.5952,
+        0.5952
+      ],
+      "candle_str": "0.5952,0.5952,0.5952,0.5952",
+      "formed_count": 6,
+      "next_up": 0,
+      "next_down": 4,
+      "next_doji": 2,
+      "predicted_direction": "DOWN",
+      "type": "Zero-range",
+      "special_name": "SPECIAL_CANDLE_6PLUS_426_NZDUSD_DOWN"
+    }
+  ]
+}
