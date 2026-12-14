@@ -162,14 +162,9 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
         qs = parse_qs(parsed.query)
-        # Force cache bust for root - redirect to /live with version
-        if path == "/" and "v" not in qs and "live" not in qs:
-            self.send_response(302)
-            self.send_header("Location", f"/live?v={int(time.time())}")
-            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
-            self.end_headers()
-            return
         if path == "/live":
+            path = "/index.html"
+        if path == "/" or path == "":
             path = "/index.html"
 
         # API backend proxy: /api/backend?path=market/EUR/USD/candles&limit=1000
