@@ -61,14 +61,21 @@ from scripts.dukascopy_downloader import (  # noqa: E402
 )
 
 RUNNING = True
+_MAIN_TASK = None
 WORKER_LOCK_FILE = os.getenv("DUKASCOPY_LOCK_FILE", "/tmp/dukascopy-worker.lock")
 _LOCK_HANDLE = None
 
 
 def handle_signal(signum, frame):  # noqa: ARG001
     global RUNNING
-    log.info("signal_received signum=%s action=graceful_shutdown", signum)
+    log.info("signal_received signum=%s action=cancel_active_cycle_and_release_locks", signum)
     RUNNING = False
+    # Cancel the active cycle immediately. run_incremental() has a per-symbol
+    # finally block that releases every acquired database cursor lock. Merely
+    # setting RUNNING=False leaves an in-flight 24h window running for hours
+    # during Railway rollouts and makes the replacement worker see LOCKED.
+    if _MAIN_TASK is not None and not _MAIN_TASK.done():
+        _MAIN_TASK.cancel()
 
 
 def acquire_process_lock():
@@ -118,6 +125,8 @@ async def _interruptible_sleep(seconds: float) -> None:
 
 
 async def main(once: bool = False) -> int:
+    global _MAIN_TASK
+    _MAIN_TASK = asyncio.current_task()
     symbols = parse_list(os.getenv("DUKASCOPY_SYMBOLS", ",".join(INSTRUMENTS)), INSTRUMENTS)
     timeframes = parse_list(os.getenv("DUKASCOPY_TIMEFRAMES", ",".join(TIMEFRAMES)), TIMEFRAMES)
     window_hours = _env_int("DUKASCOPY_WINDOW_HOURS", _env_int("DUKASCOPY_WINDOW_DAYS", 1) * 24)
@@ -188,6 +197,9 @@ async def main(once: bool = False) -> int:
                     )
                 log.info("dukascopy_cycle_done iteration=%d stored=%d failed_hours=%d statuses=%s",
                          iteration, stored, failed, statuses)
+            except asyncio.CancelledError:
+                log.info("dukascopy_cycle_cancelled iteration=%d action=release_locks_and_exit", iteration)
+                break
             except Exception as exc:  # never die because of one bad cycle
                 log.exception("dukascopy_cycle_failed iteration=%d error=%s", iteration, exc)
 
