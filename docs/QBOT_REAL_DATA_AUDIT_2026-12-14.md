@@ -4,7 +4,7 @@
 
 This work is Q-Bot-only. The separate Vektor screens, Railway backend, and `api/backend.js` were left unchanged; the Q-Bot page no longer calls that Railway proxy. Its data path is now intended to be Supabase Auth → the existing JWT-protected, read-only `fx-client` Edge Function → stored FX rows.
 
-The root `index.html`, `web/index.html`, and `source/Q-bot.html` are the same packed Q-Bot artifact. At this audit revision they have SHA-256 `e965aa007012053f6dbb4b93735a4d7e57689d33218059fc091914cca951a86c` and are 206,359 bytes. The workspace changes still need a Vercel deployment; the then-current production page was an older deployment and was not evidence that this branch had shipped.
+The root `index.html`, `web/index.html`, and `source/Q-bot.html` are the same packed Q-Bot artifact. At this audit revision they have SHA-256 `e965aa007012053f6dbb4b93735a4d7e57689d33218059fc091914cca951a86c` and are 206,359 bytes. The changes are committed and pushed on `arena/68a4bff4-vector-trading`, but not deployed. Vercel rejected the preview deployment request with HTTP 402 because the project had exceeded its 100 API deployments/day limit; it reported that deployment creation can be retried after 24 hours. No alternate deployment path was used. The then-current production page remains an older deployment and is not evidence that this branch shipped.
 
 ## Authenticated read path
 
