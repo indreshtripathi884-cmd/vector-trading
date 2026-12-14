@@ -1,0 +1,412 @@
+{
+  "pybroker-indicator-creator": {
+    "per_market": {
+      "EURUSD": {
+        "trades": 1022,
+        "wins": 604,
+        "loss": 418,
+        "acc": 59.1
+      },
+      "GBPUSD": {
+        "trades": 1028,
+        "wins": 542,
+        "loss": 486,
+        "acc": 52.7
+      },
+      "USDJPY": {
+        "trades": 1066,
+        "wins": 619,
+        "loss": 447,
+        "acc": 58.1
+      },
+      "AUDUSD": {
+        "trades": 1415,
+        "wins": 767,
+        "loss": 648,
+        "acc": 54.2
+      },
+      "USDCAD": {
+        "trades": 1396,
+        "wins": 754,
+        "loss": 642,
+        "acc": 54.0
+      },
+      "EURGBP": {
+        "trades": 1386,
+        "wins": 758,
+        "loss": 628,
+        "acc": 54.7
+      },
+      "GBPJPY": {
+        "trades": 1374,
+        "wins": 782,
+        "loss": 592,
+        "acc": 56.9
+      },
+      "CHFJPY": {
+        "trades": 1397,
+        "wins": 774,
+        "loss": 623,
+        "acc": 55.4
+      },
+      "EURCAD": {
+        "trades": 1323,
+        "wins": 766,
+        "loss": 557,
+        "acc": 57.9
+      },
+      "GBPCHF": {
+        "trades": 1373,
+        "wins": 767,
+        "loss": 606,
+        "acc": 55.9
+      },
+      "GBPNZD": {
+        "trades": 1371,
+        "wins": 723,
+        "loss": 648,
+        "acc": 52.7
+      },
+      "NZDUSD": {
+        "trades": 1408,
+        "wins": 766,
+        "loss": 642,
+        "acc": 54.4
+      }
+    },
+    "total": {
+      "trades": 15559,
+      "wins": 8622,
+      "loss": 6937,
+      "acc": 55.4
+    }
+  },
+  "fx-scanner": {
+    "per_market": {
+      "EURUSD": {
+        "trades": 1238,
+        "wins": 658,
+        "loss": 580,
+        "acc": 53.2
+      },
+      "GBPUSD": {
+        "trades": 1197,
+        "wins": 721,
+        "loss": 476,
+        "acc": 60.2
+      },
+      "USDJPY": {
+        "trades": 1221,
+        "wins": 615,
+        "loss": 606,
+        "acc": 50.4
+      },
+      "AUDUSD": {
+        "trades": 1616,
+        "wins": 923,
+        "loss": 693,
+        "acc": 57.1
+      },
+      "USDCAD": {
+        "trades": 1625,
+        "wins": 906,
+        "loss": 719,
+        "acc": 55.8
+      },
+      "EURGBP": {
+        "trades": 1631,
+        "wins": 875,
+        "loss": 756,
+        "acc": 53.6
+      },
+      "GBPJPY": {
+        "trades": 1589,
+        "wins": 890,
+        "loss": 699,
+        "acc": 56.0
+      },
+      "CHFJPY": {
+        "trades": 1615,
+        "wins": 860,
+        "loss": 755,
+        "acc": 53.3
+      },
+      "EURCAD": {
+        "trades": 1624,
+        "wins": 884,
+        "loss": 740,
+        "acc": 54.4
+      },
+      "GBPCHF": {
+        "trades": 1598,
+        "wins": 857,
+        "loss": 741,
+        "acc": 53.6
+      },
+      "GBPNZD": {
+        "trades": 1591,
+        "wins": 876,
+        "loss": 715,
+        "acc": 55.1
+      },
+      "NZDUSD": {
+        "trades": 1653,
+        "wins": 911,
+        "loss": 742,
+        "acc": 55.1
+      }
+    },
+    "total": {
+      "trades": 18198,
+      "wins": 9976,
+      "loss": 8222,
+      "acc": 54.8
+    }
+  },
+  "fx-risk": {
+    "per_market": {
+      "EURUSD": {
+        "trades": 1209,
+        "wins": 656,
+        "loss": 553,
+        "acc": 54.3
+      },
+      "GBPUSD": {
+        "trades": 1175,
+        "wins": 636,
+        "loss": 539,
+        "acc": 54.1
+      },
+      "USDJPY": {
+        "trades": 1202,
+        "wins": 614,
+        "loss": 588,
+        "acc": 51.1
+      },
+      "AUDUSD": {
+        "trades": 1600,
+        "wins": 843,
+        "loss": 757,
+        "acc": 52.7
+      },
+      "USDCAD": {
+        "trades": 1567,
+        "wins": 825,
+        "loss": 742,
+        "acc": 52.6
+      },
+      "EURGBP": {
+        "trades": 1590,
+        "wins": 855,
+        "loss": 735,
+        "acc": 53.8
+      },
+      "GBPJPY": {
+        "trades": 1621,
+        "wins": 843,
+        "loss": 778,
+        "acc": 52.0
+      },
+      "CHFJPY": {
+        "trades": 1576,
+        "wins": 800,
+        "loss": 776,
+        "acc": 50.8
+      },
+      "EURCAD": {
+        "trades": 1577,
+        "wins": 852,
+        "loss": 725,
+        "acc": 54.0
+      },
+      "GBPCHF": {
+        "trades": 1571,
+        "wins": 826,
+        "loss": 745,
+        "acc": 52.6
+      },
+      "GBPNZD": {
+        "trades": 1584,
+        "wins": 845,
+        "loss": 739,
+        "acc": 53.3
+      },
+      "NZDUSD": {
+        "trades": 1616,
+        "wins": 860,
+        "loss": 756,
+        "acc": 53.2
+      }
+    },
+    "total": {
+      "trades": 17888,
+      "wins": 9455,
+      "loss": 8433,
+      "acc": 52.9
+    }
+  },
+  "skill-34": {
+    "per_market": {
+      "EURUSD": {
+        "trades": 1222,
+        "wins": 574,
+        "loss": 648,
+        "acc": 47.0
+      },
+      "GBPUSD": {
+        "trades": 1192,
+        "wins": 614,
+        "loss": 578,
+        "acc": 51.5
+      },
+      "USDJPY": {
+        "trades": 1211,
+        "wins": 702,
+        "loss": 509,
+        "acc": 58.0
+      },
+      "AUDUSD": {
+        "trades": 1638,
+        "wins": 894,
+        "loss": 744,
+        "acc": 54.6
+      },
+      "USDCAD": {
+        "trades": 1622,
+        "wins": 835,
+        "loss": 787,
+        "acc": 51.5
+      },
+      "EURGBP": {
+        "trades": 1618,
+        "wins": 807,
+        "loss": 811,
+        "acc": 49.9
+      },
+      "GBPJPY": {
+        "trades": 1620,
+        "wins": 844,
+        "loss": 776,
+        "acc": 52.1
+      },
+      "CHFJPY": {
+        "trades": 1609,
+        "wins": 864,
+        "loss": 745,
+        "acc": 53.7
+      },
+      "EURCAD": {
+        "trades": 1667,
+        "wins": 882,
+        "loss": 785,
+        "acc": 52.9
+      },
+      "GBPCHF": {
+        "trades": 1613,
+        "wins": 855,
+        "loss": 758,
+        "acc": 53.0
+      },
+      "GBPNZD": {
+        "trades": 1599,
+        "wins": 830,
+        "loss": 769,
+        "acc": 51.9
+      },
+      "NZDUSD": {
+        "trades": 1634,
+        "wins": 840,
+        "loss": 794,
+        "acc": 51.4
+      }
+    },
+    "total": {
+      "trades": 18245,
+      "wins": 9541,
+      "loss": 8704,
+      "acc": 52.3
+    }
+  },
+  "trader-exit": {
+    "per_market": {
+      "EURUSD": {
+        "trades": 1168,
+        "wins": 584,
+        "loss": 584,
+        "acc": 50.0
+      },
+      "GBPUSD": {
+        "trades": 1138,
+        "wins": 670,
+        "loss": 468,
+        "acc": 58.9
+      },
+      "USDJPY": {
+        "trades": 1181,
+        "wins": 613,
+        "loss": 568,
+        "acc": 51.9
+      },
+      "AUDUSD": {
+        "trades": 1606,
+        "wins": 835,
+        "loss": 771,
+        "acc": 52.0
+      },
+      "USDCAD": {
+        "trades": 1591,
+        "wins": 828,
+        "loss": 763,
+        "acc": 52.0
+      },
+      "EURGBP": {
+        "trades": 1595,
+        "wins": 793,
+        "loss": 802,
+        "acc": 49.7
+      },
+      "GBPJPY": {
+        "trades": 1604,
+        "wins": 832,
+        "loss": 772,
+        "acc": 51.9
+      },
+      "CHFJPY": {
+        "trades": 1633,
+        "wins": 859,
+        "loss": 774,
+        "acc": 52.6
+      },
+      "EURCAD": {
+        "trades": 1553,
+        "wins": 821,
+        "loss": 732,
+        "acc": 52.9
+      },
+      "GBPCHF": {
+        "trades": 1577,
+        "wins": 808,
+        "loss": 769,
+        "acc": 51.2
+      },
+      "GBPNZD": {
+        "trades": 1608,
+        "wins": 834,
+        "loss": 774,
+        "acc": 51.9
+      },
+      "NZDUSD": {
+        "trades": 1614,
+        "wins": 828,
+        "loss": 786,
+        "acc": 51.3
+      }
+    },
+    "total": {
+      "trades": 17868,
+      "wins": 9305,
+      "loss": 8563,
+      "acc": 52.1
+    }
+  }
+}
