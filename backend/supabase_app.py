@@ -214,6 +214,11 @@ async def candles(symbol,limit=500):
             by_time={r["candle_time"]:r for r in fallback}
             by_time.update({r["candle_time"]:r for r in rows})
             rows=sorted(by_time.values(),key=lambda r:r["candle_time"],reverse=True)[:bounded]
+    # Canonicalize the same Twelve Data provider spelling used by validated model artifacts.
+    # This is a name normalization only; it does not change candle values or provider provenance.
+    for row in rows:
+        if row.get("source") == "Twelve Data":
+            row["source"] = "TwelveData"
     # Prefer the live SiftingIO tick-mid minute bars when they are newer.
     # Keep source attribution; never relabel one provider as another.
     compact=symbol.replace("/","")
@@ -1004,7 +1009,7 @@ async def build_prediction(symbol:str,duration_minutes:int):
     up_probability=0.5; down_probability=0.5; version="abstain-v1"
     model_rows=await db_get("fx_model_artifacts",{
         "select":"version,source,artifact,artifact_sha256,test_samples,test_accuracy,test_brier,status",
-        "symbol":"eq.EUR/USD","duration_minutes":f"eq.{duration_minutes}",
+        "symbol":f"eq.{symbol}","duration_minutes":f"eq.{duration_minutes}",
         "source":f"eq.{latest['source']}","status":"eq.ACTIVE",
         "order":"created_at.desc","limit":"1"
     })
