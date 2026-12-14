@@ -1,0 +1,22 @@
+# Deployment Checklist
+
+- [ ] UI matches Q-bot.html (228K) exactly - diff preserved
+- [ ] No Math.random fabricating candles (grep 0)
+- [ ] Market labels: Live market prediction, not Simulated OTC
+- [ ] Credentials via env/Vault, not frontend
+- [ ] 7-day candles table with unique constraint
+- [ ] Ingestion worker running, cleanup cron
+- [ ] Skills 1-33 executable, Skill 39 rules 1-8 persistent
+- [ ] Get Signal 1-2s first check, 2m timeout, stable Expiry bar
+- [ ] Flash independent 19/20 purple, 1-30m no schedule
+- [ ] Chart prediction line entry->expiry synced zoom/scroll
+- [ ] Expires In UTC-synced, tabular-nums stable
+- [ ] Real WIN/LOSS/FLAT only, Stop cancel exclusion
+- [ ] History persistent, Analytics, Watchlist home market
+- [ ] IST/UTC sync, profile/notifications genuine
+- [ ] CSV/PDF reports
+- [ ] Responsive 10 sizes, liquid animations
+- [ ] Performance: no DOM rebuild on tick, paint only
+- [ ] Error handling: all fail-closed labels
+- [ ] Testing: backtest chronological, no look-ahead
+- [ ] ZIP delivery ready

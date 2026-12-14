@@ -1,57 +1,67 @@
-# Vektor Live Integration — A to Z
+# Live Market Integration Guide
 
-## 1. Current State vs Live
-- **Live app now:** `web/index.html` static singlefile (mock OTC, `Market paused`, 86-bar `closes.json`)
-- **Live real:** Backend `app.py` + `fx_candles` + `fx_model_artifacts` → real `BUY/SELL/NO SIGNAL`
+## Architecture (Genuine Data Only)
 
-## 2. Enable Live Mode (Frontend)
+```
+Frontend (web/index.html) --fetch--> Backend FastAPI (/api/market/:pair/candles)
+Backend --> Twelve Data (api.twelvedata.com/time_series) via server-side proxy
+Backend --> Supabase Postgres (candles table, 7-day rolling)
+Frontend NEVER holds API keys
+```
+
+## Credentials
+
+Set in environment (never frontend):
+
 ```bash
-cd web/qbot-source
-cp .env.example.live .env
-# edit:
-VITE_LIVE_MODE=true
-VITE_API_BASE=https://vektor-backend.up.railway.app  # your Railway
-npm run build  # creates dist/ → copy to web/index.html via export.mjs
+export TWELVEDATA_API_KEY="your_key"
+export DATABASE_URL="postgresql://..." # Supabase, or sqlite fallback
+export SUPABASE_URL / SUPABASE_KEY for direct rest
 ```
 
-## 3. Backend Live Requirements
-- `DATABASE_URL` must be Supabase Postgres (not sqlite). Set in Railway:
-  `DATABASE_URL=postgresql://postgres.[ref]:[password]@aws-0-ap-south-1.pooler.supabase.com:6543/postgres`
-- Ensure `fx_candles` has <90s fresh candles for EUR/USD, otherwise `/predictions` returns 409.
-- Train models once:
-  ```bash
-  curl -X POST https://your-backend/admin/train/EUR%2FUSD/1 -H "x-admin-token: $ADMIN_TOKEN"
-  # repeat for 3,5,15,30
-  ```
+Configure via /admin/config/market UI (writes to Vault, not localStorage).
 
-## 4. Live Features Mapping
-| UI Feature | Live Source | Endpoint |
-|---|---|---|
-| **AI Prediction** | `backend/app.py /predictions/auto/{symbol}` | `useLiveSignal` — single slot, `renewalDelay 3s` kept |
-| **Chart 12 OTC 80%** | `supabase.fx_candles` via `/market/{symbol}` | `useLiveMarkets` 15s poll |
-| **History** | `GET /predictions?limit=50` | Replace `history.json` |
-| **Analytics WinRate** | `GET /analytics` | `Reports.tsx` tally → backend accuracy |
-| **Watchlist** | Supabase `watchlist` table (new) | `Ws("watchlist")` → Supabase sync |
-| **AccountSummary** | `live_ingestion.py` equity (if broker) | Optional |
+## Endpoints
 
-## 5. Vercel Proxy (so browser avoids CORS)
-Add `vercel.json` at root:
-```json
-{
-  "rewrites": [{ "source": "/api/:path*", "destination": "https://your-backend.up.railway.app/:path*" }]
-}
-```
-Then `VITE_API_BASE=/api`
+- `GET /api/market/:pair/candles?interval=1m&limit=800` -> 13 supported pairs, 6 intervals
+- `GET /api/market/:pair/quote`
+- `GET /api/market/health`
+- `POST /api/market/predict` -> skills 1-33 + 39, fail-closed
+- `POST /admin/candles/import` (CSV, admin token)
+- `GET /predictions`, `GET /analytics`, `POST /predictions/evaluate`
 
-## 6. Ingestion “Real” Checklist
-- `ingestion_worker.py` cron every 60s → TwelveData + Dukascopy → Supabase
-- Verify: `select max(candle_time) from fx_candles where symbol='EUR/USD'` is <2min old
-- CircuitBreaker `tls_handshake_failed` already handled
+## Frontend Fail-Closed Labels
 
-## 7. Go-Live Order
-1. Deploy backend to Railway with Supabase URL + ADMIN_TOKEN
-2. Backfill 2000 candles, train 1m model
-3. Flip frontend `VITE_LIVE_MODE=true`, rebuild, push to `arena/00fc4f5d-vector-trading`
-4. Vercel auto-builds `dpl_*` → Promote to Production (1 click)
+If market data unavailable (401, 429, 503, gaps):
+- Header shows "Connecting..." / "Reconnecting..."
+- Chart shows "Data unavailable" or "Insufficient data" (never fake)
+- Get Signal shows "No valid signal" after 2m timeout
+- Flash shows "Standby"
 
-Live test: `/health` should return `market_connected: true` and `/predictions/auto/EUR/USD` returns `UP`/`DOWN`/`NO SIGNAL`.
+## 7-Day Storage
+
+- Table `candles(symbol, interval, candle_time, open, high, low, close, volume, source)` PK (symbol,interval,candle_time)
+- Ingestion worker `live_ingestion_worker.py` polls every 10s for 1m
+- Cron `cleanup_old_candles()` DELETE WHERE candle_time < NOW() - 7 days
+- Predictions retained separately, never auto-deleted
+
+## Skills 1-33 + 39
+
+- Each skill in `backend/skills/*.py` implements execute(candles, context)
+- Skill 20 (Repeated Candle) isolated for Flash only
+- Skill 39: `backend/skill39.py` Rules 1-8, weight 0.92 after 2 fails, 72% min after 3, persistent in `skill_performance` + `skill_learning_log`
+
+## Production Deploy
+
+1. Acquire licensed FX feed (Twelve Data recommended, verified endpoint)
+2. Create Supabase project, apply `backend/db/schema.sql`
+3. Set env vars, deploy FastAPI (Railway/Fly/Render)
+4. Deploy `web/index.html` to Vercel/Netlify with `API_BASE` pointing to backend
+5. Start ingestion worker as separate service
+
+## Testing
+
+- Chronological backtest: `tests/test_backtest.py` (no look-ahead)
+- Verify settlement uses exact expiry candle (no future leak)
+- Verify flash isolation (19/20, purple marker)
+- Verify status labels when feed down

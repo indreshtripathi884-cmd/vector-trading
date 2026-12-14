@@ -253,7 +253,9 @@ def health():
     with engine.connect() as db: n=db.execute(text('SELECT COUNT(*) FROM candles')).scalar()
     return {'service':'online','market_candles':n,'market_connected':False,'note':'Import licensed one-minute OHLC; no live provider configured'}
 
+from api.market import router as market_router
 from configuration import router as configuration_router
+app.include_router(market_router)
 app.include_router(configuration_router)
 
 from fastapi.responses import FileResponse
