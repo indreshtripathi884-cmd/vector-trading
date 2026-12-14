@@ -283,22 +283,31 @@ function renderLiveStatus(){
     plot.appendChild(div);
   }
 }
-function historyFromLive(){
-  // rebuild historyRows from live where possible, else empty with notice
-  historyRows = [];
-  // flash will be derived from live 1m
+async function historyFromLive(){
+ try {
+  const rows=await backendRequest('predictions',{params:{limit:200}});
+  const mapped=(Array.isArray(rows)?rows:[]).map(p=>{
+   const i=pairs.indexOf(p.symbol); if(i<0)return null;
+   const entry=Number(p.entry_price), exit=Number(p.actual_price);
+   const win=p.outcome==='CORRECT'?true:p.outcome==='INCORRECT'?false:null;
+   return {...p,i,t:new Date(p.created_at||p.issue_time).getTime(),p:Number(p.duration_minutes||p.duration||3),
+    d:Number.isFinite(entry)?(entry-prices[i])/pip(i):0,exit:Number.isFinite(exit)?(exit-prices[i])/pip(i):undefined,
+    b:p.direction==='UP',win,conf:Math.round(Math.max(Number(p.up_probability||0),Number(p.down_probability||0))*100),
+    votes:Math.round(Math.max(Number(p.up_probability||0),Number(p.down_probability||0))*20),result_status:p.result_status||'PENDING'};
+  }).filter(Boolean);
+  historyRows=mapped.sort((a,b)=>b.t-a.t); tickets={};
+  for(const a of historyRows)if(a.result_status==='PENDING'&&a.win===null&&(a.direction==='UP'||a.direction==='DOWN')&&endOf(a)>now()&&!tickets[a.i])tickets[a.i]=a;
+  historyError='';
+ } catch(e) { historyError=String(e.message||e); }
 }
 function setupLivePolling(){
-  setInterval(async ()=>{
-    try{
-      let intervalName = interval<1?'10s':interval<60?interval+'m':interval/60+'h';
-      let param = intervalName==='10s'?'1m':intervalName;
-      let arr = await fetchMarketData(pairs[pair], param, 800);
-      book[pair][interval]=arr;
-      if(arr.length) quotes[pair]=arr.at(-1).c;
-      tick();
-    }catch(e){ liveError=e.message; }
-  }, 5000);
+ if(livePollTimer)clearInterval(livePollTimer);
+ if(historyPollTimer)clearInterval(historyPollTimer);
+ livePollTimer=setInterval(async()=>{
+  try{const name=interval<60?interval+'m':interval/60+'h';const arr=await fetchMarketData(pairs[pair],name,800,true);book[pair][interval]=arr;liveReady=arr.length>1;liveError='';render();if(!arr.length)renderLiveStatus()}
+  catch(e){liveError=String(e.message||e);renderLiveStatus()}
+ },15000);
+ historyPollTimer=setInterval(async()=>{await historyFromLive();if(page>=2)render()},15000);
 }
 // Live initialization is deferred until all market state is declared.
 
@@ -309,7 +318,7 @@ let page=0,pair=homeMarket(),seen=false,interval=1,ema=true,grid=true,volume=tru
 function rand(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
 const frames=[1,5,15,30,60,240],frameName=v=>v<1?'10s':v<60?v+'m':v/60+'h',book={},quotes=pairs.map(()=>0),velocity=pairs.map(()=>0),livePrice=i=>fmt(i,quotes[i]);let signalEntry=0,barColor='#32d6a1';
 let historyRows=[],tickets={},markers=true,focusRow=null,viewed;period=1;
-const dur=v=>v===.5?'30s':v+'m',endOf=a=>a.t+a.p*60000,outcome=a=>a.cancelled?'Cancelled':a.win===null?'Flat':a.win?'Win':'Loss',tone=a=>a.cancelled?'cancelled':a.win===null?'muted':cl(a.win),rate=rows=>{let z=rows.filter(a=>!a.cancelled&&a.win!==null);return z.length?Math.round(100*z.filter(a=>a.win).length/z.length)+'%':'—'},move=a=>a.cancelled?'—':a.exit===a.d?'Flat':a.exit>a.d?'Up':'Down';
+const dur=v=>v===.5?'30s':v+'m',endOf=a=>a.t+a.p*60000,outcome=a=>a.cancelled?'Cancelled':a.result_status==='PENDING'?'Pending':a.direction==='NO SIGNAL'?'No signal':a.outcome==='INVALID DATA'?'Invalid data':a.win===null?'Flat':a.win?'Correct':'Wrong',tone=a=>a.cancelled?'cancelled':a.result_status==='PENDING'?'muted':a.win===null?'muted':cl(a.win),rate=rows=>{let z=rows.filter(a=>!a.cancelled&&a.win!==null);return z.length?Math.round(100*z.filter(a=>a.win).length/z.length)+'%':'—'},move=a=>a.cancelled?'—':a.exit===a.d?'Flat':a.exit>a.d?'Up':'Down';
 function settle(a,v){a.exit=v;a.win=v===a.d?null:(v>a.d)===a.b;historyRows.unshift(a)}
 const pulseIcon='<svg viewBox="0 0 26 24" fill="none"><path d="M1 13.6c1.5 0 1.7 3.4 3 3.4 2.1 0 2-9.5 4-9.5S9.6 22 12 22s2.2-20 4.6-20c2.2 0 1.7 14.1 3.6 14.1 1.5 0 1.6-5.4 3-5.4.9 0 1.2 1.4 1.8 1.4" stroke="currentColor" stroke-width="2"/></svg>';
 function spark(i){let r=rand(i+91),y=21,points=Array.from({length:36},(_,j)=>y+=r()*10-5+(pct[i]>0?-.65:.6)),lo=Math.min(...points),hi=Math.max(...points),a=points.map((v,j)=>`${2*j},${3+26*(v-lo)/(hi-lo)}`).join(' '),color=`var(--${cl(pct[i]>0)})`;return `<svg class=spark viewBox="0 0 70 33" preserveAspectRatio=none><defs><linearGradient id=s${i} x2=0 y2=1><stop stop-color="${color}" stop-opacity=".24"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><polygon points="0,33 ${a} 70,33" fill="url(#s${i})"/><polyline points="${a}" fill=none stroke="${color}" stroke-width="1.4"/></svg>`}
@@ -414,12 +423,21 @@ let bar=scan?`<small id=stage>Reading candles</small><div class=segments>${'<i><
 let params=a?item('target','Entry price',fmt(pair,a.d))+item('timer','AI duration',dur(a.p))+item('clock-3','Start · UTC',time(a.t))+item('scan-line','Expiry · UTC',time(endOf(a))):item('timer','AI duration','Auto · 30s – 3m')+item('layers','Analysis window','320 candles')+scoreControl(scan)+item('activity','Market','Live OTC');
 return `<section class="card signal">${wave(b)}<div class=spread><h2 class=row>${badge('chip')}<span class=aiHeading>AI Signal<small>Live Prediction by Qpoxy Ai</small></span></h2>${ib('info','info()','About AI signals')}</div><div class="direction row ${a?cl(b):scan?'lime':last&&!miss?tone(last):'white'}">${a?ic(b?'trending-up':'trending-down'):''}${heading}</div><div class=muted>${desc}</div>${status}${bar}${a?'<small class=meta>Pattern agreement, not a win probability</small>':''}<div class=params>${params}</div><div class="auto spread">Auto next signal${sw(repeat[pair],'repeat[pair]=!repeat[pair];render()')}</div>${scan?bt('<span class=waitSkin>Please Wait<svg class=waitEdge aria-hidden=true><rect pathLength="100"/><rect pathLength="100"/><rect pathLength="100"/></svg></span>','stopScan()','primary stopPill','Please Wait · Tap to stop scan'):a?bt(ic('timer')+'Expires in <span class=timerValue>'+countdown(a)+'</span>','running()','primary expiryPill'):getSignalButton()}${a?stopButton():''}${last&&!scan&&!a?bt('View last result '+ic('arrow-right'),`details(${historyRows.indexOf(last)})`,'lastResult'):''}</section>`}
 function stopScan(){delete scans[pair];repeat[pair]=false;render()}
-function generate(i=pair,automatic=false){if(flash||tickets[i]||scans[i])return;delete missed[i];let job=scans[i]={start:now(),min:threshold,checks:0};if(i===pair){focusRow=null;markers=true;offset=0}render();
-function check(){if(scans[i]!==job)return;let elapsed=now()-job.start;if(elapsed>=scanMs){delete scans[i];missed[i]=true;repeat[i]=false;render();return}
-let result=predict(i);job.checks++;job.required=job.min||result.autoMin;job.score=result.conf;
-if(result.conf<job.required){job.previous={score:result.conf,min:job.required};setTimeout(check,Math.min(1000,scanMs-elapsed));return}
-delete scans[i];tickets[i]={...result,i,t:now(),d:quotes[i],required:job.required,automatic,manualMin:!!job.min,checks:job.checks,previous:job.previous};if(i===pair){offset=0;markers=true;focusRow=null}render();if(pair===i&&page===0&&innerWidth<=950&&!dlg.open&&!full)$('.market').scrollIntoView({behavior:'smooth',block:'start'})}
-setTimeout(check,1150)}
+async function generate(i=pair,automatic=false){
+ if(tickets[i]||scans[i])return;
+ const bars=book[i]&&book[i][1]||[];
+ if(bars.length<60){missed[i]='NO SIGNAL · Fewer than 60 verified 1-minute candles';render();return}
+ let token='';try{token=localStorage.getItem('qpoxy_qbot_access_token')||localStorage.getItem('vektor_access_token')||localStorage.getItem('sb-access-token')||''}catch{}
+ if(!token){missed[i]='SIGN IN REQUIRED · Sign in to request a validated prediction';render();return}
+ delete missed[i];const job=scans[i]={start:now(),checks:0,min:3};if(i===pair){focusRow=null;markers=true;offset=0}render();
+ try{
+  const result=await backendRequest('predictions/auto/'+pairs[i],{method:'POST',params:{duration_minutes:3,chart_frame:1},body:{}});
+  if(result.status==='BLOCKED'||result.direction==='NO SIGNAL'||result.direction==='INVALID SOURCE')missed[i]=result.reason||result.status||'NO SIGNAL · Backend rejected the setup';
+  else if(result.direction!=='UP'&&result.direction!=='DOWN')missed[i]='NO SIGNAL · Backend returned no validated direction';
+  await historyFromLive();
+ }catch(e){missed[i]=String(e.message||e).slice(0,180)}
+ finally{delete scans[i];render()}
+}
 function stopButton(){return bt(ic('x')+'Stop Signal','confirmStop()','cancelSignal')}
 function confirmStop(){let a=tickets[pair];if(!a)return;modal('Stop signal?',`<div id=activeModal class="spread summary">${mini(pair)} ${pairs[pair]} <b class="timerValue push">${countdown(a)}</b></div><p>This removes the entry line and marker, and turns off Auto next signal for this pair. Only History will show the signal as <b class=cancelled>Cancelled</b>.</p>`+bt('Stop Signal',`cancelTicket(${a.i},${a.t})`,'primary stopConfirm')+bt('Keep running','dlg.close()','lastResult'))}
 function cancelTicket(i,t){let a=tickets[i];if(!a||a.t!==t)return;let stamp=now();if(stamp>=endOf(a)){tick();return}delete tickets[i];delete finished[i];repeat[i]=false;historyRows.unshift({...a,cancelled:stamp});dlg.close();render()}
@@ -479,9 +497,9 @@ function locate(){let a=viewed;pair=a.i;markers=true;focusRow=a;lines=[];zoom=1;
 function info(){modal('Live Market','<p>Live market feed via SiftingIO → Supabase (1-minute candles) + Twelve Data history. No simulated candles — fail-closed if feed down.</p><p>The model compares 30s, 1m and 3m. Auto requires 60–70% agreement depending on similarity. Manual mode uses your chosen minimum. The first check takes about a second, and scanning stops after two minutes. Agreement is not a probability of winning. Only the price at expiry determines the result.</p>'+bt('Got it','dlg.close()','primary'))}function notes(){seen=true;render();modal('Notifications','<h3>Weekend session</h3><p>Regular forex markets are closed. OTC charts use live authorized candles.</p><h3>Prediction results</h3><p>Review recent live signals and their outcomes.</p>'+bt('Open history','go(2)','primary'))}
 function settings(k){modal(k?'Indicators':'Chart settings',(k?[['EMA 9 & 21','ema',ema],['Volume','volume',volume]]:[['Past signals','markers',markers],['Grid lines','grid',grid],['Drawing mode','draw',draw]]).map(([t,v,s])=>`<div class="entry spread">${t}${sw(s,`${v}=!${v};render();settings(${k})`)}</div>`).join('')+(k?bt(ic('layers')+' Auto Draw layers','layerMenu()','lime'):'')+bt('Done','dlg.close()','primary'))}
 let data=[],observer,paint,more=10;
-function seed(pair,interval,stamp){let r=rand(891+pair*71+interval),path=[-24,-20,-23,-15,-12,-18,-15,-22,-25,-19,-20,-11,-8,-10,-6,-3,-9,-11,-8,-14,-10,-12,-4,-1,-5,1,4,0],v=-25,e=-25,f=-25,k=(pct[pair]>0?1:-1)*Math.sqrt(Math.max(interval,2)/5),base=Math.floor(stamp/(interval*60000))*(interval*60000);return Array.from({length:320},(_,j)=>{let a=(j-211)/4,idx=Math.floor(a),o=v;if(a<0)v+=(-24-v)*.07+r()*6-3;else v=path[idx]+((path[idx+1]??0)-path[idx])*(a-idx)+(r()-.5)*3.8;if(j==319)v=0;let u=o*k,c=v*k;e+=.2*(c-e);f+=(c-f)/11;return {o:u,c,h:Math.max(u,c)+Math.abs(k)*(.3+r()*2.1),l:Math.min(u,c)-Math.abs(k)*(.3+r()*2),e,f,vol:r()*17+Math.abs(o-v)*3,t:base-(319-j)*(interval*60000)}})}
+function seed(){return []}
 function reset(){focusRow=null;more=10;offset=0;zoom=1;lines=[];render()}function scale(k){zoom=Math.max(.55,Math.min(3,zoom*k));paint()}
-function setup(){data=series();let el=$('canvas'),ctx=el.getContext('2d'),tip=$('#tip'),dx,first,ys,y0,start,drag,cursor,temp;
+function setup(){data=series();if(!data||data.length<2){const el=$('canvas');if(el){const c=el.getContext('2d');c.clearRect(0,0,el.width,el.height)}return}let el=$('canvas'),ctx=el.getContext('2d'),tip=$('#tip'),dx,first,ys,y0,start,drag,cursor,temp;
 paint=()=>{if(!el.isConnected)return;let W=el.clientWidth,H=el.clientHeight,R=devicePixelRatio||1;el.width=W*R;el.height=H*R;ctx.scale(R,R);let w=W-(W<500?68:80),n=Math.max(15,Math.floor(Math.min(109,w/7.5)/zoom)),end=320-(offset=Math.max(0,Math.min(320-n,offset)));first=end-n;let arr=data.slice(first,end),ticket=tickets[pair],ref=ticket&&!offset?ticket.d:arr[0].c,max=Math.max(ref,...arr.map(a=>a.h)),min=Math.min(ref,...arr.map(a=>a.l)),range=max-min||1;dx=w/(n+2);const short=H<265,volScale=short?Math.min(.55,H/360):1,pinY=H-(short?48+Math.ceil(volume?35*volScale:0):volume?108:70),pad=short?(ticket?28:18):48;el.parentElement.classList.toggle('short',short);ys=Math.max(8,(markers||ticket||focusRow?pinY-6:H-33-(volume?35*volScale:0))-pad)/range;y0=pad+max*ys;let x=i=>(i+.65)*dx,y=v=>y0-v*ys,line=(a,b,c,d,col,width=1)=>{ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=width;ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()},text=(t,a,b,col='#9096a2')=>{ctx.fillStyle=col;ctx.fillText(t,a,b)};ctx.font='11px Inter, sans-serif';ctx.textBaseline='middle';const quote=v=>(prices[pair]+v*pip(pair)).toFixed(jp(pair)?3:6), currentY=y(arr.at(-1).c);
 let raw=(W<500?32:43)/Math.max(ys,.01),unit=10**Math.floor(Math.log10(raw)),step=Math.max(.1,unit*[1,1.5,2,2.5,3,4,5,6,8,10].find(t=>t>=raw/unit)),origin=prices[pair]/pip(pair),start=Math.floor((origin+max+7/ys)/step)*step-origin;
 ctx.save();ctx.textAlign='right';ctx.setLineDash([3,4]);ctx.font=(W<500?'10.5':'11.5')+'px Inter,sans-serif';for(let v=start;v>=min-6/ys;v-=step){let py=y(v);if(grid)line(0,py,w,py,'#2b2e35');if(Math.abs(py-currentY)>17&&(offset||py<currentY||py>currentY+31))text(quote(v),W-7,py,'#959aa5')}ctx.restore();for(let i=3;i<n;i+=Math.ceil(81/dx)){if(grid)line(x(i),32,x(i),H-25,'#24272d');text(time(arr[i].t).slice(0,5),x(i)-13,H-13)}
@@ -492,22 +510,9 @@ if(ticket&&!offset){let entry=y(ticket.d),pos=x(Math.floor((ticket.t-arr[0].t)/(
 placePins(arr,x,y,w,H,dx,line,pinY,short);if(cursor&&!drag&&!draw){let [a,b]=cursor,j=Math.max(0,Math.min(n-1,Math.floor(a/dx))),c=arr[j];line(x(j),25,x(j),H-24,'#9999');line(0,b,w,b,'#9999');tip.hidden=false;tip.style.left=(a>w/2?10:w-135)+'px';tip.innerHTML=`${time(c.t)} UTC<br>${c.c>c.o?'Up':c.c<c.o?'Down':'Flat'} · ${Math.abs(c.c-c.o).toFixed(1)} pips`}else tip.hidden=true};observer?.disconnect();observer=new ResizeObserver(paint);observer.observe(el);paint();let coord=e=>[data[first].t+(e.offsetX/dx-.65)*interval*60000,(y0-e.offsetY)/ys];el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);start=coord(e);drag=[e.offsetX,offset]};el.onpointermove=e=>{cursor=[e.offsetX,e.offsetY];if(drag){if(draw){if(temp&&pen===5)temp.pts.push(coord(e));else temp={type:pen,pts:[start,coord(e)]}}else offset=drag[1]+Math.round((e.offsetX-drag[0])/dx)}paint()};el.onpointercancel=()=>{temp=drag=cursor=null;paint()};el.onpointerup=e=>{if(draw&&drag&&!temp&&[1,2].includes(pen))temp={type:pen,pts:[start,start]};if(temp)lines.push(temp);let added=!!temp;temp=drag=null;if(added)render();else paint()};el.onpointerleave=()=>{cursor=null;paint()};el.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.12:.89)}}
 function remaining(t){let sec=Math.max(0,Math.ceil((t+interval*60000-now())/1000));return (sec>=3600?Math.floor(sec/3600)+':':'')+String(Math.floor(sec/60)%60).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
 function series(){return book[pair][interval]}
-const startTime=now();pairs.forEach((_,i)=>{book[i]={};for(let m of frames){let h=book[i][m]=seed(i,m,startTime);let a=h.at(-1);a.h=Math.max(a.o,0)+0.4;a.l=Math.min(a.o,0)-0.4;a.vol=5}});
-for(let i=0;i<pairs.length;i++){
- const h=book[i][1/6];let lastEnd=0;
- for(let back of [245,207,170,130,101,80,60,42,24,7]){
-   let from=Math.max(319-back,lastEnd),previous=null;
-   for(let j=from;j<Math.min(319,from+6);j++){
-     const res=predict(i,h.slice(0,j));
-     if(res.conf<res.autoMin){previous={score:res.conf,min:res.autoMin};continue}
-     const exit=j+Math.round(res.p*6);if(exit>319)break;
-     let a={...res,i,t:h[j].t,d:Math.round(h[j-1].c*10)/10,required:res.autoMin,replay:true,checks:j-from+1,previous};
-     settle(a,Math.round(h[exit-1].c*10)/10);lastEnd=exit;break
-   }
- }
-}
-historyRows.sort((a,b)=>b.t-a.t);
-const flashes=read('flash-selective-v2',[]).slice(0,10);
+for(let i=0;i<pairs.length;i++){book[i]={};for(let m of frames)book[i][m]=[];}
+const flashes=[];
+
 let flash=null,checkedAt=0,checkedPair=-1;
 function flashChoice(i){
  const h=book[i][1],m=h.map(z=>z.c),last=m.length-1,fast=book[i][1/6],q=quotes[i];
@@ -526,23 +531,23 @@ function flashStart(stamp=now()){
  flash={...pick,i:pair,t:stamp,d:quotes[pair]};return true
 }
 function updateFlashView(){render();if(dlg.open&&$('#flashPanel'))flashPanel()}
-function flashTick(stamp){if(flash){if(stamp<endOf(flash))return;let a=flash,v=quotes[a.i];if(stamp-endOf(a)<3000){flashes.unshift({...a,exit:v,win:v===a.d?null:(v>a.d)===a.b});flashes.splice(10);save('flash-selective-v2',flashes)}flash=null;checkedAt=stamp;checkedPair=pair;updateFlashView();return}
+function flashTick(stamp){return; if(flash){if(stamp<endOf(flash))return;let a=flash,v=quotes[a.i];if(stamp-endOf(a)<3000){flashes.unshift({...a,exit:v,win:v===a.d?null:(v>a.d)===a.b});flashes.splice(10);save('flash-selective-v2',flashes)}flash=null;checkedAt=stamp;checkedPair=pair;updateFlashView();return}
  if((stamp-checkedAt>=3000||checkedPair!==pair)&&flashStart(stamp))updateFlashView()}
 function flashRate(){return rate(flashes)}
-function flashWidget(){let a=flash;return `<section id=flashBox><button class=flashBrand onclick="flashPanel()"><span class=flashBolt>${badge('bolt')}</span><div><b>Flash Signal</b><small>${a?pairs[a.i]+' · '+dur(a.p):pairs[pair]+' · Auto'}</small></div></button>${bt(a?`<b class=${cl(a.b)}>${ic(a.b?'arrow-up-right':'arrow-down-right')}${a.b?'Up':'Down'}</b><small>${a.votes*5}% match</small>`:`<b class="flashStatus lime"><i class=pulse></i>${Object.keys(tickets).length||Object.keys(scans).length?'Standby':'Scanning'}</b><small>Auto timing</small>`,'flashPanel()','flashCall','Flash Signal details')}${bt(`<b>${flashRate()} ${ic('chevron-right')}</b><small>Accuracy</small>`,'flashPanel()','flashRate','Flash history and accuracy')}</section>`}
+function flashWidget(){return '';}
 function flashPanel(){let a=flash,w=flashes.filter(z=>z.win).length,l=flashes.filter(z=>z.win===false).length;
  modal('Flash Signal',`<div id=flashPanel>${a?`<div class="flashCurrent spread"><div><b>${pairs[a.i]} · <span class=${cl(a.b)}>${a.b?'↗ Up':'↘ Down'}</span></b><small>${time(a.t)} – ${time(endOf(a))} UTC</small></div><div><b class=lime>${a.votes}/20 match</b><small>${dur(a.p)} duration</small></div></div>`:'<div class="flashCurrent spread"><b>Automatic analysis</b><small>Waiting for a setup</small></div>'}<p>Trend and momentum must agree with at least 19 of 20 similar historical patterns. The model chooses a 1–30 minute duration only when conditions match. There is no fixed schedule.</p><p>95% pattern agreement is not a win probability. These candles are live. Manual and Flash signals cannot run together.</p>
 <div class=spread><h3>Last 10 predictions</h3><b class=lime>${flashRate()} accuracy</b></div><div class=flashSummary>${w} correct · ${l} incorrect · ${flashes.length-w-l} flat</div>${flashes.length?flashes.map((z,j)=>`<button class="flashRow entry" onclick="flashDetails(${j})"><div><b>${pairs[z.i]}</b><small>${time(z.t)} UTC · ${dur(z.p)}</small></div><span class=${cl(z.b)}>${z.b?'↗ Up':'↘ Down'}</span><span class="bg ${tone(z)}">${z.win===null?'Flat':z.win?'Correct':'Incorrect'}</span>${ic('chevron-right')}</button>`).join(''):'<p class=flashEmpty>No completed signals yet. Results appear after a Flash Signal expires.</p>'}<p>Live only. Accuracy = correct ÷ (correct + incorrect). Flat results are excluded. Flash signals stay out of regular History and reports.</p></div>`)}
 
-flashStart();
-function tick(){let stamp=now(),rolled=false,ended=false;flashTick(stamp);for(let a of Object.values(tickets)){if(stamp>=endOf(a)){settle(a,quotes[a.i]);finished[a.i]=a;delete tickets[a.i];ended=true;seen=false;if(a.i===pair){focusRow=a;if(dlg.open&&$('#activeModal'))details(historyRows.indexOf(a))}if(repeat[a.i])setTimeout(()=>{if(repeat[a.i])generate(a.i,true)},2500)}}
-quotes.forEach((v,i)=>{velocity[i]=velocity[i]*.65+(Math.random()-.5)*.45-v*.004;let q=quotes[i]=Math.round((v+velocity[i]+(Math.random()-.5)*.85)*10)/10;
-for(let m of frames){let h=book[i][m],ms=m*60000,t=Math.floor(stamp/ms)*ms,a=h.at(-1);if(a.t<t-320*ms){h.splice(0,h.length,...seed(i,m,stamp));a=h.at(-1)}while(a.t<t){let c=a.c;a={o:c,c,h:c,l:c,t:a.t+ms,vol:1,e:a.e,f:a.f};h.push(a);h.shift();if(i===pair&&m===interval)rolled=true}
-a.h=Math.max(a.h,q);a.l=Math.min(a.l,q);a.c=q;a.vol=Math.min(35,a.vol+Math.abs(q-v)*.35);let prev=h.at(-2);a.e=prev.e+.2*(q-prev.e);a.f=prev.f+(q-prev.f)/11;
-}});
-if($('#pulsePrice')){$('#pulsePrice').textContent=livePrice(pair);$('#indDate').textContent=indiaDate.format(stamp);$('#indTime').textContent=indiaTime(stamp)}if(ended){render();return}
-if(page<2){if(rolled){if(offset)offset++;}paint()}}
-setInterval(tick,390);
+// Local flash predictions are disabled; only backend-validated horizons may publish signals.
+function tick(){
+ const stamp=now();
+ if($('#pulsePrice'))$('#pulsePrice').textContent=(book[pair]&&book[pair][1]&&book[pair][1].length)?livePrice(pair):'—';
+ if($('#indDate'))$('#indDate').textContent=indiaDate.format(stamp);
+ if($('#indTime'))$('#indTime').textContent=indiaTime(stamp);
+ if(page<2&&book[pair]&&book[pair][interval]&&book[pair][interval].length>1)paint();
+}
+setInterval(tick,1000);
 window.onkeydown=e=>{if(e.key=='Escape'&&full&&!dlg.open){full=false;render()}};render();
 function placePins(arr,x,y,w,H,dx,line,pinY,short){let layer=$('#pins'),taken=[],ms=interval*60000,base=arr[0].t,active=tickets[pair],html='',ph=Math.max(1,pinY),pw=short?76:60;if(!layer)return;let rows=new Set([active,focusRow,...(markers?historyRows:[])]);for(let a of rows){if(!a||a.cancelled||a.i!==pair||(!markers&&a!==active))continue;let j=Math.floor((a.t-base)/ms),k=Math.floor((endOf(a)-base-1)/ms);if(j<0||j>=arr.length)continue;let px=x(j),left=Math.round(Math.max(4,Math.min(w-pw-2,px-pw/2)));if(taken.some(n=>Math.abs(n-left)<pw+5))continue;taken.push(left);let pending=a===active,c=pending?'#c0fa59':a.win===null?'#bbb':a.win?'#42dda8':'#ff707e',idx=historyRows.indexOf(a),to=x(Math.min(arr.length-1,k)),top=y(arr[j].l)+3;line(px,top,px,ph,c+'99');line(px,ph-3,to,ph-3,c,2);line(to,ph-6,to,ph,c,2);if(a===focusRow){line(to,ph-3,to,y(arr[Math.min(k,arr.length-1)].l),c+'aa')}
 html+=`<button class="pin ${a===focusRow?'chosen':''}" style="left:${left}px;top:${ph}px;--pin:${c}" onclick="${pending?'running()':`details(${idx})`}" aria-label="${time(a.t)} ${a.b?'Buy':'Sell'} ${dur(a.p)} ${pending?'Active':outcome(a)}"><strong>${a.b?'↗':'↘'} ${dur(a.p)} ${pending?'●':a.win===null?'–':a.win?'✓':'✕'}</strong><small>${time(a.t).slice(0,5)}</small></button>`}
