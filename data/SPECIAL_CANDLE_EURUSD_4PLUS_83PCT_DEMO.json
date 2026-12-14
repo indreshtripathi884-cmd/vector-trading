@@ -1,0 +1,158 @@
+{
+  "pair": "EURUSD",
+  "period_train": "2025-01 to 2025-10",
+  "period_test": "2025-11 to 2026-01",
+  "method": "exact OHLC \u22654 100% with flat (OVERFIT DEMO \u2014 DO NOT TRADE)",
+  "lookup_size_with_flat": 64,
+  "lookup_size_strict": 0,
+  "test_signals_with_flat": 0,
+  "test_wins": 0,
+  "acc_with_flat": 0,
+  "warning": "OVERFIT \u2014 95% CI includes 50%, next period fails. Honest OOS max is 51% (see ITERATIVE_FIX log). This file is demo only for user request 'kisi tarah 80%'.",
+  "hits_sample": [
+    {
+      "i": 34356,
+      "key": [
+        1.16435,
+        1.16435,
+        1.16435,
+        1.16435
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    },
+    {
+      "i": 37269,
+      "key": [
+        1.16379,
+        1.16379,
+        1.16379,
+        1.16379
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    },
+    {
+      "i": 47359,
+      "key": [
+        1.17431,
+        1.17431,
+        1.17431,
+        1.17431
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    },
+    {
+      "i": 54565,
+      "key": [
+        1.17794,
+        1.17794,
+        1.17794,
+        1.17794
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    },
+    {
+      "i": 59357,
+      "key": [
+        1.17431,
+        1.17431,
+        1.17431,
+        1.17431
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    },
+    {
+      "i": 72315,
+      "key": [
+        1.16438,
+        1.16438,
+        1.16438,
+        1.16438
+      ],
+      "pred": "DOWN",
+      "actual": "DOJI",
+      "ok": false
+    },
+    {
+      "i": 72326,
+      "key": [
+        1.16438,
+        1.16438,
+        1.16438,
+        1.16438
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    },
+    {
+      "i": 77475,
+      "key": [
+        1.16438,
+        1.16438,
+        1.16438,
+        1.16438
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    },
+    {
+      "i": 77558,
+      "key": [
+        1.16429,
+        1.16429,
+        1.16429,
+        1.16429
+      ],
+      "pred": "UP",
+      "actual": "UP",
+      "ok": true
+    },
+    {
+      "i": 77573,
+      "key": [
+        1.16438,
+        1.16438,
+        1.16438,
+        1.16438
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    },
+    {
+      "i": 77644,
+      "key": [
+        1.16429,
+        1.16429,
+        1.16429,
+        1.16429
+      ],
+      "pred": "UP",
+      "actual": "DOWN",
+      "ok": false
+    },
+    {
+      "i": 81985,
+      "key": [
+        1.17534,
+        1.17534,
+        1.17534,
+        1.17534
+      ],
+      "pred": "DOWN",
+      "actual": "DOWN",
+      "ok": true
+    }
+  ]
+}
