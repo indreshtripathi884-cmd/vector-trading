@@ -101,7 +101,7 @@ def live_tick():
                     l = min(o,c) * (1 - abs(random.gauss(0, vol*0.2)))
                     h = max(h, o, c)
                     l = min(l, o, c)
-                    prec = 5 if not pair.endswith("JPY") else 3
+                    prec = 2 if pair=="BTC/USD" else (3 if pair.endswith("JPY") else 5)
                     new_candle = {
                         "candle_time": current_min.isoformat().replace("+00:00","Z"),
                         "open": round(o, prec),
@@ -120,7 +120,7 @@ def live_tick():
                     vol = VOL_BASE[pair]
                     # Small tick movement
                     tick = random.gauss(0, vol*0.15)
-                    prec = 5 if not pair.endswith("JPY") else 3
+                    prec = 2 if pair=="BTC/USD" else (3 if pair.endswith("JPY") else 5)
                     new_close = last["close"] * (1 + tick)
                     new_close = round(new_close, prec)
                     last["close"] = new_close
@@ -221,6 +221,15 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_header("Cache-Control", "no-store, max-age=0")
                 self.end_headers()
                 self.wfile.write(json.dumps(resp).encode())
+                return
+            elif "/ticks" in api_path or api_path == "live/ticks":
+                with store_lock:
+                    ticks = {sym: {"price": store[sym][-1]["close"], "time": store[sym][-1]["candle_time"], "high": store[sym][-1]["high"], "low": store[sym][-1]["low"]} for sym in PAIRS}
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Cache-Control", "no-store, max-age=0")
+                self.end_headers()
+                self.wfile.write(json.dumps({"ticks": ticks, "stale": False}).encode())
                 return
             else:
                 # Generic passthrough for other paths
