@@ -1,0 +1,108 @@
+{
+  "2-2": {
+    "signals": 0,
+    "wins": 0,
+    "acc": 0,
+    "combo": [
+      "fx-scanner",
+      "pybroker-indicator-creator"
+    ]
+  },
+  "3-3": {
+    "signals": 319,
+    "wins": 154,
+    "acc": 48.3,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator"
+    ]
+  },
+  "4-4": {
+    "signals": 403,
+    "wins": 200,
+    "acc": 49.6,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34"
+    ]
+  },
+  "5-5": {
+    "signals": 477,
+    "wins": 233,
+    "acc": 48.8,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ]
+  },
+  "6-6": {
+    "signals": 477,
+    "wins": 233,
+    "acc": 48.8,
+    "combo": [
+      "fine-tune",
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ]
+  },
+  "7-7": {
+    "signals": 540,
+    "wins": 272,
+    "acc": 50.4,
+    "combo": [
+      "pybroker-indicator-creator",
+      "fx-scanner",
+      "fx-risk",
+      "skill-34",
+      "trader-exit",
+      "trader-broker",
+      "fine-tune"
+    ]
+  },
+  "8-8": {
+    "signals": 553,
+    "wins": 277,
+    "acc": 50.1,
+    "combo": [
+      "pybroker-indicator-creator",
+      "fx-scanner",
+      "fx-risk",
+      "skill-34",
+      "trader-exit",
+      "trader-broker",
+      "trader-timemachine",
+      "fine-tune"
+    ]
+  },
+  "_meta": {
+    "day": "20250316",
+    "improvement": "MARCH16 100-trade MISTAKE-AVOIDANCE: 2239 prior fades SKIP (not flip) + RSI45-55 choppy zone skip (body<0.6+dist<0.5) + body>0.5 HTF-free for Sunday + London/NY+Sunday-open boost + evergreen 9 only \u2014 UNIQUE, koi copy nahi (previous 15 improvements se alag)",
+    "total_candles_per_pair": {
+      "EURUSD": 476,
+      "GBPUSD": 474,
+      "USDJPY": 473,
+      "AUDUSD": 475,
+      "USDCAD": 480,
+      "EURGBP": 474,
+      "GBPJPY": 474,
+      "CHFJPY": 429,
+      "EURCAD": 454,
+      "GBPCHF": 463,
+      "GBPNZD": 442,
+      "NZDUSD": 480
+    },
+    "used_fades_before": 2239,
+    "new_fades": 244,
+    "total_fades_after": 2483,
+    "method": "SKIP bad fingerprints + choppy zone skip (AVOID not flip)"
+  }
+}
