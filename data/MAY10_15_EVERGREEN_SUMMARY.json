@@ -1,0 +1,131 @@
+{
+  "period": "20250510-20250515 Evergreen 3+ unanimous 5\u00d7100 (10May Sat 0 + 11-15 5 trading)",
+  "daily": {
+    "20250510": {
+      "day_agg": {
+        "evergreen_3plus_unanimous": {
+          "signals": 0,
+          "wins": 0,
+          "acc": 0
+        }
+      },
+      "improvement": "MAY10 Evergreen 3+ unanimous \u2014 Weekend Sat 0 \u2014 UNIQUE",
+      "used_before": 5832,
+      "new_fades": 0,
+      "new_fade_list": [],
+      "total_after": 5832
+    },
+    "20250511": {
+      "day_agg": {
+        "evergreen_3plus_unanimous": {
+          "signals": 1,
+          "wins": 0,
+          "acc": 0.0
+        }
+      },
+      "improvement": "MAY11 Evergreen 3+ unanimous + ATR1.5 \u2014 UNIQUE (har jagah ek hi direction \u22653 skills)",
+      "used_before": 5832,
+      "new_fades": 1,
+      "new_fade_list": [
+        "<35|1.0|3.1"
+      ],
+      "total_after": 5833
+    },
+    "20250512": {
+      "day_agg": {
+        "evergreen_3plus_unanimous": {
+          "signals": 3,
+          "wins": 0,
+          "acc": 0.0
+        }
+      },
+      "improvement": "MAY12 Evergreen 3+ unanimous + London boost + body>0.6 \u2014 UNIQUE",
+      "used_before": 5833,
+      "new_fades": 3,
+      "new_fade_list": [
+        "45-55|1.0|2.4",
+        "<35|1.0|1.5",
+        ">65|1.0|-18.2"
+      ],
+      "total_after": 5836
+    },
+    "20250513": {
+      "day_agg": {
+        "evergreen_3plus_unanimous": {
+          "signals": 2,
+          "wins": 2,
+          "acc": 100.0
+        }
+      },
+      "improvement": "MAY13 Evergreen 3+ unanimous + NY overlap + wick>0.4 \u2014 UNIQUE",
+      "used_before": 5836,
+      "new_fades": 0,
+      "new_fade_list": [],
+      "total_after": 5836
+    },
+    "20250514": {
+      "day_agg": {
+        "evergreen_3plus_unanimous": {
+          "signals": 2,
+          "wins": 1,
+          "acc": 50.0
+        }
+      },
+      "improvement": "MAY14 Evergreen 3+ unanimous + Volume Profile + ATR1.0 \u2014 UNIQUE",
+      "used_before": 5836,
+      "new_fades": 1,
+      "new_fade_list": [
+        "45-55|0.4|6.2"
+      ],
+      "total_after": 5837
+    },
+    "20250515": {
+      "day_agg": {
+        "evergreen_3plus_unanimous": {
+          "signals": 0,
+          "wins": 0,
+          "acc": 0
+        }
+      },
+      "improvement": "MAY15 Evergreen 3+ unanimous + HTF200 + VWAP \u2014 UNIQUE",
+      "used_before": 5837,
+      "new_fades": 0,
+      "new_fade_list": [],
+      "total_after": 5837
+    }
+  },
+  "overall": {
+    "evergreen_3plus_unanimous": {
+      "signals": 8,
+      "wins": 3,
+      "acc": 37.5
+    }
+  },
+  "overall_fades": 5837,
+  "fade_growth": [
+    [
+      "20250510",
+      5832
+    ],
+    [
+      "20250511",
+      5833
+    ],
+    [
+      "20250512",
+      5836
+    ],
+    [
+      "20250513",
+      5836
+    ],
+    [
+      "20250514",
+      5837
+    ],
+    [
+      "20250515",
+      5837
+    ]
+  ]
+}
