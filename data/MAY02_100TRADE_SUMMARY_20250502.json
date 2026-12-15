@@ -1,0 +1,108 @@
+{
+  "2-2": {
+    "signals": 0,
+    "wins": 0,
+    "acc": 0,
+    "combo": [
+      "fx-scanner",
+      "pybroker-indicator-creator"
+    ]
+  },
+  "3-3": {
+    "signals": 14,
+    "wins": 5,
+    "acc": 35.7,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator"
+    ]
+  },
+  "4-4": {
+    "signals": 19,
+    "wins": 8,
+    "acc": 42.1,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34"
+    ]
+  },
+  "5-5": {
+    "signals": 24,
+    "wins": 10,
+    "acc": 41.7,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ]
+  },
+  "6-6": {
+    "signals": 24,
+    "wins": 10,
+    "acc": 41.7,
+    "combo": [
+      "fine-tune",
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ]
+  },
+  "7-7": {
+    "signals": 28,
+    "wins": 10,
+    "acc": 35.7,
+    "combo": [
+      "pybroker-indicator-creator",
+      "fx-scanner",
+      "fx-risk",
+      "skill-34",
+      "trader-exit",
+      "trader-broker",
+      "fine-tune"
+    ]
+  },
+  "8-8": {
+    "signals": 29,
+    "wins": 11,
+    "acc": 37.9,
+    "combo": [
+      "pybroker-indicator-creator",
+      "fx-scanner",
+      "fx-risk",
+      "skill-34",
+      "trader-exit",
+      "trader-broker",
+      "trader-timemachine",
+      "fine-tune"
+    ]
+  },
+  "_meta": {
+    "day": "20250502",
+    "improvement": "MAY02 100TRADE SAME 60% WALA \u2014 H1-zone-skip RSI45-55+body<0.6+wick<0.3 + HTF EMA200 strict + VWAP session reset + spread adaptive 1.2 \u2014 copy of MAY01 intentionally as per user (same 60% wala)",
+    "total_candles_per_pair": {
+      "EURUSD": 1020,
+      "GBPUSD": 1020,
+      "USDJPY": 1019,
+      "AUDUSD": 1020,
+      "USDCAD": 1020,
+      "EURGBP": 1020,
+      "GBPJPY": 1020,
+      "CHFJPY": 1020,
+      "EURCAD": 1020,
+      "GBPCHF": 1020,
+      "GBPNZD": 1020,
+      "NZDUSD": 1020
+    },
+    "used_fades_before": 5560,
+    "new_fades": 19,
+    "total_after": 5579,
+    "method": "SAME 60% wala \u2014 SKIP 5560 + choppy + wick<0.3 + HTF EMA200"
+  }
+}
