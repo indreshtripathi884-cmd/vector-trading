@@ -1,0 +1,3143 @@
+{
+  "20250101": {
+    "date": "20250101",
+    "day_name": "Wednesday 01 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 3,
+        "wins": 1,
+        "acc": 33.3
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 2355,
+        "wins": 1142,
+        "acc": 48.5
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 2311,
+        "wins": 1131,
+        "acc": 48.9
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2282,
+        "wins": 1184,
+        "acc": 51.9
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2282,
+        "wins": 1184,
+        "acc": 51.9
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2709,
+        "wins": 1371,
+        "acc": 50.6
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2767,
+        "wins": 1414,
+        "acc": 51.1
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.6|-0.1",
+        "fails": 12
+      },
+      {
+        "fingerprint": "45-55|0.2|-0.4",
+        "fails": 12
+      },
+      {
+        "fingerprint": "45-55|0.8|-0.0",
+        "fails": 12
+      },
+      {
+        "fingerprint": "55-65|0.6|1.5",
+        "fails": 10
+      },
+      {
+        "fingerprint": "45-55|1.0|1.3",
+        "fails": 10
+      }
+    ],
+    "total_signals": 2282,
+    "fix_used": "Baseline",
+    "next_improvement": "Fade top3: 45-55|0.6|-0.1, 45-55|0.2|-0.4, 45-55|0.8|-0.0 + HTF + spread1.2 → Jan2"
+  },
+  "20250102": {
+    "date": "20250102",
+    "day_name": "Thursday 02 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 612,
+        "wins": 317,
+        "acc": 51.8
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1335,
+        "wins": 685,
+        "acc": 51.3
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3694,
+        "wins": 1849,
+        "acc": 50.1
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3694,
+        "wins": 1849,
+        "acc": 50.1
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2623,
+        "wins": 1320,
+        "acc": 50.3
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2791,
+        "wins": 1406,
+        "acc": 50.4
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.7|0.6",
+        "fails": 13
+      },
+      {
+        "fingerprint": "35-45|0.5|-0.4",
+        "fails": 12
+      },
+      {
+        "fingerprint": "<35|0.0|-2.2",
+        "fails": 10
+      },
+      {
+        "fingerprint": "55-65|0.9|0.5",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.9|-0.4",
+        "fails": 9
+      }
+    ],
+    "total_signals": 3694,
+    "fix_used": "Fix1",
+    "next_improvement": "Common Jan1&2 (e.g., >65|0.1|0.9) + Jan2-only top2 (45-55|0.7|0.6) + spread1.5 → Jan3"
+  },
+  "20250103": {
+    "date": "20250103",
+    "day_name": "Friday 03 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 2,
+        "wins": 1,
+        "acc": 50.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 298,
+        "wins": 160,
+        "acc": 53.7
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 628,
+        "wins": 323,
+        "acc": 51.4
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 1719,
+        "wins": 883,
+        "acc": 51.4
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 1719,
+        "wins": 883,
+        "acc": 51.4
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 1171,
+        "wins": 604,
+        "acc": 51.6
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 1261,
+        "wins": 652,
+        "acc": 51.7
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|0.5|-0.6",
+        "fails": 12
+      },
+      {
+        "fingerprint": "<35|0.9|-1.3",
+        "fails": 10
+      },
+      {
+        "fingerprint": "45-55|0.5|0.2",
+        "fails": 9
+      },
+      {
+        "fingerprint": "<35|0.3|-0.4",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.9|-0.5",
+        "fails": 8
+      }
+    ],
+    "total_signals": 1719,
+    "fix_used": "Fix2",
+    "next_improvement": "Persistent common (2/3 days: 45-55|0.2|-0.2 etc) + Jan3-only → cumulative 8 → Jan4"
+  },
+  "20250104": {
+    "date": "20250104",
+    "day_name": "Saturday 04 Jan",
+    "market_status": "Closed (Weekend)",
+    "total_signals": 0,
+    "mistakes": [],
+    "fix_used": "None (market closed)",
+    "next_improvement": "Skip to next trading day"
+  },
+  "20250105": {
+    "date": "20250105",
+    "day_name": "Sunday 05 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 89,
+        "wins": 44,
+        "acc": 49.4
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 193,
+        "wins": 90,
+        "acc": 46.6
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 557,
+        "wins": 275,
+        "acc": 49.4
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 557,
+        "wins": 275,
+        "acc": 49.4
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 358,
+        "wins": 174,
+        "acc": 48.6
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 394,
+        "wins": 191,
+        "acc": 48.5
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.3|0.4",
+        "fails": 10
+      },
+      {
+        "fingerprint": "45-55|1.0|0.5",
+        "fails": 8
+      },
+      {
+        "fingerprint": "<35|0.5|-0.8",
+        "fails": 7
+      },
+      {
+        "fingerprint": "35-45|0.4|-0.3",
+        "fails": 6
+      },
+      {
+        "fingerprint": "55-65|0.2|0.0",
+        "fails": 6
+      }
+    ],
+    "total_signals": 557,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250106": {
+    "date": "20250106",
+    "day_name": "Monday 06 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 536,
+        "wins": 286,
+        "acc": 53.4
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1159,
+        "wins": 604,
+        "acc": 52.1
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3088,
+        "wins": 1590,
+        "acc": 51.5
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3088,
+        "wins": 1590,
+        "acc": 51.5
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2219,
+        "wins": 1135,
+        "acc": 51.1
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2377,
+        "wins": 1224,
+        "acc": 51.5
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.8|-0.3",
+        "fails": 14
+      },
+      {
+        "fingerprint": "45-55|0.2|0.1",
+        "fails": 11
+      },
+      {
+        "fingerprint": "55-65|0.8|0.3",
+        "fails": 9
+      },
+      {
+        "fingerprint": "55-65|0.3|0.2",
+        "fails": 9
+      },
+      {
+        "fingerprint": "35-45|0.3|-0.2",
+        "fails": 9
+      }
+    ],
+    "total_signals": 3088,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250107": {
+    "date": "20250107",
+    "day_name": "Tuesday 07 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 537,
+        "wins": 250,
+        "acc": 46.6
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1077,
+        "wins": 516,
+        "acc": 47.9
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2852,
+        "wins": 1346,
+        "acc": 47.2
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2852,
+        "wins": 1346,
+        "acc": 47.2
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2086,
+        "wins": 985,
+        "acc": 47.2
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2183,
+        "wins": 1037,
+        "acc": 47.5
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.0|-0.5",
+        "fails": 12
+      },
+      {
+        "fingerprint": "55-65|0.8|0.4",
+        "fails": 11
+      },
+      {
+        "fingerprint": "45-55|0.5|0.4",
+        "fails": 10
+      },
+      {
+        "fingerprint": "35-45|0.9|-0.4",
+        "fails": 10
+      },
+      {
+        "fingerprint": "45-55|0.5|-0.5",
+        "fails": 9
+      }
+    ],
+    "total_signals": 2852,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250108": {
+    "date": "20250108",
+    "day_name": "Wednesday 08 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 534,
+        "wins": 259,
+        "acc": 48.5
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1124,
+        "wins": 561,
+        "acc": 49.9
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2952,
+        "wins": 1461,
+        "acc": 49.5
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2952,
+        "wins": 1461,
+        "acc": 49.5
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2118,
+        "wins": 1053,
+        "acc": 49.7
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2260,
+        "wins": 1112,
+        "acc": 49.2
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.6|-0.3",
+        "fails": 11
+      },
+      {
+        "fingerprint": "55-65|1.0|0.4",
+        "fails": 10
+      },
+      {
+        "fingerprint": "55-65|0.8|0.5",
+        "fails": 9
+      },
+      {
+        "fingerprint": "35-45|0.4|-0.2",
+        "fails": 8
+      },
+      {
+        "fingerprint": "45-55|0.3|-0.6",
+        "fails": 8
+      }
+    ],
+    "total_signals": 2952,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250109": {
+    "date": "20250109",
+    "day_name": "Thursday 09 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 458,
+        "wins": 223,
+        "acc": 48.7
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 934,
+        "wins": 446,
+        "acc": 47.8
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2421,
+        "wins": 1166,
+        "acc": 48.2
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2421,
+        "wins": 1166,
+        "acc": 48.2
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 1725,
+        "wins": 821,
+        "acc": 47.6
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 1853,
+        "wins": 880,
+        "acc": 47.5
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|0.7|-0.3",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.6|0.6",
+        "fails": 8
+      },
+      {
+        "fingerprint": "35-45|0.5|-0.5",
+        "fails": 7
+      },
+      {
+        "fingerprint": "35-45|0.2|-0.9",
+        "fails": 7
+      },
+      {
+        "fingerprint": "35-45|0.4|-0.5",
+        "fails": 7
+      }
+    ],
+    "total_signals": 2421,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250110": {
+    "date": "20250110",
+    "day_name": "Friday 10 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 422,
+        "wins": 205,
+        "acc": 48.6
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 878,
+        "wins": 428,
+        "acc": 48.7
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2417,
+        "wins": 1181,
+        "acc": 48.9
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2417,
+        "wins": 1181,
+        "acc": 48.9
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 1795,
+        "wins": 876,
+        "acc": 48.8
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 1908,
+        "wins": 936,
+        "acc": 49.1
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|0.3|-0.7",
+        "fails": 13
+      },
+      {
+        "fingerprint": "45-55|0.3|0.7",
+        "fails": 12
+      },
+      {
+        "fingerprint": "45-55|0.7|0.3",
+        "fails": 10
+      },
+      {
+        "fingerprint": "55-65|0.1|0.3",
+        "fails": 9
+      },
+      {
+        "fingerprint": "55-65|0.4|0.7",
+        "fails": 8
+      }
+    ],
+    "total_signals": 2417,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250111": {
+    "date": "20250111",
+    "day_name": "Saturday 11 Jan",
+    "market_status": "Closed (Weekend)",
+    "total_signals": 0,
+    "mistakes": [],
+    "fix_used": "None (market closed)",
+    "next_improvement": "Skip to next trading day"
+  },
+  "20250112": {
+    "date": "20250112",
+    "day_name": "Sunday 12 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 90,
+        "wins": 44,
+        "acc": 48.9
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 220,
+        "wins": 118,
+        "acc": 53.6
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 625,
+        "wins": 327,
+        "acc": 52.3
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 625,
+        "wins": 327,
+        "acc": 52.3
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 440,
+        "wins": 221,
+        "acc": 50.2
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 479,
+        "wins": 247,
+        "acc": 51.6
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.2|0.2",
+        "fails": 11
+      },
+      {
+        "fingerprint": "35-45|0.7|-0.4",
+        "fails": 8
+      },
+      {
+        "fingerprint": "45-55|0.5|0.2",
+        "fails": 8
+      },
+      {
+        "fingerprint": ">65|0.1|0.1",
+        "fails": 6
+      },
+      {
+        "fingerprint": "35-45|0.5|-0.4",
+        "fails": 6
+      }
+    ],
+    "total_signals": 625,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250113": {
+    "date": "20250113",
+    "day_name": "Monday 13 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 576,
+        "wins": 295,
+        "acc": 51.2
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1234,
+        "wins": 644,
+        "acc": 52.2
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3574,
+        "wins": 1767,
+        "acc": 49.4
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3574,
+        "wins": 1767,
+        "acc": 49.4
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2508,
+        "wins": 1245,
+        "acc": 49.6
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2703,
+        "wins": 1345,
+        "acc": 49.8
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|1.0|-0.5",
+        "fails": 14
+      },
+      {
+        "fingerprint": "35-45|0.7|-0.2",
+        "fails": 10
+      },
+      {
+        "fingerprint": "<35|0.4|-1.3",
+        "fails": 10
+      },
+      {
+        "fingerprint": "55-65|0.2|0.3",
+        "fails": 9
+      },
+      {
+        "fingerprint": "55-65|0.3|0.5",
+        "fails": 9
+      }
+    ],
+    "total_signals": 3574,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250114": {
+    "date": "20250114",
+    "day_name": "Tuesday 14 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 571,
+        "wins": 286,
+        "acc": 50.1
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1115,
+        "wins": 547,
+        "acc": 49.1
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3045,
+        "wins": 1497,
+        "acc": 49.2
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3045,
+        "wins": 1497,
+        "acc": 49.2
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2169,
+        "wins": 1064,
+        "acc": 49.1
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2296,
+        "wins": 1123,
+        "acc": 48.9
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.8|0.4",
+        "fails": 12
+      },
+      {
+        "fingerprint": "35-45|0.1|-0.4",
+        "fails": 11
+      },
+      {
+        "fingerprint": "45-55|0.1|-0.2",
+        "fails": 9
+      },
+      {
+        "fingerprint": "55-65|0.3|0.2",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.5|0.5",
+        "fails": 8
+      }
+    ],
+    "total_signals": 3045,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250115": {
+    "date": "20250115",
+    "day_name": "Wednesday 15 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 570,
+        "wins": 272,
+        "acc": 47.7
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1234,
+        "wins": 613,
+        "acc": 49.7
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3217,
+        "wins": 1579,
+        "acc": 49.1
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3217,
+        "wins": 1579,
+        "acc": 49.1
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2381,
+        "wins": 1156,
+        "acc": 48.6
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2517,
+        "wins": 1214,
+        "acc": 48.2
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.1|0.1",
+        "fails": 14
+      },
+      {
+        "fingerprint": "35-45|0.2|-1.3",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.7|0.3",
+        "fails": 8
+      },
+      {
+        "fingerprint": "55-65|0.8|0.1",
+        "fails": 8
+      },
+      {
+        "fingerprint": "45-55|0.6|-0.5",
+        "fails": 8
+      }
+    ],
+    "total_signals": 3217,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250116": {
+    "date": "20250116",
+    "day_name": "Thursday 16 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 569,
+        "wins": 293,
+        "acc": 51.5
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1192,
+        "wins": 605,
+        "acc": 50.8
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3020,
+        "wins": 1452,
+        "acc": 48.1
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3020,
+        "wins": 1452,
+        "acc": 48.1
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2209,
+        "wins": 1078,
+        "acc": 48.8
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2358,
+        "wins": 1150,
+        "acc": 48.8
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.5|0.4",
+        "fails": 18
+      },
+      {
+        "fingerprint": "35-45|0.8|-0.5",
+        "fails": 14
+      },
+      {
+        "fingerprint": "45-55|0.6|-0.4",
+        "fails": 12
+      },
+      {
+        "fingerprint": "35-45|0.4|-0.1",
+        "fails": 11
+      },
+      {
+        "fingerprint": "45-55|0.3|0.2",
+        "fails": 9
+      }
+    ],
+    "total_signals": 3020,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250117": {
+    "date": "20250117",
+    "day_name": "Friday 17 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 400,
+        "wins": 190,
+        "acc": 47.5
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 812,
+        "wins": 400,
+        "acc": 49.3
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2233,
+        "wins": 1055,
+        "acc": 47.2
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2233,
+        "wins": 1055,
+        "acc": 47.2
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 1609,
+        "wins": 777,
+        "acc": 48.3
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 1744,
+        "wins": 846,
+        "acc": 48.5
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|0.6|-0.4",
+        "fails": 12
+      },
+      {
+        "fingerprint": "35-45|0.5|-0.4",
+        "fails": 11
+      },
+      {
+        "fingerprint": "45-55|0.8|0.6",
+        "fails": 10
+      },
+      {
+        "fingerprint": "45-55|0.7|0.3",
+        "fails": 10
+      },
+      {
+        "fingerprint": "35-45|0.4|-0.2",
+        "fails": 10
+      }
+    ],
+    "total_signals": 2233,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250118": {
+    "date": "20250118",
+    "day_name": "Saturday 18 Jan",
+    "market_status": "Closed (Weekend)",
+    "total_signals": 0,
+    "mistakes": [],
+    "fix_used": "None (market closed)",
+    "next_improvement": "Skip to next trading day"
+  },
+  "20250119": {
+    "date": "20250119",
+    "day_name": "Sunday 19 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 91,
+        "wins": 42,
+        "acc": 46.2
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 184,
+        "wins": 83,
+        "acc": 45.1
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 524,
+        "wins": 261,
+        "acc": 49.8
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 524,
+        "wins": 261,
+        "acc": 49.8
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 348,
+        "wins": 155,
+        "acc": 44.5
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 378,
+        "wins": 176,
+        "acc": 46.6
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.1|-0.4",
+        "fails": 11
+      },
+      {
+        "fingerprint": "55-65|0.4|0.3",
+        "fails": 11
+      },
+      {
+        "fingerprint": "<35|0.4|-0.2",
+        "fails": 7
+      },
+      {
+        "fingerprint": "35-45|0.3|-0.2",
+        "fails": 6
+      },
+      {
+        "fingerprint": "35-45|1.0|-0.4",
+        "fails": 6
+      }
+    ],
+    "total_signals": 524,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250120": {
+    "date": "20250120",
+    "day_name": "Monday 20 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 2,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 760,
+        "wins": 346,
+        "acc": 45.5
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1590,
+        "wins": 736,
+        "acc": 46.3
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 4047,
+        "wins": 1904,
+        "acc": 47.0
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 4047,
+        "wins": 1904,
+        "acc": 47.0
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2964,
+        "wins": 1401,
+        "acc": 47.3
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 3164,
+        "wins": 1492,
+        "acc": 47.2
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.8|0.3",
+        "fails": 10
+      },
+      {
+        "fingerprint": "45-55|0.5|-0.1",
+        "fails": 10
+      },
+      {
+        "fingerprint": "35-45|0.9|-0.3",
+        "fails": 9
+      },
+      {
+        "fingerprint": "35-45|0.3|-0.2",
+        "fails": 8
+      },
+      {
+        "fingerprint": "35-45|0.1|-0.1",
+        "fails": 8
+      }
+    ],
+    "total_signals": 4047,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250121": {
+    "date": "20250121",
+    "day_name": "Tuesday 21 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 2,
+        "wins": 1,
+        "acc": 50.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 652,
+        "wins": 290,
+        "acc": 44.5
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1379,
+        "wins": 653,
+        "acc": 47.4
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3486,
+        "wins": 1668,
+        "acc": 47.8
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3486,
+        "wins": 1668,
+        "acc": 47.8
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2537,
+        "wins": 1202,
+        "acc": 47.4
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2673,
+        "wins": 1266,
+        "acc": 47.4
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.4|0.5",
+        "fails": 12
+      },
+      {
+        "fingerprint": "45-55|0.5|-0.5",
+        "fails": 12
+      },
+      {
+        "fingerprint": "35-45|0.8|-0.2",
+        "fails": 10
+      },
+      {
+        "fingerprint": "45-55|0.8|-0.1",
+        "fails": 8
+      },
+      {
+        "fingerprint": "35-45|0.9|-0.2",
+        "fails": 8
+      }
+    ],
+    "total_signals": 3486,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250122": {
+    "date": "20250122",
+    "day_name": "Wednesday 22 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 553,
+        "wins": 263,
+        "acc": 47.6
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1087,
+        "wins": 504,
+        "acc": 46.4
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2766,
+        "wins": 1304,
+        "acc": 47.1
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2766,
+        "wins": 1304,
+        "acc": 47.1
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 1996,
+        "wins": 938,
+        "acc": 47.0
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2093,
+        "wins": 984,
+        "acc": 47.0
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.8|-0.4",
+        "fails": 13
+      },
+      {
+        "fingerprint": "45-55|0.2|-0.2",
+        "fails": 12
+      },
+      {
+        "fingerprint": "55-65|0.4|0.4",
+        "fails": 12
+      },
+      {
+        "fingerprint": "35-45|0.9|-0.5",
+        "fails": 12
+      },
+      {
+        "fingerprint": "45-55|0.0|-0.3",
+        "fails": 11
+      }
+    ],
+    "total_signals": 2766,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250123": {
+    "date": "20250123",
+    "day_name": "Thursday 23 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 3,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 647,
+        "wins": 299,
+        "acc": 46.2
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1346,
+        "wins": 649,
+        "acc": 48.2
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3175,
+        "wins": 1505,
+        "acc": 47.4
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3175,
+        "wins": 1505,
+        "acc": 47.4
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2442,
+        "wins": 1165,
+        "acc": 47.7
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2556,
+        "wins": 1208,
+        "acc": 47.3
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.6|0.4",
+        "fails": 13
+      },
+      {
+        "fingerprint": "35-45|0.8|-0.5",
+        "fails": 12
+      },
+      {
+        "fingerprint": "55-65|0.6|0.3",
+        "fails": 12
+      },
+      {
+        "fingerprint": "55-65|0.3|0.4",
+        "fails": 11
+      },
+      {
+        "fingerprint": "35-45|0.2|-0.6",
+        "fails": 10
+      }
+    ],
+    "total_signals": 3175,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250124": {
+    "date": "20250124",
+    "day_name": "Friday 24 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 459,
+        "wins": 229,
+        "acc": 49.9
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1036,
+        "wins": 519,
+        "acc": 50.1
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2718,
+        "wins": 1308,
+        "acc": 48.1
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2718,
+        "wins": 1308,
+        "acc": 48.1
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2034,
+        "wins": 1011,
+        "acc": 49.7
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2148,
+        "wins": 1061,
+        "acc": 49.4
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.1|0.6",
+        "fails": 12
+      },
+      {
+        "fingerprint": "55-65|0.5|0.4",
+        "fails": 11
+      },
+      {
+        "fingerprint": "45-55|0.2|0.9",
+        "fails": 11
+      },
+      {
+        "fingerprint": "35-45|0.3|-0.4",
+        "fails": 10
+      },
+      {
+        "fingerprint": "45-55|0.0|-0.8",
+        "fails": 10
+      }
+    ],
+    "total_signals": 2718,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250125": {
+    "date": "20250125",
+    "day_name": "Saturday 25 Jan",
+    "market_status": "Closed (Weekend)",
+    "total_signals": 0,
+    "mistakes": [],
+    "fix_used": "None (market closed)",
+    "next_improvement": "Skip to next trading day"
+  },
+  "20250126": {
+    "date": "20250126",
+    "day_name": "Sunday 26 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 139,
+        "wins": 71,
+        "acc": 51.1
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 269,
+        "wins": 128,
+        "acc": 47.6
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 718,
+        "wins": 346,
+        "acc": 48.2
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 718,
+        "wins": 346,
+        "acc": 48.2
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 535,
+        "wins": 258,
+        "acc": 48.2
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 562,
+        "wins": 270,
+        "acc": 48.0
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.1|0.1",
+        "fails": 11
+      },
+      {
+        "fingerprint": "35-45|0.5|-0.3",
+        "fails": 10
+      },
+      {
+        "fingerprint": "55-65|0.5|0.5",
+        "fails": 9
+      },
+      {
+        "fingerprint": "55-65|0.3|0.2",
+        "fails": 9
+      },
+      {
+        "fingerprint": "55-65|0.3|0.3",
+        "fails": 9
+      }
+    ],
+    "total_signals": 718,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250127": {
+    "date": "20250127",
+    "day_name": "Monday 27 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 2,
+        "wins": 1,
+        "acc": 50.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 733,
+        "wins": 360,
+        "acc": 49.1
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1529,
+        "wins": 765,
+        "acc": 50.0
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 4031,
+        "wins": 1958,
+        "acc": 48.6
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 4031,
+        "wins": 1958,
+        "acc": 48.6
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2973,
+        "wins": 1454,
+        "acc": 48.9
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 3154,
+        "wins": 1547,
+        "acc": 49.0
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|0.6|-0.1",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.6|-0.0",
+        "fails": 8
+      },
+      {
+        "fingerprint": "35-45|0.7|-0.5",
+        "fails": 8
+      },
+      {
+        "fingerprint": "55-65|0.9|0.4",
+        "fails": 8
+      },
+      {
+        "fingerprint": "35-45|0.2|-0.7",
+        "fails": 8
+      }
+    ],
+    "total_signals": 4031,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250128": {
+    "date": "20250128",
+    "day_name": "Tuesday 28 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 555,
+        "wins": 254,
+        "acc": 45.8
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1135,
+        "wins": 529,
+        "acc": 46.6
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2688,
+        "wins": 1235,
+        "acc": 45.9
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 2688,
+        "wins": 1235,
+        "acc": 45.9
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 1952,
+        "wins": 908,
+        "acc": 46.5
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2044,
+        "wins": 940,
+        "acc": 46.0
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.9|0.3",
+        "fails": 12
+      },
+      {
+        "fingerprint": "45-55|0.5|-0.2",
+        "fails": 11
+      },
+      {
+        "fingerprint": "45-55|0.9|-0.7",
+        "fails": 10
+      },
+      {
+        "fingerprint": "35-45|0.8|-0.4",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.6|-0.6",
+        "fails": 7
+      }
+    ],
+    "total_signals": 2688,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250129": {
+    "date": "20250129",
+    "day_name": "Wednesday 29 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 636,
+        "wins": 316,
+        "acc": 49.7
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1392,
+        "wins": 672,
+        "acc": 48.3
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3305,
+        "wins": 1581,
+        "acc": 47.8
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3305,
+        "wins": 1581,
+        "acc": 47.8
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2505,
+        "wins": 1182,
+        "acc": 47.2
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2621,
+        "wins": 1244,
+        "acc": 47.5
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.3|0.4",
+        "fails": 9
+      },
+      {
+        "fingerprint": "55-65|0.2|0.3",
+        "fails": 9
+      },
+      {
+        "fingerprint": "35-45|0.5|-0.4",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.6|0.4",
+        "fails": 9
+      },
+      {
+        "fingerprint": "35-45|0.7|-0.4",
+        "fails": 8
+      }
+    ],
+    "total_signals": 3305,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250130": {
+    "date": "20250130",
+    "day_name": "Thursday 30 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 603,
+        "wins": 300,
+        "acc": 49.8
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1295,
+        "wins": 624,
+        "acc": 48.2
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3327,
+        "wins": 1590,
+        "acc": 47.8
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3327,
+        "wins": 1590,
+        "acc": 47.8
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2447,
+        "wins": 1161,
+        "acc": 47.4
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2583,
+        "wins": 1230,
+        "acc": 47.6
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|0.4|-0.4",
+        "fails": 14
+      },
+      {
+        "fingerprint": "45-55|0.2|0.8",
+        "fails": 11
+      },
+      {
+        "fingerprint": ">65|0.3|2.5",
+        "fails": 9
+      },
+      {
+        "fingerprint": "45-55|0.9|0.6",
+        "fails": 8
+      },
+      {
+        "fingerprint": "45-55|0.1|-0.1",
+        "fails": 8
+      }
+    ],
+    "total_signals": 3327,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  },
+  "20250131": {
+    "date": "20250131",
+    "day_name": "Friday 31 Jan",
+    "per_size": {
+      "2-2": {
+        "skill_combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "signals": 507,
+        "wins": 259,
+        "acc": 51.1
+      },
+      "4-4": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "signals": 1131,
+        "wins": 549,
+        "acc": 48.5
+      },
+      "5-5": {
+        "skill_combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3034,
+        "wins": 1484,
+        "acc": 48.9
+      },
+      "6-6": {
+        "skill_combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "signals": 3034,
+        "wins": 1484,
+        "acc": 48.9
+      },
+      "7-7": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "signals": 2213,
+        "wins": 1083,
+        "acc": 48.9
+      },
+      "8-8": {
+        "skill_combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "signals": 2373,
+        "wins": 1157,
+        "acc": 48.8
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.3|0.7",
+        "fails": 15
+      },
+      {
+        "fingerprint": "35-45|0.1|-0.1",
+        "fails": 12
+      },
+      {
+        "fingerprint": "<35|0.4|-0.2",
+        "fails": 9
+      },
+      {
+        "fingerprint": "55-65|1.0|0.2",
+        "fails": 8
+      },
+      {
+        "fingerprint": "45-55|0.8|-0.3",
+        "fails": 8
+      }
+    ],
+    "total_signals": 3034,
+    "fix_used": "Cumulative 8",
+    "next_improvement": "Persistent common (2/3 days me 2 baar fail) + us din ke new top2 → cumulative 8 update → agle din"
+  }
+}
