@@ -1,0 +1,6244 @@
+{
+  "20250401": {
+    "date": "20250401",
+    "weekday": "Tuesday 01 Apr",
+    "total_candles": {
+      "EURUSD": 1437,
+      "GBPUSD": 1439,
+      "USDJPY": 1429,
+      "AUDUSD": 1431,
+      "USDCAD": 1438,
+      "EURGBP": 1437,
+      "GBPJPY": 1436,
+      "CHFJPY": 1426,
+      "EURCAD": 1435,
+      "GBPCHF": 1434,
+      "GBPNZD": 1435,
+      "NZDUSD": 1428
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day2 100TRADE SKIP+choppy+ATR1.0+NY bonus — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day2 100TRADE SKIP+choppy+ATR1.0+NY bonus — UNIQUE, no copy Jan16Mar",
+        "signals": 709,
+        "wins": 364,
+        "acc": 51.3
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day2 100TRADE SKIP+choppy+ATR1.0+NY bonus — UNIQUE, no copy Jan16Mar",
+        "signals": 859,
+        "wins": 433,
+        "acc": 50.4
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day2 100TRADE SKIP+choppy+ATR1.0+NY bonus — UNIQUE, no copy Jan16Mar",
+        "signals": 916,
+        "wins": 454,
+        "acc": 49.6
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day2 100TRADE SKIP+choppy+ATR1.0+NY bonus — UNIQUE, no copy Jan16Mar",
+        "signals": 916,
+        "wins": 454,
+        "acc": 49.6
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day2 100TRADE SKIP+choppy+ATR1.0+NY bonus — UNIQUE, no copy Jan16Mar",
+        "signals": 1037,
+        "wins": 504,
+        "acc": 48.6
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day2 100TRADE SKIP+choppy+ATR1.0+NY bonus — UNIQUE, no copy Jan16Mar",
+        "signals": 1052,
+        "wins": 514,
+        "acc": 48.9
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": ">65|0.3|5.9",
+        "fails": 9,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": ">65|1.0|5.2",
+        "fails": 8,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "<35|0.6|-4.0",
+        "fails": 8,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1437,
+        "signals": 57,
+        "wins": 30,
+        "acc": 52.6,
+        "top_mistake": "<35|0.7|-9.0"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1439,
+        "signals": 59,
+        "wins": 29,
+        "acc": 49.2,
+        "top_mistake": "<35|0.7|-7.6"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1429,
+        "signals": 59,
+        "wins": 30,
+        "acc": 50.8,
+        "top_mistake": ">65|1.0|22.0"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1431,
+        "signals": 68,
+        "wins": 32,
+        "acc": 47.1,
+        "top_mistake": "<35|1.0|-11.6"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1438,
+        "signals": 84,
+        "wins": 41,
+        "acc": 48.8,
+        "top_mistake": ">65|1.0|15.4"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1437,
+        "signals": 47,
+        "wins": 28,
+        "acc": 59.6,
+        "top_mistake": ">65|0.8|6.1"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1436,
+        "signals": 48,
+        "wins": 21,
+        "acc": 43.8,
+        "top_mistake": ">65|1.0|33.7"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1426,
+        "signals": 68,
+        "wins": 34,
+        "acc": 50.0,
+        "top_mistake": "35-45|1.0|-28.7"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1435,
+        "signals": 58,
+        "wins": 34,
+        "acc": 58.6,
+        "top_mistake": "<35|0.7|-4.3"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1434,
+        "signals": 38,
+        "wins": 21,
+        "acc": 55.3,
+        "top_mistake": "<35|0.0|-11.5"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1435,
+        "signals": 44,
+        "wins": 22,
+        "acc": 50.0,
+        "top_mistake": "<35|0.4|-9.1"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1428,
+        "signals": 79,
+        "wins": 42,
+        "acc": 53.2,
+        "top_mistake": ">65|1.0|19.5"
+      }
+    ],
+    "fix_used": "Day2 100TRADE SKIP+choppy+ATR1.0+NY bonus — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day3 body0.55+London → 20250402"
+  },
+  "20250402": {
+    "date": "20250402",
+    "weekday": "Wednesday 02 Apr",
+    "total_candles": {
+      "EURUSD": 1435,
+      "GBPUSD": 1432,
+      "USDJPY": 1440,
+      "AUDUSD": 1436,
+      "USDCAD": 1436,
+      "EURGBP": 1435,
+      "GBPJPY": 1426,
+      "CHFJPY": 1435,
+      "EURCAD": 1433,
+      "GBPCHF": 1432,
+      "GBPNZD": 1415,
+      "NZDUSD": 1426
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day3 100TRADE SKIP+choppy+body0.55+London — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day3 100TRADE SKIP+choppy+body0.55+London — UNIQUE, no copy Jan16Mar",
+        "signals": 573,
+        "wins": 301,
+        "acc": 52.5
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day3 100TRADE SKIP+choppy+body0.55+London — UNIQUE, no copy Jan16Mar",
+        "signals": 743,
+        "wins": 378,
+        "acc": 50.9
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day3 100TRADE SKIP+choppy+body0.55+London — UNIQUE, no copy Jan16Mar",
+        "signals": 804,
+        "wins": 393,
+        "acc": 48.9
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day3 100TRADE SKIP+choppy+body0.55+London — UNIQUE, no copy Jan16Mar",
+        "signals": 804,
+        "wins": 393,
+        "acc": 48.9
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day3 100TRADE SKIP+choppy+body0.55+London — UNIQUE, no copy Jan16Mar",
+        "signals": 909,
+        "wins": 456,
+        "acc": 50.2
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day3 100TRADE SKIP+choppy+body0.55+London — UNIQUE, no copy Jan16Mar",
+        "signals": 930,
+        "wins": 470,
+        "acc": 50.5
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "<35|0.6|-5.4",
+        "fails": 10,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "<35|0.7|-3.8",
+        "fails": 9,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": ">65|0.7|4.2",
+        "fails": 8,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1435,
+        "signals": 42,
+        "wins": 26,
+        "acc": 61.9,
+        "top_mistake": ">65|0.3|11.1"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1432,
+        "signals": 50,
+        "wins": 32,
+        "acc": 64.0,
+        "top_mistake": "35-45|0.5|-21.2"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1440,
+        "signals": 39,
+        "wins": 12,
+        "acc": 30.8,
+        "top_mistake": "<35|0.1|-10.1"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1436,
+        "signals": 63,
+        "wins": 38,
+        "acc": 60.3,
+        "top_mistake": "<35|0.7|-26.5"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1436,
+        "signals": 64,
+        "wins": 33,
+        "acc": 51.6,
+        "top_mistake": "<35|1.0|-61.2"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1435,
+        "signals": 53,
+        "wins": 22,
+        "acc": 41.5,
+        "top_mistake": "<35|0.8|-6.9"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1426,
+        "signals": 39,
+        "wins": 20,
+        "acc": 51.3,
+        "top_mistake": "<35|1.0|-13.1"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1435,
+        "signals": 55,
+        "wins": 24,
+        "acc": 43.6,
+        "top_mistake": "<35|0.4|-32.6"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1433,
+        "signals": 33,
+        "wins": 21,
+        "acc": 63.6,
+        "top_mistake": "<35|0.0|-302.5"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1432,
+        "signals": 38,
+        "wins": 15,
+        "acc": 39.5,
+        "top_mistake": "<35|0.0|-50.1"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1415,
+        "signals": 50,
+        "wins": 27,
+        "acc": 54.0,
+        "top_mistake": "<35|0.8|-5.7"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1426,
+        "signals": 47,
+        "wins": 31,
+        "acc": 66.0,
+        "top_mistake": ">65|0.8|5.7"
+      }
+    ],
+    "fix_used": "Day3 100TRADE SKIP+choppy+body0.55+London — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day4 body0.60+NY → 20250403"
+  },
+  "20250403": {
+    "date": "20250403",
+    "weekday": "Thursday 03 Apr",
+    "total_candles": {
+      "EURUSD": 1438,
+      "GBPUSD": 1436,
+      "USDJPY": 1422,
+      "AUDUSD": 1417,
+      "USDCAD": 1437,
+      "EURGBP": 1437,
+      "GBPJPY": 1435,
+      "CHFJPY": 1414,
+      "EURCAD": 1432,
+      "GBPCHF": 1406,
+      "GBPNZD": 1436,
+      "NZDUSD": 1432
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day4 100TRADE SKIP+choppy+body0.60+NY — UNIQUE, no copy Jan16Mar",
+        "signals": 2,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day4 100TRADE SKIP+choppy+body0.60+NY — UNIQUE, no copy Jan16Mar",
+        "signals": 544,
+        "wins": 263,
+        "acc": 48.3
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day4 100TRADE SKIP+choppy+body0.60+NY — UNIQUE, no copy Jan16Mar",
+        "signals": 667,
+        "wins": 333,
+        "acc": 49.9
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day4 100TRADE SKIP+choppy+body0.60+NY — UNIQUE, no copy Jan16Mar",
+        "signals": 708,
+        "wins": 360,
+        "acc": 50.8
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day4 100TRADE SKIP+choppy+body0.60+NY — UNIQUE, no copy Jan16Mar",
+        "signals": 708,
+        "wins": 360,
+        "acc": 50.8
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day4 100TRADE SKIP+choppy+body0.60+NY — UNIQUE, no copy Jan16Mar",
+        "signals": 779,
+        "wins": 402,
+        "acc": 51.6
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day4 100TRADE SKIP+choppy+body0.60+NY — UNIQUE, no copy Jan16Mar",
+        "signals": 798,
+        "wins": 416,
+        "acc": 52.1
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "<35|0.6|-5.7",
+        "fails": 9,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "<35|0.6|0.7",
+        "fails": 7,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "<35|0.6|0.8",
+        "fails": 7,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1438,
+        "signals": 52,
+        "wins": 28,
+        "acc": 53.8,
+        "top_mistake": ">65|0.3|15.3"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1436,
+        "signals": 48,
+        "wins": 29,
+        "acc": 60.4,
+        "top_mistake": "55-65|1.0|9.1"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1422,
+        "signals": 45,
+        "wins": 22,
+        "acc": 48.9,
+        "top_mistake": "<35|0.7|-7.7"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1417,
+        "signals": 47,
+        "wins": 19,
+        "acc": 40.4,
+        "top_mistake": ">65|1.0|14.2"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1437,
+        "signals": 53,
+        "wins": 19,
+        "acc": 35.8,
+        "top_mistake": ">65|0.0|42.3"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1437,
+        "signals": 43,
+        "wins": 22,
+        "acc": 51.2,
+        "top_mistake": ">65|1.0|23.2"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1435,
+        "signals": 31,
+        "wins": 13,
+        "acc": 41.9,
+        "top_mistake": "<35|1.0|-10.1"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1414,
+        "signals": 44,
+        "wins": 23,
+        "acc": 52.3,
+        "top_mistake": ">65|0.6|19.5"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1432,
+        "signals": 44,
+        "wins": 23,
+        "acc": 52.3,
+        "top_mistake": ">65|1.0|10.1"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1406,
+        "signals": 45,
+        "wins": 17,
+        "acc": 37.8,
+        "top_mistake": ">65|0.2|10.1"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1436,
+        "signals": 40,
+        "wins": 24,
+        "acc": 60.0,
+        "top_mistake": "55-65|1.0|21.1"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1432,
+        "signals": 52,
+        "wins": 24,
+        "acc": 46.2,
+        "top_mistake": ">65|1.0|20.8"
+      }
+    ],
+    "fix_used": "Day4 100TRADE SKIP+choppy+body0.60+NY — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day5 spread1.0+Euro → 20250404"
+  },
+  "20250404": {
+    "date": "20250404",
+    "weekday": "Friday 04 Apr",
+    "total_candles": {
+      "EURUSD": 1018,
+      "GBPUSD": 1018,
+      "USDJPY": 1018,
+      "AUDUSD": 1018,
+      "USDCAD": 1018,
+      "EURGBP": 1018,
+      "GBPJPY": 1018,
+      "CHFJPY": 1018,
+      "EURCAD": 1018,
+      "GBPCHF": 1018,
+      "GBPNZD": 1018,
+      "NZDUSD": 1018
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day5 100TRADE SKIP+choppy+spread1.0+Euro open — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day5 100TRADE SKIP+choppy+spread1.0+Euro open — UNIQUE, no copy Jan16Mar",
+        "signals": 245,
+        "wins": 134,
+        "acc": 54.7
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day5 100TRADE SKIP+choppy+spread1.0+Euro open — UNIQUE, no copy Jan16Mar",
+        "signals": 353,
+        "wins": 186,
+        "acc": 52.7
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day5 100TRADE SKIP+choppy+spread1.0+Euro open — UNIQUE, no copy Jan16Mar",
+        "signals": 419,
+        "wins": 219,
+        "acc": 52.3
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day5 100TRADE SKIP+choppy+spread1.0+Euro open — UNIQUE, no copy Jan16Mar",
+        "signals": 419,
+        "wins": 219,
+        "acc": 52.3
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day5 100TRADE SKIP+choppy+spread1.0+Euro open — UNIQUE, no copy Jan16Mar",
+        "signals": 447,
+        "wins": 236,
+        "acc": 52.8
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day5 100TRADE SKIP+choppy+spread1.0+Euro open — UNIQUE, no copy Jan16Mar",
+        "signals": 462,
+        "wins": 244,
+        "acc": 52.8
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.1|0.6",
+        "fails": 13,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "45-55|0.2|-1.3",
+        "fails": 13,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "35-45|0.0|-1.1",
+        "fails": 11,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1018,
+        "signals": 20,
+        "wins": 11,
+        "acc": 55.0,
+        "top_mistake": ">65|0.4|8.6"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1018,
+        "signals": 39,
+        "wins": 18,
+        "acc": 46.2,
+        "top_mistake": "<35|0.2|-8.8"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1018,
+        "signals": 15,
+        "wins": 7,
+        "acc": 46.7,
+        "top_mistake": ">65|0.3|7.6"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1018,
+        "signals": 27,
+        "wins": 17,
+        "acc": 63.0,
+        "top_mistake": "<35|0.4|-7.0"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1018,
+        "signals": 17,
+        "wins": 12,
+        "acc": 70.6,
+        "top_mistake": ">65|0.1|6.4"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1018,
+        "signals": 15,
+        "wins": 11,
+        "acc": 73.3,
+        "top_mistake": "35-45|0.5|-3.2"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1018,
+        "signals": 21,
+        "wins": 8,
+        "acc": 38.1,
+        "top_mistake": "55-65|0.1|4.3"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1018,
+        "signals": 19,
+        "wins": 9,
+        "acc": 47.4,
+        "top_mistake": "55-65|0.3|2.1"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1018,
+        "signals": 24,
+        "wins": 11,
+        "acc": 45.8,
+        "top_mistake": "35-45|0.6|-3.7"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1018,
+        "signals": 13,
+        "wins": 10,
+        "acc": 76.9,
+        "top_mistake": "<35|0.1|-0.2"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1018,
+        "signals": 9,
+        "wins": 5,
+        "acc": 55.6,
+        "top_mistake": "55-65|0.5|5.0"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1018,
+        "signals": 26,
+        "wins": 15,
+        "acc": 57.7,
+        "top_mistake": "<35|0.5|-6.1"
+      }
+    ],
+    "fix_used": "Day5 100TRADE SKIP+choppy+spread1.0+Euro open — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day6 spread1.2+US → 20250405"
+  },
+  "20250405": {
+    "date": "20250405",
+    "weekday": "Saturday 05 Apr",
+    "total_candles": {
+      "EURUSD": 0,
+      "GBPUSD": 0,
+      "USDJPY": 0,
+      "AUDUSD": 0,
+      "USDCAD": 0,
+      "EURGBP": 0,
+      "GBPJPY": 0,
+      "CHFJPY": 0,
+      "EURCAD": 0,
+      "GBPCHF": 0,
+      "GBPNZD": 0,
+      "NZDUSD": 0
+    },
+    "per_size": {
+      "2-2": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "4-4": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "5-5": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "6-6": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "7-7": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "8-8": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      }
+    },
+    "top_mistakes": [],
+    "per_market_3_3": [],
+    "fix_used": "Day6 100TRADE SKIP+choppy+spread1.2+US open — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day7 HTF EMA20 → 20250406 (weekend skip, same fix continue)"
+  },
+  "20250406": {
+    "date": "20250406",
+    "weekday": "Sunday 06 Apr",
+    "total_candles": {
+      "EURUSD": 420,
+      "GBPUSD": 409,
+      "USDJPY": 419,
+      "AUDUSD": 416,
+      "USDCAD": 414,
+      "EURGBP": 416,
+      "GBPJPY": 407,
+      "CHFJPY": 405,
+      "EURCAD": 398,
+      "GBPCHF": 399,
+      "GBPNZD": 402,
+      "NZDUSD": 408
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day7 100TRADE SKIP+choppy+HTF EMA20 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day7 100TRADE SKIP+choppy+HTF EMA20 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 96,
+        "wins": 50,
+        "acc": 52.1
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day7 100TRADE SKIP+choppy+HTF EMA20 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 108,
+        "wins": 57,
+        "acc": 52.8
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day7 100TRADE SKIP+choppy+HTF EMA20 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 124,
+        "wins": 59,
+        "acc": 47.6
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day7 100TRADE SKIP+choppy+HTF EMA20 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 124,
+        "wins": 59,
+        "acc": 47.6
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day7 100TRADE SKIP+choppy+HTF EMA20 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 132,
+        "wins": 62,
+        "acc": 47.0
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day7 100TRADE SKIP+choppy+HTF EMA20 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 137,
+        "wins": 63,
+        "acc": 46.0
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.0|-0.5",
+        "fails": 10,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "45-55|0.0|-0.6",
+        "fails": 9,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "45-55|0.0|0.9",
+        "fails": 7,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 420,
+        "signals": 15,
+        "wins": 9,
+        "acc": 60.0,
+        "top_mistake": ">65|1.0|53.9"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 409,
+        "signals": 6,
+        "wins": 1,
+        "acc": 16.7,
+        "top_mistake": ">65|0.3|6.8"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 419,
+        "signals": 6,
+        "wins": 3,
+        "acc": 50.0,
+        "top_mistake": ">65|1.0|11.7"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 416,
+        "signals": 6,
+        "wins": 3,
+        "acc": 50.0,
+        "top_mistake": "55-65|0.5|7.4"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 414,
+        "signals": 10,
+        "wins": 6,
+        "acc": 60.0,
+        "top_mistake": ">65|1.0|-4.7"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 416,
+        "signals": 11,
+        "wins": 7,
+        "acc": 63.6,
+        "top_mistake": ">65|1.0|18.8"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 407,
+        "signals": 8,
+        "wins": 3,
+        "acc": 37.5,
+        "top_mistake": ">65|0.0|19.1"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 405,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "35-45|0.4|0.6"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 398,
+        "signals": 9,
+        "wins": 4,
+        "acc": 44.4,
+        "top_mistake": "<35|0.7|-8.2"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 399,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": "35-45|0.2|0.6"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 402,
+        "signals": 10,
+        "wins": 4,
+        "acc": 40.0,
+        "top_mistake": "35-45|0.3|1.0"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 408,
+        "signals": 7,
+        "wins": 5,
+        "acc": 71.4,
+        "top_mistake": "45-55|0.7|-0.0"
+      }
+    ],
+    "fix_used": "Day7 100TRADE SKIP+choppy+HTF EMA20 strict — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day8 HTF EMA200 → 20250407"
+  },
+  "20250407": {
+    "date": "20250407",
+    "weekday": "Monday 07 Apr",
+    "total_candles": {
+      "EURUSD": 1434,
+      "GBPUSD": 1433,
+      "USDJPY": 1435,
+      "AUDUSD": 1432,
+      "USDCAD": 1435,
+      "EURGBP": 1436,
+      "GBPJPY": 1431,
+      "CHFJPY": 1417,
+      "EURCAD": 1432,
+      "GBPCHF": 1428,
+      "GBPNZD": 1423,
+      "NZDUSD": 1433
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day8 100TRADE SKIP+choppy+HTF EMA200 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day8 100TRADE SKIP+choppy+HTF EMA200 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 245,
+        "wins": 131,
+        "acc": 53.5
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day8 100TRADE SKIP+choppy+HTF EMA200 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 301,
+        "wins": 169,
+        "acc": 56.1
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day8 100TRADE SKIP+choppy+HTF EMA200 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 318,
+        "wins": 170,
+        "acc": 53.5
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day8 100TRADE SKIP+choppy+HTF EMA200 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 318,
+        "wins": 170,
+        "acc": 53.5
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day8 100TRADE SKIP+choppy+HTF EMA200 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 351,
+        "wins": 191,
+        "acc": 54.4
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day8 100TRADE SKIP+choppy+HTF EMA200 strict — UNIQUE, no copy Jan16Mar",
+        "signals": 364,
+        "wins": 197,
+        "acc": 54.1
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.2|-1.6",
+        "fails": 12,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "35-45|0.6|-3.2",
+        "fails": 8,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "35-45|0.8|0.8",
+        "fails": 8,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1434,
+        "signals": 28,
+        "wins": 10,
+        "acc": 35.7,
+        "top_mistake": ">65|0.0|26.4"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1433,
+        "signals": 14,
+        "wins": 7,
+        "acc": 50.0,
+        "top_mistake": "<35|0.7|-17.0"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1435,
+        "signals": 19,
+        "wins": 13,
+        "acc": 68.4,
+        "top_mistake": ">65|1.0|9.2"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1432,
+        "signals": 17,
+        "wins": 5,
+        "acc": 29.4,
+        "top_mistake": "<35|0.0|-33.2"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1435,
+        "signals": 24,
+        "wins": 16,
+        "acc": 66.7,
+        "top_mistake": "35-45|0.0|-13.0"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1436,
+        "signals": 25,
+        "wins": 15,
+        "acc": 60.0,
+        "top_mistake": ">65|0.5|11.0"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1431,
+        "signals": 12,
+        "wins": 9,
+        "acc": 75.0,
+        "top_mistake": "35-45|0.4|-18.5"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1417,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": ">65|0.5|39.3"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1432,
+        "signals": 20,
+        "wins": 10,
+        "acc": 50.0,
+        "top_mistake": "35-45|0.3|-3.7"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1428,
+        "signals": 20,
+        "wins": 8,
+        "acc": 40.0,
+        "top_mistake": "45-55|0.0|18.1"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1423,
+        "signals": 28,
+        "wins": 17,
+        "acc": 60.7,
+        "top_mistake": "<35|0.2|-23.8"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1433,
+        "signals": 31,
+        "wins": 18,
+        "acc": 58.1,
+        "top_mistake": "55-65|1.0|17.5"
+      }
+    ],
+    "fix_used": "Day8 100TRADE SKIP+choppy+HTF EMA200 strict — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day9 wick>0.3+extreme → 20250408"
+  },
+  "20250408": {
+    "date": "20250408",
+    "weekday": "Tuesday 08 Apr",
+    "total_candles": {
+      "EURUSD": 1436,
+      "GBPUSD": 1413,
+      "USDJPY": 1420,
+      "AUDUSD": 1433,
+      "USDCAD": 1437,
+      "EURGBP": 1425,
+      "GBPJPY": 1398,
+      "CHFJPY": 1400,
+      "EURCAD": 1426,
+      "GBPCHF": 1409,
+      "GBPNZD": 1407,
+      "NZDUSD": 1422
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day9 100TRADE SKIP+choppy+wick>0.3+extreme boost 15 — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day9 100TRADE SKIP+choppy+wick>0.3+extreme boost 15 — UNIQUE, no copy Jan16Mar",
+        "signals": 179,
+        "wins": 89,
+        "acc": 49.7
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day9 100TRADE SKIP+choppy+wick>0.3+extreme boost 15 — UNIQUE, no copy Jan16Mar",
+        "signals": 222,
+        "wins": 116,
+        "acc": 52.3
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day9 100TRADE SKIP+choppy+wick>0.3+extreme boost 15 — UNIQUE, no copy Jan16Mar",
+        "signals": 258,
+        "wins": 134,
+        "acc": 51.9
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day9 100TRADE SKIP+choppy+wick>0.3+extreme boost 15 — UNIQUE, no copy Jan16Mar",
+        "signals": 258,
+        "wins": 134,
+        "acc": 51.9
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day9 100TRADE SKIP+choppy+wick>0.3+extreme boost 15 — UNIQUE, no copy Jan16Mar",
+        "signals": 276,
+        "wins": 154,
+        "acc": 55.8
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day9 100TRADE SKIP+choppy+wick>0.3+extreme boost 15 — UNIQUE, no copy Jan16Mar",
+        "signals": 278,
+        "wins": 153,
+        "acc": 55.0
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.1|-1.4",
+        "fails": 12,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": ">65|0.4|-0.1",
+        "fails": 10,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "55-65|0.4|-0.8",
+        "fails": 10,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1436,
+        "signals": 13,
+        "wins": 5,
+        "acc": 38.5,
+        "top_mistake": ">65|0.6|6.4"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1413,
+        "signals": 17,
+        "wins": 7,
+        "acc": 41.2,
+        "top_mistake": "<35|0.3|-21.7"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1420,
+        "signals": 23,
+        "wins": 13,
+        "acc": 56.5,
+        "top_mistake": "55-65|1.0|30.3"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1433,
+        "signals": 19,
+        "wins": 9,
+        "acc": 47.4,
+        "top_mistake": "<35|0.0|-15.6"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1437,
+        "signals": 19,
+        "wins": 10,
+        "acc": 52.6,
+        "top_mistake": ">65|0.0|27.2"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1425,
+        "signals": 10,
+        "wins": 6,
+        "acc": 60.0,
+        "top_mistake": ">65|1.0|-3.8"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1398,
+        "signals": 9,
+        "wins": 5,
+        "acc": 55.6,
+        "top_mistake": "55-65|0.9|-4.3"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1400,
+        "signals": 7,
+        "wins": 6,
+        "acc": 85.7,
+        "top_mistake": "45-55|0.1|-1.4"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1426,
+        "signals": 11,
+        "wins": 6,
+        "acc": 54.5,
+        "top_mistake": "<35|1.0|-6.4"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1409,
+        "signals": 10,
+        "wins": 7,
+        "acc": 70.0,
+        "top_mistake": "<35|0.3|-11.0"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1407,
+        "signals": 22,
+        "wins": 7,
+        "acc": 31.8,
+        "top_mistake": ">65|0.3|6.1"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1422,
+        "signals": 19,
+        "wins": 8,
+        "acc": 42.1,
+        "top_mistake": "55-65|1.0|57.5"
+      }
+    ],
+    "fix_used": "Day9 100TRADE SKIP+choppy+wick>0.3+extreme boost 15 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day10 vol0.8+session → 20250409"
+  },
+  "20250409": {
+    "date": "20250409",
+    "weekday": "Wednesday 09 Apr",
+    "total_candles": {
+      "EURUSD": 1437,
+      "GBPUSD": 1430,
+      "USDJPY": 1410,
+      "AUDUSD": 1436,
+      "USDCAD": 1435,
+      "EURGBP": 1431,
+      "GBPJPY": 1402,
+      "CHFJPY": 1407,
+      "EURCAD": 1415,
+      "GBPCHF": 1409,
+      "GBPNZD": 1423,
+      "NZDUSD": 1434
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day10 100TRADE SKIP+choppy+vol0.8+session 5 — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day10 100TRADE SKIP+choppy+vol0.8+session 5 — UNIQUE, no copy Jan16Mar",
+        "signals": 156,
+        "wins": 84,
+        "acc": 53.8
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day10 100TRADE SKIP+choppy+vol0.8+session 5 — UNIQUE, no copy Jan16Mar",
+        "signals": 183,
+        "wins": 94,
+        "acc": 51.4
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day10 100TRADE SKIP+choppy+vol0.8+session 5 — UNIQUE, no copy Jan16Mar",
+        "signals": 211,
+        "wins": 108,
+        "acc": 51.2
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day10 100TRADE SKIP+choppy+vol0.8+session 5 — UNIQUE, no copy Jan16Mar",
+        "signals": 211,
+        "wins": 108,
+        "acc": 51.2
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day10 100TRADE SKIP+choppy+vol0.8+session 5 — UNIQUE, no copy Jan16Mar",
+        "signals": 220,
+        "wins": 113,
+        "acc": 51.4
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day10 100TRADE SKIP+choppy+vol0.8+session 5 — UNIQUE, no copy Jan16Mar",
+        "signals": 224,
+        "wins": 114,
+        "acc": 50.9
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.1|1.1",
+        "fails": 12,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "55-65|0.4|-0.4",
+        "fails": 11,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": ">65|0.2|-0.4",
+        "fails": 11,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1437,
+        "signals": 13,
+        "wins": 6,
+        "acc": 46.2,
+        "top_mistake": ">65|0.0|9.1"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1430,
+        "signals": 15,
+        "wins": 10,
+        "acc": 66.7,
+        "top_mistake": ">65|1.0|38.1"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1410,
+        "signals": 8,
+        "wins": 4,
+        "acc": 50.0,
+        "top_mistake": "35-45|0.8|-5.2"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1436,
+        "signals": 20,
+        "wins": 11,
+        "acc": 55.0,
+        "top_mistake": ">65|1.0|24.2"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1435,
+        "signals": 13,
+        "wins": 8,
+        "acc": 61.5,
+        "top_mistake": "55-65|0.3|8.2"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1431,
+        "signals": 15,
+        "wins": 10,
+        "acc": 66.7,
+        "top_mistake": "<35|1.0|-78.2"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1402,
+        "signals": 11,
+        "wins": 7,
+        "acc": 63.6,
+        "top_mistake": "<35|0.8|-13.3"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1407,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": "<35|0.3|0.7"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1415,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": "55-65|1.0|6.2"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1409,
+        "signals": 13,
+        "wins": 9,
+        "acc": 69.2,
+        "top_mistake": ">65|0.7|5.3"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1423,
+        "signals": 18,
+        "wins": 6,
+        "acc": 33.3,
+        "top_mistake": "<35|1.0|-31.7"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1434,
+        "signals": 16,
+        "wins": 7,
+        "acc": 43.8,
+        "top_mistake": ">65|0.8|6.8"
+      }
+    ],
+    "fix_used": "Day10 100TRADE SKIP+choppy+vol0.8+session 5 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day11 body0.50+ATR0.7 → 20250410"
+  },
+  "20250410": {
+    "date": "20250410",
+    "weekday": "Thursday 10 Apr",
+    "total_candles": {
+      "EURUSD": 1437,
+      "GBPUSD": 1427,
+      "USDJPY": 1434,
+      "AUDUSD": 1435,
+      "USDCAD": 1438,
+      "EURGBP": 1433,
+      "GBPJPY": 1426,
+      "CHFJPY": 1425,
+      "EURCAD": 1432,
+      "GBPCHF": 1430,
+      "GBPNZD": 1432,
+      "NZDUSD": 1435
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day11 100TRADE SKIP+choppy+body0.50+ATR0.7 — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day11 100TRADE SKIP+choppy+body0.50+ATR0.7 — UNIQUE, no copy Jan16Mar",
+        "signals": 147,
+        "wins": 77,
+        "acc": 52.4
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day11 100TRADE SKIP+choppy+body0.50+ATR0.7 — UNIQUE, no copy Jan16Mar",
+        "signals": 164,
+        "wins": 90,
+        "acc": 54.9
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day11 100TRADE SKIP+choppy+body0.50+ATR0.7 — UNIQUE, no copy Jan16Mar",
+        "signals": 181,
+        "wins": 88,
+        "acc": 48.6
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day11 100TRADE SKIP+choppy+body0.50+ATR0.7 — UNIQUE, no copy Jan16Mar",
+        "signals": 181,
+        "wins": 88,
+        "acc": 48.6
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day11 100TRADE SKIP+choppy+body0.50+ATR0.7 — UNIQUE, no copy Jan16Mar",
+        "signals": 193,
+        "wins": 104,
+        "acc": 53.9
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day11 100TRADE SKIP+choppy+body0.50+ATR0.7 — UNIQUE, no copy Jan16Mar",
+        "signals": 207,
+        "wins": 109,
+        "acc": 52.7
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.8|2.3",
+        "fails": 10,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "55-65|0.2|-1.3",
+        "fails": 9,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "45-55|0.1|1.6",
+        "fails": 8,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1437,
+        "signals": 13,
+        "wins": 8,
+        "acc": 61.5,
+        "top_mistake": "55-65|0.5|14.5"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1427,
+        "signals": 8,
+        "wins": 5,
+        "acc": 62.5,
+        "top_mistake": ">65|0.3|22.6"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1434,
+        "signals": 9,
+        "wins": 5,
+        "acc": 55.6,
+        "top_mistake": "<35|1.0|-23.1"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1435,
+        "signals": 16,
+        "wins": 6,
+        "acc": 37.5,
+        "top_mistake": ">65|0.9|4.4"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1438,
+        "signals": 16,
+        "wins": 7,
+        "acc": 43.8,
+        "top_mistake": "55-65|1.0|-11.1"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1433,
+        "signals": 11,
+        "wins": 5,
+        "acc": 45.5,
+        "top_mistake": "45-55|1.0|-3.5"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1426,
+        "signals": 10,
+        "wins": 9,
+        "acc": 90.0,
+        "top_mistake": "45-55|0.0|2.2"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1425,
+        "signals": 8,
+        "wins": 3,
+        "acc": 37.5,
+        "top_mistake": "45-55|0.9|12.8"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1432,
+        "signals": 8,
+        "wins": 6,
+        "acc": 75.0,
+        "top_mistake": ">65|1.0|6.6"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1430,
+        "signals": 18,
+        "wins": 7,
+        "acc": 38.9,
+        "top_mistake": "45-55|0.0|-11.2"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1432,
+        "signals": 15,
+        "wins": 8,
+        "acc": 53.3,
+        "top_mistake": "<35|0.3|-31.6"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1435,
+        "signals": 15,
+        "wins": 8,
+        "acc": 53.3,
+        "top_mistake": "55-65|0.0|15.1"
+      }
+    ],
+    "fix_used": "Day11 100TRADE SKIP+choppy+body0.50+ATR0.7 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day12 body0.58+spread1.1 → 20250411"
+  },
+  "20250411": {
+    "date": "20250411",
+    "weekday": "Friday 11 Apr",
+    "total_candles": {
+      "EURUSD": 1020,
+      "GBPUSD": 1020,
+      "USDJPY": 1020,
+      "AUDUSD": 1020,
+      "USDCAD": 1020,
+      "EURGBP": 1020,
+      "GBPJPY": 1020,
+      "CHFJPY": 1020,
+      "EURCAD": 1020,
+      "GBPCHF": 1020,
+      "GBPNZD": 1020,
+      "NZDUSD": 1020
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day12 100TRADE SKIP+choppy+body0.58+spread1.1 — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day12 100TRADE SKIP+choppy+body0.58+spread1.1 — UNIQUE, no copy Jan16Mar",
+        "signals": 61,
+        "wins": 32,
+        "acc": 52.5
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day12 100TRADE SKIP+choppy+body0.58+spread1.1 — UNIQUE, no copy Jan16Mar",
+        "signals": 68,
+        "wins": 36,
+        "acc": 52.9
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day12 100TRADE SKIP+choppy+body0.58+spread1.1 — UNIQUE, no copy Jan16Mar",
+        "signals": 75,
+        "wins": 43,
+        "acc": 57.3
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day12 100TRADE SKIP+choppy+body0.58+spread1.1 — UNIQUE, no copy Jan16Mar",
+        "signals": 75,
+        "wins": 43,
+        "acc": 57.3
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day12 100TRADE SKIP+choppy+body0.58+spread1.1 — UNIQUE, no copy Jan16Mar",
+        "signals": 95,
+        "wins": 52,
+        "acc": 54.7
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day12 100TRADE SKIP+choppy+body0.58+spread1.1 — UNIQUE, no copy Jan16Mar",
+        "signals": 100,
+        "wins": 58,
+        "acc": 58.0
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": ">65|0.1|-0.3",
+        "fails": 12,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "55-65|0.6|5.0",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "45-55|0.7|-2.4",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1020,
+        "signals": 8,
+        "wins": 4,
+        "acc": 50.0,
+        "top_mistake": ">65|0.5|9.6"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1020,
+        "signals": 7,
+        "wins": 4,
+        "acc": 57.1,
+        "top_mistake": "<35|0.6|-7.5"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1020,
+        "signals": 6,
+        "wins": 4,
+        "acc": 66.7,
+        "top_mistake": ">65|0.6|5.7"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1020,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": ">65|0.4|8.4"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "<35|0.0|-12.3"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1020,
+        "signals": 2,
+        "wins": 2,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": "35-45|0.4|0.5"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 1,
+        "acc": 25.0,
+        "top_mistake": ">65|0.7|7.7"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1020,
+        "signals": 3,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": ">65|0.4|-0.3"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 1,
+        "acc": 25.0,
+        "top_mistake": "<35|0.0|-11.4"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": ">65|0.1|-0.3"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1020,
+        "signals": 8,
+        "wins": 6,
+        "acc": 75.0,
+        "top_mistake": ">65|0.5|7.0"
+      }
+    ],
+    "fix_used": "Day12 100TRADE SKIP+choppy+body0.58+spread1.1 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day13 HTF off+body0.65 → 20250412"
+  },
+  "20250412": {
+    "date": "20250412",
+    "weekday": "Saturday 12 Apr",
+    "total_candles": {
+      "EURUSD": 0,
+      "GBPUSD": 0,
+      "USDJPY": 0,
+      "AUDUSD": 0,
+      "USDCAD": 0,
+      "EURGBP": 0,
+      "GBPJPY": 0,
+      "CHFJPY": 0,
+      "EURCAD": 0,
+      "GBPCHF": 0,
+      "GBPNZD": 0,
+      "NZDUSD": 0
+    },
+    "per_size": {
+      "2-2": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "4-4": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "5-5": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "6-6": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "7-7": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "8-8": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      }
+    },
+    "top_mistakes": [],
+    "per_market_3_3": [],
+    "fix_used": "Day13 100TRADE SKIP+choppy+HTF off+body0.65 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day14 Asia skip → 20250413 (weekend skip same fix)"
+  },
+  "20250413": {
+    "date": "20250413",
+    "weekday": "Sunday 13 Apr",
+    "total_candles": {
+      "EURUSD": 414,
+      "GBPUSD": 409,
+      "USDJPY": 417,
+      "AUDUSD": 416,
+      "USDCAD": 414,
+      "EURGBP": 414,
+      "GBPJPY": 408,
+      "CHFJPY": 404,
+      "EURCAD": 409,
+      "GBPCHF": 402,
+      "GBPNZD": 364,
+      "NZDUSD": 415
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day14 100TRADE SKIP+choppy+Asia skip 21-02 — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day14 100TRADE SKIP+choppy+Asia skip 21-02 — UNIQUE, no copy Jan16Mar",
+        "signals": 48,
+        "wins": 26,
+        "acc": 54.2
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day14 100TRADE SKIP+choppy+Asia skip 21-02 — UNIQUE, no copy Jan16Mar",
+        "signals": 47,
+        "wins": 27,
+        "acc": 57.4
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day14 100TRADE SKIP+choppy+Asia skip 21-02 — UNIQUE, no copy Jan16Mar",
+        "signals": 56,
+        "wins": 31,
+        "acc": 55.4
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day14 100TRADE SKIP+choppy+Asia skip 21-02 — UNIQUE, no copy Jan16Mar",
+        "signals": 56,
+        "wins": 31,
+        "acc": 55.4
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day14 100TRADE SKIP+choppy+Asia skip 21-02 — UNIQUE, no copy Jan16Mar",
+        "signals": 57,
+        "wins": 34,
+        "acc": 59.6
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day14 100TRADE SKIP+choppy+Asia skip 21-02 — UNIQUE, no copy Jan16Mar",
+        "signals": 60,
+        "wins": 35,
+        "acc": 58.3
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "<35|1.0|5.0",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "<35|1.0|2.7",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "<35|0.1|0.0",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 414,
+        "signals": 6,
+        "wins": 3,
+        "acc": 50.0,
+        "top_mistake": "<35|1.0|5.0"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 409,
+        "signals": 2,
+        "wins": 2,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 417,
+        "signals": 3,
+        "wins": 1,
+        "acc": 33.3,
+        "top_mistake": ">65|0.5|6.9"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 416,
+        "signals": 5,
+        "wins": 3,
+        "acc": 60.0,
+        "top_mistake": "35-45|1.0|-17.8"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 414,
+        "signals": 6,
+        "wins": 2,
+        "acc": 33.3,
+        "top_mistake": ">65|0.5|9.9"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 414,
+        "signals": 4,
+        "wins": 1,
+        "acc": 25.0,
+        "top_mistake": ">65|0.2|11.8"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 408,
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 404,
+        "signals": 2,
+        "wins": 2,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 409,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": "55-65|1.0|3.5"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 402,
+        "signals": 3,
+        "wins": 2,
+        "acc": 66.7,
+        "top_mistake": "55-65|0.0|51.6"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 364,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": ">65|0.6|5.8"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 415,
+        "signals": 8,
+        "wins": 3,
+        "acc": 37.5,
+        "top_mistake": ">65|1.0|21.0"
+      }
+    ],
+    "fix_used": "Day14 100TRADE SKIP+choppy+Asia skip 21-02 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day15 weekend spread1.0 → 20250414"
+  },
+  "20250414": {
+    "date": "20250414",
+    "weekday": "Monday 14 Apr",
+    "total_candles": {
+      "EURUSD": 1438,
+      "GBPUSD": 1429,
+      "USDJPY": 1422,
+      "AUDUSD": 1435,
+      "USDCAD": 1436,
+      "EURGBP": 1437,
+      "GBPJPY": 1422,
+      "CHFJPY": 1426,
+      "EURCAD": 1432,
+      "GBPCHF": 1435,
+      "GBPNZD": 1426,
+      "NZDUSD": 1432
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day15 100TRADE SKIP+choppy+weekend spread1.0 — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day15 100TRADE SKIP+choppy+weekend spread1.0 — UNIQUE, no copy Jan16Mar",
+        "signals": 179,
+        "wins": 91,
+        "acc": 50.8
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day15 100TRADE SKIP+choppy+weekend spread1.0 — UNIQUE, no copy Jan16Mar",
+        "signals": 197,
+        "wins": 100,
+        "acc": 50.8
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day15 100TRADE SKIP+choppy+weekend spread1.0 — UNIQUE, no copy Jan16Mar",
+        "signals": 192,
+        "wins": 94,
+        "acc": 49.0
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day15 100TRADE SKIP+choppy+weekend spread1.0 — UNIQUE, no copy Jan16Mar",
+        "signals": 192,
+        "wins": 94,
+        "acc": 49.0
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day15 100TRADE SKIP+choppy+weekend spread1.0 — UNIQUE, no copy Jan16Mar",
+        "signals": 224,
+        "wins": 112,
+        "acc": 50.0
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day15 100TRADE SKIP+choppy+weekend spread1.0 — UNIQUE, no copy Jan16Mar",
+        "signals": 225,
+        "wins": 113,
+        "acc": 50.2
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.0|1.4",
+        "fails": 17,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "55-65|0.2|-1.2",
+        "fails": 10,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "55-65|0.3|-0.7",
+        "fails": 9,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1438,
+        "signals": 28,
+        "wins": 17,
+        "acc": 60.7,
+        "top_mistake": "<35|1.0|-20.6"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1429,
+        "signals": 15,
+        "wins": 6,
+        "acc": 40.0,
+        "top_mistake": ">65|1.0|9.5"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1422,
+        "signals": 10,
+        "wins": 6,
+        "acc": 60.0,
+        "top_mistake": ">65|0.8|7.5"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1435,
+        "signals": 14,
+        "wins": 8,
+        "acc": 57.1,
+        "top_mistake": "<35|0.0|-12.1"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1436,
+        "signals": 30,
+        "wins": 18,
+        "acc": 60.0,
+        "top_mistake": ">65|0.8|16.6"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1437,
+        "signals": 13,
+        "wins": 6,
+        "acc": 46.2,
+        "top_mistake": "<35|0.7|-12.2"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1422,
+        "signals": 6,
+        "wins": 2,
+        "acc": 33.3,
+        "top_mistake": "<35|0.7|-5.5"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1426,
+        "signals": 10,
+        "wins": 5,
+        "acc": 50.0,
+        "top_mistake": "<35|0.8|-4.8"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1432,
+        "signals": 8,
+        "wins": 2,
+        "acc": 25.0,
+        "top_mistake": ">65|1.0|39.6"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1435,
+        "signals": 12,
+        "wins": 7,
+        "acc": 58.3,
+        "top_mistake": "35-45|0.7|-13.9"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1426,
+        "signals": 12,
+        "wins": 5,
+        "acc": 41.7,
+        "top_mistake": "45-55|1.0|13.6"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1432,
+        "signals": 21,
+        "wins": 9,
+        "acc": 42.9,
+        "top_mistake": "<35|0.0|-32.4"
+      }
+    ],
+    "fix_used": "Day15 100TRADE SKIP+choppy+weekend spread1.0 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day16 London+NY overlap → 20250415"
+  },
+  "20250415": {
+    "date": "20250415",
+    "weekday": "Tuesday 15 Apr",
+    "total_candles": {
+      "EURUSD": 1438,
+      "GBPUSD": 1431,
+      "USDJPY": 1426,
+      "AUDUSD": 1436,
+      "USDCAD": 1436,
+      "EURGBP": 1436,
+      "GBPJPY": 1433,
+      "CHFJPY": 1430,
+      "EURCAD": 1428,
+      "GBPCHF": 1431,
+      "GBPNZD": 1408,
+      "NZDUSD": 1435
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day16 100TRADE SKIP+choppy+London+NY overlap 13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 2,
+        "wins": 2,
+        "acc": 100.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day16 100TRADE SKIP+choppy+London+NY overlap 13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 133,
+        "wins": 71,
+        "acc": 53.4
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day16 100TRADE SKIP+choppy+London+NY overlap 13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 150,
+        "wins": 74,
+        "acc": 49.3
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day16 100TRADE SKIP+choppy+London+NY overlap 13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 165,
+        "wins": 80,
+        "acc": 48.5
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day16 100TRADE SKIP+choppy+London+NY overlap 13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 165,
+        "wins": 80,
+        "acc": 48.5
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day16 100TRADE SKIP+choppy+London+NY overlap 13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 182,
+        "wins": 90,
+        "acc": 49.5
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day16 100TRADE SKIP+choppy+London+NY overlap 13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 184,
+        "wins": 90,
+        "acc": 48.9
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|0.0|0.6",
+        "fails": 8,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "45-55|0.9|-2.8",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "45-55|0.7|2.2",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1438,
+        "signals": 13,
+        "wins": 7,
+        "acc": 53.8,
+        "top_mistake": "35-45|0.9|-3.6"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1431,
+        "signals": 12,
+        "wins": 7,
+        "acc": 58.3,
+        "top_mistake": ">65|0.2|11.2"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1426,
+        "signals": 6,
+        "wins": 2,
+        "acc": 33.3,
+        "top_mistake": ">65|0.8|10.1"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1436,
+        "signals": 17,
+        "wins": 11,
+        "acc": 64.7,
+        "top_mistake": "<35|0.0|-44.1"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1436,
+        "signals": 21,
+        "wins": 11,
+        "acc": 52.4,
+        "top_mistake": "<35|1.0|-26.7"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1436,
+        "signals": 7,
+        "wins": 4,
+        "acc": 57.1,
+        "top_mistake": "35-45|0.8|-3.6"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1433,
+        "signals": 8,
+        "wins": 4,
+        "acc": 50.0,
+        "top_mistake": "35-45|1.0|-47.6"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1430,
+        "signals": 5,
+        "wins": 2,
+        "acc": 40.0,
+        "top_mistake": "<35|0.7|-12.7"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1428,
+        "signals": 6,
+        "wins": 3,
+        "acc": 50.0,
+        "top_mistake": "35-45|0.9|-3.1"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1431,
+        "signals": 7,
+        "wins": 5,
+        "acc": 71.4,
+        "top_mistake": ">65|0.9|6.2"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1408,
+        "signals": 11,
+        "wins": 4,
+        "acc": 36.4,
+        "top_mistake": "<35|0.0|-209.6"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1435,
+        "signals": 20,
+        "wins": 11,
+        "acc": 55.0,
+        "top_mistake": ">65|0.0|21.6"
+      }
+    ],
+    "fix_used": "Day16 100TRADE SKIP+choppy+London+NY overlap 13-16 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day17 EMA200+VWAP → 20250416"
+  },
+  "20250416": {
+    "date": "20250416",
+    "weekday": "Wednesday 16 Apr",
+    "total_candles": {
+      "EURUSD": 1435,
+      "GBPUSD": 1427,
+      "USDJPY": 1429,
+      "AUDUSD": 1433,
+      "USDCAD": 1435,
+      "EURGBP": 1433,
+      "GBPJPY": 1412,
+      "CHFJPY": 1429,
+      "EURCAD": 1430,
+      "GBPCHF": 1432,
+      "GBPNZD": 1412,
+      "NZDUSD": 1435
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day17 100TRADE SKIP+choppy+EMA200+VWAP proxy — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day17 100TRADE SKIP+choppy+EMA200+VWAP proxy — UNIQUE, no copy Jan16Mar",
+        "signals": 141,
+        "wins": 77,
+        "acc": 54.6
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day17 100TRADE SKIP+choppy+EMA200+VWAP proxy — UNIQUE, no copy Jan16Mar",
+        "signals": 149,
+        "wins": 85,
+        "acc": 57.0
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day17 100TRADE SKIP+choppy+EMA200+VWAP proxy — UNIQUE, no copy Jan16Mar",
+        "signals": 159,
+        "wins": 87,
+        "acc": 54.7
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day17 100TRADE SKIP+choppy+EMA200+VWAP proxy — UNIQUE, no copy Jan16Mar",
+        "signals": 159,
+        "wins": 87,
+        "acc": 54.7
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day17 100TRADE SKIP+choppy+EMA200+VWAP proxy — UNIQUE, no copy Jan16Mar",
+        "signals": 165,
+        "wins": 90,
+        "acc": 54.5
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day17 100TRADE SKIP+choppy+EMA200+VWAP proxy — UNIQUE, no copy Jan16Mar",
+        "signals": 169,
+        "wins": 92,
+        "acc": 54.4
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": ">65|0.4|0.0",
+        "fails": 11,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "35-45|0.1|-3.7",
+        "fails": 8,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "<35|0.2|0.4",
+        "fails": 8,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1435,
+        "signals": 14,
+        "wins": 6,
+        "acc": 42.9,
+        "top_mistake": "55-65|1.0|10.9"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1427,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": "<35|0.7|-7.8"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1429,
+        "signals": 16,
+        "wins": 8,
+        "acc": 50.0,
+        "top_mistake": "<35|0.0|-93.1"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1433,
+        "signals": 7,
+        "wins": 5,
+        "acc": 71.4,
+        "top_mistake": "55-65|1.0|13.8"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1435,
+        "signals": 17,
+        "wins": 10,
+        "acc": 58.8,
+        "top_mistake": ">65|1.0|35.8"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1433,
+        "signals": 17,
+        "wins": 8,
+        "acc": 47.1,
+        "top_mistake": "<35|1.0|-33.3"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1412,
+        "signals": 6,
+        "wins": 4,
+        "acc": 66.7,
+        "top_mistake": "<35|0.7|0.2"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1429,
+        "signals": 8,
+        "wins": 5,
+        "acc": 62.5,
+        "top_mistake": ">65|0.7|17.5"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1430,
+        "signals": 9,
+        "wins": 7,
+        "acc": 77.8,
+        "top_mistake": "45-55|0.8|2.9"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1432,
+        "signals": 14,
+        "wins": 8,
+        "acc": 57.1,
+        "top_mistake": ">65|0.5|13.4"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1412,
+        "signals": 8,
+        "wins": 4,
+        "acc": 50.0,
+        "top_mistake": "<35|0.0|-9.6"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1435,
+        "signals": 18,
+        "wins": 9,
+        "acc": 50.0,
+        "top_mistake": "<35|0.0|-11.2"
+      }
+    ],
+    "fix_used": "Day17 100TRADE SKIP+choppy+EMA200+VWAP proxy — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day18 Volume spike → 20250417"
+  },
+  "20250417": {
+    "date": "20250417",
+    "weekday": "Thursday 17 Apr",
+    "total_candles": {
+      "EURUSD": 1435,
+      "GBPUSD": 1427,
+      "USDJPY": 1434,
+      "AUDUSD": 1422,
+      "USDCAD": 1434,
+      "EURGBP": 1437,
+      "GBPJPY": 1421,
+      "CHFJPY": 1420,
+      "EURCAD": 1422,
+      "GBPCHF": 1397,
+      "GBPNZD": 1380,
+      "NZDUSD": 1423
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day18 100TRADE SKIP+choppy+Volume spike filter — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day18 100TRADE SKIP+choppy+Volume spike filter — UNIQUE, no copy Jan16Mar",
+        "signals": 149,
+        "wins": 79,
+        "acc": 53.0
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day18 100TRADE SKIP+choppy+Volume spike filter — UNIQUE, no copy Jan16Mar",
+        "signals": 166,
+        "wins": 84,
+        "acc": 50.6
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day18 100TRADE SKIP+choppy+Volume spike filter — UNIQUE, no copy Jan16Mar",
+        "signals": 185,
+        "wins": 83,
+        "acc": 44.9
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day18 100TRADE SKIP+choppy+Volume spike filter — UNIQUE, no copy Jan16Mar",
+        "signals": 185,
+        "wins": 83,
+        "acc": 44.9
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day18 100TRADE SKIP+choppy+Volume spike filter — UNIQUE, no copy Jan16Mar",
+        "signals": 188,
+        "wins": 89,
+        "acc": 47.3
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day18 100TRADE SKIP+choppy+Volume spike filter — UNIQUE, no copy Jan16Mar",
+        "signals": 198,
+        "wins": 90,
+        "acc": 45.5
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.2|4.2",
+        "fails": 10,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": ">65|0.0|8.9",
+        "fails": 10,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "55-65|1.0|5.6",
+        "fails": 8,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1435,
+        "signals": 9,
+        "wins": 2,
+        "acc": 22.2,
+        "top_mistake": ">65|0.6|6.6"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1427,
+        "signals": 17,
+        "wins": 9,
+        "acc": 52.9,
+        "top_mistake": "<35|0.0|-75.2"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1434,
+        "signals": 8,
+        "wins": 5,
+        "acc": 62.5,
+        "top_mistake": "45-55|0.0|-11.9"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1422,
+        "signals": 11,
+        "wins": 6,
+        "acc": 54.5,
+        "top_mistake": ">65|1.0|12.0"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1434,
+        "signals": 26,
+        "wins": 12,
+        "acc": 46.2,
+        "top_mistake": "55-65|1.0|15.5"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1437,
+        "signals": 9,
+        "wins": 7,
+        "acc": 77.8,
+        "top_mistake": ">65|0.5|8.1"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1421,
+        "signals": 8,
+        "wins": 5,
+        "acc": 62.5,
+        "top_mistake": "55-65|0.0|22.3"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1420,
+        "signals": 9,
+        "wins": 4,
+        "acc": 44.4,
+        "top_mistake": "35-45|0.5|-11.0"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1422,
+        "signals": 17,
+        "wins": 9,
+        "acc": 52.9,
+        "top_mistake": ">65|0.0|41.2"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1397,
+        "signals": 11,
+        "wins": 6,
+        "acc": 54.5,
+        "top_mistake": "<35|0.0|-22.8"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1380,
+        "signals": 5,
+        "wins": 3,
+        "acc": 60.0,
+        "top_mistake": "35-45|1.0|-6.4"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1423,
+        "signals": 19,
+        "wins": 11,
+        "acc": 57.9,
+        "top_mistake": "35-45|1.0|-21.6"
+      }
+    ],
+    "fix_used": "Day18 100TRADE SKIP+choppy+Volume spike filter — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day19 OrderFlow → 20250418"
+  },
+  "20250418": {
+    "date": "20250418",
+    "weekday": "Friday 18 Apr",
+    "total_candles": {
+      "EURUSD": 1019,
+      "GBPUSD": 1020,
+      "USDJPY": 1018,
+      "AUDUSD": 1016,
+      "USDCAD": 1019,
+      "EURGBP": 1020,
+      "GBPJPY": 1017,
+      "CHFJPY": 1020,
+      "EURCAD": 1019,
+      "GBPCHF": 1020,
+      "GBPNZD": 1012,
+      "NZDUSD": 1019
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day19 100TRADE SKIP+choppy+OrderFlow imbalance — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day19 100TRADE SKIP+choppy+OrderFlow imbalance — UNIQUE, no copy Jan16Mar",
+        "signals": 39,
+        "wins": 22,
+        "acc": 56.4
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day19 100TRADE SKIP+choppy+OrderFlow imbalance — UNIQUE, no copy Jan16Mar",
+        "signals": 41,
+        "wins": 23,
+        "acc": 56.1
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day19 100TRADE SKIP+choppy+OrderFlow imbalance — UNIQUE, no copy Jan16Mar",
+        "signals": 58,
+        "wins": 29,
+        "acc": 50.0
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day19 100TRADE SKIP+choppy+OrderFlow imbalance — UNIQUE, no copy Jan16Mar",
+        "signals": 58,
+        "wins": 29,
+        "acc": 50.0
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day19 100TRADE SKIP+choppy+OrderFlow imbalance — UNIQUE, no copy Jan16Mar",
+        "signals": 52,
+        "wins": 27,
+        "acc": 51.9
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day19 100TRADE SKIP+choppy+OrderFlow imbalance — UNIQUE, no copy Jan16Mar",
+        "signals": 52,
+        "wins": 27,
+        "acc": 51.9
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.5|-5.5",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "45-55|0.0|2.9",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": ">65|0.0|-0.4",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1019,
+        "signals": 11,
+        "wins": 6,
+        "acc": 54.5,
+        "top_mistake": "<35|0.7|-6.9"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "55-65|0.8|7.3"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1018,
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1016,
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": "45-55|0.0|2.9"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1019,
+        "signals": 7,
+        "wins": 4,
+        "acc": 57.1,
+        "top_mistake": "<35|0.3|-14.3"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1020,
+        "signals": 0,
+        "wins": 0,
+        "acc": 0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1017,
+        "signals": 0,
+        "wins": 0,
+        "acc": 0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "<35|0.3|-30.8"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1019,
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1020,
+        "signals": 0,
+        "wins": 0,
+        "acc": 0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1012,
+        "signals": 2,
+        "wins": 1,
+        "acc": 50.0,
+        "top_mistake": "<35|0.2|0.3"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1019,
+        "signals": 8,
+        "wins": 5,
+        "acc": 62.5,
+        "top_mistake": ">65|1.0|18.2"
+      }
+    ],
+    "fix_used": "Day19 100TRADE SKIP+choppy+OrderFlow imbalance — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day20 Liquidity sweep → 20250419"
+  },
+  "20250419": {
+    "date": "20250419",
+    "weekday": "Saturday 19 Apr",
+    "total_candles": {
+      "EURUSD": 0,
+      "GBPUSD": 0,
+      "USDJPY": 0,
+      "AUDUSD": 0,
+      "USDCAD": 0,
+      "EURGBP": 0,
+      "GBPJPY": 0,
+      "CHFJPY": 0,
+      "EURCAD": 0,
+      "GBPCHF": 0,
+      "GBPNZD": 0,
+      "NZDUSD": 0
+    },
+    "per_size": {
+      "2-2": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "4-4": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "5-5": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "6-6": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "7-7": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "8-8": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      }
+    },
+    "top_mistakes": [],
+    "per_market_3_3": [],
+    "fix_used": "Day20 100TRADE SKIP+choppy+Liquidity sweep avoid — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day21 Killzone → 20250420 (weekend skip)"
+  },
+  "20250420": {
+    "date": "20250420",
+    "weekday": "Sunday 20 Apr",
+    "total_candles": {
+      "EURUSD": 420,
+      "GBPUSD": 413,
+      "USDJPY": 415,
+      "AUDUSD": 411,
+      "USDCAD": 409,
+      "EURGBP": 416,
+      "GBPJPY": 414,
+      "CHFJPY": 380,
+      "EURCAD": 384,
+      "GBPCHF": 395,
+      "GBPNZD": 356,
+      "NZDUSD": 407
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day21 100TRADE SKIP+choppy+Killzone 08-11+13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day21 100TRADE SKIP+choppy+Killzone 08-11+13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 66,
+        "wins": 33,
+        "acc": 50.0
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day21 100TRADE SKIP+choppy+Killzone 08-11+13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 66,
+        "wins": 29,
+        "acc": 43.9
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day21 100TRADE SKIP+choppy+Killzone 08-11+13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 65,
+        "wins": 23,
+        "acc": 35.4
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day21 100TRADE SKIP+choppy+Killzone 08-11+13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 65,
+        "wins": 23,
+        "acc": 35.4
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day21 100TRADE SKIP+choppy+Killzone 08-11+13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 72,
+        "wins": 30,
+        "acc": 41.7
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day21 100TRADE SKIP+choppy+Killzone 08-11+13-16 — UNIQUE, no copy Jan16Mar",
+        "signals": 72,
+        "wins": 30,
+        "acc": 41.7
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.5|32.6",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "45-55|0.2|-4.9",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "<35|0.1|0.4",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 420,
+        "signals": 11,
+        "wins": 4,
+        "acc": 36.4,
+        "top_mistake": "45-55|0.5|32.6"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 413,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "55-65|0.5|3.8"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 415,
+        "signals": 11,
+        "wins": 7,
+        "acc": 63.6,
+        "top_mistake": "<35|0.5|-46.8"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 411,
+        "signals": 4,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": ">65|0.0|7.8"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 409,
+        "signals": 12,
+        "wins": 6,
+        "acc": 50.0,
+        "top_mistake": "<35|0.4|-12.3"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 416,
+        "signals": 6,
+        "wins": 2,
+        "acc": 33.3,
+        "top_mistake": "55-65|1.0|16.3"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 414,
+        "signals": 4,
+        "wins": 4,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 380,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": "35-45|0.5|1.8"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 384,
+        "signals": 5,
+        "wins": 1,
+        "acc": 20.0,
+        "top_mistake": ">65|0.7|42.5"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 395,
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": "45-55|0.1|-2.4"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 356,
+        "signals": 0,
+        "wins": 0,
+        "acc": 0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 407,
+        "signals": 4,
+        "wins": 4,
+        "acc": 100.0,
+        "top_mistake": "—"
+      }
+    ],
+    "fix_used": "Day21 100TRADE SKIP+choppy+Killzone 08-11+13-16 — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day22 ADX>25 → 20250421"
+  },
+  "20250421": {
+    "date": "20250421",
+    "weekday": "Monday 21 Apr",
+    "total_candles": {
+      "EURUSD": 1440,
+      "GBPUSD": 1437,
+      "USDJPY": 1434,
+      "AUDUSD": 1436,
+      "USDCAD": 1436,
+      "EURGBP": 1436,
+      "GBPJPY": 1435,
+      "CHFJPY": 1434,
+      "EURCAD": 1431,
+      "GBPCHF": 1433,
+      "GBPNZD": 1430,
+      "NZDUSD": 1434
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day22 100TRADE SKIP+choppy+ADX>25 trend only — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day22 100TRADE SKIP+choppy+ADX>25 trend only — UNIQUE, no copy Jan16Mar",
+        "signals": 143,
+        "wins": 75,
+        "acc": 52.4
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day22 100TRADE SKIP+choppy+ADX>25 trend only — UNIQUE, no copy Jan16Mar",
+        "signals": 143,
+        "wins": 81,
+        "acc": 56.6
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day22 100TRADE SKIP+choppy+ADX>25 trend only — UNIQUE, no copy Jan16Mar",
+        "signals": 172,
+        "wins": 96,
+        "acc": 55.8
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day22 100TRADE SKIP+choppy+ADX>25 trend only — UNIQUE, no copy Jan16Mar",
+        "signals": 172,
+        "wins": 96,
+        "acc": 55.8
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day22 100TRADE SKIP+choppy+ADX>25 trend only — UNIQUE, no copy Jan16Mar",
+        "signals": 182,
+        "wins": 101,
+        "acc": 55.5
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day22 100TRADE SKIP+choppy+ADX>25 trend only — UNIQUE, no copy Jan16Mar",
+        "signals": 187,
+        "wins": 103,
+        "acc": 55.1
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "<35|0.1|-7.3",
+        "fails": 10,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": ">65|0.6|-0.8",
+        "fails": 10,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": ">65|0.7|8.3",
+        "fails": 8,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1440,
+        "signals": 15,
+        "wins": 8,
+        "acc": 53.3,
+        "top_mistake": "35-45|1.0|-21.7"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1437,
+        "signals": 14,
+        "wins": 7,
+        "acc": 50.0,
+        "top_mistake": ">65|0.3|13.3"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1434,
+        "signals": 15,
+        "wins": 8,
+        "acc": 53.3,
+        "top_mistake": "35-45|0.5|-17.5"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1436,
+        "signals": 13,
+        "wins": 5,
+        "acc": 38.5,
+        "top_mistake": ">65|1.0|5.1"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1436,
+        "signals": 22,
+        "wins": 12,
+        "acc": 54.5,
+        "top_mistake": ">65|0.7|12.8"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1436,
+        "signals": 5,
+        "wins": 2,
+        "acc": 40.0,
+        "top_mistake": ">65|0.7|8.3"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1435,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": "<35|0.4|-8.0"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1434,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": "45-55|0.9|2.7"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1431,
+        "signals": 15,
+        "wins": 7,
+        "acc": 46.7,
+        "top_mistake": ">65|0.0|41.0"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1433,
+        "signals": 3,
+        "wins": 2,
+        "acc": 66.7,
+        "top_mistake": "45-55|0.1|-3.2"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1430,
+        "signals": 17,
+        "wins": 9,
+        "acc": 52.9,
+        "top_mistake": "<35|1.0|-69.4"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1434,
+        "signals": 13,
+        "wins": 9,
+        "acc": 69.2,
+        "top_mistake": "<35|0.5|-10.5"
+      }
+    ],
+    "fix_used": "Day22 100TRADE SKIP+choppy+ADX>25 trend only — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day23 Hurst>0.5 → 20250422"
+  },
+  "20250422": {
+    "date": "20250422",
+    "weekday": "Tuesday 22 Apr",
+    "total_candles": {
+      "EURUSD": 1440,
+      "GBPUSD": 1430,
+      "USDJPY": 1439,
+      "AUDUSD": 1436,
+      "USDCAD": 1439,
+      "EURGBP": 1437,
+      "GBPJPY": 1435,
+      "CHFJPY": 1431,
+      "EURCAD": 1435,
+      "GBPCHF": 1430,
+      "GBPNZD": 1423,
+      "NZDUSD": 1436
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day23 100TRADE SKIP+choppy+Hurst>0.5 filter — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day23 100TRADE SKIP+choppy+Hurst>0.5 filter — UNIQUE, no copy Jan16Mar",
+        "signals": 119,
+        "wins": 63,
+        "acc": 52.9
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day23 100TRADE SKIP+choppy+Hurst>0.5 filter — UNIQUE, no copy Jan16Mar",
+        "signals": 106,
+        "wins": 57,
+        "acc": 53.8
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day23 100TRADE SKIP+choppy+Hurst>0.5 filter — UNIQUE, no copy Jan16Mar",
+        "signals": 94,
+        "wins": 48,
+        "acc": 51.1
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day23 100TRADE SKIP+choppy+Hurst>0.5 filter — UNIQUE, no copy Jan16Mar",
+        "signals": 94,
+        "wins": 48,
+        "acc": 51.1
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day23 100TRADE SKIP+choppy+Hurst>0.5 filter — UNIQUE, no copy Jan16Mar",
+        "signals": 115,
+        "wins": 61,
+        "acc": 53.0
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day23 100TRADE SKIP+choppy+Hurst>0.5 filter — UNIQUE, no copy Jan16Mar",
+        "signals": 122,
+        "wins": 66,
+        "acc": 54.1
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "<35|0.1|0.7",
+        "fails": 12,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "55-65|0.3|-6.1",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "45-55|1.0|-27.0",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1440,
+        "signals": 18,
+        "wins": 8,
+        "acc": 44.4,
+        "top_mistake": "<35|0.8|-9.7"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1430,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": "<35|1.0|-14.3"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1439,
+        "signals": 11,
+        "wins": 4,
+        "acc": 36.4,
+        "top_mistake": "45-55|1.0|-27.0"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1436,
+        "signals": 7,
+        "wins": 2,
+        "acc": 28.6,
+        "top_mistake": ">65|0.0|19.7"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1439,
+        "signals": 19,
+        "wins": 15,
+        "acc": 78.9,
+        "top_mistake": ">65|0.2|11.3"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1437,
+        "signals": 9,
+        "wins": 6,
+        "acc": 66.7,
+        "top_mistake": "35-45|1.0|-11.6"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1435,
+        "signals": 9,
+        "wins": 3,
+        "acc": 33.3,
+        "top_mistake": "<35|1.0|-90.9"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1431,
+        "signals": 6,
+        "wins": 5,
+        "acc": 83.3,
+        "top_mistake": "<35|0.5|0.3"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1435,
+        "signals": 7,
+        "wins": 4,
+        "acc": 57.1,
+        "top_mistake": "<35|0.4|-11.1"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1430,
+        "signals": 8,
+        "wins": 3,
+        "acc": 37.5,
+        "top_mistake": "<35|1.0|-16.3"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1423,
+        "signals": 10,
+        "wins": 6,
+        "acc": 60.0,
+        "top_mistake": "35-45|0.5|-6.0"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1436,
+        "signals": 8,
+        "wins": 4,
+        "acc": 50.0,
+        "top_mistake": "<35|0.0|-13.8"
+      }
+    ],
+    "fix_used": "Day23 100TRADE SKIP+choppy+Hurst>0.5 filter — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day24 FVG → 20250423"
+  },
+  "20250423": {
+    "date": "20250423",
+    "weekday": "Wednesday 23 Apr",
+    "total_candles": {
+      "EURUSD": 1436,
+      "GBPUSD": 1434,
+      "USDJPY": 1433,
+      "AUDUSD": 1433,
+      "USDCAD": 1439,
+      "EURGBP": 1436,
+      "GBPJPY": 1435,
+      "CHFJPY": 1429,
+      "EURCAD": 1431,
+      "GBPCHF": 1425,
+      "GBPNZD": 1430,
+      "NZDUSD": 1435
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day24 100TRADE SKIP+choppy+FVG premium/discount — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day24 100TRADE SKIP+choppy+FVG premium/discount — UNIQUE, no copy Jan16Mar",
+        "signals": 101,
+        "wins": 60,
+        "acc": 59.4
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day24 100TRADE SKIP+choppy+FVG premium/discount — UNIQUE, no copy Jan16Mar",
+        "signals": 105,
+        "wins": 53,
+        "acc": 50.5
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day24 100TRADE SKIP+choppy+FVG premium/discount — UNIQUE, no copy Jan16Mar",
+        "signals": 103,
+        "wins": 41,
+        "acc": 39.8
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day24 100TRADE SKIP+choppy+FVG premium/discount — UNIQUE, no copy Jan16Mar",
+        "signals": 103,
+        "wins": 41,
+        "acc": 39.8
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day24 100TRADE SKIP+choppy+FVG premium/discount — UNIQUE, no copy Jan16Mar",
+        "signals": 118,
+        "wins": 53,
+        "acc": 44.9
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day24 100TRADE SKIP+choppy+FVG premium/discount — UNIQUE, no copy Jan16Mar",
+        "signals": 120,
+        "wins": 54,
+        "acc": 45.0
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|0.5|2.7",
+        "fails": 9,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "55-65|0.4|4.4",
+        "fails": 8,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "45-55|0.6|4.6",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1436,
+        "signals": 9,
+        "wins": 7,
+        "acc": 77.8,
+        "top_mistake": ">65|0.9|5.7"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1434,
+        "signals": 8,
+        "wins": 5,
+        "acc": 62.5,
+        "top_mistake": "55-65|1.0|-6.3"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1433,
+        "signals": 13,
+        "wins": 6,
+        "acc": 46.2,
+        "top_mistake": "55-65|1.0|-25.8"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1433,
+        "signals": 11,
+        "wins": 8,
+        "acc": 72.7,
+        "top_mistake": "35-45|0.5|-9.0"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1439,
+        "signals": 24,
+        "wins": 12,
+        "acc": 50.0,
+        "top_mistake": "<35|1.0|-20.0"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1436,
+        "signals": 2,
+        "wins": 1,
+        "acc": 50.0,
+        "top_mistake": "45-55|0.5|2.7"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1435,
+        "signals": 8,
+        "wins": 5,
+        "acc": 62.5,
+        "top_mistake": ">65|1.0|-12.4"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1429,
+        "signals": 2,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": "55-65|0.6|-1.2"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1431,
+        "signals": 6,
+        "wins": 5,
+        "acc": 83.3,
+        "top_mistake": ">65|0.7|8.0"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1425,
+        "signals": 8,
+        "wins": 4,
+        "acc": 50.0,
+        "top_mistake": "<35|1.0|-107.8"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1430,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": "55-65|1.0|-1.5"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1435,
+        "signals": 6,
+        "wins": 4,
+        "acc": 66.7,
+        "top_mistake": ">65|0.4|10.3"
+      }
+    ],
+    "fix_used": "Day24 100TRADE SKIP+choppy+FVG premium/discount — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day25 OB retest → 20250424"
+  },
+  "20250424": {
+    "date": "20250424",
+    "weekday": "Thursday 24 Apr",
+    "total_candles": {
+      "EURUSD": 1438,
+      "GBPUSD": 1436,
+      "USDJPY": 1439,
+      "AUDUSD": 1432,
+      "USDCAD": 1439,
+      "EURGBP": 1436,
+      "GBPJPY": 1435,
+      "CHFJPY": 1436,
+      "EURCAD": 1435,
+      "GBPCHF": 1436,
+      "GBPNZD": 1406,
+      "NZDUSD": 1433
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day25 100TRADE SKIP+choppy+OB retest only — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day25 100TRADE SKIP+choppy+OB retest only — UNIQUE, no copy Jan16Mar",
+        "signals": 97,
+        "wins": 54,
+        "acc": 55.7
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day25 100TRADE SKIP+choppy+OB retest only — UNIQUE, no copy Jan16Mar",
+        "signals": 107,
+        "wins": 52,
+        "acc": 48.6
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day25 100TRADE SKIP+choppy+OB retest only — UNIQUE, no copy Jan16Mar",
+        "signals": 108,
+        "wins": 55,
+        "acc": 50.9
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day25 100TRADE SKIP+choppy+OB retest only — UNIQUE, no copy Jan16Mar",
+        "signals": 108,
+        "wins": 55,
+        "acc": 50.9
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day25 100TRADE SKIP+choppy+OB retest only — UNIQUE, no copy Jan16Mar",
+        "signals": 121,
+        "wins": 59,
+        "acc": 48.8
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day25 100TRADE SKIP+choppy+OB retest only — UNIQUE, no copy Jan16Mar",
+        "signals": 121,
+        "wins": 58,
+        "acc": 47.9
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "35-45|0.1|-4.9",
+        "fails": 10,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "45-55|0.7|4.5",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "45-55|1.0|2.6",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1438,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": ">65|1.0|11.0"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1436,
+        "signals": 14,
+        "wins": 7,
+        "acc": 50.0,
+        "top_mistake": "<35|1.0|-22.8"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1439,
+        "signals": 12,
+        "wins": 8,
+        "acc": 66.7,
+        "top_mistake": ">65|0.7|8.5"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1432,
+        "signals": 11,
+        "wins": 8,
+        "acc": 72.7,
+        "top_mistake": "<35|0.0|-15.7"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1439,
+        "signals": 15,
+        "wins": 9,
+        "acc": 60.0,
+        "top_mistake": "<35|1.0|-13.0"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1436,
+        "signals": 3,
+        "wins": 3,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1435,
+        "signals": 2,
+        "wins": 1,
+        "acc": 50.0,
+        "top_mistake": "<35|1.0|-128.5"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1436,
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1435,
+        "signals": 7,
+        "wins": 5,
+        "acc": 71.4,
+        "top_mistake": "55-65|1.0|25.1"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1436,
+        "signals": 6,
+        "wins": 2,
+        "acc": 33.3,
+        "top_mistake": ">65|0.9|9.0"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1406,
+        "signals": 4,
+        "wins": 1,
+        "acc": 25.0,
+        "top_mistake": "<35|1.0|-13.5"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1433,
+        "signals": 15,
+        "wins": 6,
+        "acc": 40.0,
+        "top_mistake": "35-45|1.0|-81.9"
+      }
+    ],
+    "fix_used": "Day25 100TRADE SKIP+choppy+OB retest only — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day26 BOS/CHoCH → 20250425"
+  },
+  "20250425": {
+    "date": "20250425",
+    "weekday": "Friday 25 Apr",
+    "total_candles": {
+      "EURUSD": 1020,
+      "GBPUSD": 1018,
+      "USDJPY": 1020,
+      "AUDUSD": 1019,
+      "USDCAD": 1020,
+      "EURGBP": 1020,
+      "GBPJPY": 1020,
+      "CHFJPY": 1020,
+      "EURCAD": 1020,
+      "GBPCHF": 1020,
+      "GBPNZD": 1020,
+      "NZDUSD": 1017
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day26 100TRADE SKIP+choppy+BOS/CHoCH confirmation — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day26 100TRADE SKIP+choppy+BOS/CHoCH confirmation — UNIQUE, no copy Jan16Mar",
+        "signals": 44,
+        "wins": 18,
+        "acc": 40.9
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day26 100TRADE SKIP+choppy+BOS/CHoCH confirmation — UNIQUE, no copy Jan16Mar",
+        "signals": 58,
+        "wins": 28,
+        "acc": 48.3
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day26 100TRADE SKIP+choppy+BOS/CHoCH confirmation — UNIQUE, no copy Jan16Mar",
+        "signals": 47,
+        "wins": 26,
+        "acc": 55.3
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day26 100TRADE SKIP+choppy+BOS/CHoCH confirmation — UNIQUE, no copy Jan16Mar",
+        "signals": 47,
+        "wins": 26,
+        "acc": 55.3
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day26 100TRADE SKIP+choppy+BOS/CHoCH confirmation — UNIQUE, no copy Jan16Mar",
+        "signals": 65,
+        "wins": 32,
+        "acc": 49.2
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day26 100TRADE SKIP+choppy+BOS/CHoCH confirmation — UNIQUE, no copy Jan16Mar",
+        "signals": 68,
+        "wins": 32,
+        "acc": 47.1
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "55-65|0.5|-1.2",
+        "fails": 10,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "35-45|0.0|-5.3",
+        "fails": 9,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "35-45|0.9|-2.5",
+        "fails": 8,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1020,
+        "signals": 3,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": "35-45|0.7|-4.8"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1018,
+        "signals": 6,
+        "wins": 4,
+        "acc": 66.7,
+        "top_mistake": "35-45|1.0|-33.0"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1020,
+        "signals": 5,
+        "wins": 2,
+        "acc": 40.0,
+        "top_mistake": ">65|1.0|35.3"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1019,
+        "signals": 4,
+        "wins": 1,
+        "acc": 25.0,
+        "top_mistake": ">65|0.6|7.4"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "45-55|0.8|3.2"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": "45-55|0.2|-2.8"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1020,
+        "signals": 0,
+        "wins": 0,
+        "acc": 0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1020,
+        "signals": 4,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": ">65|0.6|8.1"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1020,
+        "signals": 2,
+        "wins": 1,
+        "acc": 50.0,
+        "top_mistake": ">65|0.1|7.6"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1020,
+        "signals": 2,
+        "wins": 1,
+        "acc": 50.0,
+        "top_mistake": "35-45|0.8|-4.6"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1020,
+        "signals": 2,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": "35-45|0.0|-12.6"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1017,
+        "signals": 8,
+        "wins": 4,
+        "acc": 50.0,
+        "top_mistake": "<35|1.0|-12.1"
+      }
+    ],
+    "fix_used": "Day26 100TRADE SKIP+choppy+BOS/CHoCH confirmation — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day27 News buffer → 20250426"
+  },
+  "20250426": {
+    "date": "20250426",
+    "weekday": "Saturday 26 Apr",
+    "total_candles": {
+      "EURUSD": 0,
+      "GBPUSD": 0,
+      "USDJPY": 0,
+      "AUDUSD": 0,
+      "USDCAD": 0,
+      "EURGBP": 0,
+      "GBPJPY": 0,
+      "CHFJPY": 0,
+      "EURCAD": 0,
+      "GBPCHF": 0,
+      "GBPNZD": 0,
+      "NZDUSD": 0
+    },
+    "per_size": {
+      "2-2": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "4-4": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "5-5": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "6-6": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "7-7": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "8-8": {
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      }
+    },
+    "top_mistakes": [],
+    "per_market_3_3": [],
+    "fix_used": "Day27 100TRADE SKIP+choppy+News buffer 30min — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day28 Slippage → 20250427 (weekend skip)"
+  },
+  "20250427": {
+    "date": "20250427",
+    "weekday": "Sunday 27 Apr",
+    "total_candles": {
+      "EURUSD": 409,
+      "GBPUSD": 409,
+      "USDJPY": 412,
+      "AUDUSD": 413,
+      "USDCAD": 410,
+      "EURGBP": 413,
+      "GBPJPY": 406,
+      "CHFJPY": 389,
+      "EURCAD": 414,
+      "GBPCHF": 402,
+      "GBPNZD": 378,
+      "NZDUSD": 415
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day28 100TRADE SKIP+choppy+Slippage 0.2pip cost — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day28 100TRADE SKIP+choppy+Slippage 0.2pip cost — UNIQUE, no copy Jan16Mar",
+        "signals": 68,
+        "wins": 36,
+        "acc": 52.9
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day28 100TRADE SKIP+choppy+Slippage 0.2pip cost — UNIQUE, no copy Jan16Mar",
+        "signals": 74,
+        "wins": 41,
+        "acc": 55.4
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day28 100TRADE SKIP+choppy+Slippage 0.2pip cost — UNIQUE, no copy Jan16Mar",
+        "signals": 66,
+        "wins": 34,
+        "acc": 51.5
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day28 100TRADE SKIP+choppy+Slippage 0.2pip cost — UNIQUE, no copy Jan16Mar",
+        "signals": 66,
+        "wins": 34,
+        "acc": 51.5
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day28 100TRADE SKIP+choppy+Slippage 0.2pip cost — UNIQUE, no copy Jan16Mar",
+        "signals": 82,
+        "wins": 45,
+        "acc": 54.9
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day28 100TRADE SKIP+choppy+Slippage 0.2pip cost — UNIQUE, no copy Jan16Mar",
+        "signals": 81,
+        "wins": 44,
+        "acc": 54.3
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": ">65|0.7|-1.8",
+        "fails": 7,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "45-55|0.0|-9.9",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "<35|1.0|-13.2",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 409,
+        "signals": 3,
+        "wins": 1,
+        "acc": 33.3,
+        "top_mistake": "<35|0.0|-11.8"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 409,
+        "signals": 6,
+        "wins": 1,
+        "acc": 16.7,
+        "top_mistake": ">65|1.0|10.8"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 412,
+        "signals": 5,
+        "wins": 3,
+        "acc": 60.0,
+        "top_mistake": "35-45|1.0|-31.8"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 413,
+        "signals": 16,
+        "wins": 11,
+        "acc": 68.8,
+        "top_mistake": ">65|1.0|75.3"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 410,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "45-55|1.0|-5.9"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 413,
+        "signals": 2,
+        "wins": 2,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 406,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": ">65|0.0|47.8"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 389,
+        "signals": 5,
+        "wins": 1,
+        "acc": 20.0,
+        "top_mistake": "55-65|0.0|25.9"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 414,
+        "signals": 3,
+        "wins": 3,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 402,
+        "signals": 5,
+        "wins": 1,
+        "acc": 20.0,
+        "top_mistake": ">65|1.0|37.7"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 378,
+        "signals": 4,
+        "wins": 3,
+        "acc": 75.0,
+        "top_mistake": ">65|0.1|15.1"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 415,
+        "signals": 11,
+        "wins": 6,
+        "acc": 54.5,
+        "top_mistake": ">65|0.5|35.4"
+      }
+    ],
+    "fix_used": "Day28 100TRADE SKIP+choppy+Slippage 0.2pip cost — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day29 RR 1:2 → 20250428"
+  },
+  "20250428": {
+    "date": "20250428",
+    "weekday": "Monday 28 Apr",
+    "total_candles": {
+      "EURUSD": 1439,
+      "GBPUSD": 1435,
+      "USDJPY": 1420,
+      "AUDUSD": 1433,
+      "USDCAD": 1429,
+      "EURGBP": 1433,
+      "GBPJPY": 1436,
+      "CHFJPY": 1436,
+      "EURCAD": 1435,
+      "GBPCHF": 1435,
+      "GBPNZD": 1431,
+      "NZDUSD": 1434
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day29 100TRADE SKIP+choppy+RR 1:2 PF check — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day29 100TRADE SKIP+choppy+RR 1:2 PF check — UNIQUE, no copy Jan16Mar",
+        "signals": 104,
+        "wins": 52,
+        "acc": 50.0
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day29 100TRADE SKIP+choppy+RR 1:2 PF check — UNIQUE, no copy Jan16Mar",
+        "signals": 110,
+        "wins": 48,
+        "acc": 43.6
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day29 100TRADE SKIP+choppy+RR 1:2 PF check — UNIQUE, no copy Jan16Mar",
+        "signals": 106,
+        "wins": 38,
+        "acc": 35.8
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day29 100TRADE SKIP+choppy+RR 1:2 PF check — UNIQUE, no copy Jan16Mar",
+        "signals": 106,
+        "wins": 38,
+        "acc": 35.8
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day29 100TRADE SKIP+choppy+RR 1:2 PF check — UNIQUE, no copy Jan16Mar",
+        "signals": 122,
+        "wins": 55,
+        "acc": 45.1
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day29 100TRADE SKIP+choppy+RR 1:2 PF check — UNIQUE, no copy Jan16Mar",
+        "signals": 126,
+        "wins": 57,
+        "acc": 45.2
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "45-55|1.0|4.6",
+        "fails": 12,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": ">65|1.0|-3.4",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "<35|1.0|-0.0",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1439,
+        "signals": 9,
+        "wins": 4,
+        "acc": 44.4,
+        "top_mistake": ">65|1.0|-3.4"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1435,
+        "signals": 7,
+        "wins": 4,
+        "acc": 57.1,
+        "top_mistake": ">65|0.7|7.3"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1420,
+        "signals": 10,
+        "wins": 5,
+        "acc": 50.0,
+        "top_mistake": "35-45|0.0|-12.1"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1433,
+        "signals": 9,
+        "wins": 4,
+        "acc": 44.4,
+        "top_mistake": "45-55|1.0|-10.9"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1429,
+        "signals": 25,
+        "wins": 11,
+        "acc": 44.0,
+        "top_mistake": "55-65|1.0|21.9"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1433,
+        "signals": 2,
+        "wins": 2,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1436,
+        "signals": 5,
+        "wins": 3,
+        "acc": 60.0,
+        "top_mistake": ">65|0.8|-3.0"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1436,
+        "signals": 7,
+        "wins": 3,
+        "acc": 42.9,
+        "top_mistake": "<35|1.0|-77.3"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1435,
+        "signals": 3,
+        "wins": 2,
+        "acc": 66.7,
+        "top_mistake": "55-65|1.0|-6.7"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1435,
+        "signals": 8,
+        "wins": 4,
+        "acc": 50.0,
+        "top_mistake": "45-55|1.0|-47.4"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1431,
+        "signals": 6,
+        "wins": 4,
+        "acc": 66.7,
+        "top_mistake": ">65|0.6|9.0"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1434,
+        "signals": 13,
+        "wins": 6,
+        "acc": 46.2,
+        "top_mistake": "<35|1.0|-31.8"
+      }
+    ],
+    "fix_used": "Day29 100TRADE SKIP+choppy+RR 1:2 PF check — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day30 MonteCarlo → 20250429"
+  },
+  "20250429": {
+    "date": "20250429",
+    "weekday": "Tuesday 29 Apr",
+    "total_candles": {
+      "EURUSD": 1440,
+      "GBPUSD": 1437,
+      "USDJPY": 1436,
+      "AUDUSD": 1435,
+      "USDCAD": 1437,
+      "EURGBP": 1433,
+      "GBPJPY": 1434,
+      "CHFJPY": 1425,
+      "EURCAD": 1435,
+      "GBPCHF": 1434,
+      "GBPNZD": 1424,
+      "NZDUSD": 1436
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day30 100TRADE SKIP+choppy+MonteCarlo risk 1% — UNIQUE, no copy Jan16Mar",
+        "signals": 0,
+        "wins": 0,
+        "acc": 0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day30 100TRADE SKIP+choppy+MonteCarlo risk 1% — UNIQUE, no copy Jan16Mar",
+        "signals": 136,
+        "wins": 64,
+        "acc": 47.1
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day30 100TRADE SKIP+choppy+MonteCarlo risk 1% — UNIQUE, no copy Jan16Mar",
+        "signals": 131,
+        "wins": 59,
+        "acc": 45.0
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day30 100TRADE SKIP+choppy+MonteCarlo risk 1% — UNIQUE, no copy Jan16Mar",
+        "signals": 143,
+        "wins": 72,
+        "acc": 50.3
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day30 100TRADE SKIP+choppy+MonteCarlo risk 1% — UNIQUE, no copy Jan16Mar",
+        "signals": 143,
+        "wins": 72,
+        "acc": 50.3
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day30 100TRADE SKIP+choppy+MonteCarlo risk 1% — UNIQUE, no copy Jan16Mar",
+        "signals": 150,
+        "wins": 72,
+        "acc": 48.0
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day30 100TRADE SKIP+choppy+MonteCarlo risk 1% — UNIQUE, no copy Jan16Mar",
+        "signals": 153,
+        "wins": 72,
+        "acc": 47.1
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": ">65|0.7|10.0",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": "45-55|1.0|6.5",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": "45-55|0.9|2.2",
+        "fails": 6,
+        "pred": "UP",
+        "actual": "DOWN"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1440,
+        "signals": 15,
+        "wins": 7,
+        "acc": 46.7,
+        "top_mistake": ">65|0.7|10.0"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1437,
+        "signals": 18,
+        "wins": 6,
+        "acc": 33.3,
+        "top_mistake": "<35|0.0|-20.1"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1436,
+        "signals": 11,
+        "wins": 2,
+        "acc": 18.2,
+        "top_mistake": "55-65|0.5|19.2"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1435,
+        "signals": 6,
+        "wins": 5,
+        "acc": 83.3,
+        "top_mistake": "<35|0.7|-9.5"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1437,
+        "signals": 29,
+        "wins": 15,
+        "acc": 51.7,
+        "top_mistake": "<35|1.0|-16.4"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1433,
+        "signals": 1,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": "55-65|0.3|5.8"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1434,
+        "signals": 12,
+        "wins": 7,
+        "acc": 58.3,
+        "top_mistake": ">65|0.8|14.5"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1425,
+        "signals": 11,
+        "wins": 4,
+        "acc": 36.4,
+        "top_mistake": "<35|1.0|-42.6"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1435,
+        "signals": 9,
+        "wins": 4,
+        "acc": 44.4,
+        "top_mistake": ">65|1.0|7.3"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1434,
+        "signals": 3,
+        "wins": 0,
+        "acc": 0.0,
+        "top_mistake": "45-55|1.0|-57.0"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1424,
+        "signals": 9,
+        "wins": 7,
+        "acc": 77.8,
+        "top_mistake": ">65|0.7|7.4"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1436,
+        "signals": 12,
+        "wins": 7,
+        "acc": 58.3,
+        "top_mistake": ">65|1.0|16.7"
+      }
+    ],
+    "fix_used": "Day30 100TRADE SKIP+choppy+MonteCarlo risk 1% — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "Day31 Triple barrier → 20250430"
+  },
+  "20250430": {
+    "date": "20250430",
+    "weekday": "Wednesday 30 Apr",
+    "total_candles": {
+      "EURUSD": 1439,
+      "GBPUSD": 1433,
+      "USDJPY": 1435,
+      "AUDUSD": 1412,
+      "USDCAD": 1435,
+      "EURGBP": 1431,
+      "GBPJPY": 1435,
+      "CHFJPY": 1431,
+      "EURCAD": 1434,
+      "GBPCHF": 1421,
+      "GBPNZD": 1405,
+      "NZDUSD": 1436
+    },
+    "per_size": {
+      "2-2": {
+        "combo": [
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day31 100TRADE SKIP+choppy+Triple barrier exit — UNIQUE, no copy Jan16Mar",
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0
+      },
+      "3-3": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator"
+        ],
+        "fix": "Day31 100TRADE SKIP+choppy+Triple barrier exit — UNIQUE, no copy Jan16Mar",
+        "signals": 104,
+        "wins": 61,
+        "acc": 58.7
+      },
+      "4-4": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34"
+        ],
+        "fix": "Day31 100TRADE SKIP+choppy+Triple barrier exit — UNIQUE, no copy Jan16Mar",
+        "signals": 114,
+        "wins": 67,
+        "acc": 58.8
+      },
+      "5-5": {
+        "combo": [
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day31 100TRADE SKIP+choppy+Triple barrier exit — UNIQUE, no copy Jan16Mar",
+        "signals": 131,
+        "wins": 65,
+        "acc": 49.6
+      },
+      "6-6": {
+        "combo": [
+          "fine-tune",
+          "fx-risk",
+          "fx-scanner",
+          "pybroker-indicator-creator",
+          "skill-34",
+          "trader-exit"
+        ],
+        "fix": "Day31 100TRADE SKIP+choppy+Triple barrier exit — UNIQUE, no copy Jan16Mar",
+        "signals": 131,
+        "wins": 65,
+        "acc": 49.6
+      },
+      "7-7": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "fine-tune"
+        ],
+        "fix": "Day31 100TRADE SKIP+choppy+Triple barrier exit — UNIQUE, no copy Jan16Mar",
+        "signals": 139,
+        "wins": 72,
+        "acc": 51.8
+      },
+      "8-8": {
+        "combo": [
+          "pybroker-indicator-creator",
+          "fx-scanner",
+          "fx-risk",
+          "skill-34",
+          "trader-exit",
+          "trader-broker",
+          "trader-timemachine",
+          "fine-tune"
+        ],
+        "fix": "Day31 100TRADE SKIP+choppy+Triple barrier exit — UNIQUE, no copy Jan16Mar",
+        "signals": 145,
+        "wins": 73,
+        "acc": 50.3
+      }
+    },
+    "top_mistakes": [
+      {
+        "fingerprint": "<35|0.8|-7.1",
+        "fails": 8,
+        "pred": "UP",
+        "actual": "DOWN"
+      },
+      {
+        "fingerprint": ">65|1.0|6.3",
+        "fails": 8,
+        "pred": "DOWN",
+        "actual": "UP"
+      },
+      {
+        "fingerprint": ">65|1.0|-28.5",
+        "fails": 6,
+        "pred": "DOWN",
+        "actual": "UP"
+      }
+    ],
+    "per_market_3_3": [
+      {
+        "market": "EURUSD",
+        "candles": 1439,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "35-45|1.0|3.5"
+      },
+      {
+        "market": "GBPUSD",
+        "candles": 1433,
+        "signals": 14,
+        "wins": 4,
+        "acc": 28.6,
+        "top_mistake": "35-45|0.0|-19.7"
+      },
+      {
+        "market": "USDJPY",
+        "candles": 1435,
+        "signals": 13,
+        "wins": 8,
+        "acc": 61.5,
+        "top_mistake": "<35|0.0|-60.9"
+      },
+      {
+        "market": "AUDUSD",
+        "candles": 1412,
+        "signals": 5,
+        "wins": 1,
+        "acc": 20.0,
+        "top_mistake": "35-45|0.7|-5.7"
+      },
+      {
+        "market": "USDCAD",
+        "candles": 1435,
+        "signals": 31,
+        "wins": 22,
+        "acc": 71.0,
+        "top_mistake": "<35|1.0|-18.3"
+      },
+      {
+        "market": "EURGBP",
+        "candles": 1431,
+        "signals": 1,
+        "wins": 1,
+        "acc": 100.0,
+        "top_mistake": "—"
+      },
+      {
+        "market": "GBPJPY",
+        "candles": 1435,
+        "signals": 5,
+        "wins": 4,
+        "acc": 80.0,
+        "top_mistake": ">65|0.6|7.8"
+      },
+      {
+        "market": "CHFJPY",
+        "candles": 1431,
+        "signals": 6,
+        "wins": 5,
+        "acc": 83.3,
+        "top_mistake": "45-55|0.0|23.1"
+      },
+      {
+        "market": "EURCAD",
+        "candles": 1434,
+        "signals": 4,
+        "wins": 2,
+        "acc": 50.0,
+        "top_mistake": "<35|0.9|-7.1"
+      },
+      {
+        "market": "GBPCHF",
+        "candles": 1421,
+        "signals": 6,
+        "wins": 3,
+        "acc": 50.0,
+        "top_mistake": ">65|1.0|27.3"
+      },
+      {
+        "market": "GBPNZD",
+        "candles": 1405,
+        "signals": 6,
+        "wins": 2,
+        "acc": 33.3,
+        "top_mistake": ">65|0.2|11.4"
+      },
+      {
+        "market": "NZDUSD",
+        "candles": 1436,
+        "signals": 9,
+        "wins": 7,
+        "acc": 77.8,
+        "top_mistake": ">65|1.0|12.8"
+      }
+    ],
+    "fix_used": "Day31 100TRADE SKIP+choppy+Triple barrier exit — UNIQUE, no copy Jan16Mar",
+    "next_improvement": "May1 ke liye nya: H1+zone skip (RSI45-55 body<0.6) — koi copy nahi"
+  }
+}
