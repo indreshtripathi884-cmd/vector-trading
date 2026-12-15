@@ -1,0 +1,109 @@
+{
+  "2-2": {
+    "signals": 0,
+    "wins": 0,
+    "acc": 0,
+    "combo": [
+      "fx-scanner",
+      "pybroker-indicator-creator"
+    ]
+  },
+  "3-3": {
+    "signals": 11,
+    "wins": 5,
+    "acc": 45.5,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator"
+    ]
+  },
+  "4-4": {
+    "signals": 11,
+    "wins": 5,
+    "acc": 45.5,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34"
+    ]
+  },
+  "5-5": {
+    "signals": 5,
+    "wins": 4,
+    "acc": 80.0,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ]
+  },
+  "6-6": {
+    "signals": 5,
+    "wins": 4,
+    "acc": 80.0,
+    "combo": [
+      "fine-tune",
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ]
+  },
+  "7-7": {
+    "signals": 11,
+    "wins": 5,
+    "acc": 45.5,
+    "combo": [
+      "pybroker-indicator-creator",
+      "fx-scanner",
+      "fx-risk",
+      "skill-34",
+      "trader-exit",
+      "trader-broker",
+      "fine-tune"
+    ]
+  },
+  "8-8": {
+    "signals": 11,
+    "wins": 5,
+    "acc": 45.5,
+    "combo": [
+      "pybroker-indicator-creator",
+      "fx-scanner",
+      "fx-risk",
+      "skill-34",
+      "trader-exit",
+      "trader-broker",
+      "trader-timemachine",
+      "fine-tune"
+    ]
+  },
+  "_meta": {
+    "day": "20250502",
+    "iteration": "V2",
+    "improvement": "MAY02_V2 100TRADE Adaptive Friday \u2014 HTF OFF (range day) + body>0.65 + London/NY 08-16 only + ATR adaptive 1.2 \u2014 UNIQUE, May01 60% wale se alag, no copy (19 mistakes avoid)",
+    "total_candles_per_pair": {
+      "EURUSD": 1020,
+      "GBPUSD": 1020,
+      "USDJPY": 1019,
+      "AUDUSD": 1020,
+      "USDCAD": 1020,
+      "EURGBP": 1020,
+      "GBPJPY": 1020,
+      "CHFJPY": 1020,
+      "EURCAD": 1020,
+      "GBPCHF": 1020,
+      "GBPNZD": 1020,
+      "NZDUSD": 1020
+    },
+    "used_fades_before": 5579,
+    "new_fades": 5,
+    "total_after": 5584,
+    "method": "Adaptive Friday \u2014 HTF OFF + body>0.65 + 08-16 only, 19 mistakes avoid"
+  }
+}
