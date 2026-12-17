@@ -1,0 +1,117 @@
+Total trades collected: 2869 (should be ~3000, skips removed)
+Unique generic formations: 284
+Unique skill-specific formations: 2693
+
+=== Generic formation size distribution (same candle formation kitne bar bani) ===
+   1 bar bani:   53 formations => total trades 53
+   2 bar bani:   58 formations => total trades 116
+   3 bar bani:    8 formations => total trades 24
+   4 bar bani:   16 formations => total trades 64
+   5 bar bani:    9 formations => total trades 45
+   6 bar bani:    8 formations => total trades 48
+   7 bar bani:    7 formations => total trades 49
+   8 bar bani:   11 formations => total trades 88
+   9 bar bani:    6 formations => total trades 54
+  10 bar bani:    6 formations => total trades 60
+  11 bar bani:    7 formations => total trades 77
+  12 bar bani:    3 formations => total trades 36
+  13 bar bani:    4 formations => total trades 52
+  14 bar bani:    1 formations => total trades 14
+  15 bar bani:    5 formations => total trades 75
+  17 bar bani:    2 formations => total trades 34
+  18 bar bani:    5 formations => total trades 90
+  19 bar bani:    7 formations => total trades 133
+  20 bar bani:    5 formations => total trades 100
+  21 bar bani:    7 formations => total trades 147
+  22 bar bani:   12 formations => total trades 264
+  23 bar bani:    6 formations => total trades 138
+  24 bar bani:    6 formations => total trades 144
+  25 bar bani:   13 formations => total trades 325
+  26 bar bani:    9 formations => total trades 234
+  27 bar bani:    3 formations => total trades 81
+  43 bar bani:    2 formations => total trades 86
+  44 bar bani:    1 formations => total trades 44
+  47 bar bani:    3 formations => total trades 141
+  53 bar bani:    1 formations => total trades 53
+
+Total formations jo 2+ bar bani: 231 / 284 = 81.3%
+  Har bar WIN (100% winrate): 102 formations = 44.2%
+  Har bar LOSS (0% winrate): 120 formations = 51.9%
+  Mixed (kabhi win kabhi loss): 9 formations = 3.9%
+  Same outcome har bar (win100+lose100): 222/231 = 96.1% same pattern, 3.9% alag pattern
+
+=== Skill-specific formation size distribution ===
+   1 bar: 2517 formations
+   2 bar:  176 formations
+
+Skill-specific formations 2+ bar: 176
+  Har bar WIN: 12 = 6.8%
+  Har bar LOSS: 66 = 37.5%
+  Mixed: 98 = 55.7%
+  Same outcome har bar: 44.3%
+
+=== Top ALWAYS-WIN formations (2+ wins, 100% winrate) generic ===
+ 27 bar ('5', 'DOWN', '45-55', '<0.8', '<0.2 doji', '-1.5 to -0.5', 'US') => 27/27 100% examples: ['2025-12-12 16:40:00+00:00', '2025-12-12 16:40:00+00:00', '2025-12-12 16:40:00+00:00']
+ 26 bar ('5', 'UP', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'ASIA') => 26/26 100% examples: ['2025-12-04 05:00:00+00:00', '2025-12-04 05:00:00+00:00', '2025-12-04 05:00:00+00:00']
+ 26 bar ('5', 'DOWN', '35-45', '<0.8', '0.2-0.4', '<-1.5', 'EU') => 26/26 100% examples: ['2025-12-13 12:30:00+00:00', '2025-12-13 12:30:00+00:00', '2025-12-13 12:30:00+00:00']
+ 26 bar ('5', 'UP', '55-65', '1.3-1.6', '>0.6 large', '>1.5', 'EU') => 26/26 100% examples: ['2025-12-14 08:25:00+00:00', '2025-12-14 08:25:00+00:00', '2025-12-14 08:25:00+00:00']
+ 25 bar ('5', 'UP', '65-75', '<0.8', '>0.6 large', '>1.5', 'OTHER') => 25/25 100% examples: ['2025-12-01 22:20:00+00:00', '2025-12-01 22:20:00+00:00', '2025-12-01 22:20:00+00:00']
+ 25 bar ('5', 'UP', '65-75', '0.8-1.0', '<0.2 doji', '>1.5', 'US') => 25/25 100% examples: ['2025-12-03 14:05:00+00:00', '2025-12-03 14:05:00+00:00', '2025-12-03 14:05:00+00:00']
+ 25 bar ('5', 'UP', '>75', '<0.8', '>0.6 large', '>1.5', 'OTHER') => 25/25 100% examples: ['2025-12-08 18:15:00+00:00', '2025-12-08 18:15:00+00:00', '2025-12-08 18:15:00+00:00']
+ 25 bar ('5', 'UP', '65-75', '1.0-1.3', '>0.6 large', '>1.5', 'ASIA') => 25/25 100% examples: ['2025-12-10 05:00:00+00:00', '2025-12-10 05:00:00+00:00', '2025-12-10 05:00:00+00:00']
+ 25 bar ('5', 'DOWN', '<35', '<0.8', '0.4-0.6', '<-1.5', 'EU') => 25/25 100% examples: ['2025-12-10 10:00:00+00:00', '2025-12-10 10:00:00+00:00', '2025-12-10 10:00:00+00:00']
+ 25 bar ('5', 'DOWN', '35-45', '1.0-1.3', '>0.6 large', '-0.5 to 0.5', 'EU') => 25/25 100% examples: ['2025-12-19 07:35:00+00:00', '2025-12-19 07:35:00+00:00', '2025-12-19 07:35:00+00:00']
+ 25 bar ('5', 'DOWN', '<35', '<0.8', '0.2-0.4', '<-1.5', 'OTHER') => 25/25 100% examples: ['2025-12-20 18:20:00+00:00', '2025-12-20 18:20:00+00:00', '2025-12-20 18:20:00+00:00']
+ 24 bar ('5', 'UP', '>75', '<0.8', '0.2-0.4', '>1.5', 'EU') => 24/24 100% examples: ['2025-12-05 10:45:00+00:00', '2025-12-05 10:45:00+00:00', '2025-12-05 10:45:00+00:00']
+ 24 bar ('5', 'UP', '65-75', '0.8-1.0', '>0.6 large', '0.5 to 1.5', 'OTHER') => 24/24 100% examples: ['2025-12-08 23:15:00+00:00', '2025-12-08 23:15:00+00:00', '2025-12-08 23:15:00+00:00']
+ 24 bar ('5', 'DOWN', '<35', '0.8-1.0', '0.4-0.6', '<-1.5', 'EU') => 24/24 100% examples: ['2025-12-17 10:55:00+00:00', '2025-12-17 10:55:00+00:00', '2025-12-17 10:55:00+00:00']
+ 24 bar ('5', 'DOWN', '<35', '<0.8', '<0.2 doji', '-1.5 to -0.5', 'OTHER') => 24/24 100% examples: ['2025-12-18 21:40:00+00:00', '2025-12-18 21:40:00+00:00', '2025-12-18 21:40:00+00:00']
+
+=== Top ALWAYS-LOSS formations (0% winrate) generic ===
+ 53 bar ('5', 'UP', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'US') => 0/53 0% examples: ['2025-12-01 17:20:00+00:00', '2025-12-05 15:45:00+00:00']
+ 47 bar ('5', 'DOWN', '35-45', '>1.6', '0.4-0.6', '-1.5 to -0.5', 'US') => 0/47 0% examples: ['2025-12-06 16:35:00+00:00', '2025-12-17 15:50:00+00:00']
+ 43 bar ('5', 'DOWN', '35-45', '<0.8', '>0.6 large', '-1.5 to -0.5', 'EU') => 0/43 0% examples: ['2025-12-06 06:40:00+00:00', '2025-12-09 09:10:00+00:00']
+ 27 bar ('5', 'DOWN', '45-55', '<0.8', '0.2-0.4', '-1.5 to -0.5', 'OTHER') => 0/27 0% examples: ['2025-12-02 18:10:00+00:00', '2025-12-02 18:10:00+00:00']
+ 27 bar ('5', 'UP', '45-55', '1.3-1.6', '0.4-0.6', '>1.5', 'US') => 0/27 0% examples: ['2025-12-09 14:10:00+00:00', '2025-12-09 14:10:00+00:00']
+ 26 bar ('5', 'DOWN', '<35', '1.3-1.6', '<0.2 doji', '<-1.5', 'EU') => 0/26 0% examples: ['2025-12-08 08:20:00+00:00', '2025-12-08 08:20:00+00:00']
+ 26 bar ('5', 'UP', '55-65', '1.3-1.6', '>0.6 large', '>1.5', 'OTHER') => 0/26 0% examples: ['2025-12-10 19:55:00+00:00', '2025-12-10 19:55:00+00:00']
+ 26 bar ('5', 'DOWN', '<35', '<0.8', '>0.6 large', '<-1.5', 'US') => 0/26 0% examples: ['2025-12-13 17:30:00+00:00', '2025-12-13 17:30:00+00:00']
+ 26 bar ('5', 'UP', '45-55', '1.0-1.3', '0.4-0.6', '0.5 to 1.5', 'OTHER') => 0/26 0% examples: ['2025-12-15 19:10:00+00:00', '2025-12-15 19:10:00+00:00']
+ 26 bar ('5', 'DOWN', '35-45', '0.8-1.0', '<0.2 doji', '-1.5 to -0.5', 'OTHER') => 0/26 0% examples: ['2025-12-16 20:00:00+00:00', '2025-12-16 20:00:00+00:00']
+ 26 bar ('5', 'UP', '55-65', '0.8-1.0', '<0.2 doji', '0.5 to 1.5', 'ASIA') => 0/26 0% examples: ['2025-12-21 04:20:00+00:00', '2025-12-21 04:20:00+00:00']
+ 25 bar ('5', 'DOWN', '35-45', '0.8-1.0', '0.2-0.4', '<-1.5', 'EU') => 0/25 0% examples: ['2025-12-01 07:25:00+00:00', '2025-12-01 07:25:00+00:00']
+ 25 bar ('5', 'UP', '55-65', '<0.8', '0.4-0.6', '0.5 to 1.5', 'OTHER') => 0/25 0% examples: ['2025-12-03 19:00:00+00:00', '2025-12-03 19:00:00+00:00']
+ 25 bar ('5', 'DOWN', '45-55', '<0.8', '0.4-0.6', '-0.5 to 0.5', 'OTHER') => 0/25 0% examples: ['2025-12-07 22:25:00+00:00', '2025-12-07 22:25:00+00:00']
+ 25 bar ('5', 'DOWN', '35-45', '<0.8', '0.2-0.4', '-1.5 to -0.5', 'ASIA') => 0/25 0% examples: ['2025-12-15 04:15:00+00:00', '2025-12-15 04:15:00+00:00']
+
+Max ek hi formation kitne bar bani: 53 bar
+Max formation: ('5', 'UP', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'US') => 53 trades, hits [np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_, np.False_], winrate 0.0%
+
+Saved /tmp/same_formation_stats.json
+
+=== 2 se kitne tak bane same formation (histogram) ===
+ 2 bar same formation bani: 58 formations
+ 3 bar same formation bani: 8 formations
+ 4 bar same formation bani: 16 formations
+ 5 bar same formation bani: 9 formations
+ 6 bar same formation bani: 8 formations
+ 7 bar same formation bani: 7 formations
+ 8 bar same formation bani: 11 formations
+ 9 bar same formation bani: 6 formations
+ 10 bar same formation bani: 6 formations
+ 11 bar same formation bani: 7 formations
+ 12 bar same formation bani: 3 formations
+ 13 bar same formation bani: 4 formations
+ 14 bar same formation bani: 1 formations
+ 15 bar same formation bani: 5 formations
+ 17 bar same formation bani: 2 formations
+ 18 bar same formation bani: 5 formations
+ 19 bar same formation bani: 7 formations
+ 20 bar same formation bani: 5 formations
+ 21 bar same formation bani: 7 formations
+ 22 bar same formation bani: 12 formations
+ 23 bar same formation bani: 6 formations
+ 24 bar same formation bani: 6 formations
+ 25 bar same formation bani: 13 formations
+ 26 bar same formation bani: 9 formations
+ 27 bar same formation bani: 3 formations
