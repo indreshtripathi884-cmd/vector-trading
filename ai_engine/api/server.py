@@ -441,11 +441,22 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(json.dumps({"stopped":True, "paused": True}).encode())
             return
-        if self.path == "/":
+        if self.path == "/" or self.path.startswith("/?"):
             self.send_response(200)
-            self.send_header("Content-type","text/html")
+            self.send_header("Content-type","text/html; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin","*")
             self.end_headers()
-            self.wfile.write(html_page.encode())
+            try:
+                self.wfile.write(html_page.encode("utf-8", "surrogatepass"))
+            except Exception as e:
+                print(f"write / failed: {e}")
+            return
+        # Fallback: serve index for any non-api unknown path (for preview friendliness)
+        if self.path.startswith("/index.html"):
+            self.send_response(200)
+            self.send_header("Content-type","text/html; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(html_page.encode("utf-8", "surrogatepass"))
             return
         self.send_response(404); self.end_headers()
 
