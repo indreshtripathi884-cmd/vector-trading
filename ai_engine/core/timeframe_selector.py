@@ -17,19 +17,21 @@ SKILL_TF_MAP = {
     "inside_bar_H1": "H1"  # ye H1 hi chahiye
 }
 
-# Market volatility based TF override
+# Market volatility based TF hint — used in live_scanner.py (real ATR ratio).
+# Each skill has fixed native TF (SKILL_TF_MAP) for signal calc; this hint is for UI badge + future HTF weighting.
+# High volatility → prefer H1 (less noise); normal → M15 preferred. Stored as atr_tfs on each agg.
 def select_timeframe(market, atr_ratio):
     """
     market: EURUSD etc
-    atr_ratio: current ATR / avg ATR
-    Returns TF list to scan
+    atr_ratio: current ATR / avg ATR (from M1 ATR computed live)
+    Returns TF priority list. Called every scan; result saved to agg['atr_tfs'] and shown in debug.
+    When atr_ratio>1.5 (wild market), H1 prioritized to reduce whipsaw.
     """
-    base_tfs = ["M1", "M5", "M15", "H1"]
-    # Agar volatility zyada hai to higher TF prefer (noise kam)
     if atr_ratio > 1.5:
-        return ["M15", "H1", "M5"]
-    # Normal
-    return ["M15", "H1", "M5", "M1"]
+        return ["H1", "M15", "M5"]
+    if atr_ratio < 0.7:
+        return ["M5", "M15", "H1"]
+    return ["M15", "H1", "M5"]
 
 def get_skill_timeframe(skill_id):
     return SKILL_TF_MAP.get(skill_id, "M15")

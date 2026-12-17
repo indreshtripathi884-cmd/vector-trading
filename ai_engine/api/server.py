@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json, pathlib, datetime, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "core"))
 import live_scanner
+from live_scanner import set_paused as _set_paused
 
 # Load data for leaderboard/pnl
 DATA_DIR = pathlib.Path(__file__).parent.parent.parent
@@ -200,7 +201,17 @@ function expiryBadge(timeStr, tf){
   const mins=Math.floor(left/60000), secs=Math.floor((left%60000)/1000);
   let cls='expiry'; if(left<5*60*1000) cls='expiry warn'; if(left===0) cls='expiry exp';
   const txt=left? `Valid ${mins}m ${secs}s left` : `Expired — ignore`;
-  return {cls, txt, left};
+  return {cls, txt, left, end};
+}
+function expiryTick(){
+  const now=Date.now();
+  document.querySelectorAll('.expiry[data-end]').forEach(el=>{
+    const end=parseInt(el.dataset.end,10);
+    const left=Math.max(0, end-now);
+    const mins=Math.floor(left/60000), secs=Math.floor((left%60000)/1000);
+    el.textContent = left? `Valid ${mins}m ${secs}s left` : `Expired — ignore`;
+    el.className = left===0 ? 'expiry exp' : left<5*60*1000 ? 'expiry warn' : 'expiry';
+  });
 }
 
 let expiryInterval=null;
@@ -212,7 +223,7 @@ function render(j){
       const exp=expiryBadge(j.time, tf);
       live.innerHTML=`<div class="card" style="border-color:${c==='up'?'#00e676':'#ff3d57'}">
         <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="${c}" style="margin:0">${j.market||'MARKET'} ${j.final_signal}</h2><span class="badge conf">Conf ${j.confidence.toFixed(1)}%</span></div>
-        <div class="kv"><span class="badge ${c}">${j.mode}</span><span class="badge">Source: ${j.source}</span><span class="badge">TF ${tf}</span><span class="${exp.cls}">${exp.txt}</span></div>
+        <div class="kv"><span class="badge ${c}">${j.mode}</span><span class="badge">Source: ${j.source}</span><span class="badge">TF ${tf}</span><span class="${exp.cls}" data-end="${exp.end}">${exp.txt}</span></div>
         <div class="small">Time: ${j.time} • Expiry: ${tf==='H1'?'60 min':'15 min'} • Viewer only — no trading</div>
         <div class="kv"><button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText('${j.market} ${j.final_signal} ${j.source}').then(()=>alert('Copied'))">Copy</button> <button class="btn btn-ghost btn-sm" onclick="this.closest('.card').remove()">Dismiss</button></div>
         <details class="small"><summary>All skills raw</summary><pre class="mono">${JSON.stringify(j.signals,null,2)}</pre></details>
@@ -221,7 +232,7 @@ function render(j){
       if(document.getElementById('soundOn').checked){ document.getElementById('ding').play().catch(()=>{}); }
       setStatus('Signal found — '+j.final_signal+' via '+j.source, 'signal');
     } else {
-      live.innerHTML=`<div class="card"><b>Scanning...</b> <span class="small">No signal — Next scan in ${countdown}s</span><br><span class="small">AI ne ${Object.keys(j.signals||{}).length||10} skills check kiye, top pairs silent.</span></div>`;
+      live.innerHTML=`<div class="card"><b>Scanning...</b> <span class="small">No signal — Next scan in ${countdown}s</span><br><span class="small\">AI ne ${Object.keys(j.signals||{}).length||10} skills check kiye, top pairs silent.</span></div>`;
       setStatus('Scanning — no signal yet', 'on');
     }
     startExpiryTick();
@@ -232,7 +243,7 @@ function render(j){
     const c=v.final_signal==='UP'?'up':v.final_signal==='DOWN'?'down':'none';
     const exp=v.final_signal? expiryBadge(v.time, v.tf||'M15'):null;
     if(v.final_signal){
-      h+=`<div class="card" style="border-left:4px solid ${c==='up'?'#00e676':'#ff3d57'}"><b>${m}</b> <span class="badge ${c}">${v.final_signal}</span> <span class="small">via ${v.source} (${v.mode})</span> <span class="badge conf">${v.confidence.toFixed(1)}%</span> <span class="${exp.cls}">${exp.txt}</span><div class="small">${v.time} • TF ${v.tf||'M15'}</div></div>`;
+      h+=`<div class="card" style="border-left:4px solid ${c==='up'?'#00e676':'#ff3d57'}\"><b>${m}</b> <span class=\"badge ${c}\">${v.final_signal}</span> <span class=\"small\">via ${v.source} (${v.mode})</span> <span class=\"badge conf\">${v.confidence.toFixed(1)}%</span> <span class=\"${exp.cls}\" data-end=\"${exp.end}\">${exp.txt}</span><div class=\"small\">${v.time} • TF ${v.tf||'M15'}</div></div>`;
       pushHist({...v, market:m});
     } else {
       h+=`<div class="card" style="opacity:0.7"><b>${m}</b> <span class="small">No signal</span> <span class="small">${v.time||''}</span></div>`;
@@ -245,11 +256,7 @@ function render(j){
 
 function startExpiryTick(){
   if(expiryInterval) return;
-  expiryInterval=setInterval(()=>{
-    document.querySelectorAll('.expiry').forEach(el=>{
-      // simple: re-render not needed, just countdown visually via expiryBadge recompute would need data attr
-    });
-  },1000);
+  expiryInterval=setInterval(expiryTick,1000);
 }
 
 function pushHist(j){
@@ -407,11 +414,14 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path.startswith("/signal"):
             from urllib.parse import urlparse, parse_qs
+            # Any GET SIGNAL unpauses scanning
+            try: _set_paused(False)
+            except: pass
             qs=parse_qs(urlparse(self.path).query)
             market=qs.get("market",[None])[0]
             if market:
                 data=live_scanner.latest_signals.get(market, {"final_signal":None, "note":"no scan yet, click GET SIGNAL","signals":{}})
-                data["market"]=market
+                data=dict(data); data["market"]=market
             else:
                 if not live_scanner.latest_signals:
                     live_scanner.scan_once()
@@ -423,11 +433,13 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(data, indent=2).encode())
             return
         if self.path == "/stop":
+            try: _set_paused(True)
+            except: pass
             self.send_response(200)
             self.send_header("Content-type","application/json")
             self.send_header("Access-Control-Allow-Origin","*")
             self.end_headers()
-            self.wfile.write(json.dumps({"stopped":True}).encode())
+            self.wfile.write(json.dumps({"stopped":True, "paused": True}).encode())
             return
         if self.path == "/":
             self.send_response(200)

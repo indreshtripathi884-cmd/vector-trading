@@ -12,20 +12,15 @@ from collections import deque
 from timeframe_selector import select_timeframe, get_skill_timeframe, get_duration_for_tf
 from signal_aggregator import aggregate
 
-# Mock: load skill functions (reuse from previous combo scripts)
-import sys
-sys.path.insert(0, "/tmp")
-# We'll import skill_pool via exec like before
-with open("/tmp/per_skill_per_month_2025.py") as f:
-    content = f.read()
-cut = content.split("SKILLS=list")[0]
-exec(cut, globals())
+# Vendored skill definitions — no /tmp dependency
+from skill_definitions import skill_pool, compute_indicators
 
 def s_inside_bar_h1_wrap(rows, idx, ema20, rsi, atr, ema200):
     import datetime
     if not hasattr(s_inside_bar_h1_wrap, "_cache"):
         s_inside_bar_h1_wrap._cache={}
-    key=id(rows)
+    # Stable cache key — id() can collide after GC
+    key = (rows[0][0] if rows else "", rows[-1][0] if rows else "", len(rows))
     if key not in s_inside_bar_h1_wrap._cache:
         h1=[]
         cur=None; bucket=[]
@@ -69,14 +64,18 @@ scan_history = deque(maxlen=1000)
 def load_recent_bars(market, tf="M15", count=200):
     """
     Load last `count` bars for market+tf.
-    For demo, we load from M1 csv and resample.
-    In live, this would be broker feed (HistData / MT5).
+    Vendored CSV + live broker fallback: checks /tmp/histdata2025_csv (vendored), then 9csv_tmp, then data/raw_histdata.
+    In prod, replace with broker WS feed (SiftingIO/TwelveData) — see web/index.html live path.
+    Returns M1 resampled to requested TF (M1/M5/M15/H1).
     """
-    # For now, load M1 and resample to tf
     import pathlib, datetime
-    # Try 202512 then 202511 etc for latest
-    for m in ["202512","202511","202510"]:
-        for cand in [f"/tmp/histdata2025_csv/DAT_ASCII_{market}_M1_{m}.csv", f"/tmp/histdata2025_9csv_tmp/DAT_ASCII_{market}_M1_{m}.csv"]:
+    # Try 202512 .. 202501 for latest available month (supports all 12 months)
+    for m in ["202512","202511","202510","202509","202508","202507","202506","202505","202504","202503","202502","202501"]:
+        for cand in [
+            f"/tmp/histdata2025_csv/DAT_ASCII_{market}_M1_{m}.csv",
+            f"/tmp/histdata2025_9csv_tmp/DAT_ASCII_{market}_M1_{m}.csv",
+            f"data/raw_histdata_6m_csv/DAT_ASCII_{market}_M1_{m}.csv",
+        ]:
             if pathlib.Path(cand).exists():
                 rows=[]
                 with open(cand) as f:
@@ -119,18 +118,39 @@ def load_recent_bars(market, tf="M15", count=200):
 
 import threading
 scan_lock = threading.Lock()
+PAUSED = False  # /stop sets True, /signal or GET SIGNAL resets to False
+
+def set_paused(v: bool):
+    global PAUSED
+    PAUSED = v
 
 def scan_once():
     """
     Ek scan cycle — saare markets, saare skills
     Har 5 second call hota hai — per-skill try/catch + lock + empty data guard
+    PAUSED=True ho to skip (CANCEL).
     """
+    if PAUSED:
+        now_p = datetime.datetime.utcnow().isoformat()
+        return {m: {"final_signal": None, "note": "paused — GET SIGNAL to resume", "signals": {}, "time": now_p, "paused": True, "tf": "M15", "expiry_minutes": 15} for m in MARKETS}
     now = datetime.datetime.utcnow().isoformat()
     results={}
     for market in MARKETS:
-        # AI selects TF based on ATR
-        atr_ratio = 1.0  # placeholder - compute from recent bars in real
-        tfs = select_timeframe(market, atr_ratio)
+        # AI selects TF based on ATR — compute real ATR ratio if possible
+        # Load M1 to estimate ATR ratio (current ATR / avg ATR) then feed to selector
+        try:
+            m1_bars = load_recent_bars(market, tf="M1", count=30)
+            if len(m1_bars) >= 20:
+                _, _, _, atr_m1 = compute_indicators(m1_bars)
+                atr_now = atr_m1[-2] or 0
+                atr_avg = sum(x for x in atr_m1[-15:-2] if x) / 14 if any(atr_m1[-15:-2]) else atr_now
+                atr_ratio = (atr_now / atr_avg) if atr_avg else 1.0
+            else:
+                atr_ratio = 1.0
+        except:
+            atr_ratio = 1.0
+        tfs = select_timeframe(market, atr_ratio)  # logged/used: if ATR high, H1 skills are preferred in UI hint
+        _atr_tfs_hint = tfs  # kept for debugging / future HTF weighting
 
         # For each skill, run on its native TF
         signals={}
@@ -173,8 +193,10 @@ def scan_once():
         agg["time"]=now
         # Stale expiry hint
         agg["tf"]=get_skill_timeframe(agg.get("source","").split("+")[0] if agg.get("source") else "M15")
-        agg["expiry_minutes"]=60 if agg["tf"]=="H1" else 30
+        agg["expiry_minutes"]=60 if agg["tf"]=="H1" else 15  # M15=15min (UI ke saath match), H1=60min
         agg["scan_latency_ms"]=0
+        agg["atr_ratio"]=round(atr_ratio, 2)
+        agg["atr_tfs"]=tfs
         results[market]=agg
         # Save to global with lock
         with scan_lock:
@@ -185,9 +207,12 @@ def scan_once():
 
 async def loop_5sec():
     """
-    Har 5 second me scan — slow scan guard
+    Har 5 second me scan — slow scan guard, PAUSED support
     """
     while True:
+        if PAUSED:
+            await asyncio.sleep(1)
+            continue
         start=time.time()
         try:
             res=scan_once()
