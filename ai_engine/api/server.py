@@ -15,7 +15,7 @@ def load_json_safe(p):
         return json.loads(pathlib.Path(p).read_text())
     except: return {}
 
-html_page = b"""<!doctype html>
+html_page = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Signal Viewer — Only Signals, No Trading</title>
 <style>
@@ -445,7 +445,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-type","text/html")
             self.end_headers()
-            self.wfile.write(html_page)
+            self.wfile.write(html_page.encode())
             return
         self.send_response(404); self.end_headers()
 
