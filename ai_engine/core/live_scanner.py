@@ -117,70 +117,93 @@ def load_recent_bars(market, tf="M15", count=200):
                 return resampled[-count:]
     return []
 
+import threading
+scan_lock = threading.Lock()
+
 def scan_once():
     """
     Ek scan cycle — saare markets, saare skills
-    Har 5 second call hota hai
+    Har 5 second call hota hai — per-skill try/catch + lock + empty data guard
     """
     now = datetime.datetime.utcnow().isoformat()
     results={}
     for market in MARKETS:
         # AI selects TF based on ATR
-        # For demo, simple: M15 default, H1 for inside_bar_H1
-        # In real, compute ATR ratio
         atr_ratio = 1.0  # placeholder - compute from recent bars in real
         tfs = select_timeframe(market, atr_ratio)
 
         # For each skill, run on its native TF
         signals={}
         for skill in SKILLS:
-            tf = get_skill_timeframe(skill)
-            bars = load_recent_bars(market, tf=tf, count=get_duration_for_tf(tf)+10)
-            if len(bars) < 50:
+            try:
+                tf = get_skill_timeframe(skill)
+                bars = load_recent_bars(market, tf=tf, count=get_duration_for_tf(tf)+10)
+                if len(bars) < 50:
+                    signals[skill]=None
+                    continue
+                # Compute indicators - with empty guard
+                try:
+                    ema20, ema200, rsi, atr = compute_indicators(bars)
+                except Exception as e:
+                    signals[skill]=None
+                    continue
+                idx = len(bars)-2  # second last completed candle
+                fn=skill_pool[skill]
+                try:
+                    pred=fn(bars, idx, ema20, rsi, atr, ema200)
+                except Exception as e:
+                    pred=None
+                # HTF filter
+                if pred:
+                    c=bars[idx][4]
+                    htf=ema200[idx] if ema200[idx] is not None else ema20[idx]
+                    if htf is not None:
+                        if pred=="UP" and c < htf: pred=None
+                        if pred=="DOWN" and c > htf: pred=None
+                signals[skill]=pred
+            except Exception:
                 signals[skill]=None
-                continue
-            # Compute indicators
-            # rows format for compute_indicators is (date_str, o,h,l,c)
-            ema20, ema200, rsi, atr = compute_indicators(bars)
-            idx = len(bars)-2  # second last completed candle
-            fn=skill_pool[skill]
-            pred=fn(bars, idx, ema20, rsi, atr, ema200)
-            # HTF filter
-            if pred:
-                c=bars[idx][4]
-                htf=ema200[idx] if ema200[idx] is not None else ema20[idx]
-                if htf is not None:
-                    if pred=="UP" and c < htf: pred=None
-                    if pred=="DOWN" and c > htf: pred=None
-            signals[skill]=pred
 
-        # Aggregate with priority
-        agg = aggregate(signals)
+        # Aggregate with priority - with reason if silent
+        try:
+            agg = aggregate(signals)
+        except Exception as e:
+            agg = {"final_signal": None, "source": None, "mode": "error", "confidence": 0, "signals": signals, "error": str(e)}
         agg["market"]=market
         agg["time"]=now
+        # Stale expiry hint
+        agg["tf"]=get_skill_timeframe(agg.get("source","").split("+")[0] if agg.get("source") else "M15")
+        agg["expiry_minutes"]=60 if agg["tf"]=="H1" else 30
         agg["scan_latency_ms"]=0
         results[market]=agg
-        # Save to global
-        latest_signals[market]=agg
+        # Save to global with lock
+        with scan_lock:
+            latest_signals[market]=agg
         scan_history.append({"market":market, "result":agg, "time":now})
 
     return results
 
 async def loop_5sec():
     """
-    Har 5 second me scan
+    Har 5 second me scan — slow scan guard
     """
     while True:
         start=time.time()
-        res=scan_once()
-        # Log if any signal
-        active={m:v for m,v in res.items() if v["final_signal"] is not None}
-        if active:
-            print(f"[{datetime.datetime.utcnow().isoformat()}] SIGNALS: {active}")
-        else:
-            print(f"[{datetime.datetime.utcnow().isoformat()}] scan — no signal")
+        try:
+            res=scan_once()
+            active={m:v for m,v in res.items() if v["final_signal"] is not None}
+            if active:
+                print(f"[{datetime.datetime.utcnow().isoformat()}] SIGNALS: {list(active.keys())}")
+            else:
+                print(f"[{datetime.datetime.utcnow().isoformat()}] scan — no signal")
+        except Exception as e:
+            print(f"[ERROR] scan_once crashed: {e}")
         elapsed=time.time()-start
-        await asyncio.sleep(max(0, 5 - elapsed))
+        if elapsed > 5:
+            print(f"[WARN] Slow scan {elapsed:.1f}s — sleeping 1s")
+            await asyncio.sleep(1)
+        else:
+            await asyncio.sleep(5 - elapsed)
 
 if __name__=="__main__":
     print("AI Live Scanner started — har 5 sec scan, priority F+I > B+C+F+H > ...")
