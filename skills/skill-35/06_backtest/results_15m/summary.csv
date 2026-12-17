@@ -1,8 +1,0 @@
-variant,label,trades,win_rate_%,profit_factor,avg_R,total_R,max_dd_R,tp_hit_%,sl_hit_%
-baseline_all,K0: saare filters ON (A+ checklist),62,33.87,0.968,-0.021,-1.29,11.47,32.26,66.13
-no_wick,K1: wick test OFF,166,34.34,0.972,-0.018,-3.05,19.94,31.33,65.66
-no_adr,K2: ADR filter OFF,185,29.73,0.735,-0.185,-34.29,34.8,23.78,69.19
-no_session,K3: session filter OFF,127,34.65,1.034,0.022,2.8,19.89,32.28,63.78
-no_poi_fvg,K4: POI filter OFF,12,41.67,1.349,0.204,2.44,5.0,33.33,58.33
-rr_1,K5: RR 1:1,64,51.56,1.028,0.014,0.88,11.07,50.0,48.44
-rr_3,K6: RR 3:1,62,17.74,0.507,-0.406,-25.14,29.31,12.9,82.26
