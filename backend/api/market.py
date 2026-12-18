@@ -79,7 +79,7 @@ async def predict(req: PredictionRequest):
             raise HTTPException(422, "Insufficient historical data - need 60+ candles, have "+str(len(candles)))
         # Convert to dict format for engine
         hist = [{"open":c.open,"high":c.high,"low":c.low,"close":c.close,"volume":c.volume} for c in candles]
-        # Backend-driven King -> Worst (no deploy) - reads data/AI_SKILL_PAIR_MAP.json
+        # Backend-driven KING ONLY (no deploy) - reads data/AI_SKILL_PAIR_MAP.json; worst DISABLED 2026-12-18
         def load_pair_cfg(sym):
             import json, os
             from pathlib import Path
@@ -90,13 +90,18 @@ async def predict(req: PredictionRequest):
                     except: pass
             return None
         cfg = load_pair_cfg(req.symbol)
-        from prediction_engine import predict_with_skills, predict_with_king_worst
-        if cfg and (cfg.get("king") or cfg.get("worst")):
-            result = predict_with_king_worst(req.symbol, hist, cfg.get("king"), cfg.get("worst"))
+        from prediction_engine import predict_with_skills, predict_with_king_only, predict_with_king_worst
+        if cfg and cfg.get("king"):
+            # KING ONLY — worst never used, AI keeps searching until king gives signal
+            result = predict_with_king_only(req.symbol, hist, cfg.get("king"))
+            # Also support legacy wrapper if needed: predict_with_king_worst(req.symbol, hist, cfg.get("king"), cfg.get("worst"))
+        elif cfg and cfg.get("worst") and not cfg.get("king"):
+            # Legacy fallback where only worst exists — still respect king-only by trying worst as king
+            result = predict_with_king_only(req.symbol, hist, cfg.get("worst"))
         else:
             result = predict_with_skills(req.symbol, hist, required_min=60)
         if not result:
-            raise HTTPException(404, "No valid signal found - market conditions unsuitable (King and Worst both abstained)")
+            raise HTTPException(404, "No valid KING signal — market conditions unsuitable, AI keeps searching (worst disabled)")
         # Store prediction
         from historical_storage import store_candles
         # Also store evidence

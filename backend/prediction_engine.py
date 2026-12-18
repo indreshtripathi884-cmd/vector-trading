@@ -111,16 +111,42 @@ def predict_with_combo(symbol: str, candles: List[Dict], skill_names: List[str],
     volatility = (max(c["high"] for c in candles[-20:]) - min(c["low"] for c in candles[-20:])) / candles[-1]["close"]
     duration = 0.5 if volatility>0.002 and conf>75 else 1 if volatility>0.002 else 3 if volatility>0.001 and conf>70 else 5 if volatility>0.001 else 15 if conf>65 else 30
     supporting = [r for r in votes if r["bias"]==bias]
-    return {"symbol":symbol,"direction":direction,"bias":bias,"entry_price":candles[-1]["close"],"entry_time":datetime.now(timezone.utc),"duration":duration,"confidence":round(conf,2),"agreement":round(conf,2),"skill_ids":[r.get("skill_id") for r in supporting],"skill_names":skill_names,"method":method,"evidence":{"supporting":supporting[:5],"formation_hash":fhash,"volatility":volatility,"required_min":min_req},"source":"live-king-worst","model_version":"v2-king-worst"}
+    return {"symbol":symbol,"direction":direction,"bias":bias,"entry_price":candles[-1]["close"],"entry_time":datetime.now(timezone.utc),"duration":duration,"confidence":round(conf,2),"agreement":round(conf,2),"skill_ids":[r.get("skill_id") for r in supporting],"skill_names":skill_names,"method":method,"evidence":{"supporting":supporting[:5],"formation_hash":fhash,"volatility":volatility,"required_min":min_req},"source":"live-king-only","model_version":"v3-king-only"}
+
+def predict_with_king_only(symbol: str, candles: List[Dict], king: Dict) -> Optional[Dict]:
+    """KING ONLY — worst disabled 2026-12-18 per user: AI jab tak king signal na mile tab tak search karegi, worst never used."""
+    if not king or not king.get("skills"):
+        return None
+    res = predict_with_combo(symbol, candles, king["skills"], king.get("method","majority"), king.get("min_conf",60))
+    if res:
+        res["combo_used"] = king.get("combo"); res["combo_role"] = "king"
+        res["source"] = "live-king-only"; res["model_version"] = "v3-king-only"
+        return res
+    return None
 
 def predict_with_king_worst(symbol: str, candles: List[Dict], king: Dict, worst: Dict) -> Optional[Dict]:
-    """Try King (BEST) first, fallback to Worst within same cycle - as user requested."""
-    for combo in (king, worst):
-        if not combo or not combo.get("skills"): continue
-        res = predict_with_combo(symbol, candles, combo["skills"], combo.get("method","majority"), combo.get("min_conf",60))
-        if res:
-            res["combo_used"] = combo.get("combo"); res["combo_role"] = "king" if combo is king else "worst"
-            return res
+    """Legacy wrapper — now KING ONLY. Worst is ignored if disabled (2026-12-18)."""
+    # If worst is disabled or mode is king_only, ignore worst completely
+    worst_disabled = False
+    try:
+        if worst and worst.get("disabled"): worst_disabled = True
+    except: pass
+    # Also check if king config says worst_enabled false (top-level caller should handle)
+    if worst_disabled or (worst and worst.get("combo") and king and king.get("method")):
+        # In king_only mode we still ignore worst — check disabled flag only
+        pass
+    # KING ONLY path — never fallback to worst when disabled
+    if worst and worst.get("disabled"):
+        return predict_with_king_only(symbol, candles, king)
+    # Fallback for old configs where worst still enabled (backward compat) — but per 2026-12-18 user wants king only
+    # So we still prioritize king only; worst fallback only if explicitly allowed
+    king_res = predict_with_king_only(symbol, candles, king)
+    if king_res:
+        return king_res
+    # Worst is DISABLED by default now — return None instead of falling back, so AI keeps searching
+    # To re-enable worst, remove disabled flag and uncomment below:
+    # if worst and not worst.get("disabled"):
+    #     return predict_with_king_only(symbol, candles, worst)  # treat worst as second try
     return None
 
 def formation_hash(candles: List[Dict]) -> str:

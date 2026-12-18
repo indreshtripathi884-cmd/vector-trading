@@ -1,7 +1,9 @@
 {
-  "version": "2026-12-18T14:00Z-king-worst",
-  "source": "JAN-DEC 2025 375 combos retest + skill_registry.json top_priority_pairs",
-  "note": "King=WORST fallback. Edit only DATA_DIR/AI_SKILL_PAIR_MAP.json on Railway or POST /admin/ai-signal-config - no Vercel deploy needed.",
+  "version": "2026-12-18T15:30Z-king-only",
+  "mode": "king_only",
+  "worst_enabled": false,
+  "source": "JAN-DEC 2025 375 combos retest + skill_registry top_priority_pairs — KING ONLY (worst disabled per user 2026-12-18)",
+  "note": "KING ONLY: AI uses only king combo per pair (majority). Worst is kept for audit but DISABLED — AI jab tak king signal na mile tab tak search karti rahegi, worst fallback never used. Edit only DATA_DIR/AI_SKILL_PAIR_MAP.json on Railway or POST /admin/ai-signal-config — no Vercel deploy needed.",
   "default_method": "majority",
   "default_skills": [
     "fine-tune",
@@ -36,7 +38,8 @@
         "letters": "A+D+G+J",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST fallback - 33.33% 2/6 Jan 2025"
+        "note": "WORST DISABLED — audit only",
+        "disabled": true
       },
       "combo": "F+I",
       "skills": [
@@ -73,7 +76,8 @@
         "letters": "A+B+D+H",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST 40% 6/15 Apr 2024"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "B+C+F+H",
       "skills": [
@@ -111,7 +115,8 @@
         "letters": "A+E+F+G",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST 40% 2/5 Feb"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "B+F+H",
       "skills": [
@@ -149,7 +154,8 @@
         "letters": "A+B+D+H",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST 35% 7/20 Aug 2025"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "F+G+H+J",
       "skills": [
@@ -188,7 +194,8 @@
         "letters": "A+E+G+J",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST 22.58% 7/31 Sep"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "D+F+H+J",
       "skills": [
@@ -226,7 +233,8 @@
         "letters": "A+D+G+J",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST fallback"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "A+F+H",
       "skills": [
@@ -263,7 +271,8 @@
         "letters": "A+B+D+H",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "A+D+J",
       "skills": [
@@ -300,7 +309,8 @@
         "letters": "A+D+F+G",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST 40% 2/5 Feb"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "A+G+J",
       "skills": [
@@ -337,7 +347,8 @@
         "letters": "A+E+G+J",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "A+B+D",
       "skills": [
@@ -373,7 +384,8 @@
         "letters": "A+E+G+J",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "A+D",
       "skills": [
@@ -410,7 +422,8 @@
         "letters": "A+D+G+J",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "A+E+F+G",
       "skills": [
@@ -448,7 +461,8 @@
         "letters": "A+D+G+J",
         "method": "majority",
         "min_conf": 55,
-        "note": "WORST fallback"
+        "note": "WORST DISABLED",
+        "disabled": true
       },
       "combo": "A+F+I",
       "skills": [
@@ -462,9 +476,10 @@
       "note": "Fallback anchored"
     }
   },
-  "how_to_change_without_deploy": "Edit this file on Railway volume (DATA_DIR/AI_SKILL_PAIR_MAP.json) or POST to /admin/ai-signal-config with ADMIN_TOKEN. Frontend at https://qpoxy.buzz fetches /api/backend?path=ai-signal-config on every load (no-store). No Vercel redeploy needed. To change method from majority to unanimous, just set method: unanimous for that pair. To swap skills, change skills array.",
+  "how_to_change_without_deploy": "KING ONLY mode — worst never used. Edit this file on Railway volume (DATA_DIR/AI_SKILL_PAIR_MAP.json) or POST to /admin/ai-signal-config with ADMIN_TOKEN. Frontend at https://qpoxy.buzz fetches /api/backend?path=ai-signal-config on every load (no-store). No Vercel redeploy needed. To change method from majority to unanimous, just set method: unanimous for that pair. To swap skills, change skills array.",
   "routing": {
-    "strategy": "king_first_then_worst",
-    "note": "Frontend generate() tries King (BEST) combo first; if no signal (conf < min or no consensus), falls back to Worst within same scan cycle. Backend predict_with_skills also respects this if skill_ids provided."
+    "strategy": "king_only",
+    "worst_enabled": false,
+    "note": "KING ONLY — AI jab tak king signal na mile tab tak search karti rahegi (continuous). Worst fallback DISABLED per user 2026-12-18. Backend predict_with_king_worst now ignores worst; frontend generate() loops infinitely until king conf >= min_conf."
   }
 }
