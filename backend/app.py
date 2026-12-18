@@ -244,7 +244,7 @@ def dashboard(x_admin_token: str | None = Header(default=None)):
 
 @app.get('/ai-signal-config')
 def ai_signal_config():
-    """Backend-only AI skill->pair config. Frontend fetches at runtime (no-store). Change without Vercel redeploy: edit DATA_DIR/AI_SKILL_PAIR_MAP.json or POST /admin/ai-signal-config."""
+    """KING ONLY 2026-12-18 — Backend-only AI skill->pair config (worst disabled). Frontend fetches at runtime (no-store). Change without Vercel redeploy: edit DATA_DIR/AI_SKILL_PAIR_MAP.json or POST /admin/ai-signal-config."""
     import json
     from pathlib import Path
     # 1) DATA_DIR volume (Railway persistent), 2) repo data/ fallback
