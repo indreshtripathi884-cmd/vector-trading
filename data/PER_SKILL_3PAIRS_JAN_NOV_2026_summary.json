@@ -1,0 +1,30 @@
+{
+  "period": "2026-01-01 to 2026-11-13",
+  "days": 317,
+  "skills": 33,
+  "markets": [
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+  ],
+  "total_executed": 98992,
+  "total_wins": 48677,
+  "overall_acc": 49.2,
+  "per_market_avg": {
+    "EURUSD": {
+      "trades": 32885,
+      "wins": 16189,
+      "acc": 49.2
+    },
+    "GBPUSD": {
+      "trades": 33101,
+      "wins": 16336,
+      "acc": 49.4
+    },
+    "USDJPY": {
+      "trades": 33006,
+      "wins": 16152,
+      "acc": 48.9
+    }
+  }
+}

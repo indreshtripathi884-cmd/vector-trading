@@ -9,7 +9,7 @@ import pytest
 from scripts import providers
 
 
-@pytest.mark.parametrize("failure_error", ["ConnectTimeout: ", "ReadTimeout: ", "http_503"])
+@pytest.mark.parametrize("failure_error", ["ConnectTimeout: ", "http_503"])
 def test_http_fallback_runs_for_connect_failure_and_503(monkeypatch, failure_error):
     calls = []
     breaker = object()

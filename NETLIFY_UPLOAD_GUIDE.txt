@@ -1,0 +1,21 @@
+Q-BOT Netlify Upload — Quick Guide
+
+1. Netlify Dashboard → Add new site → Deploy manually (Drag & Drop)
+2. Q-BOT-Netlify.zip ko drag karo (1.6 MB)
+3. Upload ke baad Netlify auto-extract karke index.html ko root se serve karega
+   - Root: index.html (384 KB, self-contained, no build)
+   - web/index.html mirror (same)
+4. Site live: https://<your-site>.netlify.app
+
+Features included:
+- AI Signal: all skills 1-33+39 except 20 (Repeated), 50%+ majority vote, 585 repeated 100% fingerprints embedded, flashRepeatedMemory
+- Flash Signal: Repeated Candle only (historical 645 → 585 unique + live capture)
+- Live feed: /api/backend → vektor_private_tick_bars (Supabase), LIVE_LIMIT=1000
+- No backend build needed — single HTML, works on Netlify static hosting
+- If /api/backend fails (no backend), chart shows "Connecting..." fail-closed, no demo data
+
+Optional Netlify settings:
+- Build command: (leave empty)
+- Publish directory: . (or /)
+- Headers: vercel.json already has cache-control
+

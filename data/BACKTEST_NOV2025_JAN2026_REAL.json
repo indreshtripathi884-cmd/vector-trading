@@ -1,0 +1,224 @@
+{
+  "period_train": "2025-01-01 to 2025-10-31",
+  "period_test": "2025-11-01 to 2026-01-31 (HistData real M1, no synthetic)",
+  "method": "Training Jan-Oct 2025 exact OHLC 4+100% and 7+100% lookup, Test Nov2025-Jan2026 exact next-candle comparison, DOJI excluded, no lookahead leakage",
+  "per_market": {
+    "EURUSD": {
+      "train_m1": 311640,
+      "test_m1": 90582,
+      "lookup_4_size": 60,
+      "lookup_7_size": 4,
+      "test_4": {
+        "signals": 12,
+        "wins": 10,
+        "losses": 1,
+        "acc": 83.3
+      },
+      "test_7": {
+        "signals": 4,
+        "wins": 3,
+        "losses": 0,
+        "acc": 75.0
+      }
+    },
+    "GBPUSD": {
+      "train_m1": 310748,
+      "test_m1": 90439,
+      "lookup_4_size": 73,
+      "lookup_7_size": 8,
+      "test_4": {
+        "signals": 21,
+        "wins": 3,
+        "losses": 8,
+        "acc": 14.3
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "USDJPY": {
+      "train_m1": 311009,
+      "test_m1": 90811,
+      "lookup_4_size": 69,
+      "lookup_7_size": 12,
+      "test_4": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "AUDUSD": {
+      "train_m1": 310734,
+      "test_m1": 181389,
+      "lookup_4_size": 140,
+      "lookup_7_size": 8,
+      "test_4": {
+        "signals": 26,
+        "wins": 10,
+        "losses": 7,
+        "acc": 38.5
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "USDCAD": {
+      "train_m1": 311484,
+      "test_m1": 272127,
+      "lookup_4_size": 74,
+      "lookup_7_size": 7,
+      "test_4": {
+        "signals": 9,
+        "wins": 2,
+        "losses": 4,
+        "acc": 22.2
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "EURGBP": {
+      "train_m1": 310869,
+      "test_m1": 362619,
+      "lookup_4_size": 177,
+      "lookup_7_size": 7,
+      "test_4": {
+        "signals": 80,
+        "wins": 25,
+        "losses": 24,
+        "acc": 31.2
+      },
+      "test_7": {
+        "signals": 10,
+        "wins": 2,
+        "losses": 5,
+        "acc": 20.0
+      }
+    },
+    "GBPJPY": {
+      "train_m1": 310334,
+      "test_m1": 453487,
+      "lookup_4_size": 10,
+      "lookup_7_size": 1,
+      "test_4": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "CHFJPY": {
+      "train_m1": 310082,
+      "test_m1": 544205,
+      "lookup_4_size": 6,
+      "lookup_7_size": 0,
+      "test_4": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "EURCAD": {
+      "train_m1": 310452,
+      "test_m1": 634667,
+      "lookup_4_size": 25,
+      "lookup_7_size": 2,
+      "test_4": {
+        "signals": 5,
+        "wins": 1,
+        "losses": 1,
+        "acc": 20.0
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "GBPCHF": {
+      "train_m1": 310322,
+      "test_m1": 725394,
+      "lookup_4_size": 11,
+      "lookup_7_size": 1,
+      "test_4": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "GBPNZD": {
+      "train_m1": 309873,
+      "test_m1": 815507,
+      "lookup_4_size": 0,
+      "lookup_7_size": 0,
+      "test_4": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    },
+    "NZDUSD": {
+      "train_m1": 310817,
+      "test_m1": 905956,
+      "lookup_4_size": 83,
+      "lookup_7_size": 5,
+      "test_4": {
+        "signals": 5,
+        "wins": 0,
+        "losses": 3,
+        "acc": 0.0
+      },
+      "test_7": {
+        "signals": 0,
+        "wins": 0,
+        "losses": 0,
+        "acc": 0
+      }
+    }
+  },
+  "note": "Previous synthetic scaling fixed: this is real HistData backtest with train/test split to avoid leakage"
+}

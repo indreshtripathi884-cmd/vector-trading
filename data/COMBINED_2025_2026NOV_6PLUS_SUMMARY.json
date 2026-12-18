@@ -1,0 +1,134 @@
+{
+  "period": "2025-01-01 to 2026-11-13 (8.33M M1, 12 markets)",
+  "criteria": {
+    "ge6": ">=6 times same OHLC and 100% same direction (doji excluded)",
+    "gt6": ">6 times (>=7) same OHLC and 100% same direction"
+  },
+  "per_market": {
+    "EURUSD": {
+      "total_m1": 695572,
+      "c6_ge6": 42,
+      "c_gt6_ge7": 17,
+      "c8": 9,
+      "up6": 13,
+      "down6": 29,
+      "up_gt6": 4,
+      "down_gt6": 13
+    },
+    "GBPUSD": {
+      "total_m1": 694308,
+      "c6_ge6": 39,
+      "c_gt6_ge7": 21,
+      "c8": 10,
+      "up6": 17,
+      "down6": 22,
+      "up_gt6": 11,
+      "down_gt6": 10
+    },
+    "USDJPY": {
+      "total_m1": 695655,
+      "c6_ge6": 30,
+      "c_gt6_ge7": 18,
+      "c8": 11,
+      "up6": 13,
+      "down6": 17,
+      "up_gt6": 7,
+      "down_gt6": 11
+    },
+    "AUDUSD": {
+      "total_m1": 694434,
+      "c6_ge6": 46,
+      "c_gt6_ge7": 21,
+      "c8": 10,
+      "up6": 28,
+      "down6": 18,
+      "up_gt6": 12,
+      "down_gt6": 9
+    },
+    "USDCAD": {
+      "total_m1": 695584,
+      "c6_ge6": 38,
+      "c_gt6_ge7": 23,
+      "c8": 15,
+      "up6": 20,
+      "down6": 18,
+      "up_gt6": 11,
+      "down_gt6": 12
+    },
+    "EURGBP": {
+      "total_m1": 694812,
+      "c6_ge6": 146,
+      "c_gt6_ge7": 54,
+      "c8": 21,
+      "up6": 57,
+      "down6": 89,
+      "up_gt6": 19,
+      "down_gt6": 35
+    },
+    "GBPJPY": {
+      "total_m1": 695262,
+      "c6_ge6": 3,
+      "c_gt6_ge7": 1,
+      "c8": 0,
+      "up6": 2,
+      "down6": 1,
+      "up_gt6": 1,
+      "down_gt6": 0
+    },
+    "CHFJPY": {
+      "total_m1": 693049,
+      "c6_ge6": 5,
+      "c_gt6_ge7": 3,
+      "c8": 2,
+      "up6": 2,
+      "down6": 3,
+      "up_gt6": 1,
+      "down_gt6": 2
+    },
+    "EURCAD": {
+      "total_m1": 694147,
+      "c6_ge6": 20,
+      "c_gt6_ge7": 12,
+      "c8": 7,
+      "up6": 10,
+      "down6": 10,
+      "up_gt6": 7,
+      "down_gt6": 5
+    },
+    "GBPCHF": {
+      "total_m1": 693350,
+      "c6_ge6": 14,
+      "c_gt6_ge7": 6,
+      "c8": 3,
+      "up6": 5,
+      "down6": 9,
+      "up_gt6": 3,
+      "down_gt6": 3
+    },
+    "GBPNZD": {
+      "total_m1": 692102,
+      "c6_ge6": 3,
+      "c_gt6_ge7": 2,
+      "c8": 2,
+      "up6": 3,
+      "down6": 0,
+      "up_gt6": 2,
+      "down_gt6": 0
+    },
+    "NZDUSD": {
+      "total_m1": 694690,
+      "c6_ge6": 40,
+      "c_gt6_ge7": 16,
+      "c8": 6,
+      "up6": 16,
+      "down6": 24,
+      "up_gt6": 7,
+      "down_gt6": 9
+    }
+  },
+  "totals": {
+    "ge6_total": 426,
+    "gt6_total": 194,
+    "ge8_total": 96
+  }
+}

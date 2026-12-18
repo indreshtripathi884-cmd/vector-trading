@@ -1,0 +1,108 @@
+{
+  "2-2": {
+    "signals": 1,
+    "wins": 0,
+    "acc": 0.0,
+    "combo": [
+      "fx-scanner",
+      "pybroker-indicator-creator"
+    ]
+  },
+  "3-3": {
+    "signals": 33,
+    "wins": 18,
+    "acc": 54.5,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator"
+    ]
+  },
+  "4-4": {
+    "signals": 55,
+    "wins": 34,
+    "acc": 61.8,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34"
+    ]
+  },
+  "5-5": {
+    "signals": 117,
+    "wins": 62,
+    "acc": 53.0,
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ]
+  },
+  "6-6": {
+    "signals": 117,
+    "wins": 62,
+    "acc": 53.0,
+    "combo": [
+      "fine-tune",
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ]
+  },
+  "7-7": {
+    "signals": 102,
+    "wins": 55,
+    "acc": 53.9,
+    "combo": [
+      "pybroker-indicator-creator",
+      "fx-scanner",
+      "fx-risk",
+      "skill-34",
+      "trader-exit",
+      "trader-broker",
+      "fine-tune"
+    ]
+  },
+  "8-8": {
+    "signals": 106,
+    "wins": 58,
+    "acc": 54.7,
+    "combo": [
+      "pybroker-indicator-creator",
+      "fx-scanner",
+      "fx-risk",
+      "skill-34",
+      "trader-exit",
+      "trader-broker",
+      "trader-timemachine",
+      "fine-tune"
+    ]
+  },
+  "_meta": {
+    "day": "20250501",
+    "improvement": "MAY01 100TRADE H1-zone-skip RSI45-55+body<0.6+wick<0.3 + HTF EMA200 strict + VWAP session reset + spread adaptive 1.2 + PF 1:2 \u2014 UNIQUE, no copy Jan-Apr (31 improvements se alag)",
+    "total_candles_per_pair": {
+      "EURUSD": 1440,
+      "GBPUSD": 1425,
+      "USDJPY": 1434,
+      "AUDUSD": 1436,
+      "USDCAD": 1436,
+      "EURGBP": 1432,
+      "GBPJPY": 1412,
+      "CHFJPY": 1426,
+      "EURCAD": 1435,
+      "GBPCHF": 1421,
+      "GBPNZD": 1413,
+      "NZDUSD": 1438
+    },
+    "used_fades_before": 5497,
+    "new_fades": 63,
+    "total_after": 5560,
+    "method": "SKIP 5497 + choppy + wick<0.3 + HTF EMA200 + London/NY"
+  }
+}

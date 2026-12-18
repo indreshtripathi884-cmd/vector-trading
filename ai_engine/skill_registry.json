@@ -1,0 +1,25 @@
+{
+  "version": "1.0",
+  "generated_from": "JAN-DEC 2025 375 combos + monthly 129 combos + 2024-2025 retest",
+  "skills": [
+    { "id": "pybroker-indicator-creator", "letter": "A", "weight_diff": -2.31, "avg_with": 48.39, "priority": 9 },
+    { "id": "fx-scanner", "letter": "B", "weight_diff": -0.14, "avg_with": 49.96, "priority": 6 },
+    { "id": "fx-risk", "letter": "C", "weight_diff": 0.39, "avg_with": 50.33, "priority": 5 },
+    { "id": "skill-34", "letter": "D", "weight_diff": 0.35, "avg_with": 50.27, "priority": 4 },
+    { "id": "trader-exit", "letter": "E", "weight_diff": -3.35, "avg_with": 47.14, "priority": 10 },
+    { "id": "fine-tune", "letter": "F", "weight_diff": 2.0, "avg_with": 51.38, "priority": 1 },
+    { "id": "trader-broker", "letter": "G", "weight_diff": -0.1, "avg_with": 50.0, "priority": 7 },
+    { "id": "trader-timemachine", "letter": "H", "weight_diff": -0.71, "avg_with": 49.62, "priority": 8 },
+    { "id": "trader-journal", "letter": "I", "weight_diff": 2.45, "avg_with": 52.14, "priority": 1 },
+    { "id": "inside_bar_H1", "letter": "J", "weight_diff": 0.3, "avg_with": 50.25, "priority": 3 }
+  ],
+  "top_priority_pairs": [
+    { "combo": ["fine-tune", "trader-journal"], "acc": 80.0, "signals": 15, "priority": 1, "note": "F+I yearly best" },
+    { "combo": ["fx-scanner", "fx-risk", "fine-tune", "trader-timemachine"], "acc": 61.76, "signals": 68, "priority": 2 },
+    { "combo": ["fx-scanner", "fine-tune", "trader-timemachine"], "acc": 58.04, "signals": 143, "priority": 3 },
+    { "combo": ["fine-tune", "trader-broker", "trader-timemachine", "inside_bar_H1"], "acc": 56.58, "signals": 152, "priority": 4 },
+    { "combo": ["skill-34", "fine-tune", "trader-timemachine", "inside_bar_H1"], "acc": 55.77, "signals": 104, "priority": 5 },
+    { "combo": ["pybroker-indicator-creator", "skill-34", "inside_bar_H1"], "acc": 54.35, "signals": 46, "priority": 6 }
+  ],
+  "notes": "Priority = lower number = higher priority. AI scans top pairs first, if they signal, that signal is shown. Else fallback to lower priority."
+}

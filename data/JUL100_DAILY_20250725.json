@@ -1,0 +1,244 @@
+{
+  "EURUSD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 888,
+        "choppy": 91,
+        "wick": 12,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1019
+  },
+  "GBPUSD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 916,
+        "choppy": 62,
+        "wick": 12,
+        "htf": 4
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1020
+  },
+  "USDJPY": {
+    "3-3": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "<35|0.1|0.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 884,
+        "choppy": 99,
+        "wick": 8,
+        "htf": 4
+      },
+      "trades_detail": [
+        {
+          "ts": "20250725 061400",
+          "score": 25.23,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|0.1|0.6",
+          "rsi": 34.0,
+          "body": 0.111,
+          "dist": 0.63,
+          "wick": 0.56
+        }
+      ]
+    },
+    "total_candles": 1019
+  },
+  "AUDUSD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 873,
+        "choppy": 107,
+        "wick": 14,
+        "htf": 2
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1019
+  },
+  "USDCAD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 906,
+        "choppy": 80,
+        "wick": 9,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1020
+  },
+  "EURGBP": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 875,
+        "choppy": 108,
+        "wick": 6,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1018
+  },
+  "GBPJPY": {
+    "3-3": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "45-55|0.9|-2.7",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 857,
+        "choppy": 125,
+        "wick": 14,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250725 140400",
+          "score": 51.31,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "45-55|0.9|-2.7",
+          "rsi": 47.4,
+          "body": 0.937,
+          "dist": -2.67,
+          "wick": 0.06
+        }
+      ]
+    },
+    "total_candles": 1020
+  },
+  "CHFJPY": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 899,
+        "choppy": 85,
+        "wick": 13,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1019
+  },
+  "EURCAD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 879,
+        "choppy": 102,
+        "wick": 17,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1020
+  },
+  "GBPCHF": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 876,
+        "choppy": 105,
+        "wick": 15,
+        "htf": 2
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1020
+  },
+  "GBPNZD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 869,
+        "choppy": 123,
+        "wick": 6,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1020
+  },
+  "NZDUSD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 889,
+        "choppy": 87,
+        "wick": 11,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1017
+  }
+}

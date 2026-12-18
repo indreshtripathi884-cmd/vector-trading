@@ -1,0 +1,2195 @@
+{
+  "EURUSD": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 334,
+        "choppy": 47,
+        "wick": 6,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 334,
+        "choppy": 47,
+        "wick": 6,
+        "htf": 3
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 334,
+        "choppy": 47,
+        "wick": 6,
+        "htf": 2
+      },
+      "trades_detail": []
+    },
+    "5-5": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          ">65|0.0|33.5",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 334,
+        "choppy": 47,
+        "wick": 6,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 230.07,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": ">65|0.0|33.5",
+          "rsi": 69.6,
+          "body": 0.0,
+          "dist": 33.45,
+          "wick": 1.0
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          ">65|0.0|33.5",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 334,
+        "choppy": 47,
+        "wick": 6,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 228.87,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": ">65|0.0|33.5",
+          "rsi": 69.6,
+          "body": 0.0,
+          "dist": 33.45,
+          "wick": 1.0
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          ">65|0.0|33.5",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 334,
+        "choppy": 47,
+        "wick": 6,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 228.01,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": ">65|0.0|33.5",
+          "rsi": 69.6,
+          "body": 0.0,
+          "dist": 33.45,
+          "wick": 1.0
+        }
+      ]
+    },
+    "8-8": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          ">65|0.0|33.5",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 334,
+        "choppy": 47,
+        "wick": 6,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 227.37,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": ">65|0.0|33.5",
+          "rsi": 69.6,
+          "body": 0.0,
+          "dist": 33.45,
+          "wick": 1.0
+        }
+      ]
+    },
+    "total_candles": 417
+  },
+  "GBPUSD": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 342,
+        "choppy": 24,
+        "wick": 9,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 2,
+      "wins": 1,
+      "acc": 50.0,
+      "mistakes": [
+        [
+          "<35|0.4|1.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 2,
+      "skipped": {
+        "fade": 342,
+        "choppy": 24,
+        "wick": 9,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 222900",
+          "score": 43.11,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.4|3.9",
+          "rsi": 54.9,
+          "body": 0.375,
+          "dist": 3.86,
+          "wick": 0.37
+        },
+        {
+          "ts": "20250622 183700",
+          "score": 42.01,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|0.4|1.6",
+          "rsi": 30.7,
+          "body": 0.4,
+          "dist": 1.62,
+          "wick": 0.5
+        }
+      ]
+    },
+    "4-4": {
+      "signals": 2,
+      "wins": 1,
+      "acc": 50.0,
+      "mistakes": [
+        [
+          "<35|0.4|1.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 2,
+      "skipped": {
+        "fade": 342,
+        "choppy": 24,
+        "wick": 9,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 222900",
+          "score": 42.11,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.4|3.9",
+          "rsi": 54.9,
+          "body": 0.375,
+          "dist": 3.86,
+          "wick": 0.37
+        },
+        {
+          "ts": "20250622 183700",
+          "score": 41.01,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|0.4|1.6",
+          "rsi": 30.7,
+          "body": 0.4,
+          "dist": 1.62,
+          "wick": 0.5
+        }
+      ]
+    },
+    "5-5": {
+      "signals": 2,
+      "wins": 1,
+      "acc": 50.0,
+      "mistakes": [
+        [
+          "<35|0.4|1.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 2,
+      "skipped": {
+        "fade": 342,
+        "choppy": 24,
+        "wick": 9,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 222900",
+          "score": 43.91,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.4|3.9",
+          "rsi": 54.9,
+          "body": 0.375,
+          "dist": 3.86,
+          "wick": 0.37
+        },
+        {
+          "ts": "20250622 183700",
+          "score": 40.41,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|0.4|1.6",
+          "rsi": 30.7,
+          "body": 0.4,
+          "dist": 1.62,
+          "wick": 0.5
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 2,
+      "wins": 1,
+      "acc": 50.0,
+      "mistakes": [
+        [
+          "<35|0.4|1.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 2,
+      "skipped": {
+        "fade": 342,
+        "choppy": 24,
+        "wick": 9,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 222900",
+          "score": 43.11,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.4|3.9",
+          "rsi": 54.9,
+          "body": 0.375,
+          "dist": 3.86,
+          "wick": 0.37
+        },
+        {
+          "ts": "20250622 183700",
+          "score": 40.01,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|0.4|1.6",
+          "rsi": 30.7,
+          "body": 0.4,
+          "dist": 1.62,
+          "wick": 0.5
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 2,
+      "wins": 1,
+      "acc": 50.0,
+      "mistakes": [
+        [
+          "<35|0.4|1.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 2,
+      "skipped": {
+        "fade": 342,
+        "choppy": 24,
+        "wick": 9,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 222900",
+          "score": 42.54,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.4|3.9",
+          "rsi": 54.9,
+          "body": 0.375,
+          "dist": 3.86,
+          "wick": 0.37
+        },
+        {
+          "ts": "20250622 183700",
+          "score": 39.72,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|0.4|1.6",
+          "rsi": 30.7,
+          "body": 0.4,
+          "dist": 1.62,
+          "wick": 0.5
+        }
+      ]
+    },
+    "8-8": {
+      "signals": 2,
+      "wins": 1,
+      "acc": 50.0,
+      "mistakes": [
+        [
+          "<35|0.4|1.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 2,
+      "skipped": {
+        "fade": 342,
+        "choppy": 24,
+        "wick": 9,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 222900",
+          "score": 42.11,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.4|3.9",
+          "rsi": 54.9,
+          "body": 0.375,
+          "dist": 3.86,
+          "wick": 0.37
+        },
+        {
+          "ts": "20250622 183700",
+          "score": 39.51,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|0.4|1.6",
+          "rsi": 30.7,
+          "body": 0.4,
+          "dist": 1.62,
+          "wick": 0.5
+        }
+      ]
+    },
+    "total_candles": 413
+  },
+  "USDJPY": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 350,
+        "choppy": 30,
+        "wick": 1,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 350,
+        "choppy": 30,
+        "wick": 1,
+        "htf": 3
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "55-65|0.2|-1.9",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 350,
+        "choppy": 30,
+        "wick": 1,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 181900",
+          "score": 32.7,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "55-65|0.2|-1.9",
+          "rsi": 57.2,
+          "body": 0.156,
+          "dist": -1.86,
+          "wick": 0.84
+        }
+      ]
+    },
+    "5-5": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "55-65|0.2|-1.9",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 350,
+        "choppy": 30,
+        "wick": 1,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 181900",
+          "score": 32.1,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "55-65|0.2|-1.9",
+          "rsi": 57.2,
+          "body": 0.156,
+          "dist": -1.86,
+          "wick": 0.84
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "55-65|0.2|-1.9",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 350,
+        "choppy": 30,
+        "wick": 1,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 181900",
+          "score": 31.7,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "55-65|0.2|-1.9",
+          "rsi": 57.2,
+          "body": 0.156,
+          "dist": -1.86,
+          "wick": 0.84
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "55-65|0.2|-1.9",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 350,
+        "choppy": 30,
+        "wick": 1,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 181900",
+          "score": 31.41,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "55-65|0.2|-1.9",
+          "rsi": 57.2,
+          "body": 0.156,
+          "dist": -1.86,
+          "wick": 0.84
+        }
+      ]
+    },
+    "8-8": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "55-65|0.2|-1.9",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 350,
+        "choppy": 30,
+        "wick": 1,
+        "htf": 2
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 181900",
+          "score": 31.2,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "55-65|0.2|-1.9",
+          "rsi": 57.2,
+          "body": 0.156,
+          "dist": -1.86,
+          "wick": 0.84
+        }
+      ]
+    },
+    "total_candles": 413
+  },
+  "AUDUSD": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 349,
+        "choppy": 25,
+        "wick": 6,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 349,
+        "choppy": 25,
+        "wick": 6,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 349,
+        "choppy": 25,
+        "wick": 6,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "5-5": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 349,
+        "choppy": 25,
+        "wick": 6,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 231100",
+          "score": 66.52,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "35-45|0.6|-5.7",
+          "rsi": 36.3,
+          "body": 0.571,
+          "dist": -5.66,
+          "wick": 0.29
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 349,
+        "choppy": 25,
+        "wick": 6,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 231100",
+          "score": 65.32,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "35-45|0.6|-5.7",
+          "rsi": 36.3,
+          "body": 0.571,
+          "dist": -5.66,
+          "wick": 0.29
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 349,
+        "choppy": 25,
+        "wick": 6,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "8-8": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 349,
+        "choppy": 25,
+        "wick": 6,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "total_candles": 409
+  },
+  "USDCAD": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 333,
+        "choppy": 34,
+        "wick": 0,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 333,
+        "choppy": 34,
+        "wick": 0,
+        "htf": 4
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 333,
+        "choppy": 34,
+        "wick": 0,
+        "htf": 3
+      },
+      "trades_detail": []
+    },
+    "5-5": {
+      "signals": 2,
+      "wins": 1,
+      "acc": 50.0,
+      "mistakes": [
+        [
+          ">65|1.0|26.3",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 2,
+      "skipped": {
+        "fade": 333,
+        "choppy": 34,
+        "wick": 0,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175600",
+          "score": 340.05,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "<35|1.0|-44.9",
+          "rsi": 6.1,
+          "body": 1.0,
+          "dist": -44.88,
+          "wick": 0.0
+        },
+        {
+          "ts": "20250622 173400",
+          "score": 212.35,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": ">65|1.0|26.3",
+          "rsi": 66.4,
+          "body": 1.0,
+          "dist": 26.33,
+          "wick": 0.0
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 2,
+      "wins": 1,
+      "acc": 50.0,
+      "mistakes": [
+        [
+          ">65|1.0|26.3",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 2,
+      "skipped": {
+        "fade": 333,
+        "choppy": 34,
+        "wick": 0,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175600",
+          "score": 338.85,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "<35|1.0|-44.9",
+          "rsi": 6.1,
+          "body": 1.0,
+          "dist": -44.88,
+          "wick": 0.0
+        },
+        {
+          "ts": "20250622 173400",
+          "score": 211.15,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": ">65|1.0|26.3",
+          "rsi": 66.4,
+          "body": 1.0,
+          "dist": 26.33,
+          "wick": 0.0
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "35-45|1.0|29.1",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 333,
+        "choppy": 34,
+        "wick": 0,
+        "htf": 3
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 173300",
+          "score": 209.68,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "35-45|1.0|29.1",
+          "rsi": 40.3,
+          "body": 1.0,
+          "dist": 29.1,
+          "wick": 0.0
+        }
+      ]
+    },
+    "8-8": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "35-45|1.0|29.1",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 333,
+        "choppy": 34,
+        "wick": 0,
+        "htf": 3
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 173300",
+          "score": 209.47,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "35-45|1.0|29.1",
+          "rsi": 40.3,
+          "body": 1.0,
+          "dist": 29.1,
+          "wick": 0.0
+        }
+      ]
+    },
+    "total_candles": 410
+  },
+  "EURGBP": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 288,
+        "choppy": 92,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 288,
+        "choppy": 92,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 2,
+      "wins": 2,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 2,
+      "skipped": {
+        "fade": 288,
+        "choppy": 92,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 172400",
+          "score": 85.96,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.5|10.6",
+          "rsi": 50.0,
+          "body": 0.5,
+          "dist": 10.58,
+          "wick": 0.5
+        },
+        {
+          "ts": "20250622 172500",
+          "score": 60.89,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "35-45|0.3|6.4",
+          "rsi": 44.9,
+          "body": 0.333,
+          "dist": 6.38,
+          "wick": 0.67
+        }
+      ]
+    },
+    "5-5": {
+      "signals": 2,
+      "wins": 2,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 2,
+      "skipped": {
+        "fade": 288,
+        "choppy": 92,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 172400",
+          "score": 85.36,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.5|10.6",
+          "rsi": 50.0,
+          "body": 0.5,
+          "dist": 10.58,
+          "wick": 0.5
+        },
+        {
+          "ts": "20250622 172500",
+          "score": 60.29,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "35-45|0.3|6.4",
+          "rsi": 44.9,
+          "body": 0.333,
+          "dist": 6.38,
+          "wick": 0.67
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 2,
+      "wins": 2,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 2,
+      "skipped": {
+        "fade": 288,
+        "choppy": 92,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 172400",
+          "score": 84.96,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.5|10.6",
+          "rsi": 50.0,
+          "body": 0.5,
+          "dist": 10.58,
+          "wick": 0.5
+        },
+        {
+          "ts": "20250622 172500",
+          "score": 59.89,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "35-45|0.3|6.4",
+          "rsi": 44.9,
+          "body": 0.333,
+          "dist": 6.38,
+          "wick": 0.67
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 3,
+      "wins": 3,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 3,
+      "skipped": {
+        "fade": 288,
+        "choppy": 92,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 172400",
+          "score": 84.67,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.5|10.6",
+          "rsi": 50.0,
+          "body": 0.5,
+          "dist": 10.58,
+          "wick": 0.5
+        },
+        {
+          "ts": "20250622 172500",
+          "score": 59.61,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "35-45|0.3|6.4",
+          "rsi": 44.9,
+          "body": 0.333,
+          "dist": 6.38,
+          "wick": 0.67
+        },
+        {
+          "ts": "20250622 174400",
+          "score": 54.43,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "35-45|1.0|3.0",
+          "rsi": 37.4,
+          "body": 1.0,
+          "dist": 2.97,
+          "wick": 0.0
+        }
+      ]
+    },
+    "8-8": {
+      "signals": 3,
+      "wins": 3,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 3,
+      "skipped": {
+        "fade": 288,
+        "choppy": 92,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 172400",
+          "score": 84.46,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "45-55|0.5|10.6",
+          "rsi": 50.0,
+          "body": 0.5,
+          "dist": 10.58,
+          "wick": 0.5
+        },
+        {
+          "ts": "20250622 172500",
+          "score": 59.39,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "35-45|0.3|6.4",
+          "rsi": 44.9,
+          "body": 0.333,
+          "dist": 6.38,
+          "wick": 0.67
+        },
+        {
+          "ts": "20250622 174400",
+          "score": 54.22,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "35-45|1.0|3.0",
+          "rsi": 37.4,
+          "body": 1.0,
+          "dist": 2.97,
+          "wick": 0.0
+        }
+      ]
+    },
+    "total_candles": 417
+  },
+  "GBPJPY": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 331,
+        "choppy": 39,
+        "wick": 1,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 331,
+        "choppy": 39,
+        "wick": 1,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 331,
+        "choppy": 39,
+        "wick": 1,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "5-5": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 331,
+        "choppy": 39,
+        "wick": 1,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "6-6": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 331,
+        "choppy": 39,
+        "wick": 1,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "7-7": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 331,
+        "choppy": 39,
+        "wick": 1,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "8-8": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 331,
+        "choppy": 39,
+        "wick": 1,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "total_candles": 402
+  },
+  "CHFJPY": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 327,
+        "choppy": 40,
+        "wick": 4,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 327,
+        "choppy": 40,
+        "wick": 4,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 327,
+        "choppy": 40,
+        "wick": 4,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "5-5": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 327,
+        "choppy": 40,
+        "wick": 4,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "6-6": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 327,
+        "choppy": 40,
+        "wick": 4,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "7-7": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 327,
+        "choppy": 40,
+        "wick": 4,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "8-8": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 327,
+        "choppy": 40,
+        "wick": 4,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "total_candles": 402
+  },
+  "EURCAD": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 316,
+        "choppy": 55,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 316,
+        "choppy": 55,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 174100",
+          "score": 95.23,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "45-55|1.0|-10.1",
+          "rsi": 45.0,
+          "body": 1.0,
+          "dist": -10.12,
+          "wick": 0.0
+        }
+      ]
+    },
+    "4-4": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 316,
+        "choppy": 55,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 174100",
+          "score": 94.23,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "45-55|1.0|-10.1",
+          "rsi": 45.0,
+          "body": 1.0,
+          "dist": -10.12,
+          "wick": 0.0
+        }
+      ]
+    },
+    "5-5": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 316,
+        "choppy": 55,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 174100",
+          "score": 96.03,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "45-55|1.0|-10.1",
+          "rsi": 45.0,
+          "body": 1.0,
+          "dist": -10.12,
+          "wick": 0.0
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 316,
+        "choppy": 55,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 174100",
+          "score": 95.23,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "45-55|1.0|-10.1",
+          "rsi": 45.0,
+          "body": 1.0,
+          "dist": -10.12,
+          "wick": 0.0
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 316,
+        "choppy": 55,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 174100",
+          "score": 94.66,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "45-55|1.0|-10.1",
+          "rsi": 45.0,
+          "body": 1.0,
+          "dist": -10.12,
+          "wick": 0.0
+        }
+      ]
+    },
+    "8-8": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 316,
+        "choppy": 55,
+        "wick": 5,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 174100",
+          "score": 94.23,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "45-55|1.0|-10.1",
+          "rsi": 45.0,
+          "body": 1.0,
+          "dist": -10.12,
+          "wick": 0.0
+        }
+      ]
+    },
+    "total_candles": 405
+  },
+  "GBPCHF": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 318,
+        "choppy": 63,
+        "wick": 2,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 318,
+        "choppy": 63,
+        "wick": 2,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 318,
+        "choppy": 63,
+        "wick": 2,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "5-5": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 318,
+        "choppy": 63,
+        "wick": 2,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 174300",
+          "score": 107.96,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "35-45|0.8|-11.4",
+          "rsi": 36.4,
+          "body": 0.8,
+          "dist": -11.38,
+          "wick": 0.2
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 318,
+        "choppy": 63,
+        "wick": 2,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 174300",
+          "score": 106.76,
+          "pred": "DOWN",
+          "actual": "DOWN",
+          "win": true,
+          "fingerprint": "35-45|0.8|-11.4",
+          "rsi": 36.4,
+          "body": 0.8,
+          "dist": -11.38,
+          "wick": 0.2
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 318,
+        "choppy": 63,
+        "wick": 2,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "8-8": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 318,
+        "choppy": 63,
+        "wick": 2,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "total_candles": 412
+  },
+  "GBPNZD": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 354,
+        "choppy": 14,
+        "wick": 2,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 354,
+        "choppy": 14,
+        "wick": 2,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 354,
+        "choppy": 14,
+        "wick": 2,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175300",
+          "score": 108.12,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.1|13.5",
+          "rsi": 57.4,
+          "body": 0.1,
+          "dist": 13.49,
+          "wick": 0.9
+        }
+      ]
+    },
+    "5-5": {
+      "signals": 2,
+      "wins": 2,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 2,
+      "skipped": {
+        "fade": 354,
+        "choppy": 14,
+        "wick": 2,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 798.32,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.0|129.1",
+          "rsi": 57.2,
+          "body": 0.0,
+          "dist": 129.13,
+          "wick": 1.0
+        },
+        {
+          "ts": "20250622 175300",
+          "score": 108.72,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.1|13.5",
+          "rsi": 57.4,
+          "body": 0.1,
+          "dist": 13.49,
+          "wick": 0.9
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 2,
+      "wins": 2,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 2,
+      "skipped": {
+        "fade": 354,
+        "choppy": 14,
+        "wick": 2,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 797.12,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.0|129.1",
+          "rsi": 57.2,
+          "body": 0.0,
+          "dist": 129.13,
+          "wick": 1.0
+        },
+        {
+          "ts": "20250622 175300",
+          "score": 107.12,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.1|13.5",
+          "rsi": 57.4,
+          "body": 0.1,
+          "dist": 13.49,
+          "wick": 0.9
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 3,
+      "wins": 2,
+      "acc": 66.7,
+      "mistakes": [
+        [
+          "35-45|0.7|1.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 3,
+      "skipped": {
+        "fade": 354,
+        "choppy": 14,
+        "wick": 2,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 796.26,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.0|129.1",
+          "rsi": 57.2,
+          "body": 0.0,
+          "dist": 129.13,
+          "wick": 1.0
+        },
+        {
+          "ts": "20250622 175300",
+          "score": 105.98,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.1|13.5",
+          "rsi": 57.4,
+          "body": 0.1,
+          "dist": 13.49,
+          "wick": 0.9
+        },
+        {
+          "ts": "20250622 204600",
+          "score": 40.28,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "35-45|0.7|1.6",
+          "rsi": 41.2,
+          "body": 0.697,
+          "dist": 1.58,
+          "wick": 0.27
+        }
+      ]
+    },
+    "8-8": {
+      "signals": 3,
+      "wins": 2,
+      "acc": 66.7,
+      "mistakes": [
+        [
+          "35-45|0.7|1.6",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 3,
+      "skipped": {
+        "fade": 354,
+        "choppy": 14,
+        "wick": 2,
+        "htf": 1
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 795.62,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.0|129.1",
+          "rsi": 57.2,
+          "body": 0.0,
+          "dist": 129.13,
+          "wick": 1.0
+        },
+        {
+          "ts": "20250622 175300",
+          "score": 105.12,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "55-65|0.1|13.5",
+          "rsi": 57.4,
+          "body": 0.1,
+          "dist": 13.49,
+          "wick": 0.9
+        },
+        {
+          "ts": "20250622 204600",
+          "score": 40.06,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "35-45|0.7|1.6",
+          "rsi": 41.2,
+          "body": 0.697,
+          "dist": 1.58,
+          "wick": 0.27
+        }
+      ]
+    },
+    "total_candles": 401
+  },
+  "NZDUSD": {
+    "2-2": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 334,
+        "choppy": 32,
+        "wick": 3,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 334,
+        "choppy": 32,
+        "wick": 3,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "4-4": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 334,
+        "choppy": 32,
+        "wick": 3,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "5-5": {
+      "signals": 3,
+      "wins": 1,
+      "acc": 33.3,
+      "mistakes": [
+        [
+          "<35|1.0|-30.4",
+          "DOWN",
+          "UP"
+        ],
+        [
+          "<35|1.0|-25.7",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 3,
+      "skipped": {
+        "fade": 334,
+        "choppy": 32,
+        "wick": 3,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 243.92,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "<35|1.0|-30.4",
+          "rsi": 21.9,
+          "body": 1.0,
+          "dist": -30.43,
+          "wick": 0.0
+        },
+        {
+          "ts": "20250622 175300",
+          "score": 214.23,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "<35|1.0|-25.7",
+          "rsi": 24.2,
+          "body": 1.0,
+          "dist": -25.73,
+          "wick": 0.0
+        },
+        {
+          "ts": "20250622 184600",
+          "score": 107.7,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": ">65|0.6|11.1",
+          "rsi": 72.1,
+          "body": 0.6,
+          "dist": 11.08,
+          "wick": 0.4
+        }
+      ]
+    },
+    "6-6": {
+      "signals": 3,
+      "wins": 1,
+      "acc": 33.3,
+      "mistakes": [
+        [
+          "<35|1.0|-30.4",
+          "DOWN",
+          "UP"
+        ],
+        [
+          "<35|1.0|-25.7",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 3,
+      "skipped": {
+        "fade": 334,
+        "choppy": 32,
+        "wick": 3,
+        "htf": 0
+      },
+      "trades_detail": [
+        {
+          "ts": "20250622 175200",
+          "score": 242.72,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "<35|1.0|-30.4",
+          "rsi": 21.9,
+          "body": 1.0,
+          "dist": -30.43,
+          "wick": 0.0
+        },
+        {
+          "ts": "20250622 175300",
+          "score": 213.03,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "<35|1.0|-25.7",
+          "rsi": 24.2,
+          "body": 1.0,
+          "dist": -25.73,
+          "wick": 0.0
+        },
+        {
+          "ts": "20250622 184600",
+          "score": 106.5,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": ">65|0.6|11.1",
+          "rsi": 72.1,
+          "body": 0.6,
+          "dist": 11.08,
+          "wick": 0.4
+        }
+      ]
+    },
+    "7-7": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 334,
+        "choppy": 32,
+        "wick": 3,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "8-8": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 334,
+        "choppy": 32,
+        "wick": 3,
+        "htf": 0
+      },
+      "trades_detail": []
+    },
+    "total_candles": 398
+  }
+}

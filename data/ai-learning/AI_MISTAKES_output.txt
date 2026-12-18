@@ -1,0 +1,54 @@
+
+=== EURUSD ===
+Mistakes: 1496
+
+=== XAUUSD ===
+Mistakes: 1495
+
+=== GBPUSD ===
+Mistakes: 1636
+
+=== USDJPY ===
+Mistakes: 1292
+
+Total mistakes (galat predictions): 5919 / 11535 = 51.3%
+By market: {'EURUSD': 1496, 'XAUUSD': 1495, 'GBPUSD': 1636, 'USDJPY': 1292}
+By error type: FALSE_UP=3061 FALSE_DOWN=2858
+Top mistake skills:
+  pybroker-rotational-trading: 200 mistakes
+  fx-sentiment: 197 mistakes
+  smc-analyst: 197 mistakes
+  trader-backtest: 197 mistakes
+  trader-broker: 197 mistakes
+Top mistake fingerprints (most frequent galat):
+  ('5', 'DOWN', '<35', '1.0-1.3', '>0.6 large', '<-1.5', 'EU'): 70 times galat
+  ('5', 'DOWN', '<35', '<0.8', '0.2-0.4', '-1.5 to -0.5', 'OTHER'): 69 times galat
+  ('5', 'DOWN', '35-45', '1.0-1.3', '>0.6 large', '-1.5 to -0.5', 'EU'): 54 times galat
+  ('5', 'UP', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'US'): 53 times galat
+  ('5', 'UP', '55-65', '1.3-1.6', '>0.6 large', '0.5 to 1.5', 'US'): 53 times galat
+By hour:
+  2h: 239 mistakes
+  3h: 282 mistakes
+  4h: 197 mistakes
+  5h: 350 mistakes
+  6h: 245 mistakes
+  7h: 241 mistakes
+  8h: 287 mistakes
+  9h: 329 mistakes
+  10h: 305 mistakes
+  11h: 201 mistakes
+  12h: 230 mistakes
+  13h: 267 mistakes
+  14h: 315 mistakes
+  15h: 332 mistakes
+  16h: 244 mistakes
+  17h: 311 mistakes
+  18h: 287 mistakes
+  19h: 357 mistakes
+  20h: 236 mistakes
+  21h: 202 mistakes
+  22h: 289 mistakes
+  23h: 173 mistakes
+
+Saved /tmp/ai_mistakes_4markets.json 4972795 bytes
+Saved summary

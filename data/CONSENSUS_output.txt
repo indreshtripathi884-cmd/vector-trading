@@ -1,0 +1,118 @@
+
+=== EURUSD ===
+5m skills 30, 10m skills 3
+Consensus >= 50%: 43/91 = 47.3%
+Consensus >= 60%: 42/86 = 48.8%
+Consensus >= 70%: 31/69 = 44.9%
+Consensus >= 80%: 20/41 = 48.8%
+Consensus >= 90%: 1/5 = 20.0%
+Consensus >= 100%: 0/0 = 0%
+  15-17 skills same: 1/5 hit=20.0%
+  18-20 skills same: 12/19 hit=63.2%
+  21-23 skills same: 12/29 hit=41.4%
+  24-26 skills same: 17/34 hit=50.0%
+  27-29 skills same: 1/4 hit=25.0%
+  30/30 skills same: 0/0 hit=0%
+
+Top 5 WIN consensus (many skills same + sahi prediction):
+  2025-12-12 16:40:00+00:00 DOWN 27/30 hit DOWN fp ('5', 'DOWN', '45-55', '<0.8', '<0.2 doji', '-1.5 to -0.5', 'US')
+  2025-12-04 05:00:00+00:00 UP 26/30 hit UP fp ('5', 'UP', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'ASIA')
+  2025-12-13 12:30:00+00:00 DOWN 26/30 hit DOWN fp ('5', 'DOWN', '35-45', '<0.8', '0.2-0.4', '<-1.5', 'EU')
+  2025-12-14 08:25:00+00:00 UP 26/30 hit UP fp ('5', 'UP', '55-65', '1.3-1.6', '>0.6 large', '>1.5', 'EU')
+  2025-12-01 22:20:00+00:00 UP 25/29 hit UP fp ('5', 'UP', '65-75', '<0.8', '>0.6 large', '>1.5', 'OTHER')
+
+Top 5 LOSS consensus (many skills same par galat):
+  2025-12-01 17:20:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'US')
+  2025-12-02 18:10:00+00:00 DOWN 27/30 actual UP fp ('5', 'DOWN', '45-55', '<0.8', '0.2-0.4', '-1.5 to -0.5', 'OTHER')
+  2025-12-09 14:10:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '45-55', '1.3-1.6', '0.4-0.6', '>1.5', 'US')
+  2025-12-13 17:30:00+00:00 DOWN 26/27 actual UP fp ('5', 'DOWN', '<35', '<0.8', '>0.6 large', '<-1.5', 'US')
+  2025-12-05 15:45:00+00:00 UP 26/30 actual DOWN fp ('5', 'UP', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'US')
+
+=== XAUUSD ===
+5m skills 30, 10m skills 3
+Consensus >= 50%: 43/91 = 47.3%
+Consensus >= 60%: 41/88 = 46.6%
+Consensus >= 70%: 35/78 = 44.9%
+Consensus >= 80%: 23/47 = 48.9%
+Consensus >= 90%: 5/11 = 45.5%
+Consensus >= 100%: 0/0 = 0%
+  15-17 skills same: 2/3 hit=66.7%
+  18-20 skills same: 8/12 hit=66.7%
+  21-23 skills same: 10/30 hit=33.3%
+  24-26 skills same: 19/38 hit=50.0%
+  27-29 skills same: 4/8 hit=50.0%
+  30/30 skills same: 0/0 hit=0%
+
+Top 5 WIN consensus (many skills same + sahi prediction):
+  2025-12-14 13:20:00+00:00 UP 28/30 hit UP fp ('5', 'UP', '45-55', '1.0-1.3', '0.4-0.6', '-0.5 to 0.5', 'US')
+  2025-12-07 07:30:00+00:00 UP 27/30 hit UP fp ('5', 'UP', '45-55', '1.0-1.3', '>0.6 large', '-0.5 to 0.5', 'EU')
+  2025-12-11 05:50:00+00:00 UP 27/30 hit UP fp ('5', 'UP', '55-65', '1.3-1.6', '0.2-0.4', '0.5 to 1.5', 'ASIA')
+  2025-12-18 06:45:00+00:00 DOWN 27/30 hit DOWN fp ('5', 'DOWN', '45-55', '1.3-1.6', '<0.2 doji', '-1.5 to -0.5', 'EU')
+  2025-12-17 05:55:00+00:00 DOWN 26/28 hit DOWN fp ('5', 'DOWN', '35-45', '<0.8', '0.2-0.4', '-1.5 to -0.5', 'ASIA')
+
+Top 5 LOSS consensus (many skills same par galat):
+  2025-12-18 11:45:00+00:00 DOWN 27/28 actual UP fp ('5', 'DOWN', '35-45', '0.8-1.0', '0.4-0.6', '-1.5 to -0.5', 'EU')
+  2025-12-02 08:15:00+00:00 DOWN 27/30 actual UP fp ('5', 'DOWN', '35-45', '1.0-1.3', '>0.6 large', '-1.5 to -0.5', 'EU')
+  2025-12-12 06:40:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '55-65', '1.3-1.6', '>0.6 large', '0.5 to 1.5', 'EU')
+  2025-12-17 15:50:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '55-65', '0.8-1.0', '0.2-0.4', '0.5 to 1.5', 'US')
+  2025-12-04 09:55:00+00:00 UP 26/27 actual DOWN fp ('5', 'UP', '55-65', '0.8-1.0', '>0.6 large', '>1.5', 'EU')
+
+=== GBPUSD ===
+5m skills 30, 10m skills 3
+Consensus >= 50%: 35/91 = 38.5%
+Consensus >= 60%: 33/87 = 37.9%
+Consensus >= 70%: 25/66 = 37.9%
+Consensus >= 80%: 12/43 = 27.9%
+Consensus >= 90%: 7/18 = 38.9%
+Consensus >= 100%: 0/0 = 0%
+  15-17 skills same: 2/4 hit=50.0%
+  18-20 skills same: 9/24 hit=37.5%
+  21-23 skills same: 12/23 hit=52.2%
+  24-26 skills same: 7/27 hit=25.9%
+  27-29 skills same: 5/13 hit=38.5%
+  30/30 skills same: 0/0 hit=0%
+
+Top 5 WIN consensus (many skills same + sahi prediction):
+  2025-12-18 11:45:00+00:00 UP 29/30 hit UP fp ('5', 'UP', '45-55', '0.8-1.0', '<0.2 doji', '-0.5 to 0.5', 'EU')
+  2025-12-03 09:05:00+00:00 UP 27/30 hit UP fp ('5', 'UP', '55-65', '<0.8', '<0.2 doji', '0.5 to 1.5', 'EU')
+  2025-12-16 20:00:00+00:00 DOWN 27/30 hit DOWN fp ('5', 'DOWN', '35-45', '1.3-1.6', '0.4-0.6', '-1.5 to -0.5', 'OTHER')
+  2025-12-19 07:35:00+00:00 DOWN 27/30 hit DOWN fp ('5', 'DOWN', '55-65', '1.3-1.6', '>0.6 large', '-0.5 to 0.5', 'EU')
+  2025-12-20 03:30:00+00:00 UP 27/30 hit UP fp ('5', 'UP', '55-65', '1.0-1.3', '<0.2 doji', '0.5 to 1.5', 'ASIA')
+
+Top 5 LOSS consensus (many skills same par galat):
+  2025-12-17 05:55:00+00:00 DOWN 29/30 actual UP fp ('5', 'DOWN', '45-55', '0.8-1.0', '0.4-0.6', '-1.5 to -0.5', 'ASIA')
+  2025-12-15 19:10:00+00:00 DOWN 27/28 actual UP fp ('5', 'DOWN', '35-45', '<0.8', '0.4-0.6', '-1.5 to -0.5', 'OTHER')
+  2025-12-04 14:55:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '55-65', '1.3-1.6', '>0.6 large', '0.5 to 1.5', 'US')
+  2025-12-06 16:35:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '55-65', '1.0-1.3', '<0.2 doji', '0.5 to 1.5', 'US')
+  2025-12-07 12:25:00+00:00 DOWN 27/30 actual UP fp ('5', 'DOWN', '35-45', '1.0-1.3', '>0.6 large', '-1.5 to -0.5', 'EU')
+
+=== USDJPY ===
+5m skills 30, 10m skills 3
+Consensus >= 50%: 55/91 = 60.4%
+Consensus >= 60%: 54/88 = 61.4%
+Consensus >= 70%: 43/72 = 59.7%
+Consensus >= 80%: 27/49 = 55.1%
+Consensus >= 90%: 6/11 = 54.5%
+Consensus >= 100%: 0/0 = 0%
+  15-17 skills same: 2/4 hit=50.0%
+  18-20 skills same: 12/18 hit=66.7%
+  21-23 skills same: 16/22 hit=72.7%
+  24-26 skills same: 19/37 hit=51.4%
+  27-29 skills same: 6/10 hit=60.0%
+  30/30 skills same: 0/0 hit=0%
+
+Top 5 WIN consensus (many skills same + sahi prediction):
+  2025-12-07 07:30:00+00:00 DOWN 29/30 hit DOWN fp ('5', 'DOWN', '45-55', '1.0-1.3', '0.2-0.4', '-1.5 to -0.5', 'EU')
+  2025-12-02 23:10:00+00:00 DOWN 28/30 hit DOWN fp ('5', 'DOWN', '45-55', '1.0-1.3', '0.4-0.6', '-0.5 to 0.5', 'OTHER')
+  2025-12-04 09:55:00+00:00 DOWN 27/30 hit DOWN fp ('5', 'DOWN', '45-55', '1.0-1.3', '0.4-0.6', '-1.5 to -0.5', 'EU')
+  2025-12-05 10:45:00+00:00 DOWN 27/30 hit DOWN fp ('5', 'DOWN', '35-45', '1.0-1.3', '0.4-0.6', '-1.5 to -0.5', 'EU')
+  2025-12-05 20:45:00+00:00 UP 27/30 hit UP fp ('5', 'UP', '55-65', '0.8-1.0', '0.4-0.6', '0.5 to 1.5', 'OTHER')
+
+Top 5 LOSS consensus (many skills same par galat):
+  2025-12-01 02:30:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '45-55', '1.3-1.6', '0.4-0.6', '-0.5 to 0.5', 'ASIA')
+  2025-12-02 13:15:00+00:00 DOWN 27/30 actual UP fp ('5', 'DOWN', '45-55', '1.0-1.3', '>0.6 large', '-0.5 to 0.5', 'US')
+  2025-12-14 08:25:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '55-65', '1.0-1.3', '<0.2 doji', '0.5 to 1.5', 'EU')
+  2025-12-20 18:20:00+00:00 UP 27/30 actual DOWN fp ('5', 'UP', '55-65', '<0.8', '<0.2 doji', '0.5 to 1.5', 'OTHER')
+  2025-12-05 05:50:00+00:00 UP 26/27 actual DOWN fp ('5', 'UP', '55-65', '<0.8', '>0.6 large', '0.5 to 1.5', 'ASIA')
+
+Saved /tmp/consensus_same_prediction.json

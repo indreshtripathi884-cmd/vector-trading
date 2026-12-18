@@ -1,0 +1,42 @@
+Per skill x 21 days (4 markets, 400 possible per skill):
+backtest-auditor               364/400 175W 189L  48.1%
+fine-tune                      364/400 189W 175L  51.9%
+forex-intraday-risk            353/400 178W 175L  50.4%
+fx-alerts                      364/400 172W 192L  47.3%
+fx-budget                      364/400 177W 187L  48.6%
+fx-entry                       364/400 184W 180L  50.5%
+fx-exit                        353/400 162W 191L  45.9%
+fx-news                        362/400 176W 186L  48.6%
+fx-risk                        364/400 196W 168L  53.8%
+fx-scanner                     364/400 198W 166L  54.4%
+fx-sentiment                   364/400 163W 201L  44.8%
+fx-ticket                      364/400 182W 182L  50.0%
+liquidity-reversal-trade-analyst  55/400  31W  24L  56.4%
+post-mortem                    364/400 179W 185L  49.2%
+pybroker-indicator-creator     315/400 175W 140L  55.6%
+pybroker-model-trainer         364/400 181W 183L  49.7%
+pybroker-multi-interval        364/400 171W 193L  47.0%
+pybroker-optimize              320/400 162W 158L  50.6%
+pybroker-rotational-trading    364/400 175W 189L  48.1%
+pybroker-strategy-creator      364/400 179W 185L  49.2%
+skill-34                       368/400 195W 173L  53.0%
+smc-analyst                    364/400 177W 187L  48.6%
+trader-alerts                  305/400 147W 158L  48.2%
+trader-backtest                364/400 172W 192L  47.3%
+trader-broker                  364/400 189W 175L  51.9%
+trader-budget                  364/400 171W 193L  47.0%
+trader-entry                   364/400 172W 192L  47.3%
+trader-exit                    364/400 192W 172L  52.7%
+trader-journal                 368/400 189W 179L  51.4%
+trader-news                    364/400 179W 185L  49.2%
+trader-risk                    364/400 165W 199L  45.3%
+trader-scanner                 364/400 166W 198L  45.6%
+trader-timemachine             364/400 187W 177L  51.4%
+
+Saved /tmp/per_skill_21days.json
+
+Grand total 33 skills x21days x4 markets: 11535 trades, 5706 wins, 49.5% avg
+EURUSD: 2879 trades 1418 wins 49.3% avg
+XAUUSD: 2884 trades 1437 wins 49.8% avg
+GBPUSD: 2878 trades 1421 wins 49.4% avg
+USDJPY: 2894 trades 1430 wins 49.4% avg

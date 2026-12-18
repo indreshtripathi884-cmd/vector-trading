@@ -1,0 +1,5705 @@
+{
+  "backtest-auditor": {
+    "acc": 47.3,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF vol ok + MA20 trend",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF vol ok + MA20 trend",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF vol ok + MA20 trend",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF vol ok + MA20 trend",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF vol ok + MA20 trend",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "HTF vol ok + MA20 trend",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "HTF vol ok + MA20 trend",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "fine-tune": {
+    "acc": 50.5,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA5>MA20 + RSI>51 bullish",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA5<MA20 + RSI<49 bearish",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA5>MA20 + RSI>51 bullish",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA5<MA20 + RSI<49 bearish",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA5<MA20 + RSI<49 bearish",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA5>MA20 + RSI>51 bullish",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA5>MA20 + RSI>51 bullish",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "forex-intraday-risk": {
+    "acc": 48.9,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20 trend",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20 trend",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20 trend",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20 trend",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20 trend",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20 trend",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20 trend",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "fx-alerts": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF MA20",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "HTF MA20",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "London breakout HH5",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "HTF MA20",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "fx-budget": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "mom up + MA20 up",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "mom down + MA20 down",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "mom down + MA20 down",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "mom down + MA20 down",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "mom up + MA20 up",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "mom up + MA20 up",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "fx-entry": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 328,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "upper wick 0.30 + cpos<0.40 bearish",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      },
+      {
+        "idx": 506,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "upper wick 0.30 + cpos<0.40 bearish",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      },
+      {
+        "idx": 566,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "lower wick 0.30 + cpos>0.60 bullish",
+          "feat": {
+            "hour": 23,
+            "rsi": 23.7,
+            "vol_bar": 0.74,
+            "body_ratio": 0.19,
+            "dist_ma20": -2.01,
+            "atr": 0.000388,
+            "c": 1.07156,
+            "ma20": 1.07234,
+            "dt": "2025-12-02 23:10:00+00:00",
+            "v": 1833,
+            "vol_avg": 2083
+          }
+        },
+        "cur": 1.07156,
+        "nxt": 1.0715
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": false,
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "upper wick 0.30 + cpos<0.40 bearish",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 149,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "lower wick 0.30 + cpos>0.60 bullish",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      }
+    ]
+  },
+  "fx-exit": {
+    "acc": 51.7,
+    "fails_examples": [
+      {
+        "idx": 149,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "BB upper mean revert",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "BB upper mean revert",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      },
+      {
+        "idx": 328,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20 below",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      },
+      {
+        "idx": 387,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20 below",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      },
+      {
+        "idx": 566,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20 below",
+          "feat": {
+            "hour": 23,
+            "rsi": 23.7,
+            "vol_bar": 0.74,
+            "body_ratio": 0.19,
+            "dist_ma20": -2.01,
+            "atr": 0.000388,
+            "c": 1.07156,
+            "ma20": 1.07234,
+            "dt": "2025-12-02 23:10:00+00:00",
+            "v": 1833,
+            "vol_avg": 2083
+          }
+        },
+        "cur": 1.07156,
+        "nxt": 1.0715
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": "False",
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20 below",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "BB lower mean revert",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      }
+    ]
+  },
+  "fx-news": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 328,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      },
+      {
+        "idx": 566,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 23,
+            "rsi": 23.7,
+            "vol_bar": 0.74,
+            "body_ratio": 0.19,
+            "dist_ma20": -2.01,
+            "atr": 0.000388,
+            "c": 1.07156,
+            "ma20": 1.07234,
+            "dt": "2025-12-02 23:10:00+00:00",
+            "v": 1833,
+            "vol_avg": 2083
+          }
+        },
+        "cur": 1.07156,
+        "nxt": 1.0715
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": "False",
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      }
+    ]
+  },
+  "fx-risk": {
+    "acc": 44.0,
+    "fails_examples": [
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 149,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI>70 overbought fade",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 328,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": false,
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "RSI>70 overbought fade",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "fx-scanner": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "Donchian LL20 breakdown",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "Donchian HH20 breakout",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "Donchian HH20 breakout",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "fx-sentiment": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50 sentiment",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50 sentiment",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50 sentiment",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 387,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50 sentiment",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50 sentiment",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA50 sentiment",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA50 sentiment",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "fx-ticket": {
+    "acc": 46.2,
+    "fails_examples": [
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "body + MA20",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "body + MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 328,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "body + MA20",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "body + MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "body + MA20",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": "False",
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "body + MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "body + MA20",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      }
+    ]
+  },
+  "liquidity-reversal-trade-analyst": {
+    "acc": 60.0,
+    "fails_examples": [
+      {
+        "idx": 918,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "sweep/wick bearish RSI>48",
+          "feat": {
+            "hour": 9,
+            "rsi": 66.4,
+            "vol_bar": 0.84,
+            "body_ratio": 0.41,
+            "dist_ma20": 1.11,
+            "atr": 0.000926,
+            "c": 1.08355,
+            "ma20": 1.08253,
+            "dt": "2025-12-07 09:00:00+00:00",
+            "v": 4510,
+            "vol_avg": 4351
+          }
+        },
+        "cur": 1.08355,
+        "nxt": 1.08385
+      },
+      {
+        "idx": 2606,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "sweep/wick + bullish RSI<52",
+          "feat": {
+            "hour": 2,
+            "rsi": 40.8,
+            "vol_bar": 0.9,
+            "body_ratio": 0.47,
+            "dist_ma20": -1.09,
+            "atr": 0.000525,
+            "c": 1.03228,
+            "ma20": 1.03285,
+            "dt": "2025-12-19 02:20:00+00:00",
+            "v": 3939,
+            "vol_avg": 4174
+          }
+        },
+        "cur": 1.03228,
+        "nxt": 1.03194
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 651,
+        "pred": false,
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "sweep/wick bearish RSI>48",
+          "feat": {
+            "hour": 12,
+            "rsi": 72.2,
+            "vol_bar": 1.4,
+            "body_ratio": 0.03,
+            "dist_ma20": 1.15,
+            "atr": 0.001182,
+            "c": 1.08247,
+            "ma20": 1.08111,
+            "dt": "2025-12-05 12:30:00+00:00",
+            "v": 4028,
+            "vol_avg": 4137
+          }
+        },
+        "cur": 1.08247,
+        "nxt": 1.08224
+      },
+      {
+        "idx": 1776,
+        "pred": false,
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "sweep/wick bearish RSI>48",
+          "feat": {
+            "hour": 8,
+            "rsi": 61.9,
+            "vol_bar": 1.17,
+            "body_ratio": 0.04,
+            "dist_ma20": 1.14,
+            "atr": 0.000827,
+            "c": 1.06544,
+            "ma20": 1.0645,
+            "dt": "2025-12-13 08:00:00+00:00",
+            "v": 4049,
+            "vol_avg": 4187
+          }
+        },
+        "cur": 1.06544,
+        "nxt": 1.06367
+      }
+    ]
+  },
+  "post-mortem": {
+    "acc": 44.0,
+    "fails_examples": [
+      {
+        "idx": 89,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "1 green continuation down",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 149,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "4 green + RSI>68 fade",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 328,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "1 green continuation down",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      },
+      {
+        "idx": 387,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "1 green continuation down",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": "False",
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "momentum",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "pybroker-indicator-creator": {
+    "acc": 52.6,
+    "fails_examples": [
+      {
+        "idx": 149,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI 78.8<50",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI 66.8<50",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      },
+      {
+        "idx": 387,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI 50.1<50",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      },
+      {
+        "idx": 566,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI 23.7<50",
+          "feat": {
+            "hour": 23,
+            "rsi": 23.7,
+            "vol_bar": 0.74,
+            "body_ratio": 0.19,
+            "dist_ma20": -2.01,
+            "atr": 0.000388,
+            "c": 1.07156,
+            "ma20": 1.07234,
+            "dt": "2025-12-02 23:10:00+00:00",
+            "v": 1833,
+            "vol_avg": 2083
+          }
+        },
+        "cur": 1.07156,
+        "nxt": 1.0715
+      },
+      {
+        "idx": 626,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI 25.7<50",
+          "feat": {
+            "hour": 4,
+            "rsi": 25.7,
+            "vol_bar": 0.67,
+            "body_ratio": 0.17,
+            "dist_ma20": -1.81,
+            "atr": 0.000671,
+            "c": 1.07185,
+            "ma20": 1.07307,
+            "dt": "2025-12-03 04:10:00+00:00",
+            "v": 1596,
+            "vol_avg": 2117
+          }
+        },
+        "cur": 1.07185,
+        "nxt": 1.07093
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": "False",
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "RSI 78.1<50",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "RSI 36.3<50",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      }
+    ]
+  },
+  "pybroker-model-trainer": {
+    "acc": 51.6,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "ensemble 4/4 up",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "ensemble 0/4 down",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "ensemble 4/4 up",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 387,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "ensemble 1/4 down",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      },
+      {
+        "idx": 447,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "ensemble 0/4 down",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "ensemble 4/4 up",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "ensemble 4/4 up",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "pybroker-multi-interval": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "2/3 up (3)",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "2/3 down",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "2/3 up (3)",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "2/3 down",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "2/3 down",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "2/3 up (3)",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "2/3 up (3)",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "pybroker-optimize": {
+    "acc": 52.6,
+    "fails_examples": [
+      {
+        "idx": 149,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI>65 fade",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI>65 fade",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      },
+      {
+        "idx": 387,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI 50.1<50",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      },
+      {
+        "idx": 566,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI<35 bounce",
+          "feat": {
+            "hour": 23,
+            "rsi": 23.7,
+            "vol_bar": 0.74,
+            "body_ratio": 0.19,
+            "dist_ma20": -2.01,
+            "atr": 0.000388,
+            "c": 1.07156,
+            "ma20": 1.07234,
+            "dt": "2025-12-02 23:10:00+00:00",
+            "v": 1833,
+            "vol_avg": 2083
+          }
+        },
+        "cur": 1.07156,
+        "nxt": 1.0715
+      },
+      {
+        "idx": 626,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI<35 bounce",
+          "feat": {
+            "hour": 4,
+            "rsi": 25.7,
+            "vol_bar": 0.67,
+            "body_ratio": 0.17,
+            "dist_ma20": -1.81,
+            "atr": 0.000671,
+            "c": 1.07185,
+            "ma20": 1.07307,
+            "dt": "2025-12-03 04:10:00+00:00",
+            "v": 1596,
+            "vol_avg": 2117
+          }
+        },
+        "cur": 1.07185,
+        "nxt": 1.07093
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": false,
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "RSI>65 fade",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "RSI 36.3<50",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      }
+    ]
+  },
+  "pybroker-rotational-trading": {
+    "acc": 41.8,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "6-bar mom",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "6-bar mom",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "6-bar mom",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 328,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "6-bar mom",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      },
+      {
+        "idx": 387,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "6-bar mom",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "6-bar mom",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "6-bar mom",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "pybroker-strategy-creator": {
+    "acc": 49.5,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 149,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "BB upper fade",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 268,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "BB upper fade",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 89,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "BB lower bounce",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 328,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      }
+    ]
+  },
+  "skill-34": {
+    "acc": 39.1,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 5,
+            "rsi": 55.4,
+            "vol_bar": 1.09,
+            "body_ratio": 0.7,
+            "dist_ma20": -0.38,
+            "atr": 0.000812,
+            "c": 1.08652,
+            "ma20": 1.08683,
+            "dt": "2025-12-01 05:00:00+00:00",
+            "v": 4003,
+            "vol_avg": 4167
+          }
+        },
+        "cur": 1.08652,
+        "nxt": 1.08705
+      },
+      {
+        "idx": 59,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 9,
+            "rsi": 40.3,
+            "vol_bar": 1.13,
+            "body_ratio": 0.71,
+            "dist_ma20": -0.53,
+            "atr": 0.001351,
+            "c": 1.08382,
+            "ma20": 1.08453,
+            "dt": "2025-12-01 09:50:00+00:00",
+            "v": 4546,
+            "vol_avg": 4379
+          }
+        },
+        "cur": 1.08382,
+        "nxt": 1.08458
+      },
+      {
+        "idx": 89,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "wick>0.3 bullish",
+          "feat": {
+            "hour": 14,
+            "rsi": 44.1,
+            "vol_bar": 0.84,
+            "body_ratio": 0.11,
+            "dist_ma20": 0.88,
+            "atr": 0.001538,
+            "c": 1.09168,
+            "ma20": 1.09033,
+            "dt": "2025-12-01 14:50:00+00:00",
+            "v": 3944,
+            "vol_avg": 4222
+          }
+        },
+        "cur": 1.09168,
+        "nxt": 1.08965
+      },
+      {
+        "idx": 118,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 19,
+            "rsi": 22.6,
+            "vol_bar": 1.09,
+            "body_ratio": 0.66,
+            "dist_ma20": -1.74,
+            "atr": 0.000997,
+            "c": 1.08957,
+            "ma20": 1.0913,
+            "dt": "2025-12-01 19:40:00+00:00",
+            "v": 3808,
+            "vol_avg": 4109
+          }
+        },
+        "cur": 1.08957,
+        "nxt": 1.08974
+      },
+      {
+        "idx": 207,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "wick>0.3 bullish",
+          "feat": {
+            "hour": 10,
+            "rsi": 32.0,
+            "vol_bar": 1.32,
+            "body_ratio": 0.58,
+            "dist_ma20": -2.18,
+            "atr": 0.00154,
+            "c": 1.08089,
+            "ma20": 1.08425,
+            "dt": "2025-12-02 10:30:00+00:00",
+            "v": 4197,
+            "vol_avg": 4330
+          }
+        },
+        "cur": 1.08089,
+        "nxt": 1.0806
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 178,
+        "pred": "False",
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 5,
+            "rsi": 32.9,
+            "vol_bar": 1.26,
+            "body_ratio": 0.28,
+            "dist_ma20": -1.85,
+            "atr": 0.000861,
+            "c": 1.08886,
+            "ma20": 1.09045,
+            "dt": "2025-12-02 05:40:00+00:00",
+            "v": 3856,
+            "vol_avg": 4183
+          }
+        },
+        "cur": 1.08886,
+        "nxt": 1.0886
+      },
+      {
+        "idx": 326,
+        "pred": "False",
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 6,
+            "rsi": 42.0,
+            "vol_bar": 1.53,
+            "body_ratio": 0.82,
+            "dist_ma20": -0.83,
+            "atr": 0.000935,
+            "c": 1.07072,
+            "ma20": 1.07149,
+            "dt": "2025-12-03 06:20:00+00:00",
+            "v": 3703,
+            "vol_avg": 4243
+          }
+        },
+        "cur": 1.07072,
+        "nxt": 1.06999
+      }
+    ]
+  },
+  "smc-analyst": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "BOS down + MA50",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 387,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "BOS up + MA50",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "BOS up + MA50",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "trader-alerts": {
+    "acc": 40.0,
+    "fails_examples": [
+      {
+        "idx": 149,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI>62 overbought",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      },
+      {
+        "idx": 566,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "RSI<38 oversold",
+          "feat": {
+            "hour": 23,
+            "rsi": 23.7,
+            "vol_bar": 0.74,
+            "body_ratio": 0.19,
+            "dist_ma20": -2.01,
+            "atr": 0.000388,
+            "c": 1.07156,
+            "ma20": 1.07234,
+            "dt": "2025-12-02 23:10:00+00:00",
+            "v": 1833,
+            "vol_avg": 2083
+          }
+        },
+        "cur": 1.07156,
+        "nxt": 1.0715
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 30,
+        "pred": false,
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "RSI>62 overbought",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "RSI<38 oversold",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      }
+    ]
+  },
+  "trader-backtest": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 387,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA50",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "trader-broker": {
+    "acc": 49.5,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "small body MA50",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "body direction",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "body direction",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "small body MA50",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      },
+      {
+        "idx": 804,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "body direction",
+          "feat": {
+            "hour": 19,
+            "rsi": 60.6,
+            "vol_bar": 0.76,
+            "body_ratio": 0.48,
+            "dist_ma20": 0.81,
+            "atr": 0.000658,
+            "c": 1.0776,
+            "ma20": 1.07707,
+            "dt": "2025-12-03 19:00:00+00:00",
+            "v": 2154,
+            "vol_avg": 1982
+          }
+        },
+        "cur": 1.0776,
+        "nxt": 1.07704
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "small body MA50",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "body direction",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "trader-budget": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA10",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA10",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA10",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 387,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA10",
+          "feat": {
+            "hour": 8,
+            "rsi": 50.1,
+            "vol_bar": 1.31,
+            "body_ratio": 0.75,
+            "dist_ma20": 0.01,
+            "atr": 0.000745,
+            "c": 1.08649,
+            "ma20": 1.08649,
+            "dt": "2025-12-02 08:15:00+00:00",
+            "v": 2333,
+            "vol_avg": 2191
+          }
+        },
+        "cur": 1.08649,
+        "nxt": 1.08676
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA10",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA10",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA10",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "trader-entry": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "pullback bounce MA20 RSI>48",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "trader-exit": {
+    "acc": 49.5,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 149,
+        "pred": false,
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "BB+RSI>70 fade",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      },
+      {
+        "idx": 328,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 3,
+            "rsi": 46.2,
+            "vol_bar": 0.97,
+            "body_ratio": 0.04,
+            "dist_ma20": 0.28,
+            "atr": 0.00054,
+            "c": 1.09096,
+            "ma20": 1.09081,
+            "dt": "2025-12-02 03:20:00+00:00",
+            "v": 2317,
+            "vol_avg": 2092
+          }
+        },
+        "cur": 1.09096,
+        "nxt": 1.09141
+      }
+    ]
+  },
+  "trader-journal": {
+    "acc": 42.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 5,
+            "rsi": 55.4,
+            "vol_bar": 1.09,
+            "body_ratio": 0.7,
+            "dist_ma20": -0.38,
+            "atr": 0.000812,
+            "c": 1.08652,
+            "ma20": 1.08683,
+            "dt": "2025-12-01 05:00:00+00:00",
+            "v": 4003,
+            "vol_avg": 4167
+          }
+        },
+        "cur": 1.08652,
+        "nxt": 1.08705
+      },
+      {
+        "idx": 59,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 9,
+            "rsi": 40.3,
+            "vol_bar": 1.13,
+            "body_ratio": 0.71,
+            "dist_ma20": -0.53,
+            "atr": 0.001351,
+            "c": 1.08382,
+            "ma20": 1.08453,
+            "dt": "2025-12-01 09:50:00+00:00",
+            "v": 4546,
+            "vol_avg": 4379
+          }
+        },
+        "cur": 1.08382,
+        "nxt": 1.08458
+      },
+      {
+        "idx": 89,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 14,
+            "rsi": 44.1,
+            "vol_bar": 0.84,
+            "body_ratio": 0.11,
+            "dist_ma20": 0.88,
+            "atr": 0.001538,
+            "c": 1.09168,
+            "ma20": 1.09033,
+            "dt": "2025-12-01 14:50:00+00:00",
+            "v": 3944,
+            "vol_avg": 4222
+          }
+        },
+        "cur": 1.09168,
+        "nxt": 1.08965
+      },
+      {
+        "idx": 237,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 15,
+            "rsi": 53.9,
+            "vol_bar": 0.73,
+            "body_ratio": 0.86,
+            "dist_ma20": 0.15,
+            "atr": 0.001566,
+            "c": 1.07612,
+            "ma20": 1.07588,
+            "dt": "2025-12-02 15:30:00+00:00",
+            "v": 3351,
+            "vol_avg": 4160
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07455
+      },
+      {
+        "idx": 266,
+        "pred": true,
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "2 green + RSI<40 bounce",
+          "feat": {
+            "hour": 20,
+            "rsi": 25.2,
+            "vol_bar": 1.18,
+            "body_ratio": 0.53,
+            "dist_ma20": -1.26,
+            "atr": 0.000773,
+            "c": 1.07519,
+            "ma20": 1.07616,
+            "dt": "2025-12-02 20:20:00+00:00",
+            "v": 4064,
+            "vol_avg": 4172
+          }
+        },
+        "cur": 1.07519,
+        "nxt": 1.07493
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 118,
+        "pred": true,
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "2 green + RSI<40 bounce",
+          "feat": {
+            "hour": 19,
+            "rsi": 22.6,
+            "vol_bar": 1.09,
+            "body_ratio": 0.66,
+            "dist_ma20": -1.74,
+            "atr": 0.000997,
+            "c": 1.08957,
+            "ma20": 1.0913,
+            "dt": "2025-12-01 19:40:00+00:00",
+            "v": 3808,
+            "vol_avg": 4109
+          }
+        },
+        "cur": 1.08957,
+        "nxt": 1.08974
+      },
+      {
+        "idx": 178,
+        "pred": "False",
+        "actual": "False",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 5,
+            "rsi": 32.9,
+            "vol_bar": 1.26,
+            "body_ratio": 0.28,
+            "dist_ma20": -1.85,
+            "atr": 0.000861,
+            "c": 1.08886,
+            "ma20": 1.09045,
+            "dt": "2025-12-02 05:40:00+00:00",
+            "v": 3856,
+            "vol_avg": 4183
+          }
+        },
+        "cur": 1.08886,
+        "nxt": 1.0886
+      }
+    ]
+  },
+  "trader-news": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "trader-risk": {
+    "acc": 49.5,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "small body MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "small body MA20",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "body",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "small body MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "small body MA20",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "small body MA20",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "body",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "trader-scanner": {
+    "acc": 48.4,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "MA20",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  },
+  "trader-timemachine": {
+    "acc": 51.6,
+    "fails_examples": [
+      {
+        "idx": 30,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "10-bar mom",
+          "feat": {
+            "hour": 2,
+            "rsi": 78.1,
+            "vol_bar": 0.89,
+            "body_ratio": 0.18,
+            "dist_ma20": 2.26,
+            "atr": 0.00045,
+            "c": 1.08594,
+            "ma20": 1.08492,
+            "dt": "2025-12-01 02:30:00+00:00",
+            "v": 2226,
+            "vol_avg": 2044
+          }
+        },
+        "cur": 1.08594,
+        "nxt": 1.08585
+      },
+      {
+        "idx": 89,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "10-bar mom",
+          "feat": {
+            "hour": 7,
+            "rsi": 36.3,
+            "vol_bar": 0.95,
+            "body_ratio": 0.29,
+            "dist_ma20": -1.86,
+            "atr": 0.000591,
+            "c": 1.08536,
+            "ma20": 1.08646,
+            "dt": "2025-12-01 07:25:00+00:00",
+            "v": 2008,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.08536,
+        "nxt": 1.08557
+      },
+      {
+        "idx": 208,
+        "pred": "True",
+        "actual": "False",
+        "hit": "False",
+        "meta": {
+          "reason": "10-bar mom",
+          "feat": {
+            "hour": 17,
+            "rsi": 60.2,
+            "vol_bar": 1.11,
+            "body_ratio": 0.65,
+            "dist_ma20": 0.8,
+            "atr": 0.000968,
+            "c": 1.09212,
+            "ma20": 1.09135,
+            "dt": "2025-12-01 17:20:00+00:00",
+            "v": 1864,
+            "vol_avg": 2051
+          }
+        },
+        "cur": 1.09212,
+        "nxt": 1.09206
+      },
+      {
+        "idx": 447,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "10-bar mom",
+          "feat": {
+            "hour": 13,
+            "rsi": 46.4,
+            "vol_bar": 0.75,
+            "body_ratio": 0.35,
+            "dist_ma20": -1.18,
+            "atr": 0.001155,
+            "c": 1.0756,
+            "ma20": 1.07696,
+            "dt": "2025-12-02 13:15:00+00:00",
+            "v": 2065,
+            "vol_avg": 2038
+          }
+        },
+        "cur": 1.0756,
+        "nxt": 1.07636
+      },
+      {
+        "idx": 506,
+        "pred": "False",
+        "actual": "True",
+        "hit": "False",
+        "meta": {
+          "reason": "10-bar mom",
+          "feat": {
+            "hour": 18,
+            "rsi": 49.0,
+            "vol_bar": 0.51,
+            "body_ratio": 0.37,
+            "dist_ma20": -1.04,
+            "atr": 0.001083,
+            "c": 1.07612,
+            "ma20": 1.07725,
+            "dt": "2025-12-02 18:10:00+00:00",
+            "v": 2104,
+            "vol_avg": 2155
+          }
+        },
+        "cur": 1.07612,
+        "nxt": 1.07639
+      }
+    ],
+    "wins_examples": [
+      {
+        "idx": 149,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "10-bar mom",
+          "feat": {
+            "hour": 12,
+            "rsi": 78.8,
+            "vol_bar": 0.85,
+            "body_ratio": 0.2,
+            "dist_ma20": 3.31,
+            "atr": 0.001106,
+            "c": 1.09228,
+            "ma20": 1.08862,
+            "dt": "2025-12-01 12:25:00+00:00",
+            "v": 1990,
+            "vol_avg": 2204
+          }
+        },
+        "cur": 1.09228,
+        "nxt": 1.09286
+      },
+      {
+        "idx": 268,
+        "pred": "True",
+        "actual": "True",
+        "hit": "True",
+        "meta": {
+          "reason": "10-bar mom",
+          "feat": {
+            "hour": 22,
+            "rsi": 66.8,
+            "vol_bar": 0.67,
+            "body_ratio": 0.65,
+            "dist_ma20": 2.47,
+            "atr": 0.000535,
+            "c": 1.08921,
+            "ma20": 1.08789,
+            "dt": "2025-12-01 22:20:00+00:00",
+            "v": 1758,
+            "vol_avg": 2047
+          }
+        },
+        "cur": 1.08921,
+        "nxt": 1.08928
+      }
+    ]
+  }
+}

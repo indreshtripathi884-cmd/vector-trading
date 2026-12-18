@@ -137,3 +137,18 @@ def test_twelvedata_rolling_lookback_rejects_invalid_hours():
             "2023-01-01T00:00:00Z", None, 0,
             now=datetime(2026, 12, 11, tzinfo=timezone.utc),
         )
+
+
+def test_twelvedata_backfill_is_eurusd_only():
+    assert tb._require_eurusd("EURUSD") == "EURUSD"
+    assert tb._require_eurusd("EUR/USD") == "EURUSD"
+    for symbol in ("USDJPY", "GBPUSD", "USD/JPY"):
+        with pytest.raises(ValueError, match="EUR/USD-only"):
+            tb._require_eurusd(symbol)
+    from scripts.dukascopy_candles import INSTRUMENTS
+    assert INSTRUMENTS == ("EURUSD",)
+
+@pytest.mark.asyncio
+async def test_twelvedata_fetch_rejects_non_eurusd_before_network():
+    with pytest.raises(ValueError, match="EUR/USD-only"):
+        await tb.fetch_twelvedata_window("USDJPY", _hour(), _hour().replace(hour=11))

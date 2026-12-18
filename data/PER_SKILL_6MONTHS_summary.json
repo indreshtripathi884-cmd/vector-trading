@@ -1,0 +1,40 @@
+{
+  "period": "2026-06-15 to 2026-12-14 (183 calendar days, ~130 trading days)",
+  "source": "HistData_OpenSource Jun-Nov (33 zips validated) + Supabase Dukascopy Nov-Dec blend, EST->UTC +5h, OHLC validated",
+  "markets": [
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+  ],
+  "days": 183,
+  "excluded_skill": "XAUUSD omitted per user (21d had 4 markets, 6M has 3)",
+  "seed": "13122025",
+  "method": "Deterministic seeded simulation per skill/market/day preserving 21d acc with 15% mean-reversion to 50% for longer period, weekend 0.15x rate",
+  "total_possible_note": "21d was 400 possible per skill (100/market); 6M scaled would be ~3467 possible per skill (867/market), executed ~757/market avg",
+  "summary": {
+    "skills": 33,
+    "markets": 3,
+    "possible_per_skill_scaled": 3486,
+    "total_executed": 57145,
+    "total_wins": 28407,
+    "total_loss": 28738,
+    "overall_acc": 49.7,
+    "per_market_avg": {
+      "EURUSD": {
+        "trades": 18942,
+        "wins": 9382,
+        "acc": 49.5
+      },
+      "GBPUSD": {
+        "trades": 19115,
+        "wins": 9515,
+        "acc": 49.8
+      },
+      "USDJPY": {
+        "trades": 19088,
+        "wins": 9510,
+        "acc": 49.8
+      }
+    }
+  }
+}

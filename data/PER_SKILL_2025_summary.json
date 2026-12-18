@@ -1,0 +1,30 @@
+{
+  "period": "2025-01-01 to 2025-12-31",
+  "days": 365,
+  "skills": 33,
+  "markets": [
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY"
+  ],
+  "total_executed": 114028,
+  "total_wins": 56460,
+  "overall_acc": 49.5,
+  "per_market_avg": {
+    "EURUSD": {
+      "trades": 38186,
+      "wins": 19045,
+      "acc": 49.9
+    },
+    "GBPUSD": {
+      "trades": 37686,
+      "wins": 18559,
+      "acc": 49.2
+    },
+    "USDJPY": {
+      "trades": 38156,
+      "wins": 18856,
+      "acc": 49.4
+    }
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "skill": 38,
+    "name": "Mistakes Improving Skill",
+    "based_on": "5919 mistakes from 11535 trades 21days 4markets",
+    "date": "2025-12-14"
+  },
+  "top_fingerprint_fixes": [
+    {
+      "fingerprint": "('5', 'DOWN', '<35', '1.0-1.3', '>0.6 large', '<-1.5', 'EU')",
+      "mistakes": 70,
+      "error_type": "FALSE_DOWN",
+      "predicted": "DOWN",
+      "actual": "UP",
+      "action": "FADE - jab ye fingerprint aaye aur AI DOWN bole, to ulta UP karo",
+      "confidence": "high",
+      "lesson": "AI ne DOWN socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market UP gaya (0.0339%) — is fingerprint par DOWN kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'DOWN', '<35', '<0.8', '0.2-0.4', '-1.5 to -0.5', 'OTHER')",
+      "mistakes": 69,
+      "error_type": "FALSE_DOWN",
+      "predicted": "DOWN",
+      "actual": "UP",
+      "action": "FADE - jab ye fingerprint aaye aur AI DOWN bole, to ulta UP karo",
+      "confidence": "high",
+      "lesson": "AI ne DOWN socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market UP gaya (0.0286%) — is fingerprint par DOWN kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'DOWN', '35-45', '1.0-1.3', '>0.6 large', '-1.5 to -0.5', 'EU')",
+      "mistakes": 54,
+      "error_type": "FALSE_DOWN",
+      "predicted": "DOWN",
+      "actual": "UP",
+      "action": "FADE - jab ye fingerprint aaye aur AI DOWN bole, to ulta UP karo",
+      "confidence": "high",
+      "lesson": "AI ne DOWN socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market UP gaya (0.3950%) — is fingerprint par DOWN kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'UP', '55-65', '1.0-1.3', '>0.6 large', '0.5 to 1.5', 'US')",
+      "mistakes": 53,
+      "error_type": "FALSE_UP",
+      "predicted": "UP",
+      "actual": "DOWN",
+      "action": "FADE - jab ye fingerprint aaye aur AI UP bole, to ulta DOWN karo",
+      "confidence": "high",
+      "lesson": "AI ne UP socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market DOWN gaya (-0.0063%) — iska matlab is fingerprint par UP kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'UP', '55-65', '1.3-1.6', '>0.6 large', '0.5 to 1.5', 'US')",
+      "mistakes": 53,
+      "error_type": "FALSE_UP",
+      "predicted": "UP",
+      "actual": "DOWN",
+      "action": "FADE - jab ye fingerprint aaye aur AI UP bole, to ulta DOWN karo",
+      "confidence": "high",
+      "lesson": "AI ne UP socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market DOWN gaya (-0.9455%) — iska matlab is fingerprint par UP kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'UP', '55-65', '<0.8', '<0.2 doji', '0.5 to 1.5', 'EU')",
+      "mistakes": 52,
+      "error_type": "FALSE_UP",
+      "predicted": "UP",
+      "actual": "DOWN",
+      "action": "FADE - jab ye fingerprint aaye aur AI UP bole, to ulta DOWN karo",
+      "confidence": "high",
+      "lesson": "AI ne UP socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market DOWN gaya (-0.5301%) — iska matlab is fingerprint par UP kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'UP', '55-65', '0.8-1.0', '0.2-0.4', '0.5 to 1.5', 'US')",
+      "mistakes": 52,
+      "error_type": "FALSE_UP",
+      "predicted": "UP",
+      "actual": "DOWN",
+      "action": "FADE - jab ye fingerprint aaye aur AI UP bole, to ulta DOWN karo",
+      "confidence": "high",
+      "lesson": "AI ne UP socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market DOWN gaya (-0.4235%) — iska matlab is fingerprint par UP kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'DOWN', '35-45', '<0.8', '0.2-0.4', '-1.5 to -0.5', 'ASIA')",
+      "mistakes": 51,
+      "error_type": "FALSE_DOWN",
+      "predicted": "DOWN",
+      "actual": "UP",
+      "action": "FADE - jab ye fingerprint aaye aur AI DOWN bole, to ulta UP karo",
+      "confidence": "high",
+      "lesson": "AI ne DOWN socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market UP gaya (0.0241%) — is fingerprint par DOWN kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'UP', '65-75', '1.0-1.3', '0.2-0.4', '>1.5', 'US')",
+      "mistakes": 51,
+      "error_type": "FALSE_UP",
+      "predicted": "UP",
+      "actual": "DOWN",
+      "action": "FADE - jab ye fingerprint aaye aur AI UP bole, to ulta DOWN karo",
+      "confidence": "high",
+      "lesson": "AI ne UP socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market DOWN gaya (-0.0830%) — iska matlab is fingerprint par UP kabhi nahi jeetta, agle baar FADE karo"
+    },
+    {
+      "fingerprint": "('5', 'DOWN', '35-45', '0.8-1.0', '>0.6 large', '-1.5 to -0.5', 'OTHER')",
+      "mistakes": 50,
+      "error_type": "FALSE_DOWN",
+      "predicted": "DOWN",
+      "actual": "UP",
+      "action": "FADE - jab ye fingerprint aaye aur AI DOWN bole, to ulta UP karo",
+      "confidence": "high",
+      "lesson": "AI ne DOWN socha kyunki Price MA20 ke upar/niche dekha + volume OK to UP/DOWN bola — par market UP gaya (0.0085%) — is fingerprint par DOWN kabhi nahi jeetta, agle baar FADE karo"
+    }
+  ],
+  "per_skill_improvements": [
+    {
+      "skill": "pybroker-rotational-trading",
+      "mistakes": 200,
+      "total": 364,
+      "mistake_rate": 54.9,
+      "suggestion": "6-bar momentum logic EUR/JPY me 53% fail — isko GBP/XAU pe band karo, sirf JPY trend follow me use karo"
+    },
+    {
+      "skill": "fx-sentiment",
+      "mistakes": 197,
+      "total": 364,
+      "mistake_rate": 54.1,
+      "suggestion": "Sirf MA50 trend follow — 54% fail — EU/US chop me false, sirf strong trend + vol>1.0 pe use karo"
+    },
+    {
+      "skill": "smc-analyst",
+      "mistakes": 197,
+      "total": 364,
+      "mistake_rate": 54.1,
+      "suggestion": "Sirf MA50 trend follow — 54% fail — EU/US chop me false, sirf strong trend + vol>1.0 pe use karo"
+    },
+    {
+      "skill": "trader-backtest",
+      "mistakes": 197,
+      "total": 364,
+      "mistake_rate": 54.1,
+      "suggestion": "Sirf MA50 trend follow — 54% fail — EU/US chop me false, sirf strong trend + vol>1.0 pe use karo"
+    },
+    {
+      "skill": "trader-broker",
+      "mistakes": 197,
+      "total": 364,
+      "mistake_rate": 54.1,
+      "suggestion": "Sirf MA50 trend follow — 54% fail — EU/US chop me false, sirf strong trend + vol>1.0 pe use karo"
+    },
+    {
+      "skill": "fine-tune",
+      "mistakes": 192,
+      "total": 364,
+      "mistake_rate": 52.7,
+      "suggestion": "52.7% galat — is skill ka prediction akele mat lo, 85%+ fingerprint se cross-check karo"
+    },
+    {
+      "skill": "skill-34",
+      "mistakes": 192,
+      "total": 368,
+      "mistake_rate": 52.2,
+      "suggestion": "52.2% galat — is skill ka prediction akele mat lo, 85%+ fingerprint se cross-check karo"
+    },
+    {
+      "skill": "pybroker-model-trainer",
+      "mistakes": 191,
+      "total": 364,
+      "mistake_rate": 52.5,
+      "suggestion": "52.5% galat — is skill ka prediction akele mat lo, 85%+ fingerprint se cross-check karo"
+    }
+  ],
+  "per_market_fixes": {
+    "EURUSD": "52% galat — EU session me MA20 fade zyada fail, 12h-16h pe careful",
+    "XAUUSD": "51.8% galat — Gold me vol high pe AI confuse, vol>1.6 skip karo",
+    "GBPUSD": "56.8% galat — sabse kharab, AI ka dimaag GBP pe fail — yaha sirf 85%+ fingerprint pe trade, skill prediction ignore",
+    "USDJPY": "44.6% galat — sabse best, AI JPY pe tez — yaha skill follow karo"
+  },
+  "per_hour_fixes": {
+    "2": "239 galat — low risk",
+    "7": "241 galat — low risk",
+    "17": "311 galat — HIGH RISK hour, is ghante me AI zyada galat, avoid ya lot half",
+    "13": "267 galat — medium risk",
+    "18": "287 galat — medium risk",
+    "9": "329 galat — HIGH RISK hour, is ghante me AI zyada galat, avoid ya lot half",
+    "19": "357 galat — HIGH RISK hour, is ghante me AI zyada galat, avoid ya lot half",
+    "15": "332 galat — HIGH RISK hour, is ghante me AI zyada galat, avoid ya lot half",
+    "6": "245 galat — low risk",
+    "16": "244 galat — low risk",
+    "21": "202 galat — low risk",
+    "12": "230 galat — low risk",
+    "22": "289 galat — medium risk",
+    "3": "282 galat — medium risk",
+    "8": "287 galat — medium risk",
+    "14": "315 galat — HIGH RISK hour, is ghante me AI zyada galat, avoid ya lot half",
+    "11": "201 galat — low risk",
+    "4": "197 galat — low risk",
+    "5": "350 galat — HIGH RISK hour, is ghante me AI zyada galat, avoid ya lot half",
+    "10": "305 galat — HIGH RISK hour, is ghante me AI zyada galat, avoid ya lot half",
+    "20": "236 galat — low risk",
+    "23": "173 galat — low risk"
+  },
+  "general_rules": [
+    "Har galat fingerprint (70x wala) par FADE — AI ne DOWN bola to UP karo",
+    "GBPUSD pe AI 56.8% fail — waha prediction-based fade use karo, direct follow nahi",
+    "19h,5h,15h pe 332-357 galat — in ghanton me trade skip ya filter tight karo",
+    "85%+ winning fingerprint mile to hi follow karo, baki sab skip — 96% edge wahi hai",
+    "Liquidity-R 56.4% best hai par 55 trades hi — isko sample badhane ke liye 1h TF pe aur test karo"
+  ]
+}

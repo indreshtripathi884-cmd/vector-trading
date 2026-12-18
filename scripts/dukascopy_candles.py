@@ -13,7 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Tuple
 
-INSTRUMENTS = ("EURUSD", "GBPUSD", "USDJPY")
+INSTRUMENTS = ("EURUSD", "GBPUSD", "USDJPY")  # Historical backfill scope
 TIMEFRAMES = ("M1", "M5", "M15", "H1")
 TIMEFRAME_MINUTES = {"M1": 1, "M5": 5, "M15": 15, "H1": 60}
 POINTS = {"EURUSD": 100000, "GBPUSD": 100000, "USDJPY": 1000}
@@ -257,9 +257,9 @@ def aggregate_candles(m1_candles: List[Candle], target_timeframe: str) -> List[C
             low=min(x.low for x in group),
             close=group[-1].close,
             volume=sum(x.volume or 0 for x in group),
-            # Keep the upstream provider label when resampling M1 candles.
-            # Without this, TwelveData fallback bars inherit the default
-            # "Dukascopy" label and contaminate source-separated history.
+            # Preserve provider provenance through timeframe aggregation.
+            # The default Candle source is Dukascopy; omitting this field
+            # silently mislabels TwelveData fallback candles as Dukascopy.
             source=group[0].source,
         )
         if candle.is_valid():

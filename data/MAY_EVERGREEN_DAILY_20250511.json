@@ -1,0 +1,226 @@
+{
+  "EURUSD": {
+    "evergreen_3plus_unanimous": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "<35|1.0|3.1",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 3,
+        "choppy": 29,
+        "wick": 4,
+        "not_3plus_unanimous": 360
+      },
+      "trades_detail": [
+        {
+          "ts": "20250511 173500",
+          "score": 78.39,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|1.0|3.1",
+          "rsi": 28.5,
+          "body": 1.0,
+          "dist": 3.14,
+          "wick": 0.0,
+          "unanimous_votes": 3
+        }
+      ]
+    },
+    "total_candles": 420
+  },
+  "GBPUSD": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 2,
+        "choppy": 26,
+        "wick": 9,
+        "not_3plus_unanimous": 353
+      },
+      "trades_detail": []
+    },
+    "total_candles": 416
+  },
+  "USDJPY": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 6,
+        "choppy": 32,
+        "wick": 7,
+        "not_3plus_unanimous": 348
+      },
+      "trades_detail": []
+    },
+    "total_candles": 416
+  },
+  "AUDUSD": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 5,
+        "choppy": 45,
+        "wick": 4,
+        "not_3plus_unanimous": 339
+      },
+      "trades_detail": []
+    },
+    "total_candles": 417
+  },
+  "USDCAD": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 3,
+        "choppy": 39,
+        "wick": 6,
+        "not_3plus_unanimous": 343
+      },
+      "trades_detail": []
+    },
+    "total_candles": 416
+  },
+  "EURGBP": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 4,
+        "choppy": 60,
+        "wick": 11,
+        "not_3plus_unanimous": 318
+      },
+      "trades_detail": []
+    },
+    "total_candles": 416
+  },
+  "GBPJPY": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 6,
+        "choppy": 48,
+        "wick": 6,
+        "not_3plus_unanimous": 333
+      },
+      "trades_detail": []
+    },
+    "total_candles": 415
+  },
+  "CHFJPY": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 6,
+        "choppy": 73,
+        "wick": 5,
+        "not_3plus_unanimous": 300
+      },
+      "trades_detail": []
+    },
+    "total_candles": 414
+  },
+  "EURCAD": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 5,
+        "choppy": 16,
+        "wick": 3,
+        "not_3plus_unanimous": 367
+      },
+      "trades_detail": []
+    },
+    "total_candles": 417
+  },
+  "GBPCHF": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 3,
+        "choppy": 44,
+        "wick": 8,
+        "not_3plus_unanimous": 335
+      },
+      "trades_detail": []
+    },
+    "total_candles": 413
+  },
+  "GBPNZD": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 8,
+        "choppy": 24,
+        "wick": 4,
+        "not_3plus_unanimous": 333
+      },
+      "trades_detail": []
+    },
+    "total_candles": 394
+  },
+  "NZDUSD": {
+    "evergreen_3plus_unanimous": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 6,
+        "choppy": 35,
+        "wick": 5,
+        "not_3plus_unanimous": 341
+      },
+      "trades_detail": []
+    },
+    "total_candles": 414
+  }
+}

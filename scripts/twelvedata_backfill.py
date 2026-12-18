@@ -51,6 +51,13 @@ from scripts.dukascopy_resilience import CircuitBreaker, Pacer, full_jitter_dela
 from scripts.providers import TwelveDataProvider
 
 log = logging.getLogger("twelvedata_backfill")
+ALLOWED_SYMBOLS = frozenset({"EURUSD"})
+
+def _require_eurusd(symbol: str) -> str:
+    normalized = symbol.upper().replace("/", "")
+    if normalized not in ALLOWED_SYMBOLS:
+        raise ValueError(f"Unsupported symbol {symbol!r}; this production project is EUR/USD-only")
+    return normalized
 
 # TwelveData's free tier is tightly rate limited. Share one pacer and breaker
 # across every symbol/timeframe in this process; creating one per window would
@@ -88,6 +95,7 @@ async def fetch_twelvedata_window(
     breaker: Optional[CircuitBreaker] = None,
 ) -> List[Candle]:
     """Fetch one window [dt_start, dt_end) from TwelveData, return validated candles."""
+    symbol = _require_eurusd(symbol)
     if not _is_supported(dt_start):
         log.info("twelvedata_skip_out_of_range symbol=%s window=%s->%s min_date=%s", symbol, iso(dt_start), iso(dt_end), iso(_min_date()))
         return []
@@ -178,6 +186,7 @@ async def copy_from_fx_candles(
     into fx_dukascopy_candles (new pipeline) without moving Dukascopy cursor.
     This is safe, idempotent, and uses real provider data.
     """
+    symbol = _require_eurusd(symbol)
     # fx_candles symbol format is "EUR/USD" with slash; fx_dukascopy_candles is "EURUSD"
     src_symbol = f"{symbol[:3]}/{symbol[3:]}" if len(symbol) == 6 and "/" not in symbol else symbol
     log.info("twelvedata_copy_start src_symbol=%s dst_symbol=%s timeframe=%s limit=%d", src_symbol, symbol, timeframe, limit)
@@ -249,7 +258,8 @@ async def run_backfill(
     dry_run: bool = False,
     copy_mode: bool = False,
 ) -> List[dict]:
-    """Run backfill for all symbols/timeframes in windows."""
+    """Run backfill for the explicitly supported production symbol only."""
+    symbols = [_require_eurusd(symbol) for symbol in symbols]
     results = []
     for symbol in symbols:
         for tf in timeframes:
@@ -359,6 +369,12 @@ def main():
         start, end = resolve_backfill_window(
             args.start, args.end, args.lookback_hours, now=utc_now()
         )
+    except ValueError as exc:
+        parser.error(str(exc))
+
+    # Hard scope guard: this deployment only ingests EUR/USD, even if invoked manually.
+    try:
+        symbols = [_require_eurusd(symbol) for symbol in symbols]
     except ValueError as exc:
         parser.error(str(exc))
 

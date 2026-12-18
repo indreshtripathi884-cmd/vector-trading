@@ -61,6 +61,8 @@ import random
 import signal
 import sys
 import time
+from datetime import datetime, time as dt_time
+from zoneinfo import ZoneInfo
 from dataclasses import dataclass, field
 from typing import Any, Optional
 from urllib.parse import quote, urlencode
@@ -91,6 +93,24 @@ RPC_TIMEOUT_S = 10.0
 RPC_MAX_ATTEMPTS = 3
 RECONNECT_BASE_S = 1.0
 RECONNECT_MAX_S = 60.0
+FX_MARKET_TZ = ZoneInfo("America/New_York")
+
+
+def fx_market_is_closed(now: Optional[datetime] = None) -> bool:
+    """Return the regular FX weekend closure using New York market time.
+
+    Spot FX normally closes Friday 17:00 and reopens Sunday 17:00 New York
+    time. ZoneInfo handles EST/EDT transitions. This avoids needless
+    reconnect attempts and SiftingIO max-connection churn while closed.
+    """
+    local = (now or datetime.now(FX_MARKET_TZ)).astimezone(FX_MARKET_TZ)
+    if local.weekday() == 5:  # Saturday
+        return True
+    if local.weekday() == 4:  # Friday
+        return local.time() >= dt_time(17, 0)
+    if local.weekday() == 6:  # Sunday
+        return local.time() < dt_time(17, 0)
+    return False
 
 
 # --------------------------------------------------------------------------
@@ -152,7 +172,8 @@ class Config:
         return f"{self.ws_url}{sep}{urlencode({'key': self.siftingio_api_key})}"
 
     def rpc_url(self) -> str:
-        return f"{self.supabase_url.rstrip('/')}/rest/v1/rpc/{RPC_NAME}"
+        rpc = "vektor_merge_private_crypto_tick_bar" if self.product == "cex" else RPC_NAME
+        return f"{self.supabase_url.rstrip('/')}/rest/v1/rpc/{rpc}"
 
 
 # --------------------------------------------------------------------------
@@ -199,16 +220,39 @@ def parse_tick(msg: dict[str, Any], cfg: Config, now_ms: Optional[int] = None) -
         log.debug("Dropping tick for unsubscribed symbol: %r", symbol)
         return None
 
-    price = _to_float(msg.get("p"))
-    if price is None or price <= 0:
-        # Fall back to the bid/ask midpoint when the reference price is
-        # absent or zero (some venues emit 0.0 placeholders).
-        bid, ask = _to_float(msg.get("b")), _to_float(msg.get("a"))
-        if bid is not None and ask is not None and bid > 0 and ask > 0 and ask >= bid:
-            price = (bid + ask) / 2.0
-        else:
-            log.debug("Dropping tick with no usable price: %s", msg)
+    # FX frames must carry a valid bid/ask book. Prefer its midpoint over
+    # the provider's reference-price field: observed SiftingIO frames have
+    # occasionally put another subscribed pair's value in "p".
+    bid, ask = _to_float(msg.get("b")), _to_float(msg.get("a"))
+    if cfg.product == "fx":
+        if bid is None or ask is None or bid <= 0 or ask < bid:
+            log.debug("Dropping FX tick without a valid bid/ask book: %s", msg)
             return None
+        price = (bid + ask) / 2.0
+        spread = (ask - bid) / price
+        if spread > 0.005:
+            log.debug("Dropping FX tick with implausible spread %.4f: %s", spread, msg)
+            return None
+        # Broad sanity bounds prevent a JPY quote being stored under a
+        # non-JPY symbol (and vice versa) if a provider frame is malformed.
+        if symbol.endswith("JPY"):
+            plausible = 20.0 <= price <= 500.0
+        else:
+            plausible = 0.05 <= price <= 10.0
+        if not plausible:
+            log.debug("Dropping FX tick with implausible symbol price %s=%s", symbol, price)
+            return None
+        reference = _to_float(msg.get("p"))
+        if reference is not None and reference > 0 and abs(reference - price) / price > 0.005:
+            log.debug("Ignoring mismatched SiftingIO reference price symbol=%s p=%s mid=%s", symbol, reference, price)
+    else:
+        price = _to_float(msg.get("p"))
+        if price is None or price <= 0:
+            if bid is not None and ask is not None and bid > 0 and ask >= bid:
+                price = (bid + ask) / 2.0
+            else:
+                log.debug("Dropping tick with no usable price: %s", msg)
+                return None
 
     ts_ms = _to_int_ms(msg.get("t"))
     if ts_ms is None or ts_ms <= 0:
@@ -346,6 +390,10 @@ class SupabaseSink:
             "Content-Type": "application/json",
         }
         payload = bar.rpc_payload()
+        if self._cfg.product == "cex":
+            if len(self._cfg.symbols) != 1:
+                raise ValueError("Crypto collector currently requires exactly one isolated symbol per worker")
+            payload["p_symbol"] = self._cfg.symbols[0]
         delay = 0.5
         for attempt in range(1, RPC_MAX_ATTEMPTS + 1):
             try:
@@ -434,7 +482,7 @@ class TickCollector:
         elif frame == "error":
             log.warning("Stream error frame: %s", msg)
         else:
-            log.debug("Ignoring frame: %s", msg)
+            log.info("Stream frame: %s", msg)
 
     async def _ping_loop(self, ws: Any) -> None:
         while not self._stop.is_set():
@@ -458,12 +506,25 @@ class TickCollector:
         async with websockets.connect(url, ping_interval=None, close_timeout=5) as ws:
             if self.cfg.auth_mode == "frame":
                 await ws.send(json.dumps({"op": "auth", "key": self.cfg.siftingio_api_key}))
+                log.info("FRAME auth sent — waiting for ack (5s) before subscribe")
+                try:
+                    raw = await asyncio.wait_for(ws.recv(), timeout=5.0)
+                    log.info("Auth response: %s", raw[:800])
+                    # If server sends error here, surface it immediately
+                    try:
+                        m = json.loads(raw)
+                        if m.get("f") == "error" or m.get("op") == "error" or m.get("status") == "error":
+                            log.warning("Auth error frame: %s — will still try subscribe", m)
+                    except Exception:
+                        pass
+                except asyncio.TimeoutError:
+                    log.warning("No auth ack in 5s — proceeding to subscribe anyway (will log all frames)")
             await ws.send(
                 json.dumps(
                     {"op": "subscribe", "product": self.cfg.product, "symbols": list(self.cfg.symbols)}
                 )
             )
-            log.info("Subscribed to %s/%s", self.cfg.product, ",".join(self.cfg.symbols))
+            log.info("Subscribed to %s/%s — waiting for ack/ticks (all frames will be logged at INFO for debug)", self.cfg.product, ",".join(self.cfg.symbols))
             ping_task = asyncio.create_task(self._ping_loop(ws))
             try:
                 async for raw in ws:
@@ -478,17 +539,30 @@ class TickCollector:
         attempt = 0
         try:
             while not self._stop.is_set():
+                if self.cfg.product == "fx" and fx_market_is_closed():
+                    log.info("FX weekend closure: WebSocket paused; next connection check in 5 minutes")
+                    try:
+                        await asyncio.wait_for(self._stop.wait(), timeout=300)
+                    except asyncio.TimeoutError:
+                        continue
+                    break
                 attempt += 1
+                ticks_before_session = self.ticks_seen
                 try:
                     await self._session()
-                    attempt = 0
                 except asyncio.CancelledError:
                     raise
                 except Exception as exc:  # noqa: BLE001 - reconnect on any failure
-                    delay = reconnect_delay(attempt)
+                    # A session that delivered real ticks proved the feed was
+                    # healthy; reset the backoff. Empty/short sessions retain
+                    # the increasing delay so provider connection limits are
+                    # not hammered during market closure or feed outages.
+                    if self.ticks_seen > ticks_before_session:
+                        attempt = 0
+                    delay = reconnect_delay(max(1, attempt))
                     log.warning(
-                        "Stream session ended (attempt %d): %s — reconnecting in %.1fs",
-                        attempt, exc, delay,
+                        "Stream session ended (attempt %d, ticks=%d): %s — reconnecting in %.1fs",
+                        attempt, self.ticks_seen - ticks_before_session, exc, delay,
                     )
                     try:
                         await asyncio.wait_for(self._stop.wait(), timeout=delay)
@@ -497,9 +571,16 @@ class TickCollector:
                         continue
                 if self._stop.is_set():
                     break
-                # Clean close by the server: reconnect promptly.
-                delay = reconnect_delay(attempt)
-                log.info("Stream closed — reconnecting in %.1fs", delay)
+                if self.ticks_seen > ticks_before_session:
+                    attempt = 0
+                # A clean close without any ticks is still a failed/empty
+                # session. Keep exponential backoff rather than reconnecting
+                # every second and exhausting the provider's connection cap.
+                delay = reconnect_delay(max(1, attempt))
+                log.info(
+                    "Stream closed without stop (ticks=%d) — reconnecting in %.1fs",
+                    self.ticks_seen - ticks_before_session, delay,
+                )
                 try:
                     await asyncio.wait_for(self._stop.wait(), timeout=delay)
                     break
@@ -527,7 +608,17 @@ async def _main() -> int:
     for sig in (signal.SIGTERM, signal.SIGINT):
         loop.add_signal_handler(sig, collector.request_stop)
     log.info("Vektor SiftingIO tick collector starting (symbols=%s)", ",".join(cfg.symbols))
+    # Historical 1m mid bars are backfilled into their own table. They are
+    # never disguised as websocket ticks and are used only as same-provider
+    # training history; live freshness remains based on the tick stream.
     try:
+        if cfg.product == "fx":
+            from scripts.siftingio_history_backfill import backfill_recent_siftingio_history
+            try:
+                result = await backfill_recent_siftingio_history()
+                log.info("Historical SiftingIO FX backfill: %s", result)
+            except Exception as exc:  # noqa: BLE001 - live collection must still start
+                log.exception("Historical SiftingIO FX backfill failed; starting live collector: %s", exc)
         await collector.run()
     finally:
         await collector.sink.close()

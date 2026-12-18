@@ -6,6 +6,7 @@ on:
       - main
       - "fix/**"
       - "arena/**"
+      - "feat/**"
   pull_request:
     branches:
       - main
@@ -32,7 +33,11 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install -r backend/requirements.txt
           pip install pytest pytest-asyncio
+
+      - name: Compile production API modules
+        run: python -m compileall -q backend
 
       - name: Run test suite
         run: python -m pytest tests -q

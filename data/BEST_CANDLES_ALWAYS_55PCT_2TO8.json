@@ -1,0 +1,388 @@
+{
+  "period": "2025-01-01 to 2025-12-31 (12 markets)",
+  "threshold": "55%+",
+  "counts_55plus": {
+    "2-2": 22,
+    "3-3": 9,
+    "4-4": 726,
+    "5-5": 136,
+    "6-6": 5000,
+    "7-7": 636,
+    "8-8": 5000,
+    "total_combos": {
+      "2-2": 820,
+      "3-3": 10660,
+      "4-4": 101270,
+      "5-5": 749398,
+      "6-6": 4496388,
+      "7-7": 22481940,
+      "8-8": 95548245
+    }
+  },
+  "always_55plus_all_sizes": [
+    "trader-broker",
+    "fx-risk",
+    "trader-journal",
+    "fine-tune",
+    "fx-scanner",
+    "pybroker-indicator-creator",
+    "trader-timemachine",
+    "skill-34",
+    "trader-exit"
+  ],
+  "top_frequency": [
+    {
+      "skill": "pybroker-indicator-creator",
+      "total": 11097,
+      "breakdown": {
+        "2-2": 14,
+        "3-3": 9,
+        "4-4": 615,
+        "5-5": 136,
+        "6-6": 4779,
+        "7-7": 635,
+        "8-8": 4909
+      }
+    },
+    {
+      "skill": "fx-scanner",
+      "total": 9443,
+      "breakdown": {
+        "2-2": 7,
+        "3-3": 7,
+        "4-4": 384,
+        "5-5": 122,
+        "6-6": 3913,
+        "7-7": 606,
+        "8-8": 4404
+      }
+    },
+    {
+      "skill": "fx-risk",
+      "total": 7661,
+      "breakdown": {
+        "2-2": 4,
+        "3-3": 3,
+        "4-4": 282,
+        "5-5": 97,
+        "6-6": 2998,
+        "7-7": 520,
+        "8-8": 3757
+      }
+    },
+    {
+      "skill": "skill-34",
+      "total": 5958,
+      "breakdown": {
+        "2-2": 3,
+        "3-3": 2,
+        "4-4": 201,
+        "5-5": 62,
+        "6-6": 2226,
+        "7-7": 408,
+        "8-8": 3056
+      }
+    },
+    {
+      "skill": "trader-exit",
+      "total": 5715,
+      "breakdown": {
+        "2-2": 3,
+        "3-3": 2,
+        "4-4": 188,
+        "5-5": 56,
+        "6-6": 2124,
+        "7-7": 390,
+        "8-8": 2952
+      }
+    },
+    {
+      "skill": "fine-tune",
+      "total": 4472,
+      "breakdown": {
+        "2-2": 2,
+        "3-3": 1,
+        "4-4": 140,
+        "5-5": 36,
+        "6-6": 1576,
+        "7-7": 292,
+        "8-8": 2425
+      }
+    },
+    {
+      "skill": "trader-broker",
+      "total": 4043,
+      "breakdown": {
+        "2-2": 2,
+        "3-3": 1,
+        "4-4": 123,
+        "5-5": 30,
+        "6-6": 1395,
+        "7-7": 252,
+        "8-8": 2240
+      }
+    },
+    {
+      "skill": "trader-timemachine",
+      "total": 4032,
+      "breakdown": {
+        "2-2": 2,
+        "3-3": 1,
+        "4-4": 123,
+        "5-5": 30,
+        "6-6": 1387,
+        "7-7": 249,
+        "8-8": 2240
+      }
+    },
+    {
+      "skill": "trader-journal",
+      "total": 3216,
+      "breakdown": {
+        "2-2": 1,
+        "3-3": 1,
+        "4-4": 94,
+        "5-5": 17,
+        "6-6": 1049,
+        "7-7": 198,
+        "8-8": 1856
+      }
+    },
+    {
+      "skill": "pybroker-optimize",
+      "total": 3097,
+      "breakdown": {
+        "2-2": 1,
+        "3-3": 0,
+        "4-4": 89,
+        "5-5": 17,
+        "6-6": 1005,
+        "7-7": 185,
+        "8-8": 1800
+      }
+    },
+    {
+      "skill": "fx-entry",
+      "total": 2432,
+      "breakdown": {
+        "2-2": 1,
+        "3-3": 0,
+        "4-4": 68,
+        "5-5": 13,
+        "6-6": 766,
+        "7-7": 137,
+        "8-8": 1447
+      }
+    },
+    {
+      "skill": "fx-ticket",
+      "total": 1880,
+      "breakdown": {
+        "2-2": 1,
+        "3-3": 0,
+        "4-4": 50,
+        "5-5": 6,
+        "6-6": 565,
+        "7-7": 90,
+        "8-8": 1168
+      }
+    },
+    {
+      "skill": "pybroker-model-trainer",
+      "total": 1798,
+      "breakdown": {
+        "2-2": 1,
+        "3-3": 0,
+        "4-4": 48,
+        "5-5": 6,
+        "6-6": 535,
+        "7-7": 80,
+        "8-8": 1128
+      }
+    },
+    {
+      "skill": "forex-intraday-risk",
+      "total": 1766,
+      "breakdown": {
+        "2-2": 1,
+        "3-3": 0,
+        "4-4": 49,
+        "5-5": 6,
+        "6-6": 525,
+        "7-7": 78,
+        "8-8": 1107
+      }
+    },
+    {
+      "skill": "fx-timemachine",
+      "total": 1606,
+      "breakdown": {
+        "2-2": 1,
+        "3-3": 0,
+        "4-4": 42,
+        "5-5": 6,
+        "6-6": 473,
+        "7-7": 67,
+        "8-8": 1017
+      }
+    },
+    {
+      "skill": "mistakes-improving-skill",
+      "total": 1484,
+      "breakdown": {
+        "2-2": 0,
+        "3-3": 0,
+        "4-4": 38,
+        "5-5": 6,
+        "6-6": 433,
+        "7-7": 58,
+        "8-8": 949
+      }
+    },
+    {
+      "skill": "repeated-pattern",
+      "total": 1474,
+      "breakdown": {
+        "2-2": 0,
+        "3-3": 0,
+        "4-4": 38,
+        "5-5": 6,
+        "6-6": 432,
+        "7-7": 57,
+        "8-8": 941
+      }
+    },
+    {
+      "skill": "skill-35",
+      "total": 1438,
+      "breakdown": {
+        "2-2": 0,
+        "3-3": 0,
+        "4-4": 37,
+        "5-5": 6,
+        "6-6": 420,
+        "7-7": 56,
+        "8-8": 919
+      }
+    },
+    {
+      "skill": "winning-formation-analyst",
+      "total": 1317,
+      "breakdown": {
+        "2-2": 0,
+        "3-3": 0,
+        "4-4": 33,
+        "5-5": 4,
+        "6-6": 378,
+        "7-7": 48,
+        "8-8": 854
+      }
+    },
+    {
+      "skill": "repeated-candle-4plus-predictor",
+      "total": 1278,
+      "breakdown": {
+        "2-2": 0,
+        "3-3": 0,
+        "4-4": 33,
+        "5-5": 4,
+        "6-6": 364,
+        "7-7": 46,
+        "8-8": 831
+      }
+    }
+  ],
+  "best_per_size": {
+    "2-2": {
+      "pair": [
+        "fx-scanner",
+        "pybroker-indicator-creator"
+      ],
+      "overall_acc": 58.88,
+      "trades": 8458,
+      "wins": 4980,
+      "avg_market_acc": 59.09
+    },
+    "3-3": {
+      "triple": [
+        "fx-risk",
+        "fx-scanner",
+        "pybroker-indicator-creator"
+      ],
+      "overall_acc": 56.02,
+      "trades": 17212,
+      "wins": 9642,
+      "avg_market_acc": 56.13
+    },
+    "4-4": {
+      "quadruple": [
+        "fx-risk",
+        "fx-scanner",
+        "pybroker-indicator-creator",
+        "skill-34"
+      ],
+      "overall_acc": 58.6,
+      "trades": 10965,
+      "wins": 6425,
+      "avg_market_acc": 58.74
+    },
+    "5-5": {
+      "quintuple": [
+        "fx-risk",
+        "fx-scanner",
+        "pybroker-indicator-creator",
+        "skill-34",
+        "trader-exit"
+      ],
+      "overall_acc": 56.26,
+      "trades": 17518,
+      "wins": 9856,
+      "avg_market_acc": 56.38
+    },
+    "6-6": {
+      "sextuple": [
+        "fine-tune",
+        "fx-risk",
+        "fx-scanner",
+        "pybroker-indicator-creator",
+        "skill-34",
+        "trader-exit"
+      ],
+      "overall_acc": 58.31,
+      "trades": 12163,
+      "wins": 7092,
+      "avg_market_acc": 58.44
+    },
+    "7-7": {
+      "septuple": [
+        "pybroker-indicator-creator",
+        "fx-scanner",
+        "fx-risk",
+        "skill-34",
+        "trader-exit",
+        "trader-broker",
+        "fine-tune"
+      ],
+      "overall_acc": 56.22,
+      "trades": 17656,
+      "wins": 9926,
+      "avg_market_acc": 56.27
+    },
+    "8-8": {
+      "octuple": [
+        "pybroker-indicator-creator",
+        "fx-scanner",
+        "fx-risk",
+        "skill-34",
+        "trader-exit",
+        "trader-broker",
+        "trader-timemachine",
+        "fine-tune"
+      ],
+      "overall_acc": 58.03,
+      "trades": 12917,
+      "wins": 7496,
+      "avg_market_acc": 58.11
+    }
+  }
+}

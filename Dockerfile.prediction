@@ -1,0 +1,14 @@
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY backend/requirements.txt ./requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+# Copy full backend for 29 skills — supabase_app imports phase2, phase3, skills_orchestrator, smc adapter
+COPY backend/ ./backend/
+COPY backend/supabase_app.py ./supabase_app.py
+COPY backend/model_runtime.py ./model_runtime.py
+# Skills + web assets for health check
+COPY skills/ ./skills/
+COPY web/ ./web/
+EXPOSE 8080
+CMD ["uvicorn","supabase_app:app","--host","0.0.0.0","--port","8080","--proxy-headers"]

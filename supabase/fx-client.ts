@@ -25,8 +25,9 @@ Deno.serve(async(req)=>{
   }
   if(view==='market'){
    const symbol=url.searchParams.get('symbol')||'EUR/USD';
-   if(symbol!=='EUR/USD')return response({symbol,available:false,reason:'No verified feed configured for this pair',candles:[]});
-   const rows=await read('/rest/v1/fx_candles?symbol=eq.EUR%2FUSD&select=candle_time,open,high,low,close,volume,source&order=candle_time.desc&limit=240');
+   const allowed=['EUR/USD','GBP/USD','USD/JPY','AUD/USD','USD/CAD','EUR/GBP','GBP/JPY','CHF/JPY','EUR/CAD','GBP/CHF','GBP/NZD','NZD/USD'];
+   if(!allowed.includes(symbol))return response({symbol,available:false,reason:'No verified feed configured for this pair',candles:[]});
+   const rows=await read(`/rest/v1/fx_candles?symbol=eq.${encodeURIComponent(symbol)}&select=candle_time,open,high,low,close,volume,source&order=candle_time.desc&limit=240`);
    return response({symbol,available:rows.length>0,candles:rows.reverse(),source:rows[0]?.source||null});
   }
   if(view==='history'){

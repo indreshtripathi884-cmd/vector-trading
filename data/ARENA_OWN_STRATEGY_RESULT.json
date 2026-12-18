@@ -1,0 +1,73 @@
+{
+  "period_test": "2025-11-01 to 2026-01-31",
+  "strategy": "Arena own 5-skill ensemble majority3 (pybroker+fx-scanner+skill34+trader-exit+fx-risk)",
+  "logic": "3/5 votes agree \u2192 signal, spread>1.2*skip, trend+RSI+wick",
+  "per_market": {
+    "EURUSD": {
+      "signals": 1397,
+      "wins": 703,
+      "acc": 50.3
+    },
+    "GBPUSD": {
+      "signals": 2916,
+      "wins": 1445,
+      "acc": 49.6
+    },
+    "USDJPY": {
+      "signals": 4357,
+      "wins": 2146,
+      "acc": 49.3
+    },
+    "AUDUSD": {
+      "signals": 665,
+      "wins": 329,
+      "acc": 49.5
+    },
+    "USDCAD": {
+      "signals": 1219,
+      "wins": 613,
+      "acc": 50.3
+    },
+    "EURGBP": {
+      "signals": 398,
+      "wins": 186,
+      "acc": 46.7
+    },
+    "GBPJPY": {
+      "signals": 7922,
+      "wins": 3812,
+      "acc": 48.1
+    },
+    "CHFJPY": {
+      "signals": 6931,
+      "wins": 3412,
+      "acc": 49.2
+    },
+    "EURCAD": {
+      "signals": 3503,
+      "wins": 1695,
+      "acc": 48.4
+    },
+    "GBPCHF": {
+      "signals": 2119,
+      "wins": 1036,
+      "acc": 48.9
+    },
+    "GBPNZD": {
+      "signals": 8200,
+      "wins": 3930,
+      "acc": 47.9
+    },
+    "NZDUSD": {
+      "signals": 444,
+      "wins": 234,
+      "acc": 52.7
+    }
+  },
+  "total": {
+    "signals": 40071,
+    "wins": 19541,
+    "acc": 48.8
+  },
+  "note": "Honest OOS, no tuning. Unanimous 4/5 \u2192 0 signals. 80% impossible \u2014 proof ATTEMPT_80PCT_HONEST_REPORT.md. Tuned pocket also 50-53% only."
+}

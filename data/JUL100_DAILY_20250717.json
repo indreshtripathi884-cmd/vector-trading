@@ -1,0 +1,314 @@
+{
+  "EURUSD": {
+    "3-3": {
+      "signals": 1,
+      "wins": 1,
+      "acc": 100.0,
+      "mistakes": [],
+      "candidates": 1,
+      "skipped": {
+        "fade": 1275,
+        "choppy": 106,
+        "wick": 19,
+        "htf": 6
+      },
+      "trades_detail": [
+        {
+          "ts": "20250717 174800",
+          "score": 38.59,
+          "pred": "UP",
+          "actual": "UP",
+          "win": true,
+          "fingerprint": "<35|0.5|1.5",
+          "rsi": 34.8,
+          "body": 0.5,
+          "dist": 1.47,
+          "wick": 0.5
+        }
+      ]
+    },
+    "total_candles": 1438
+  },
+  "GBPUSD": {
+    "3-3": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          ">65|1.0|31.3",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 1219,
+        "choppy": 148,
+        "wick": 20,
+        "htf": 6
+      },
+      "trades_detail": [
+        {
+          "ts": "20250717 131300",
+          "score": 247.44,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": ">65|1.0|31.3",
+          "rsi": 74.8,
+          "body": 1.0,
+          "dist": 31.32,
+          "wick": 0.0
+        }
+      ]
+    },
+    "total_candles": 1438
+  },
+  "USDJPY": {
+    "3-3": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          ">65|1.0|-8.6",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 1274,
+        "choppy": 99,
+        "wick": 13,
+        "htf": 6
+      },
+      "trades_detail": [
+        {
+          "ts": "20250717 171800",
+          "score": 112.39,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": ">65|1.0|-8.6",
+          "rsi": 85.1,
+          "body": 1.0,
+          "dist": -8.65,
+          "wick": 0.0
+        }
+      ]
+    },
+    "total_candles": 1431
+  },
+  "AUDUSD": {
+    "3-3": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "<35|1.0|-8.4",
+          "UP",
+          "DOWN"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 1245,
+        "choppy": 124,
+        "wick": 15,
+        "htf": 7
+      },
+      "trades_detail": [
+        {
+          "ts": "20250717 165400",
+          "score": 108.07,
+          "pred": "UP",
+          "actual": "DOWN",
+          "win": false,
+          "fingerprint": "<35|1.0|-8.4",
+          "rsi": 27.8,
+          "body": 1.0,
+          "dist": -8.43,
+          "wick": 0.0
+        }
+      ]
+    },
+    "total_candles": 1436
+  },
+  "USDCAD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 1294,
+        "choppy": 74,
+        "wick": 17,
+        "htf": 6
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1434
+  },
+  "EURGBP": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 1227,
+        "choppy": 150,
+        "wick": 19,
+        "htf": 2
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1433
+  },
+  "GBPJPY": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 1218,
+        "choppy": 168,
+        "wick": 10,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1434
+  },
+  "CHFJPY": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 1263,
+        "choppy": 127,
+        "wick": 15,
+        "htf": 1
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1434
+  },
+  "EURCAD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 1242,
+        "choppy": 134,
+        "wick": 20,
+        "htf": 4
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1434
+  },
+  "GBPCHF": {
+    "3-3": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "55-65|0.0|20.3",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 1235,
+        "choppy": 159,
+        "wick": 12,
+        "htf": 4
+      },
+      "trades_detail": [
+        {
+          "ts": "20250717 173100",
+          "score": 139.57,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "55-65|0.0|20.3",
+          "rsi": 57.8,
+          "body": 0.0,
+          "dist": 20.29,
+          "wick": 1.0
+        }
+      ]
+    },
+    "total_candles": 1436
+  },
+  "GBPNZD": {
+    "3-3": {
+      "signals": 1,
+      "wins": 0,
+      "acc": 0.0,
+      "mistakes": [
+        [
+          "55-65|0.5|16.5",
+          "DOWN",
+          "UP"
+        ]
+      ],
+      "candidates": 1,
+      "skipped": {
+        "fade": 1226,
+        "choppy": 162,
+        "wick": 16,
+        "htf": 5
+      },
+      "trades_detail": [
+        {
+          "ts": "20250717 180700",
+          "score": 125.53,
+          "pred": "DOWN",
+          "actual": "UP",
+          "win": false,
+          "fingerprint": "55-65|0.5|16.5",
+          "rsi": 57.7,
+          "body": 0.5,
+          "dist": 16.55,
+          "wick": 0.5
+        }
+      ]
+    },
+    "total_candles": 1435
+  },
+  "NZDUSD": {
+    "3-3": {
+      "signals": 0,
+      "wins": 0,
+      "acc": 0,
+      "mistakes": [],
+      "candidates": 0,
+      "skipped": {
+        "fade": 1248,
+        "choppy": 116,
+        "wick": 15,
+        "htf": 6
+      },
+      "trades_detail": []
+    },
+    "total_candles": 1437
+  }
+}

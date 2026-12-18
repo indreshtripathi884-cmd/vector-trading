@@ -1,0 +1,144 @@
+Q bot
+By Qpoxy
+
+FEATURES AUR ISTEMAAL KA TARIKA
+
+Sabse pehle
+-------------
+1. Q-bot-UI.zip extract karein aur Q-bot folder kholein.
+2. Q-bot.html ko Google Chrome mein kholein. Internet, login, server ya
+   installation ki zaroorat nahi hai. Source/index.html developer file hai.
+3. Screenshots ke saath instructions ke liye Q-bot-Features.pdf kholein.
+   Project ko edit ya rebuild karne ke liye Source/README.md padhein.
+
+Zaroori baat: Ye paused-market UI hai. Ismein saved example candles aur
+quotes hain, live market feed nahi. Timer aur progress device ki clock se
+chalte hain. Ismein real orders, deposits ya broker connection nahi hain.
+
+01. Dashboard aur navigation
+----------------------------
+- Q bot ka logo, By Qpoxy credit, browser tab icon aur dark interface.
+- Mobile, tablet aur desktop ke liye responsive layout. Phone par neeche
+  navigation hai, aur side menu mein profile, assets aur notifications hain.
+- AI Prediction, Chart, History, Analytics aur Watchlist tabs. Logo par tap
+  karne se AI Prediction dashboard khulta hai.
+- Profile, Pro Trader badge, Balance, Equity, AI Accuracy (24H), percentage
+  change aur trend graph. Eye icon se balance aur equity hide/show karein.
+- Bell se notifications padhein. Mark all as read se unread dot hat jaata hai.
+
+02. Signal aur duration
+-----------------------
+- Ek waqt par ek hi active signal aur ek hi countdown hota hai. Chart aur
+  signal card par isi signal ka time dikhta hai.
+- Direction random ya fixed BUY-SELL order se nahi banti. Har baar selected
+  pair ki saved 1-minute candles par local pattern analysis hota hai.
+  Wahi data ho toh BUY ke baad BUY ya SELL ke baad SELL aa sakta hai.
+- Har signal ke liye 1, 2, 3, 4, 5, 10 aur 15 minute compare hote hain.
+  Q bot khud direction aur duration chunta hai. Duration manually set nahi hoti.
+- AI Timeframe, duration scale ya chart ke LIVE label par tap karein.
+  Start, Entry, Expiry, upar/neeche ke matches aur selection ki wajah dekhein.
+- Har duration ke liye 11 tak milte-julte purane non-flat moves dekhe jaate hain.
+  Kam se kam 5 matches aur ek direction ki majority honi chahiye. Sabse zyada
+  agreement wala result select hota hai. Tie mein pehle zyada milte-julte
+  patterns, phir chhoti duration chuni jaati hai. Agar kisi bhi duration par
+  kaafi evidence na mile toh No signal dikhta hai.
+- Confidence historical patterns ka match rate hai, win ki probability nahi.
+  Example: 11 mein se 9 similar moves upar gaye toh 9/11 lagbhag 82% hai.
+- BUY ka green bull aur SELL ka red bear, confidence ring aur bar, Entry Price,
+  Target Price, Stop Loss, Auto Duration aur Expires in (MM:SS) dikhte hain.
+  Price levels sirf reference hain, real orders nahi.
+
+03. Start se Expiry tak
+-----------------------
+- Entry candle se green BUY ya red SELL line shuru hoti hai. Solid hissa
+  beeta hua time, moving dot abhi ki position aur dashed hissa baaki time hai.
+  Purple marker expiry hai. Ye line samay dikhati hai, future price nahi.
+- Auto next ON: chart visible ho toh expiry ke 3 second baad naya analysis.
+  OFF: 00:00 ke baad Next signal dabayein. Active signal beech mein restart nahi hota.
+- Tab badalne, full screen kholne ya zoom karne se deadline nahi badalti.
+  Hidden tab ke liye extra signals nahi banaye jaate. Expiry ek baar record hoti hai.
+- Pair badalne se adhura signal bina result ke band hota hai. Naye pair ka
+  alag analysis shuru hota hai. Purana countdown background mein nahi chalta.
+- Market paused hone par entry aur expiry price same rehte hain. Aise timed
+  signal ka result FLAT hota hai, zabardasti WIN ya LOSS nahi.
+
+04. Chart aur full-screen controls
+-----------------------------------
+- Candles, Line aur Area chart views. Candle intervals: 1m, 5m, 15m, 1H,
+  4H aur 1D. Interval badalne se signal ki duration nahi badalti.
+- Grid lines, Signal line, Past predictions aur Price line independently
+  on/off karein. Candle par tap se time, Open, High, Low, Close dekhein.
+  Chhote chart par do candles ko jodkar dikhaya ja sakta hai. Alag-alag
+  candles dekhne ke liye full screen kholein.
+- Chart time UTC hai. Timed signal ka start aur expiry device ke local time mein hai.
+- Upar daayein kone ka expand icon full-screen chart kholta hai.
+- Phone: do ungliyan door karke zoom in, paas laakar zoom out. Left swipe se
+  purani aur right swipe se nayi candles. Desktop: mouse wheel aur drag.
+- Plus/minus se zoom. Pichhla/agla arrow ya mini-chart ki purple window drag
+  karke range badlein. 12 se 86 candles ek baar mein dekh sakte hain. Agar
+  saari 86 dikh rahi hain toh pehle zoom in karein. Isse purana data nahi hai.
+- Purana range dekhte waqt signal line ko kisi galat candle par nahi dikhaya
+  jaata. Latest se entry candle par lautein. Gol arrow se default view reset karein.
+- Keyboard: chart par focus karke Left/Right se candle inspect karein. Full
+  screen mein + / - zoom, Page Up / Page Down pan, Home / End sabse purani /
+  latest range, 0 reset. Escape se inspection, tool ya full screen band karein.
+
+05. AI Draw aur manual drawings
+---------------------------------
+- AI Draw (chhoti screen par AI) mein trend, support aur resistance dekhein.
+  Auto draw 20, 34 aur 55 candles ke trend compare karke EMA aur trend line
+  ya support/resistance zones chunta hai.
+- Moving average, Trend line, Support & resistance aur Price channel ke switches.
+  EMA periods: 5, 9, 13, 21, 34, 50. Manual setting badalne par Auto draw off
+  hota hai. Automatic layers wapas laane ke liye ise on karein.
+- Pen, Line, Arrow aur Box ke liye drag karein. Level ke liye price par tap karein.
+  Rang: violet, golden, blue, green aur red. Undo, clear aur finish ke controls.
+- Toolbar ka dustbin manual marks hatata hai. AI Draw ka Clear drawings
+  manual marks aur analysis layers dono hatata hai. Tick dabakar swipe phir use karein.
+- Har pair aur candle interval ke 50 tak manual marks session mein rakhe jaate
+  hain. Zoom, pan ya full screen mein marks usi price aur candle ke saath rehte hain.
+
+06. Asset list aur Watchlist
+----------------------------
+- Pair ka naam ya OTC dabayein. List mein 12 pairs, currency flags, star aur
+  80% ka example badge hai. Ye kisi profit ka vaada nahi hai. Price aur change
+  chart ke upar milenge.
+- AUD/USD, CHF/JPY, EUR/CAD, EUR/GBP, EUR/USD, GBP/CHF, GBP/JPY, GBP/NZD,
+  GBP/USD, NZD/USD, USD/CAD, USD/JPY. Sabhi OTC hain.
+- Star se favourite add/remove karein. Watchlist mein saved pairs aur baaki
+  markets alag hain. Sirf active pair par chalu signal ki direction dikhti hai.
+  Kisi pair ko dabakar uska dashboard kholein.
+
+07. Past predictions, History aur Analytics
+-------------------------------------------
+- Purane chart markers par original BUY/SELL ke neeche ✓ sahi, × galat,
+  ya – flat dikhata hai. Actual price ulta gaya toh original label nahi badalta.
+- Marker par tap karein: direction, duration, entry/expiry time aur prices,
+  actual move, pips aur result dekhein. Ye replays saved chart ke hain.
+  Misal: EUR/USD ke 1m chart par 08:44 UTC ke BUY ke baad price 1.08450
+  se girkar 1.08431 hua. Marker par BUY ke neeche × aur details mein LOSS
+  aur -1.9 Pips milega.
+- Latest timed result neeche daayein kone mein milta hai. Dashboard par
+  selected pair ke 5 recent records. See All se poori History khulti hai.
+- Pair, direction aur outcome ke filters. 10 records per page. Row par tap
+  karke details dekhein aur View button se us pair ke chart par lautein.
+  Agar records na milein toh Reset filters dabayein.
+- Analytics: total predictions, wins, losses, flat results, win-rate chart,
+  net pips, BUY vs SELL performance aur Win Rate by Asset. Asset ki row
+  dabane se uska chart aur signal khulta hai.
+- Win rate = wins / (wins + losses) x 100. Flat sirf total mein judta hai.
+  128 saved records mein 112 wins, 16 losses aur 87.5% win rate hai. Account
+  ka 87.4% AI Accuracy ek alag saved number hai. Ye sab example data hai,
+  real-world performance ya guaranteed accuracy nahi.
+
+08. Profile aur data storage
+-----------------------------
+- Google Chrome mein PNG avatar par tap karke 32 characters tak naam edit
+  karein. PNG, JPG, WebP (5 MB tak) change/remove karein aur Save changes dabayein.
+  Photo square crop hokar 192 x 192 PNG mein store hoti hai. Baaki browsers
+  mein edit option nahi hai. Ye browser check hai, password protection nahi.
+- Local storage available ho toh profile, watchlist, balance privacy aur
+  notifications ka read status isi browser mein save hota hai. Photo upload
+  kisi server par nahi hoti. Restricted preview mein changes temporary ho sakte hain.
+- Active timer, pichhle 24 ghante ke session results, chart settings aur drawings
+  reload par reset hote hain. Original saved data nahi badalta.

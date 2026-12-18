@@ -8,6 +8,8 @@ import os
 import sys
 import time
 import unittest
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -63,6 +65,30 @@ class TestParseTick(unittest.TestCase):
         tick = w.parse_tick(tick_msg(p=0.0, b=1.1000, a=1.1002), self.cfg, now_ms=NOW_MS)
         self.assertIsNotNone(tick)
         self.assertAlmostEqual(tick.price, 1.1001)
+
+    def test_fx_tick_uses_bid_ask_mid_when_reference_price_is_wrong(self):
+        tick = w.parse_tick(
+            tick_msg(p=208.677, b=1.0780, a=1.0782),
+            self.cfg,
+            now_ms=NOW_MS,
+        )
+        self.assertIsNotNone(tick)
+        self.assertAlmostEqual(tick.price, 1.0781)
+
+    def test_fx_tick_requires_bid_ask_even_if_reference_price_exists(self):
+        self.assertIsNone(
+            w.parse_tick(tick_msg(p=1.1000, b=None, a=None), self.cfg, now_ms=NOW_MS)
+        )
+
+    def test_fx_tick_drops_implausibly_wide_spread(self):
+        self.assertIsNone(
+            w.parse_tick(tick_msg(p=1.1000, b=1.0, a=1.1), self.cfg, now_ms=NOW_MS)
+        )
+
+    def test_fx_tick_drops_non_jpy_price_under_eurusd_symbol(self):
+        self.assertIsNone(
+            w.parse_tick(tick_msg(p=161.5, b=161.49, a=161.51), self.cfg, now_ms=NOW_MS)
+        )
 
     def test_missing_price_dropped(self):
         self.assertIsNone(w.parse_tick(tick_msg(p=None, b=None, a=None), self.cfg, now_ms=NOW_MS))
@@ -271,6 +297,28 @@ class TestReconnectDelay(unittest.TestCase):
         self.assertLessEqual(w.reconnect_delay(1), 2.0)
         self.assertGreaterEqual(w.reconnect_delay(10), 60.0)
         self.assertLessEqual(w.reconnect_delay(10), 61.0)
+
+
+class TestForexMarketHours(unittest.TestCase):
+    def test_saturday_is_closed(self):
+        now = datetime(2026, 12, 12, 12, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertTrue(w.fx_market_is_closed(now))
+
+    def test_friday_before_close_is_open(self):
+        now = datetime(2026, 12, 11, 16, 59, tzinfo=ZoneInfo("America/New_York"))
+        self.assertFalse(w.fx_market_is_closed(now))
+
+    def test_friday_at_close_is_closed(self):
+        now = datetime(2026, 12, 11, 17, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertTrue(w.fx_market_is_closed(now))
+
+    def test_sunday_before_open_is_closed(self):
+        now = datetime(2026, 12, 13, 16, 59, tzinfo=ZoneInfo("America/New_York"))
+        self.assertTrue(w.fx_market_is_closed(now))
+
+    def test_sunday_at_open_is_open(self):
+        now = datetime(2026, 12, 13, 17, 0, tzinfo=ZoneInfo("America/New_York"))
+        self.assertFalse(w.fx_market_is_closed(now))
 
 
 if __name__ == "__main__":

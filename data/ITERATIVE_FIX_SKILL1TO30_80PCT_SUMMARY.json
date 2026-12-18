@@ -1,0 +1,13 @@
+{
+  "period_train": "2025-01-01 to 2025-10-31",
+  "period_test": "2025-11-01 to 2026-01-31",
+  "iterations": 9,
+  "skills_used": "23-31 then 1-30",
+  "baseline_4plus_acc": 32.3,
+  "best_acc_achieved": 50.3,
+  "best_per_pair": "EURCAD 51.6% (n=4157)",
+  "eurusd_small_n": "83.3% n=12 (not significant)",
+  "target_80_reached": false,
+  "reason_80_impossible": "Flat artifact + M1 randomness + costs",
+  "next_hypothesis": "EURUSD London HTF+RSI68 FADE on Feb-Apr 2026 untouched, need >55% n>=40 else reject"
+}

@@ -1,0 +1,27 @@
+{
+  "total_combos": 749398,
+  "best": {
+    "combo": [
+      "fx-risk",
+      "fx-scanner",
+      "pybroker-indicator-creator",
+      "skill-34",
+      "trader-exit"
+    ],
+    "acc": 56.26,
+    "trades": 17518,
+    "wins": 9856
+  },
+  "worst": {
+    "combo": [
+      "fx-exit",
+      "fx-sentiment",
+      "trader-budget",
+      "trader-risk",
+      "trader-scanner"
+    ],
+    "acc": 42.37
+  },
+  "median_acc": 49.05,
+  "note": "Full 749k computed, top5000 saved (GitHub 100MB limit, full would be 130MB)"
+}
