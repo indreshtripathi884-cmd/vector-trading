@@ -1,0 +1,108 @@
+{
+  "version": "2026-12-18T13:45Z",
+  "source": "JAN-DEC 2025 375 combos retest + skill_registry.json top_priority_pairs",
+  "note": "Backend-only config: pair -> active skill combo. Change here on Railway (DATA_DIR or DB) to update AI without frontend redeploy. Frontend fetches /api/backend?path=ai-signal-config at runtime.",
+  "default_method": "majority",
+  "default_skills": ["fine-tune", "trader-journal"],
+  "default_min_conf": 60,
+  "method_options": ["unanimous", "majority"],
+  "pairs": {
+    "EUR/USD": {
+      "combo": "F+I",
+      "skills": ["fine-tune", "trader-journal"],
+      "letters": "F+I",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "80% 12/15 yearly best - F+I"
+    },
+    "GBP/USD": {
+      "combo": "B+C+F+H",
+      "skills": ["fx-scanner", "fx-risk", "fine-tune", "trader-timemachine"],
+      "letters": "B+C+F+H",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "61.76% 42/68"
+    },
+    "USD/JPY": {
+      "combo": "B+F+H",
+      "skills": ["fx-scanner", "fine-tune", "trader-timemachine"],
+      "letters": "B+F+H",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "58.04% 83/143"
+    },
+    "AUD/USD": {
+      "combo": "F+G+H+J",
+      "skills": ["fine-tune", "trader-broker", "trader-timemachine", "inside_bar_H1"],
+      "letters": "F+G+H+J",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "56.58% 86/152"
+    },
+    "USD/CAD": {
+      "combo": "D+F+H+J",
+      "skills": ["skill-34", "fine-tune", "trader-timemachine", "inside_bar_H1"],
+      "letters": "D+F+H+J",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "55.77% 58/104"
+    },
+    "EUR/GBP": {
+      "combo": "A+F+H",
+      "skills": ["pybroker-indicator-creator", "fine-tune", "trader-timemachine"],
+      "letters": "A+F+H",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "Fallback - A-anchored best"
+    },
+    "GBP/JPY": {
+      "combo": "A+D+J",
+      "skills": ["pybroker-indicator-creator", "skill-34", "inside_bar_H1"],
+      "letters": "A+D+J",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "83.33% 5/6 Jun 2025"
+    },
+    "CHF/JPY": {
+      "combo": "A+G+J",
+      "skills": ["pybroker-indicator-creator", "trader-broker", "inside_bar_H1"],
+      "letters": "A+G+J",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "52.44% 301/574 Aug 2025 stable"
+    },
+    "EUR/CAD": {
+      "combo": "A+B+D",
+      "skills": ["pybroker-indicator-creator", "fx-scanner", "skill-34"],
+      "letters": "A+B+D",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "77.78% 14/18 Sep 2025"
+    },
+    "GBP/CHF": {
+      "combo": "A+D",
+      "skills": ["pybroker-indicator-creator", "skill-34"],
+      "letters": "A+D",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "51.58% 163/316 Jul 2025"
+    },
+    "GBP/NZD": {
+      "combo": "A+E+F+G",
+      "skills": ["pybroker-indicator-creator", "trader-exit", "fine-tune", "trader-broker"],
+      "letters": "A+E+F+G",
+      "method": "majority",
+      "min_conf": 72,
+      "note": "77.78% 7/9 Feb 2025"
+    },
+    "NZD/USD": {
+      "combo": "A+F+I",
+      "skills": ["pybroker-indicator-creator", "fine-tune", "trader-journal"],
+      "letters": "A+F+I",
+      "method": "majority",
+      "min_conf": 60,
+      "note": "Fallback anchored"
+    }
+  },
+  "how_to_change_without_deploy": "Edit this file on Railway volume (DATA_DIR/AI_SKILL_PAIR_MAP.json) or POST to /admin/ai-signal-config with ADMIN_TOKEN. Frontend at https://qpoxy.buzz fetches /api/backend?path=ai-signal-config on every load (no-store). No Vercel redeploy needed. To change method from majority to unanimous, just set method: unanimous for that pair. To swap skills, change skills array."
+}

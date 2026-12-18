@@ -242,6 +242,33 @@ def dashboard(x_admin_token: str | None = Header(default=None)):
             'live_data_connected':bool(parsed and 0<=(now-parsed).total_seconds()<=90),
             'last_successful_data_update':latest}
 
+@app.get('/ai-signal-config')
+def ai_signal_config():
+    """Backend-only AI skill->pair config. Frontend fetches at runtime (no-store). Change without Vercel redeploy: edit DATA_DIR/AI_SKILL_PAIR_MAP.json or POST /admin/ai-signal-config."""
+    import json
+    from pathlib import Path
+    # 1) DATA_DIR volume (Railway persistent), 2) repo data/ fallback
+    for p in [Path(os.getenv('DATA_DIR','./data')) / 'AI_SKILL_PAIR_MAP.json', Path(__file__).resolve().parent.parent / 'data' / 'AI_SKILL_PAIR_MAP.json']:
+        if p.exists():
+            try:
+                return json.loads(p.read_text())
+            except Exception:
+                pass
+    raise HTTPException(404, 'AI skill pair map not configured')
+
+class AiSignalConfigUpdate(BaseModel):
+    config: dict
+
+@app.post('/admin/ai-signal-config')
+def save_ai_signal_config(body: AiSignalConfigUpdate, x_admin_token: str | None = Header(default=None)):
+    admin(x_admin_token)
+    import json
+    from pathlib import Path
+    p = Path(os.getenv('DATA_DIR','./data')) / 'AI_SKILL_PAIR_MAP.json'
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(body.config, indent=2))
+    return {'ok': True, 'path': str(p), 'version': body.config.get('version')}
+
 @app.get('/market/{symbol:path}')
 def market(symbol:str):
     if symbol not in PAIRS: raise HTTPException(404,'Unsupported pair')

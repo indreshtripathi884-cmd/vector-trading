@@ -27,6 +27,7 @@ export default async function handler(req, res) {
     "models/shadow",
     "metrics",
     "news/status",
+    "ai-signal-config",
     "market/EUR/USD/analysis",
     "market/EUR/USD/candles",
     "market/BTC/USD/candles",
