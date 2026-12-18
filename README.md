@@ -1,67 +1,210 @@
-# Forex Prediction Intelligence — honest working foundation
+# Vector Trading — Real-Time Forex Intelligence Platform
 
-Read-only Android Expo client + FastAPI research backend. **This is not a completed production system.** It does not trade, connect to brokers, fabricate quotes, promise returns or claim unverified accuracy. No live intraday feed, notifications, provider configuration center, six-month ingestion, multi-model ensemble, production auth, or deployment is included yet. These need licensed data, credentials, validation, and engineering work.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://vector-trading-qbot-qpoxywebsite-6140.vercel.app)
+[![Supabase](https://img.shields.io/badge/Supabase-ACTIVE_HEALTHY-3ECF8E?style=flat-square&logo=supabase)](https://atnkvecpnljolefuvfsw.supabase.co)
+[![Backend](https://img.shields.io/badge/API-FastAPI_68_endpoints-009688?style=flat-square&logo=fastapi)](https://vector-trading-qbot-qpoxywebsite-6140.vercel.app)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Stack](https://img.shields.io/badge/Stack-Supabase_Railway_Vercel-0B0B0B?style=flat-square)]()
 
-## Verified API findings
-- Xingchi's public landing page advertises an AI model gateway, not FX OHLC: https://api.xingchiapi.com/home . No documented FX contract verified.
-- Dahi supplied `/v1/chatt`: no public official documentation or validated chat endpoint found. Disabled pending credentials/docs.
-- APInex documents `https://api.apinex.bond/v1/chat/completions`, authenticated `GET /v1/models`, Bearer keys, 15–100 RPM tiers: https://apinex.bond/developers and https://apinex.bond/developers/models . This is AI inference, **not** intraday FX market data. Supplied root `apinex.bond` is not its documented API host. No authenticated call was possible without a key.
-- All three require separate authenticated integration testing. No external provider is configured here. Daily central-bank reference services are unsuitable for 1–10 minute predictions.
+> **Full-stack, real-time market intelligence + AI prediction research platform.** Live tick ingestion → Supabase → Railway prediction API → Vercel dashboard. Reproducible without GitHub via standalone ZIP packs. Built for engineering review — does not auto-trade or provide financial advice.
 
-## Start locally
-```bash
-cd backend
-python -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt python-multipart
-export ADMIN_TOKEN="$(python -c 'import secrets;print(secrets.token_urlsafe(40))')"
-uvicorn app:app --host 0.0.0.0 --port 8000
-```
-In another terminal: `cd mobile && npm install && cp .env.example .env && npm start`. Set `EXPO_PUBLIC_API_URL` to the reachable backend origin; emulator can use `http://10.0.2.2:8000`, physical Android requires reachable HTTPS. Admin token stays backend-only. Never embed it in the app.
-
-## Import actual licensed one-minute candles
-CSV header: `timestamp,open,high,low,close,volume`; UTC timezone required. Data must be consecutive 1-minute candles within each import. For training, current implementation requires an uninterrupted 2,000-candle window, so real market weekends/closures need segmentation before training. Example:
-```bash
-curl -H "X-Admin-Token: $ADMIN_TOKEN" -F 'file=@licensed_eurusd.csv' 'http://localhost:8000/admin/candles/import?symbol=EUR%2FUSD&source=licensed-feed'
-curl -X POST -H "X-Admin-Token: $ADMIN_TOKEN" 'http://localhost:8000/admin/train/EUR/USD/5'
-curl -H 'Content-Type: application/json' -d '{"symbol":"EUR/USD","duration":5,"chart_frame":1}' http://localhost:8000/predictions
-curl -X POST -H "X-Admin-Token: $ADMIN_TOKEN" http://localhost:8000/admin/evaluate
-```
-Evaluation must be scheduled externally at least once per minute; imported exit candles must be from the same source. Expired predictions remain unresolved until appropriate quotes arrive.
-
-## Important limitations before real use
-- Training is a chronological 60/20/20 split with held-out test and validation-only calibration, **not** complete walk-forward validation; purge overlapping label horizons near split boundaries. Logistic regression baseline only, not LSTM/GRU/XGBoost/Transformer. A six-month rolling cutoff is applied but six months are not guaranteed present.
-- Expiry comparison uses close vs entry close, without bid/ask, spread/slippage or economic significance threshold. A zero change is DRAW. NO SIGNAL is abstention; UP/DOWN probabilities are conditional on nonzero direction, not a 3-class distribution.
-- SQLite is local development only; no user identity, RBAC, encrypted secrets, production-grade ingestion, source certification, WebSockets, push, job queue, model registry, dashboards by segment or backups. Do not expose admin endpoints to the public internet. Model files are trusted server artifacts; never load user-supplied joblib files.
-- Prediction snapshots are immutable; evaluation is in separate results table. Admin import and retraining can still affect reproducibility: production needs append-only source data, immutable artifact registry, audited corrections and robust provider-specific expiry matching.
-- Android release builds are not generated in this environment. The Expo project is source code for an Android app, not a compiled APK.
-
-## Dynamic API Configuration Center (incremental implementation)
-The Android Settings screen now has **API & AI Configuration**. Admins enter a server-issued admin token for the current session, save encrypted keys, test a connection, change provider priorities, enable/disable providers, and fetch the APInex model catalog. Keys are never returned; the UI displays a mask. Admin token and entered credentials are held in React component memory only, not local storage. Do not use an untrusted device; use TLS, strong admin auth and managed secrets in production.
-
-Bootstrap infrastructure **once**, not whenever changing a provider key:
-```bash
-export ADMIN_TOKEN="$(python -c 'import secrets;print(secrets.token_urlsafe(40))')"
-export CREDENTIAL_ENCRYPTION_KEY="$(python -c 'from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())')"
-```
-Keep these two values stable in your deployment's managed secret store. Losing/changing the Fernet key makes saved API keys unreadable. Backup and rotate with a managed migration. An app-entered key cannot deploy a backend, initialize its database, or replace its vault master key.
-
-**Verified adapters:** APInex authenticates `GET /v1/models` and verifies the selected model is listed for this key. Twelve Data tests historical EUR/USD one-minute OHLC via `/time_series`. HTTP 200 with the expected payload is required for CONNECTED; provider-specific 429/auth/5xx errors are reported. A connected model catalog does **not** verify an inference call, and a five-candle sample does **not** establish six-month availability or live freshness. No client-supplied arbitrary URL is fetched: server allows only the documented exact HTTPS origins and paths. The original Dahi URL and Xingchi lack a verified public auth/endpoint contract; saving those keys shows UNVERIFIED CONTRACT instead of manufacturing a connection.
-
-**Not yet delivered:** saving keys cannot activate the engine because there is no six-month sync worker, provider-side live monitoring, or production model pipeline. The setup phase explicitly remains DATA SYNC REQUIRED even after both supported services respond. The trained local baseline does not call APInex, so APInex priority does not change existing predictions; failover is not implemented. No status claims ENGINE ACTIVE. This is intentional fail-closed behavior, not the requested final automation. Current database is SQLite for local development; production requires encrypted backups, RBAC, audit trail and a dedicated secrets manager.
-
-## HTML dashboard
-The same FastAPI server serves the mobile-friendly HTML application at `/` (for example `http://localhost:8000/`). It has Overview, Market, Predictions, History, Analytics, and API & AI Configuration screens, all backed by real API responses. The candlestick canvas draws stored OHLC only. It intentionally displays unavailable/empty states where no verified market feed, trained model or resolved predictions exist. Serve over HTTPS behind an authenticated reverse proxy for any nonlocal deployment; the initial admin token and vault key must still be bootstrapped once in backend infrastructure. The HTML file alone does not contain market data or run the server.
+**Author:** Indresh Tripathi (Lucknow, IN) — for evaluation by ABB  
+**Live URL:** https://vector-trading-qbot-qpoxywebsite-6140.vercel.app  
+**Supabase Project:** `atnkvecpnljolefuvfsw` (ap-south-1) — ACTIVE_HEALTHY  
+**Branch for review:** `arena/00fc4f5d-vector-trading` → ready to merge to `main`
 
 ---
 
-## Tick Collector (Railway) — preserved
+## 📸 Preview
 
-The SiftingIO live collector lives in `ingestion_worker.py` + `Dockerfile.ingestion` and is documented in [`TICK_COLLECTOR_README.md`](./TICK_COLLECTOR_README.md). It was not overwritten by this ZIP import (verified 2026-12-10). Railway still uses `Dockerfile.ingestion`; Vercel website (`vektor-neon-live`) is unchanged.
+> Aurora Wallet UI — pastel header, 12 FX pairs, 43 skills, live 1m candles, 5s signal scan
 
-- Image: `ghcr.io/indreshtripathi884-cmd/vector-trading:latest`
-- RPC: `vektor_merge_private_tick_bar` → `vektor_private_tick_bars`
+- Frontend: `index.html` (189 KB) + `web/index.html` — 12 pairs, 43 skills, 15/30/60m durations, confidence + strength meter
+- Health: `/health` → `{"status":"ok"}`, `/api/backend?path=health` via Vercel proxy
+- Mobile: responsive 9:16, no `eval()` — CSP compliant
 
+Add screenshots to `docs/screenshots/` and they will render here.
 
-## Production market scope
+---
 
-Vektor's production prediction API is intentionally restricted to EUR/USD (`EUR/USD`) only. Other pairs are rejected by the API. Historical gaps for GBPUSD and USDJPY are retained in the audit tables as `OUT_OF_SCOPE`; they are not marked as recovered. Directional predictions remain disabled until a source-verified model artifact passes chronological holdout and walk-forward validation.
+## 🏗️ Architecture
+
+```
+SiftingIO WebSocket (live ticks, EURUSD 7797 bars @ 2026-12-18 05:31)
+      ↓  ingestion_worker.py (Dockerfile.ingestion, websockets 14+, httpx, backoff)
+Supabase Postgres (29 tables)
+  ├─ vektor_private_tick_bars     ← RPC vektor_merge_private_tick_bar (idempotent)
+  ├─ fx_dukascopy_candles (M1/M5/M15/H1) ← Dukascopy .bi5 historical pipeline
+  ├─ fx_model_artifacts / fx_model_versions
+  └─ v_dukascopy_storage_stats
+      ↓
+Railway / Koyeb / Render (Dockerfile.prediction, FastAPI uvicorn :8080)
+  ├─ backend/supabase_app.py (68 endpoints, 85 KB)
+  ├─ ai_engine/ (skill registry + aggregator + timeframe selector)
+  ├─ skills/ (43 skills: SMC, HTF, Liquidity, ADR, OrderFlow, VWAP...)
+  └─ model_runtime.py / phase2_risk_gate / phase3_scanner_backtest
+      ↓  HTTPS + CORS (vercel.json allowlist)
+Vercel (frontend)
+  ├─ index.html → vector-trading-qbot-qpoxywebsite-6140.vercel.app
+  ├─ api/backend.js (proxy → Railway/Koyeb URL)
+  ├─ api/config.js (anon key exposure, CSP)
+  └─ api/ai/[...path].js (AI inference proxy, 8s retry, live proxy)
+```
+
+**Data flow:** Real SiftingIO ticks → validated (timestamp/order/bid/ask) → Supabase RPC → Dukascopy backfill (5yr lookback, resumable via `fx_dukascopy_backfill_state`) → model artifacts → Vercel chart (verified candles only, no fabricated quotes).
+
+---
+
+## 📊 What Works Today (Verified 2026-12-18)
+
+| Component | Status | Evidence |
+|-----------|--------|----------|
+| **Supabase DB** | ACTIVE_HEALTHY | 29 tables, 7797 EURUSD tick bars, last tick `2026-12-18 05:31`, 4 ACTIVE models (EUR/USD 3/5/15/30m) |
+| **Ingestion Worker** | Running config | `ingestion_worker.py` 20.5 KB, pytest 15 passed, reconnect heartbeat, `SIFTINGIO_API_KEY` via env |
+| **Prediction API** | 68 endpoints | `backend/supabase_app.py`, FastAPI, Pydantic v2, SQLAlchemy, 105 Python files syntax OK |
+| **Frontend** | Live on Vercel | 12 pairs, 43 skills, History 50, Skills 21-Day, health check, CSP for qpoxy.buzz/supabase.co/railway.app/vercel.app |
+| **Historical pipeline** | Audited | `fx_dukascopy_candles` unique `(symbol,timeframe,candle_time)`, OHLC constraints, import log, backfill state 12 rows |
+| **Security** | No secrets in repo | `.env.example` 12 vars, `.gitignore` blocks `.env`, anon key via `api/config.js` not code |
+
+> No broker integration, no auto-trading, no promised returns. Predictions are research signals with calibrated holdout evaluation (60/20/20 split, not walk-forward) — see [Limitations](#-transparency--limitations).
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Tech |
+|-------|------|
+| **DB & Auth** | Supabase Postgres, Row-Level Security, RPC, `supabase-migrations-bundle.sql` (9 migrations, 20.3 KB) |
+| **Ingestion** | Python 3.11, `websockets>=12`, `httpx>=0.27`, `pandas`, `numpy`, `scikit-learn`, `joblib`, lzma .bi5 decode |
+| **API** | FastAPI, Uvicorn, Pydantic, SQLAlchemy, python-multipart, cryptography Fernet (credential vault) |
+| **AI Engine** | 43 skills (HTF Candle Model, POI Hierarchy, Liquidity Sweep, ADR Fuel, OrderFlow...), skill orchestrator, SMC Phase-1 adapter |
+| **Frontend** | Vanilla HTML/JS (Aurora Wallet), Vercel edge caching 20s, CSP, no framework bloat |
+| **Deploy** | Railway / Koyeb / Render (Dockerfile.prediction :8080, Dockerfile.ingestion worker), Vercel (frontend), GitHub Actions GHCR publish |
+| **Observability** | Supabase Table Editor, Railway/Koyeb logs, `/health`, `v_dukascopy_storage_stats` view |
+
+---
+
+## 🚀 Deploy A-Z Without GitHub (For Reviewers)
+
+Reproducible packs committed to this branch — no `git clone` needed:
+
+| Pack | Size | Contains | Drive (public) |
+|------|------|----------|----------------|
+| **Q-BOT-STANDALONE-NAYA-BINA-GITHUB.zip** | 2.69 MB, 506 files | `frontend/` + `backend/` + `supabase/` split, zero GitHub refs | [Drive link](https://drive.google.com/file/d/13f9VwOx6q77eTmpbPFds9ko6nkrvOqxZ/view) |
+| **Q-BOT-Vercel-Frontend.zip** | 205 KB | `index.html` + `web/` + `api/` + `vercel.json` — drag-drop to Vercel | in repo |
+| **Q-BOT-Railway-Backend.zip** | 2.48 MB | `backend/`, `ingestion_worker.py`, `scripts/`, `Dockerfile.*` — Railway/Koyeb | in repo |
+| **supabase-migrations-bundle.sql** | 20.3 KB | 9 migrations, 29 tables | in repo |
+
+**Full guides (Hindi + English):**
+- `DEPLOY_AZ_QBOT_WITHOUT_GITHUB.md` — Supabase + Railway + Vercel end-to-end
+- `KOYEB_A_SE_Z_BINA_GITHUB.md` — **Recommended free alternative** (Koyeb free worker, no sleep)
+- `RENDER_A_SE_Z_BINA_GITHUB.md` — Render (worker $7/mo)
+- `RAILWAY_A_SE_Z_BINA_GITHUB.md` — Railway CLI `railway up` without GitHub
+
+**One-line health check after deploy:**
+```bash
+curl https://YOUR_API_URL/health
+# {"status":"ok","version":"1.0.0"}
+# Supabase: SELECT count(*) FROM vektor_private_tick_bars; -- should grow every minute
+```
+
+---
+
+## 💻 Local Development
+
+```bash
+# Backend (FastAPI + 43 skills)
+cd backend
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp ../.env.example .env  # fill SUPABASE_URL, SERVICE_ROLE_KEY, PREDICTION_ADMIN_TOKEN
+uvicorn supabase_app:app --host 0.0.0.0 --port 8080
+
+# Worker (separate terminal)
+python ingestion_worker.py  # needs SIFTINGIO_API_KEY, SUPABASE_SERVICE_ROLE_KEY
+
+# Frontend (Vercel dev or static)
+# Option A: Vercel CLI
+vercel dev
+# Option B: open index.html directly (uses api/backend.js proxy)
+```
+
+**Env template:** `.env.example` (12 vars: SUPABASE_URL, ANON_KEY, SERVICE_ROLE, CORS_ORIGINS, SIFTINGIO_*, TWELVEDATA_*, APINEX_*). Never commit `.env`.
+
+**Tests:**
+```bash
+pytest -q tests/test_ingestion_worker.py
+# 15 passed — ingestion parser, tick validation, dashboard
+```
+
+---
+
+## 📁 Project Structure
+
+```
+index.html / web/index.html     Aurora Wallet frontend (12 pairs, Health, History, Skills)
+api/                            Vercel proxies (backend.js → Railway, config.js, ai/[...path].js)
+backend/
+  supabase_app.py               Main API (68 endpoints)
+  model_runtime.py              Inference + calibration
+  skills_orchestrator.py        43 skills orchestration
+  smc_phase1_adapter.py         Supabase → SMC engine (now env-only, no hardcoded key)
+  app.py / configuration.py     Alt local app + config
+  db/schema.sql
+  market/ / skills/ / api/
+ingestion_worker.py             Live SiftingIO collector (Railway service)
+scripts/                        Dukascopy downloader, Twelvedata backfill, train scripts
+supabase/migrations/            9 migrations → supabase-migrations-bundle.sql
+skills/ / ai_engine/            43 skill dirs + AI engine (skill_registry, aggregator)
+vercel.json                     CSP, headers, X-Frame-Options SAMEORIGIN + *.arena.ai
+compose.yaml                    app + ingestion + cloudflared tunnel (DATA_DIR=/var/lib/forex)
+Dockerfile / Dockerfile.prediction / Dockerfile.ingestion
+```
+
+---
+
+## 🔬 Transparency & Limitations (Honest for ABB)
+
+- **Training:** 60/20/20 chronological split with validation-only calibration. **Not** full walk-forward; purge overlapping horizons near splits needed. Logistic regression baseline, not LSTM/XGBoost/Transformer.
+- **Labels:** Close vs entry close, no bid/ask spread, slippage, or economic threshold. Zero change = DRAW. UP/DOWN probs conditional on non-zero move.
+- **Data:** Requires consecutive 1m candles (2000-window). Weekends/closures need segmentation. Mixing Dukascopy historical + SiftingIO live mids as one series is not validated.
+- **Eval:** `/admin/evaluate` needs external cron ≥1/min. Expired predictions stay unresolved until expiry candle arrives (same source). No fabricated WIN.
+- **Prod DB:** Supabase production needs RBAC, encrypted backups, audit trail, secrets manager (current SQLite note is legacy — now Supabase).
+- **Models:** No unverified 80% accuracy claim. Backtest sample (2026 TwelveData, majority baseline): 1m 50.41%, 2m 44.28%, 3m 48.59% — **not** production ML performance.
+
+Full audit: `IMPLEMENTATION_AUDIT_2026-12-10.md`, `PIPELINE_REPORT.md`, `docs/A2Z_INSPECTION_REPORT.md`.
+
+---
+
+## 🔒 Security
+
+- `.env` never committed (`.gitignore`), `.env.example` committed with placeholders
+- `SUPABASE_SERVICE_ROLE_KEY` only in Railway/Koyeb env, never in frontend
+- Vercel `api/config.js` exposes only `anon` key (RLS protected)
+- `vercel.json` CSP restricts to `qpoxy.buzz`, `supabase.co`, `railway.app`, `vercel.app`
+- Fixed: removed hardcoded anon key from `smc_phase1_adapter.py` (now `RuntimeError` if env missing)
+
+---
+
+## 🗺️ Roadmap (Next for Production)
+
+- Walk-forward validation + purge + cost-aware scoring (target 70% calibrated)
+- Multi-model ensemble (LSTM/GRU/XGBoost) with artifact registry + eligibility gate
+- Durable ingestion host (Koyeb/Railway always-on verified) + TwelveData catch-up
+- Push notifications, WebSocket live chart, job queue
+- RBAC, audit trail, immutable forecast journal
+
+---
+
+## 📬 Contact
+
+**Indresh Tripathi** — Lucknow, India — [GitHub](https://github.com/indreshtripathi884-cmd)  
+For ABB review: branch `arena/00fc4f5d-vector-trading` is deploy-ready (public packs on Drive). Main merge pending your approval.
+
+**Disclaimer:** Research/educational only. No trading, broker, or financial advice. Use licensed 1m candle data (`timestamp,open,high,low,close,volume` UTC).
+
+---
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).

@@ -16,8 +16,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 # For Supabase fetch, we use httpx
 import httpx
 
-SUPABASE_URL = os.getenv("SUPABASE_URL") or "https://atnkvecpnljolefuvfsw.supabase.co"
-SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_ANON_KEY") or "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF0bmt2ZWNwbmxqb2xlZnV2ZnN3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4ODc0MzAsImV4cCI6MjExMjQ2MzQzMH0.W91paEHDdYUYndYi7cSi8xOWt6LfieYeueDyB6q0VVA"
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("SUPABASE_ANON_KEY")
+if not SUPABASE_URL or not SUPABASE_KEY:
+    raise RuntimeError("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_ANON_KEY) must be set in environment — see .env.example")
 
 async def fetch_candles(symbol="EURUSD", timeframe="M1", limit=5000):
     """Fetch from fx_dukascopy_candles"""
