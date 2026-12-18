@@ -150,7 +150,7 @@ function aggregateCandles(base,stepMs){
   }return out;
 }
 async function fetchLiveCandles(pairIdx){
-  let sym=pairs[pairIdx];let directBase='https://q-trading-bot.vercel.app';
+  let sym=pairs[pairIdx];let directBase='https://vector-trading-qbot-qpoxywebsite-6140.vercel.app';
   let url=`/api/backend?path=market/${sym}/candles&limit=${LIVE_LIMIT}`;
   try{
     let res=await fetch(url,{cache:'no-store'});
@@ -179,7 +179,7 @@ async function fetchLiveCandles(pairIdx){
 async function fetchLivePrice(pairIdx){
   let sym=pairs[pairIdx];
   try{
-    let directBase='https://q-trading-bot.vercel.app';let purl=`/api/backend?path=market/${sym}/analysis`;
+    let directBase='https://vector-trading-qbot-qpoxywebsite-6140.vercel.app';let purl=`/api/backend?path=market/${sym}/analysis`;
     let res=await fetch(purl,{cache:'no-store'});
     if(!res.ok && res.status>=400 && !purl.startsWith('http')){purl=`${directBase}/api/backend?path=market/${sym}/analysis`;res=await fetch(purl,{cache:'no-store'});}
     if(!res.ok) throw new Error(res.status);
