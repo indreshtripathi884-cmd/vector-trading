@@ -79,10 +79,24 @@ async def predict(req: PredictionRequest):
             raise HTTPException(422, "Insufficient historical data - need 60+ candles, have "+str(len(candles)))
         # Convert to dict format for engine
         hist = [{"open":c.open,"high":c.high,"low":c.low,"close":c.close,"volume":c.volume} for c in candles]
-        from prediction_engine import predict_with_skills
-        result = predict_with_skills(req.symbol, hist, required_min=60)
+        # Backend-driven King -> Worst (no deploy) - reads data/AI_SKILL_PAIR_MAP.json
+        def load_pair_cfg(sym):
+            import json, os
+            from pathlib import Path
+            for p in [Path(os.getenv("DATA_DIR","./data"))/"AI_SKILL_PAIR_MAP.json", Path(__file__).resolve().parents[2]/"data"/"AI_SKILL_PAIR_MAP.json"]:
+                if p.exists():
+                    try:
+                        j=json.loads(p.read_text()); return j.get("pairs",{}).get(sym)
+                    except: pass
+            return None
+        cfg = load_pair_cfg(req.symbol)
+        from prediction_engine import predict_with_skills, predict_with_king_worst
+        if cfg and (cfg.get("king") or cfg.get("worst")):
+            result = predict_with_king_worst(req.symbol, hist, cfg.get("king"), cfg.get("worst"))
+        else:
+            result = predict_with_skills(req.symbol, hist, required_min=60)
         if not result:
-            raise HTTPException(404, "No valid signal found - market conditions unsuitable")
+            raise HTTPException(404, "No valid signal found - market conditions unsuitable (King and Worst both abstained)")
         # Store prediction
         from historical_storage import store_candles
         # Also store evidence

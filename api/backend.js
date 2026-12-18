@@ -1,5 +1,13 @@
 export default async function handler(req, res) {
   const method = req.method || "GET";
+  if (method === "OPTIONS") {
+    res.setHeader("access-control-allow-origin", "*");
+    res.setHeader("access-control-allow-methods", "GET, POST, OPTIONS");
+    res.setHeader("access-control-allow-headers", "authorization, content-type");
+    res.setHeader("access-control-max-age", "86400");
+    res.status(204).end();
+    return;
+  }
   if (method !== "GET" && method !== "POST") {
     res.status(405).json({ error: "Method not allowed" });
     return;
@@ -19,6 +27,7 @@ export default async function handler(req, res) {
     "models/shadow",
     "metrics",
     "news/status",
+    "ai-signal-config",
     "market/EUR/USD/analysis",
     "market/EUR/USD/candles",
     "market/BTC/USD/candles",
