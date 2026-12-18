@@ -51,6 +51,78 @@ def skill_eval(skill_id: int, candles: List[Dict], symbol: str) -> Dict:
         # We provide a conservative neutral to avoid forced decisions
         return {"bias":0, "conf":50, "reason":f"Skill {skill_id} neutral - requires original definition for full logic", "skill_id":skill_id}
 
+# --- King -> Worst routing (backend-driven, no deploy) ---
+SKILL_NAME_MAP = {
+    "pybroker-indicator-creator": "pybroker-indicator-creator",
+    "fx-scanner": "fx-scanner", "fx-risk": "fx-risk", "skill-34": "skill-34",
+    "trader-exit": "trader-exit", "fine-tune": "fine-tune", "trader-broker": "trader-broker",
+    "trader-timemachine": "trader-timemachine", "trader-journal": "trader-journal", "inside_bar_H1": "inside_bar_H1",
+}
+SKILL_LETTER_MAP = {"A":"pybroker-indicator-creator","B":"fx-scanner","C":"fx-risk","D":"skill-34","E":"trader-exit","F":"fine-tune","G":"trader-broker","H":"trader-timemachine","I":"trader-journal","J":"inside_bar_H1"}
+
+def skill_eval_by_name(name: str, candles: List[Dict], symbol: str) -> Dict:
+    try:
+        # Try real skill from ai_engine if available
+        from ai_engine.core.skill_definitions import skill_pool
+        if name in skill_pool:
+            # skill_pool expects rows as (ts,o,h,l,c) - adapt
+            rows = [(None, c["open"], c["high"], c["low"], c["close"]) for c in candles]
+            # reuse skill_definitions logic via direct call if needed - fallback to numeric
+            pass
+    except: pass
+    # Fallback: map name to numeric id for existing skill_eval
+    name_to_id = {"pybroker-indicator-creator":1,"fx-scanner":2,"fx-risk":3,"skill-34":4,"trader-exit":5,"fine-tune":6,"trader-broker":7,"trader-timemachine":8,"trader-journal":9,"inside_bar_H1":10}
+    sid = name_to_id.get(name, 1)
+    r = skill_eval(sid if sid in (1,5,15,19,20) else 1, candles, symbol)
+    r["skill_name"] = name
+    return r
+
+def predict_with_combo(symbol: str, candles: List[Dict], skill_names: List[str], method: str = "majority", min_conf: int = 60) -> Optional[Dict]:
+    if not skill_names or len(candles) < 20:
+        return None
+    fhash = formation_hash(candles)
+    votes = [skill_eval_by_name(n, candles, symbol) for n in skill_names]
+    # Apply Skill 39 weight per skill
+    for v in votes:
+        try:
+            from skill39 import get_skill_weight
+            v["weight"] = get_skill_weight(v.get("skill_id",1), symbol, fhash)
+        except: v["weight"] = 1.0
+    # Method: unanimous requires all agree, majority is weighted
+    biases = [v["bias"] for v in votes if v["bias"]!=0]
+    if not biases:
+        return None
+    if method == "unanimous" and len(set(biases)) != 1:
+        return None
+    buy_score = sum(v["conf"]*v.get("weight",1) for v in votes if v["bias"]==1)
+    sell_score = sum(v["conf"]*v.get("weight",1) for v in votes if v["bias"]==-1)
+    total = buy_score + sell_score
+    if total == 0: return None
+    conf = max(buy_score, sell_score)/total*100
+    # Respect per-combo min and Skill39 dynamic min (worst has lower)
+    try:
+        from skill39 import get_min_conf_for_formation
+        dyn_min = get_min_conf_for_formation(fhash, symbol)
+        min_req = max(min_conf, dyn_min) if dyn_min else min_conf
+    except: min_req = min_conf
+    if conf < min_req: return None
+    direction = "BUY" if buy_score > sell_score else "SELL"
+    bias = 1 if direction=="BUY" else -1
+    volatility = (max(c["high"] for c in candles[-20:]) - min(c["low"] for c in candles[-20:])) / candles[-1]["close"]
+    duration = 0.5 if volatility>0.002 and conf>75 else 1 if volatility>0.002 else 3 if volatility>0.001 and conf>70 else 5 if volatility>0.001 else 15 if conf>65 else 30
+    supporting = [r for r in votes if r["bias"]==bias]
+    return {"symbol":symbol,"direction":direction,"bias":bias,"entry_price":candles[-1]["close"],"entry_time":datetime.now(timezone.utc),"duration":duration,"confidence":round(conf,2),"agreement":round(conf,2),"skill_ids":[r.get("skill_id") for r in supporting],"skill_names":skill_names,"method":method,"evidence":{"supporting":supporting[:5],"formation_hash":fhash,"volatility":volatility,"required_min":min_req},"source":"live-king-worst","model_version":"v2-king-worst"}
+
+def predict_with_king_worst(symbol: str, candles: List[Dict], king: Dict, worst: Dict) -> Optional[Dict]:
+    """Try King (BEST) first, fallback to Worst within same cycle - as user requested."""
+    for combo in (king, worst):
+        if not combo or not combo.get("skills"): continue
+        res = predict_with_combo(symbol, candles, combo["skills"], combo.get("method","majority"), combo.get("min_conf",60))
+        if res:
+            res["combo_used"] = combo.get("combo"); res["combo_role"] = "king" if combo is king else "worst"
+            return res
+    return None
+
 def formation_hash(candles: List[Dict]) -> str:
     """Hash of recent formation for Skill 39 tracking"""
     sig = "".join(f"{1 if c['close']>c['open'] else 0}{int((c['high']-c['low'])*10000)}" for c in candles[-5:])

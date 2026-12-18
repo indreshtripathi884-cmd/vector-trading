@@ -327,10 +327,17 @@ async function check(){if(scans[i]!==job)return;let elapsed=now()-job.start;if(e
 // If backend pair map exists, respect per-pair min_conf / method (no deploy needed - edit backend config)
 let pairCfg=aiPairMap&&aiPairMap.pairs&&aiPairMap.pairs[pairs[i]];if(pairCfg&&pairCfg.min_conf) job.min=pairCfg.min_conf;
 let backendRes=null;if(elapsed>900) backendRes=await fetchBackendSignal(i);
-let result=backendRes||predict(i);job.checks++;job.required=job.min||result.autoMin||pairCfg?.min_conf||60;job.score=result.conf;
-if(result.conf<job.required){setTimeout(check,Math.min(1000,scanMs-elapsed));return}
+let pairKing=pairCfg?.king, pairWorst=pairCfg?.worst;
+let kingMin=pairKing?.min_conf||pairCfg?.min_conf||60, worstMin=pairWorst?.min_conf||55;
+let result=backendRes||predict(i);job.checks++;job.required=job.min||result.autoMin||kingMin;job.score=result.conf;
+// King-first then Worst fallback (within same check) - respects backend config without deploy
+if(!backendRes && result.conf<job.required && pairWorst){
+  // try worst threshold as fallback if king fails
+  if(result.conf>=worstMin){ job.required=worstMin; console.log('[ai] king miss, worst hit',pairs[i],pairWorst.combo, result.conf);
+  } else { setTimeout(check,Math.min(1000,scanMs-elapsed));return; }
+} else if(result.conf<job.required){setTimeout(check,Math.min(1000,scanMs-elapsed));return}
 // If backend gave entry price, use it, else local quotes
-let dVal=backendRes&&backendRes.entry!=null?toLiveOffset(i,backendRes.entry):quotes[i];delete scans[i];tickets[i]={...result,i,t:now(),d:dVal,required:job.required,backend:!!backendRes,model:backendRes?.model||null,skills:pairCfg?.skills||null};if(i===pair){offset=0;markers=true;focusRow=null}render();if(pair===i&&page===0&&innerWidth<=950&&!dlg.open&&!full)$('.market').scrollIntoView({behavior:'smooth',block:'start'})}
+let dVal=backendRes&&backendRes.entry!=null?toLiveOffset(i,backendRes.entry):quotes[i];delete scans[i];tickets[i]={...result,i,t:now(),d:dVal,required:job.required,backend:!!backendRes,model:backendRes?.model||null,skills:pairCfg?.skills||null,combo:result.conf>= (pairKing?.min_conf||60) ? (pairKing?.combo||pairCfg?.combo) : (pairWorst?.combo||pairCfg?.combo)};if(i===pair){offset=0;markers=true;focusRow=null}render();if(pair===i&&page===0&&innerWidth<=950&&!dlg.open&&!full)$('.market').scrollIntoView({behavior:'smooth',block:'start'})}
 setTimeout(check,1150)}
 function stopButton(){return bt(ic('x')+'Stop Signal','confirmStop()','cancelSignal')}
 function confirmStop(){let a=tickets[pair];if(!a)return;modal('Stop signal?',`<div id=activeModal class="spread summary">${mini(pair)} ${pairs[pair]} <b class="timerValue push">${countdown(a)}</b></div><p>This removes the entry line and marker, and turns off Auto next signal for this pair. Only History will show the signal as <b class=cancelled>Cancelled</b>.</p>`+bt('Stop Signal',`cancelTicket(${a.i},${a.t})`,'primary stopConfirm')+bt('Keep running','dlg.close()','lastResult'))}
