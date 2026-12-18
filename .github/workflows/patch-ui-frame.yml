@@ -1,0 +1,32 @@
+name: patch-ui-frame
+
+# Applies scripts/patch_ui_frame.py to index.html and commits the result.
+# Needed because index.html is ~770 KB and cannot be edited through the API.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/patch_ui_frame.py"
+      - ".github/workflows/patch-ui-frame.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch bundle
+        run: python3 scripts/patch_ui_frame.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "freebuff-bot"
+          git config user.email "freebuff-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "fix(ui): card price from verified candles; 9:16 portrait frame"
+          git push

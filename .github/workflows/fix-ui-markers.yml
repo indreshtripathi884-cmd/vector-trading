@@ -1,0 +1,41 @@
+name: Fix UI markers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/00fc4f5d-vector-trading
+      - name: Patch index.html
+        run: |
+          python3 - <<'PY'
+          p = "index.html"
+          s = open(p, encoding="utf-8").read()
+          before = s
+          s = s.replace("/* patched:real-data-only */", "<!-- patched:real-data-only -->")
+          s = s.replace('children:"EUR/USD · Saved win"', 'children:"EUR/USD · No closed trade"')
+          s = s.replace('children:["09:30 AM ",c.jsx("span",{className:"positive",children:"+12.8 Pips"})]',
+                          'children:"No verified result yet"')
+          old = 'const Z=`${u.pair}|${r.interval}|${z}`;if(R.current===Z&&T)return;'
+          new = 'const Z=`${u.pair}|${r.interval}|${z}|${h==null?void 0:h.candles.length}`;if(R.current===Z&&T)return;'
+          s = s.replace(old, new)
+          old2 = "[u.pair,r.interval,z]"
+          new2 = "[u.pair,r.interval,z,h==null?void 0:h.candles.length]"
+          s = s.replace(old2, new2)
+          open(p, "w", encoding="utf-8").write(s)
+          print("changed:", s != before, "bytes:", len(s))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "freebuff-bot"
+          git config user.email "freebuff-bot@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "fix(ui): refresh quote price from real candles; hide patch marker; drop fake win notice"
+          git push origin HEAD:arena/00fc4f5d-vector-trading
