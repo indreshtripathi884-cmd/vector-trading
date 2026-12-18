@@ -1,0 +1,11 @@
+# Exclude heavy data from Vercel deployment - frontend only needs AI_SKILL_PAIR_MAP.json
+data/*
+!data/AI_SKILL_PAIR_MAP.json
+*.zip
+*.csv
+*.log
+docs/
+tests/
+mobile/
+web/qbot-source/
+web/build.log
