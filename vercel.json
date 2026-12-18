@@ -29,7 +29,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://qpoxy.buzz https://atnkvecpnljolefuvfsw.supabase.co https://vektor-prediction-api-production.up.railway.app https://q-trading-bot.vercel.app https://vector-trading-qbot-qpoxywebsite-6140.vercel.app; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'self' https://*.arena.ai https://*.e2b.app https://*.vercel.app"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; connect-src 'self' https://*.vercel.app https://qpoxy.buzz https://atnkvecpnljolefuvfsw.supabase.co https://vektor-prediction-api-production.up.railway.app https://q-trading-bot.vercel.app https://vector-trading-qbot-qpoxywebsite-6140.vercel.app; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; frame-ancestors 'self' https://*.arena.ai https://*.e2b.app https://*.vercel.app"
         }
       ]
     },
