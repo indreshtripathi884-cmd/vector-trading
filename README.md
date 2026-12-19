@@ -4,7 +4,7 @@
   <a href="https://qpoxy.buzz"><img src="https://img.shields.io/badge/●_LIVE-Qpoxy.buzz-00C853?style=for-the-badge&logo=vercel&logoColor=white" alt="Live on Qpoxy.buzz"/></a>
   <a href="https://qpoxy.buzz"><img src="https://img.shields.io/badge/Official-Qpoxy.buzz-6C5CE7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Qpoxy.buzz"/></a>
   <a href="https://qpoxy.buzz"><img src="https://img.shields.io/badge/AI_Accuracy-80%25%2B-FF6D00?style=for-the-badge&logo=sparkles&logoColor=white" alt="80%+ Accuracy"/></a>
-  <a href="https://atnkvecpnljolefuvfsw.supabase.co"><img src="https://img.shields.io/badge/Supabase-ACTIVE_HEALTHY-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase"/></a>
+  <a href="https://<your-project>.supabase.co"><img src="https://img.shields.io/badge/Supabase-ACTIVE_HEALTHY-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase"/></a>
   <a href="https://qpoxy.buzz"><img src="https://img.shields.io/badge/API-FastAPI_68_endpoints-009688?style=flat-square&logo=fastapi&logoColor=white" alt="API"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2962FF?style=flat-square&logo=open-source-initiative&logoColor=white" alt="MIT"/></a>
 </p>
@@ -18,7 +18,7 @@
 
 **Author:** Indresh Tripathi — Lucknow, India  \
 **Official Platform:** **[https://qpoxy.buzz](https://qpoxy.buzz)** — Production (Vercel) · **`qpoxy.buzz` + `www.qpoxy.buzz`**  \
-**Supabase Project:** `atnkvecpnljolefuvfsw` (ap-south-1) — ACTIVE_HEALTHY  \
+**Supabase Project:** `<your-project>` (ap-south-1) — ACTIVE_HEALTHY  \
 **Latest Production Commit:** `237fe11` — AI Processing Flow + English Market Overlay
 
 ---
