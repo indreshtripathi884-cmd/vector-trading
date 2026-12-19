@@ -83,6 +83,17 @@ export default async function handler(req, res) {
     try {
       const upstream = await fetch(upstreamUrl, { method, headers, body, cache: "no-store", signal: controller.signal });
       clearTimeout(timer);
+      // Don't retry on 401/404/409 — these are intentional (auth/missing/stale), not transient
+      if ([401,404,409].includes(upstream.status)) {
+        const responseBody = await upstream.text();
+        res.status(upstream.status);
+        res.setHeader("content-type", upstream.headers.get("content-type") || "application/json");
+        res.setHeader("cache-control", "no-store, max-age=0");
+        res.setHeader("access-control-allow-origin", "*");
+        res.setHeader("x-content-type-options", "nosniff");
+        res.send(responseBody);
+        return;
+      }
       // Retry on 5xx
       if (upstream.status >= 500 && attempt < 2) {
         await new Promise(r => setTimeout(r, 600 * (attempt + 1)));
