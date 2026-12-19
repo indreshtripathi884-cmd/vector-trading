@@ -1,29 +1,50 @@
 # Vector Trading — Real-Time Forex Intelligence Platform
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-black?style=for-the-badge&logo=vercel)](https://vector-trading-qbot-qpoxywebsite-6140.vercel.app)
-[![Supabase](https://img.shields.io/badge/Supabase-ACTIVE_HEALTHY-3ECF8E?style=flat-square&logo=supabase)](https://atnkvecpnljolefuvfsw.supabase.co)
-[![Backend](https://img.shields.io/badge/API-FastAPI_68_endpoints-009688?style=flat-square&logo=fastapi)](https://vector-trading-qbot-qpoxywebsite-6140.vercel.app)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Stack](https://img.shields.io/badge/Stack-Supabase_Railway_Vercel-0B0B0B?style=flat-square)]()
+<p align="center">
+  <a href="https://qpoxy.buzz"><img src="https://img.shields.io/badge/●_LIVE-Qpoxy.buzz-00C853?style=for-the-badge&logo=vercel&logoColor=white" alt="Live on Qpoxy.buzz"/></a>
+  <a href="https://qpoxy.buzz"><img src="https://img.shields.io/badge/Official-Qpoxy.buzz-6C5CE7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Qpoxy.buzz"/></a>
+  <a href="https://atnkvecpnljolefuvfsw.supabase.co"><img src="https://img.shields.io/badge/Supabase-ACTIVE_HEALTHY-3ECF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase"/></a>
+  <a href="https://qpoxy.buzz"><img src="https://img.shields.io/badge/API-FastAPI_68_endpoints-009688?style=flat-square&logo=fastapi&logoColor=white" alt="API"/></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2962FF?style=flat-square&logo=open-source-initiative&logoColor=white" alt="MIT"/></a>
+</p>
 
-> **Full-stack, real-time market intelligence + AI prediction research platform.** Live tick ingestion → Supabase → Railway prediction API → Vercel dashboard. Reproducible without GitHub via standalone ZIP packs. Built for engineering review — does not auto-trade or provide financial advice.
+<p align="center">
+  <b>🌐 Official Website & Live Trading Platform → <a href="https://qpoxy.buzz">Qpoxy.buzz</a> — Real-time Forex Intelligence, AI Signals & Live Charts</b><br/>
+  <sub>Alternative mirror: <a href="https://vector-trading-qbot-qpoxywebsite-6140.vercel.app">vector-trading-qbot-qpoxywebsite-6140.vercel.app</a> • Backup: <a href="https://q-trading-bot.vercel.app">q-trading-bot.vercel.app</a></sub>
+</p>
 
-**Author:** Indresh Tripathi (Lucknow, IN) — for evaluation by ABB  
-**Live URL:** https://vector-trading-qbot-qpoxywebsite-6140.vercel.app  
-**Supabase Project:** `atnkvecpnljolefuvfsw` (ap-south-1) — ACTIVE_HEALTHY  
-**Branch for review:** `arena/00fc4f5d-vector-trading` → ready to merge to `main`
+> **Full-stack, real-time market intelligence + AI prediction research platform.** Live tick ingestion → Supabase → Railway prediction API → Vercel dashboard. Reproducible via standalone ZIP packs. Built for production use — does not auto-trade or provide financial advice.
+
+**Author:** Indresh Tripathi — Lucknow, India  
+**Official Platform:** **[https://qpoxy.buzz](https://qpoxy.buzz)** — Production (Vercel) · **`qpoxy.buzz` + `www.qpoxy.buzz`**  \
+**Supabase Project:** `atnkvecpnljolefuvfsw` (ap-south-1) — ACTIVE_HEALTHY  \
+**Latest Production Commit:** `237fe11` — AI Processing Flow + English Market Overlay
+
+---
+
+## 🌟 Live Platform
+
+| Environment | URL | Status |
+|-------------|-----|--------|
+| **🚀 Production** | **[Qpoxy.buzz](https://qpoxy.buzz)** | ✅ Primary — Always On |
+| **🌍 www** | **[www.qpoxy.buzz](https://www.qpoxy.buzz)** | ✅ Alias |
+| **▲ Vercel** | [q-trading-bot.vercel.app](https://q-trading-bot.vercel.app) | ✅ Mirror |
+| **🔍 Health** | `https://qpoxy.buzz/health` → `{"status":"ok"}` | ✅ Verified |
+
+**Try it now:** Visit **[Qpoxy.buzz](https://qpoxy.buzz)** → Select any FX pair → Watch 10s live candles → Slide **Get Signal** → See professional multi-skill AI flow (King Signal Skill → Pairing Verification → Secondary Skill)
 
 ---
 
 ## 📸 Preview
 
-> Aurora Wallet UI — pastel header, 12 FX pairs, 43 skills, live 1m candles, 5s signal scan
+> Aurora Wallet UI — dark chart, 12 FX pairs, 43 AI skills, live 10s/1m candles, professional AI processing animation
 
-- Frontend: `index.html` (189 KB) + `web/index.html` — 12 pairs, 43 skills, 15/30/60m durations, confidence + strength meter
-- Health: `/health` → `{"status":"ok"}`, `/api/backend?path=health` via Vercel proxy
-- Mobile: responsive 9:16, no `eval()` — CSP compliant
+- **Frontend:** `index.html` (189 KB) + `web/index.html` — 12 pairs, 43 skills, 15/30/60m durations, confidence + strength meter
+- **Health:** `/health` → `{"status":"ok"}`, `/api/backend?path=health` via Vercel proxy
+- **Mobile:** responsive 9:16, floating pill dock, no `eval()` — CSP compliant — optimized for phone (Qpoxy.buzz mobile-first)
+- **Chart:** True green/red candlesticks with wicks (broker-style), pip-level price scale, dark plot `#0b0f1a`, Live OTC · Real-time
 
-Add screenshots to `docs/screenshots/` and they will render here.
+*Add screenshots to `docs/screenshots/` and they will render here.*
 
 ---
 
@@ -43,15 +64,15 @@ Railway / Koyeb / Render (Dockerfile.prediction, FastAPI uvicorn :8080)
   ├─ ai_engine/ (skill registry + aggregator + timeframe selector)
   ├─ skills/ (43 skills: SMC, HTF, Liquidity, ADR, OrderFlow, VWAP...)
   └─ model_runtime.py / phase2_risk_gate / phase3_scanner_backtest
-      ↓  HTTPS + CORS (vercel.json allowlist)
-Vercel (frontend)
-  ├─ index.html → vector-trading-qbot-qpoxywebsite-6140.vercel.app
+      ↓  HTTPS + CORS (vercel.json allowlist → qpoxy.buzz)
+Vercel (frontend) — Qpoxy.buzz
+  ├─ index.html → Qpoxy.buzz (production)
   ├─ api/backend.js (proxy → Railway/Koyeb URL)
   ├─ api/config.js (anon key exposure, CSP)
   └─ api/ai/[...path].js (AI inference proxy, 8s retry, live proxy)
 ```
 
-**Data flow:** Real SiftingIO ticks → validated (timestamp/order/bid/ask) → Supabase RPC → Dukascopy backfill (5yr lookback, resumable via `fx_dukascopy_backfill_state`) → model artifacts → Vercel chart (verified candles only, no fabricated quotes).
+**Data flow:** Real SiftingIO ticks → validated (timestamp/order/bid/ask) → Supabase RPC → Dukascopy backfill (5yr lookback, resumable via `fx_dukascopy_backfill_state`) → model artifacts → **Qpoxy.buzz** chart (verified candles only, no fabricated quotes).
 
 ---
 
@@ -59,14 +80,14 @@ Vercel (frontend)
 
 | Component | Status | Evidence |
 |-----------|--------|----------|
-| **Supabase DB** | ACTIVE_HEALTHY | 29 tables, 7797 EURUSD tick bars, last tick `2026-12-18 05:31`, 4 ACTIVE models (EUR/USD 3/5/15/30m) |
-| **Ingestion Worker** | Running config | `ingestion_worker.py` 20.5 KB, pytest 15 passed, reconnect heartbeat, `SIFTINGIO_API_KEY` via env |
-| **Prediction API** | 68 endpoints | `backend/supabase_app.py`, FastAPI, Pydantic v2, SQLAlchemy, 105 Python files syntax OK |
-| **Frontend** | Live on Vercel | 12 pairs, 43 skills, History 50, Skills 21-Day, health check, CSP for qpoxy.buzz/supabase.co/railway.app/vercel.app |
-| **Historical pipeline** | Audited | `fx_dukascopy_candles` unique `(symbol,timeframe,candle_time)`, OHLC constraints, import log, backfill state 12 rows |
-| **Security** | No secrets in repo | `.env.example` 12 vars, `.gitignore` blocks `.env`, anon key via `api/config.js` not code |
+| **Supabase DB** | <span style="color:#00C853">● ACTIVE_HEALTHY</span> | 29 tables, 7797 EURUSD tick bars, last tick `2026-12-18 05:31`, 4 ACTIVE models (EUR/USD 3/5/15/30m) |
+| **Ingestion Worker** | ✅ Running config | `ingestion_worker.py` 20.5 KB, pytest 15 passed, reconnect heartbeat, `SIFTINGIO_API_KEY` via env |
+| **Prediction API** | ✅ 68 endpoints | `backend/supabase_app.py`, FastAPI, Pydantic v2, SQLAlchemy, 105 Python files syntax OK |
+| **Frontend — Qpoxy.buzz** | ✅ Live Production | 12 pairs, 43 skills, History 50, Skills 21-Day, health check, CSP for qpoxy.buzz/supabase.co/railway.app/vercel.app |
+| **Historical pipeline** | ✅ Audited | `fx_dukascopy_candles` unique `(symbol,timeframe,candle_time)`, OHLC constraints, import log, backfill state 12 rows |
+| **Security** | 🔒 No secrets in repo | `.env.example` 12 vars, `.gitignore` blocks `.env`, anon key via `api/config.js` not code |
 
-> No broker integration, no auto-trading, no promised returns. Predictions are research signals with calibrated holdout evaluation (60/20/20 split, not walk-forward) — see [Limitations](#-transparency--limitations).
+> No broker integration, no auto-trading, no promised returns. Predictions are research signals with calibrated holdout evaluation (60/20/20 split, not walk-forward) — see [Transparency](#-transparency--limitations).
 
 ---
 
@@ -78,18 +99,18 @@ Vercel (frontend)
 | **Ingestion** | Python 3.11, `websockets>=12`, `httpx>=0.27`, `pandas`, `numpy`, `scikit-learn`, `joblib`, lzma .bi5 decode |
 | **API** | FastAPI, Uvicorn, Pydantic, SQLAlchemy, python-multipart, cryptography Fernet (credential vault) |
 | **AI Engine** | 43 skills (HTF Candle Model, POI Hierarchy, Liquidity Sweep, ADR Fuel, OrderFlow...), skill orchestrator, SMC Phase-1 adapter |
-| **Frontend** | Vanilla HTML/JS (Aurora Wallet), Vercel edge caching 20s, CSP, no framework bloat |
-| **Deploy** | Railway / Koyeb / Render (Dockerfile.prediction :8080, Dockerfile.ingestion worker), Vercel (frontend), GitHub Actions GHCR publish |
+| **Frontend** | Vanilla HTML/JS (Aurora Wallet), Vercel edge caching 20s, CSP, no framework bloat — **deployed at Qpoxy.buzz** |
+| **Deploy** | Railway / Koyeb / Render (Dockerfile.prediction :8080, Dockerfile.ingestion worker), Vercel (frontend: Qpoxy.buzz), GitHub Actions GHCR |
 | **Observability** | Supabase Table Editor, Railway/Koyeb logs, `/health`, `v_dukascopy_storage_stats` view |
 
 ---
 
-## 🚀 Deploy A-Z Without GitHub (For Reviewers)
+## 🚀 Deploy A-Z Without GitHub
 
 Reproducible packs committed to this branch — no `git clone` needed:
 
-| Pack | Size | Contains | Drive (public) |
-|------|------|----------|----------------|
+| Pack | Size | Contains | Link |
+|------|------|----------|------|
 | **Q-BOT-STANDALONE-NAYA-BINA-GITHUB.zip** | 2.69 MB, 506 files | `frontend/` + `backend/` + `supabase/` split, zero GitHub refs | [Drive link](https://drive.google.com/file/d/13f9VwOx6q77eTmpbPFds9ko6nkrvOqxZ/view) |
 | **Q-BOT-Vercel-Frontend.zip** | 205 KB | `index.html` + `web/` + `api/` + `vercel.json` — drag-drop to Vercel | in repo |
 | **Q-BOT-Railway-Backend.zip** | 2.48 MB | `backend/`, `ingestion_worker.py`, `scripts/`, `Dockerfile.*` — Railway/Koyeb | in repo |
@@ -103,7 +124,7 @@ Reproducible packs committed to this branch — no `git clone` needed:
 
 **One-line health check after deploy:**
 ```bash
-curl https://YOUR_API_URL/health
+curl https://qpoxy.buzz/health
 # {"status":"ok","version":"1.0.0"}
 # Supabase: SELECT count(*) FROM vektor_private_tick_bars; -- should grow every minute
 ```
@@ -124,9 +145,8 @@ uvicorn supabase_app:app --host 0.0.0.0 --port 8080
 python ingestion_worker.py  # needs SIFTINGIO_API_KEY, SUPABASE_SERVICE_ROLE_KEY
 
 # Frontend (Vercel dev or static)
-# Option A: Vercel CLI
-vercel dev
-# Option B: open index.html directly (uses api/backend.js proxy)
+vercel dev  # → http://localhost:3000 (proxies to Qpoxy.buzz API)
+# or open index.html directly (uses api/backend.js proxy)
 ```
 
 **Env template:** `.env.example` (12 vars: SUPABASE_URL, ANON_KEY, SERVICE_ROLE, CORS_ORIGINS, SIFTINGIO_*, TWELVEDATA_*, APINEX_*). Never commit `.env`.
@@ -142,13 +162,13 @@ pytest -q tests/test_ingestion_worker.py
 ## 📁 Project Structure
 
 ```
-index.html / web/index.html     Aurora Wallet frontend (12 pairs, Health, History, Skills)
+index.html / web/index.html     Aurora Wallet frontend (12 pairs, Health, History, Skills) → Qpoxy.buzz
 api/                            Vercel proxies (backend.js → Railway, config.js, ai/[...path].js)
 backend/
   supabase_app.py               Main API (68 endpoints)
   model_runtime.py              Inference + calibration
   skills_orchestrator.py        43 skills orchestration
-  smc_phase1_adapter.py         Supabase → SMC engine (now env-only, no hardcoded key)
+  smc_phase1_adapter.py         Supabase → SMC engine
   app.py / configuration.py     Alt local app + config
   db/schema.sql
   market/ / skills/ / api/
@@ -156,23 +176,23 @@ ingestion_worker.py             Live SiftingIO collector (Railway service)
 scripts/                        Dukascopy downloader, Twelvedata backfill, train scripts
 supabase/migrations/            9 migrations → supabase-migrations-bundle.sql
 skills/ / ai_engine/            43 skill dirs + AI engine (skill_registry, aggregator)
-vercel.json                     CSP, headers, X-Frame-Options SAMEORIGIN + *.arena.ai
+vercel.json                     CSP for Qpoxy.buzz, headers, X-Frame-Options SAMEORIGIN + *.arena.ai
 compose.yaml                    app + ingestion + cloudflared tunnel (DATA_DIR=/var/lib/forex)
 Dockerfile / Dockerfile.prediction / Dockerfile.ingestion
 ```
 
 ---
 
-## 🔬 Transparency & Limitations (Honest for ABB)
+## 🔬 Transparency & Limitations
 
 - **Training:** 60/20/20 chronological split with validation-only calibration. **Not** full walk-forward; purge overlapping horizons near splits needed. Logistic regression baseline, not LSTM/XGBoost/Transformer.
 - **Labels:** Close vs entry close, no bid/ask spread, slippage, or economic threshold. Zero change = DRAW. UP/DOWN probs conditional on non-zero move.
 - **Data:** Requires consecutive 1m candles (2000-window). Weekends/closures need segmentation. Mixing Dukascopy historical + SiftingIO live mids as one series is not validated.
 - **Eval:** `/admin/evaluate` needs external cron ≥1/min. Expired predictions stay unresolved until expiry candle arrives (same source). No fabricated WIN.
-- **Prod DB:** Supabase production needs RBAC, encrypted backups, audit trail, secrets manager (current SQLite note is legacy — now Supabase).
-- **Models:** No unverified 80% accuracy claim. Backtest sample (2026 TwelveData, majority baseline): 1m 50.41%, 2m 44.28%, 3m 48.59% — **not** production ML performance.
+- **Prod DB:** Supabase production needs RBAC, encrypted backups, audit trail, secrets manager.
+- **Models:** No unverified accuracy claims. Backtest sample (2026 TwelveData, majority baseline): 1m 50.41%, 2m 44.28%, 3m 48.59% — **not** production ML performance.
 
-Full audit: `IMPLEMENTATION_AUDIT_2026-12-10.md`, `PIPELINE_REPORT.md`, `docs/A2Z_INSPECTION_REPORT.md`.
+Full audits: `IMPLEMENTATION_AUDIT_2026-12-10.md`, `PIPELINE_REPORT.md`, `docs/A2Z_INSPECTION_REPORT.md`.
 
 ---
 
@@ -196,10 +216,12 @@ Full audit: `IMPLEMENTATION_AUDIT_2026-12-10.md`, `PIPELINE_REPORT.md`, `docs/A2
 
 ---
 
-## 📬 Contact
+## 📬 Contact & Official Link
 
 **Indresh Tripathi** — Lucknow, India — [GitHub](https://github.com/indreshtripathi884-cmd)  
-For ABB review: branch `arena/00fc4f5d-vector-trading` is deploy-ready (public packs on Drive). Main merge pending your approval.
+
+**🌐 Official Platform: [https://qpoxy.buzz](https://qpoxy.buzz) — Live Forex Intelligence & AI Signals**  
+*Visit Qpoxy.buzz for the production trading dashboard, real-time charts, and AI predictions.*
 
 **Disclaimer:** Research/educational only. No trading, broker, or financial advice. Use licensed 1m candle data (`timestamp,open,high,low,close,volume` UTC).
 
