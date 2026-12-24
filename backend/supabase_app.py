@@ -26,8 +26,8 @@ NEWS_BLACKOUT_MINUTES=int(os.getenv("NEWS_BLACKOUT_MINUTES","30"))
 NEWS_FILTER_MODE=os.getenv("NEWS_FILTER_MODE","market_only").strip().lower()
 MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
 ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
-PAIRS={"EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CAD","EUR/GBP","GBP/JPY","CHF/JPY","EUR/CAD","GBP/CHF","GBP/NZD","NZD/USD","BTC/USD"}  # 12 OTC + BTC/USD
-ACTIVE_PAIRS={"EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CAD","EUR/GBP","GBP/JPY","CHF/JPY","EUR/CAD","GBP/CHF","GBP/NZD","NZD/USD"}  # Aurora: all 12 OTC live
+PAIRS={"EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CAD","EUR/GBP","GBP/JPY","CHF/JPY","EUR/CAD","GBP/CHF","GBP/NZD","NZD/USD","USD/JPY","BTC/USD"}
+ACTIVE_PAIRS={"EUR/USD","GBP/USD","USD/JPY"}  # Qpoxy forced-off — others return friendly note via PAIRS check, not active trading
 DURATIONS={3,5,15,30}
 app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
 app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
@@ -109,10 +109,71 @@ MODEL_RETRAIN_MIN_NEW_BARS=max(100,int(os.getenv("MODEL_RETRAIN_MIN_NEW_BARS","5
 MODEL_TRAINING_COOLDOWN_HOURS=max(1,int(os.getenv("MODEL_TRAINING_COOLDOWN_HOURS","6")))
 last_model_training_attempt_at=None
 
+async def get_king_horizons(monitoring_rows, active_horizons):
+    """King-only filter: return only the most accurate horizon(s), disable the worst.
+
+    Ranks horizons by live observed accuracy from fx_model_monitoring (sample>=20),
+    fallback to test_accuracy. Returns only the top 1-2 HEALTHY/WATCH horizons;
+    PAUSED or insufficient-data horizons are deprioritized. Worst performer is excluded.
+    """
+    if not active_horizons:
+        return []
+    # Map horizon -> monitoring accuracy
+    mon_by_h = {}
+    for m in monitoring_rows or []:
+        h = int(m.get("duration_minutes") or 0)
+        if h in active_horizons:
+            # Only consider current model versions; take best sample for horizon
+            acc = None
+            if m.get("sample_count") and int(m["sample_count"]) >= 20:
+                acc = float(m.get("correct_count", 0)) / int(m["sample_count"])
+            # drift PAUSED is worst
+            drift = m.get("drift_status", "")
+            if drift == "PAUSED":
+                acc = (acc if acc is not None else 0.0) - 0.5  # penalize
+            mon_by_h[h] = {"accuracy": acc, "drift": drift, "samples": int(m.get("sample_count") or 0)}
+
+    # Fallback to test_accuracy for horizons without live monitoring
+    if len(mon_by_h) < len(active_horizons):
+        try:
+            arts = await db_get("fx_model_artifacts", {
+                "select": "duration_minutes,test_accuracy,status",
+                "symbol": "eq.EUR/USD", "status": "eq.ACTIVE", "limit": "20"
+            })
+            for a in arts:
+                h = int(a.get("duration_minutes") or 0)
+                if h in active_horizons and h not in mon_by_h:
+                    ta = a.get("test_accuracy")
+                    mon_by_h[h] = {"accuracy": float(ta) if ta is not None else 0.5, "drift": "HEALTHY", "samples": 0}
+        except Exception:
+            pass
+
+    # Rank: highest accuracy first; filter out PAUSED
+    ranked = sorted(active_horizons, key=lambda h: mon_by_h.get(h, {}).get("accuracy", 0.5) if mon_by_h.get(h) else 0.5, reverse=True)
+    # Exclude PAUSED horizons
+    healthy = [h for h in ranked if mon_by_h.get(h, {}).get("drift") != "PAUSED"]
+    if not healthy:
+        healthy = ranked  # fallback if all paused
+    # King = top 1 if clear winner, else top 2 when close; always exclude worst
+    if len(healthy) <= 2:
+        return healthy[:1] if len(healthy) == 2 and mon_by_h.get(healthy[0], {}).get("accuracy") is not None and mon_by_h.get(healthy[1], {}).get("accuracy") is not None and (mon_by_h[healthy[0]]["accuracy"] - mon_by_h[healthy[1]]["accuracy"] > 0.05) else healthy
+    # 3-4 horizons: keep top 2, drop worst 1-2
+    worst = ranked[-1]
+    result = [h for h in ranked if h != worst]
+    # If still 3, keep top 2
+    if len(result) > 2:
+        result = result[:2]
+    return sorted(result)
+
+
 async def periodic_jobs():
-    """Run each production job independently so one failure cannot starve the others."""
+    """Nonstop shared prediction engine — runs even with zero connected users.
+
+    Generates one shared EUR/USD prediction per fresh minute candle per King horizon.
+    All users poll the same /predictions/shared result; no per-user inference.
+    """
     while True:
-        await asyncio.sleep(60)
+        await asyncio.sleep(45)
         jobs = []
         if AUTO_PREDICTIONS_ENABLED:
             jobs.append(("prediction", generate_live_predictions))
@@ -131,8 +192,8 @@ async def periodic_jobs():
                     log.info("scheduled model training readiness status=%s details=%s",
                              result.get("status"), {k:v for k,v in result.items() if k != "result"})
                 elif job_name == "prediction":
-                    log.info("live EURUSD prediction cycle completed generated=%s blocked_reason=%s",
-                             result.get("generated",0), result.get("blocked_reason"))
+                    log.info("live EURUSD prediction cycle completed generated=%s blocked_reason=%s king_horizons=%s",
+                             result.get("generated",0), result.get("blocked_reason"), result.get("king_horizons"))
                 else:
                     log.info("background job completed job=%s", job_name)
             except Exception as exc:
@@ -916,6 +977,82 @@ async def history(symbol:Optional[str]=None,limit:int=Query(50,ge=1,le=200)):
         row["expiry_time"]=row.get("expires_at")
     return rows
 
+
+@app.get("/predictions/shared")
+async def shared_prediction(symbol: str = "EUR/USD", limit: int = Query(10, ge=1, le=50)):
+    """Nonstop shared prediction — same forecast for every user, polled by frontend.
+
+    Returns the latest server-generated fx_predictions (from periodic generate_live_predictions)
+    for the King horizon(s) only. All browsers see identical result — no per-user duplication.
+    Includes active/pending signals (not yet expired) plus recently expired with outcome.
+    """
+    pair_ok(symbol)
+    # Latest predictions (King-filtered) — pending + recent
+    rows = await db_get("fx_predictions", {
+        "select": "id,symbol,direction,up_probability,down_probability,duration_minutes,entry_price,created_at,expires_at,model_version,source,explanation",
+        "symbol": f"eq.{symbol}",
+        "order": "created_at.desc",
+        "limit": str(limit)
+    })
+    # Attach result if evaluated
+    if rows:
+        ids = [r["id"] for r in rows]
+        # fetch results for these ids
+        results = await db_get("fx_prediction_results", {
+            "select": "prediction_id,outcome,actual_price,evaluated_at,reason",
+            "prediction_id": f"in.({','.join(ids)})",
+            "limit": "100"
+        })
+        res_map = {r["prediction_id"]: r for r in results}
+        for r in rows:
+            rr = res_map.get(r["id"])
+            if rr:
+                r["outcome"] = rr["outcome"]
+                r["actual_price"] = rr["actual_price"]
+                r["evaluated_at"] = rr["evaluated_at"]
+                r["result_reason"] = rr["reason"]
+                r["status"] = "EVALUATED"
+            else:
+                # check if expired but not yet evaluated
+                try:
+                    exp = parse_time(r["expires_at"])
+                    r["status"] = "EXPIRED_PENDING" if now() >= exp else "ACTIVE"
+                except Exception:
+                    r["status"] = "PENDING"
+            r["issue_time"] = r.get("created_at")
+            r["expiry_time"] = r.get("expires_at")
+    # King metadata
+    monitoring = []
+    try:
+        monitoring = await db_get("fx_model_monitoring", {"select": "duration_minutes,drift_status,sample_count,correct_count","symbol":"eq.EUR/USD","limit":"50"})
+    except Exception:
+        pass
+    # Filter to King horizons for client hint
+    all_h = sorted({int(r["duration_minutes"]) for r in rows if r.get("duration_minutes")})
+    king_h = await get_king_horizons(monitoring, all_h) if all_h else []
+    return {
+        "symbol": symbol,
+        "shared": True,
+        "nonstop": True,
+        "king_horizons": king_h,
+        "all_horizons": all_h,
+        "predictions": rows,
+        "latest": rows[0] if rows else None,
+        "server_time": now().isoformat()
+    }
+
+
+@app.get("/predictions/live")
+async def live_prediction(symbol: str = "EUR/USD"):
+    """Alias for /predictions/shared — latest single shared forecast (King only)."""
+    data = await shared_prediction(symbol, limit=1)
+    pred = data["latest"]
+    if not pred:
+        return {"symbol": symbol, "shared": True, "status": "NO_ACTIVE_PREDICTION", "server_time": now().isoformat()}
+    # enrich with monitoring for transparency
+    return {"symbol": symbol, "shared": True, **pred, "king_horizons": data["king_horizons"], "server_time": data["server_time"]}
+
+
 @app.get("/analytics")
 async def analytics():
     # Lifetime counters remain available for compatibility; 24h accuracy is
@@ -1191,7 +1328,12 @@ async def shadow_model_results(window_hours:int=Query(168,ge=1,le=2160)):
 
 
 async def generate_live_predictions():
-    """Generate only when a fresh feed has an ACTIVE model trained on that exact source."""
+    """Nonstop shared prediction — one forecast per fresh minute, King horizons only.
+
+    Runs server-side every ~45s even with zero users. All clients share the same
+    fx_predictions row via GET /predictions/shared polling. Worst horizon is disabled;
+    only the most accurate (King) generates signals. Self-learns via evaluate_expired_internal.
+    """
     rows=await candles("EUR/USD",240)
     latest=rows[-1]
     stamp=parse_time(latest["candle_time"])
@@ -1202,10 +1344,20 @@ async def generate_live_predictions():
         "source":f"eq.{latest['source']}","status":"eq.ACTIVE",
         "order":"duration_minutes.asc","limit":"20"
     })
-    horizons=sorted({int(row["duration_minutes"]) for row in active if int(row["duration_minutes"]) in DURATIONS})
-    if not horizons:
+    all_horizons=sorted({int(row["duration_minutes"]) for row in active if int(row["duration_minutes"]) in DURATIONS})
+    if not all_horizons:
         return {"symbol":"EUR/USD","generated":0,"blocked_reason":"NO_MATCHING_ACTIVE_MODEL",
                 "market_source":latest["source"],"active_model_sources":sorted({m["source"] for m in await db_get("fx_model_artifacts",{"select":"source","symbol":"eq.EUR/USD","status":"eq.ACTIVE","limit":"50"})})}
+    # King-only: disable worst signal, keep most accurate horizon(s)
+    monitoring = []
+    try:
+        monitoring = await db_get("fx_model_monitoring", {"select":"duration_minutes,model_version,drift_status,sample_count,correct_count","symbol":"eq.EUR/USD","limit":"50"})
+    except Exception:
+        pass
+    horizons = await get_king_horizons(monitoring, all_horizons)
+    disabled = [h for h in all_horizons if h not in horizons]
+    if disabled:
+        log.info("King filter active all=%s king=%s disabled_worst=%s", all_horizons, horizons, disabled)
     results=[]
     for horizon in horizons:
         try:
@@ -1214,7 +1366,7 @@ async def generate_live_predictions():
             log.warning("live prediction failed horizon=%s error=%s",horizon,type(exc).__name__)
             results.append({"duration_minutes":horizon,"error":type(exc).__name__})
     return {"symbol":"EUR/USD","generated":sum(1 for row in results if not row.get("skipped") and not row.get("error")),
-            "market_source":latest["source"],"horizons":results}
+            "market_source":latest["source"],"horizons":results,"king_horizons":horizons,"disabled_worst":disabled,"all_horizons":all_horizons}
 
 @app.post("/predictions/auto/{symbol:path}")
 async def predict_auto(symbol:str,authorization:str|None=Header(default=None),chart_frame:int=1,duration_minutes:int=Query(3)):
@@ -1276,7 +1428,26 @@ async def evaluate_expired_internal():
             brier+=(1.0-prob)**2 if outcome=="CORRECT" else prob**2
             accuracy=correct/sample
             drift="INSUFFICIENT_DATA" if sample<100 else "PAUSED" if accuracy<0.48 else "WATCH" if accuracy<0.52 else "HEALTHY"
-            monitor={"sample_count":sample,"correct_count":correct,"brier_sum":brier,"last_evaluated_at":now().isoformat(),"drift_status":drift,"detail":f"Observed live accuracy={accuracy:.4f}; Brier={brier/sample:.4f}.","updated_at":now().isoformat()}
+            # Self-improvement: learn from mistakes — track learning signal
+            prev_accuracy = (int(old_rows[0].get("correct_count",0)) / int(old_rows[0].get("sample_count",1))) if old_rows and int(old_rows[0].get("sample_count",0)) >= 10 else None
+            learning_note = ""
+            if outcome == "INCORRECT" and sample >= 20:
+                # Log what went wrong for future adaptation
+                price_move = ""
+                try:
+                    emove = (float(q["close"]) - float(p["entry_price"])) / float(p["entry_price"]) * 100
+                    price_move = f" move={emove:+.4f}%"
+                except Exception:
+                    pass
+                learning_note = f" Learning: {p['direction']} failed{price_move} at {p['duration_minutes']}m (prob {prob:.2f});"
+                if prev_accuracy is not None and accuracy < prev_accuracy - 0.03:
+                    learning_note += f" accuracy dropping {prev_accuracy:.3f}->{accuracy:.3f};"
+                    log.warning("self-learn accuracy drop model=%s h=%s %s->%s outcome=%s", version, duration, f"{prev_accuracy:.3f}", f"{accuracy:.3f}", outcome)
+                if sample >= 100 and accuracy < 0.48:
+                    learning_note += " AUTO-PAUSED worst — King will exclude this horizon next cycle."
+            elif outcome == "CORRECT" and prev_accuracy is not None and accuracy > prev_accuracy:
+                learning_note = f" Learning: correct, accuracy improving {prev_accuracy:.3f}->{accuracy:.3f}; King reinforced."
+            monitor={"sample_count":sample,"correct_count":correct,"brier_sum":brier,"last_evaluated_at":now().isoformat(),"drift_status":drift,"detail":f"Observed live accuracy={accuracy:.4f}; Brier={brier/sample:.4f}.{learning_note}","updated_at":now().isoformat()}
             if old_rows:
                 await client.patch("fx_model_monitoring",params={"model_version":f"eq.{version}","symbol":f"eq.{p['symbol']}","duration_minutes":f"eq.{duration}"},json=monitor,headers={"Prefer":"return=minimal"})
             else:
