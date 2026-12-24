@@ -16,10 +16,21 @@ export default async function handler(req, res) {
   const reviewMatch = /^predictions\/[0-9a-fA-F-]{36}\/manual-review$/.test(path);
   const isMarket = path.startsWith("market/") && (path.endsWith("/candles") || path.endsWith("/analysis"));
   const isAutoPrediction = /^predictions\/auto\/[A-Z]{3}\/[A-Z]{3}$/.test(path);
-  // Single-pair mode: only EUR/USD is live on Qpoxy.buzz
+  // Single-pair mode: only EUR/USD is live on Qpoxy.buzz — handle encoded slash %2F
+  const decodedPath = (() => { try { return decodeURIComponent(path); } catch { return path; } })();
   const allowedMarkets = new Set(["EUR/USD"]);
-  const marketSymbol = isMarket ? decodeURIComponent(path.split("/")[1] + "/" + path.split("/")[2]) : null;
+  // Extract symbol for single-pair check (supports both encoded and decoded)
+  const marketSymbol = (() => {
+    if (!isMarket) return null;
+    const p = decodedPath;
+    // p like market/EUR/USD/candles -> split -> ["market","EUR","USD","candles"]
+    const parts = p.split("/");
+    if (parts.length >= 3) return parts[1] + "/" + parts[2];
+    return null;
+  })();
   const isAllowedMarket = isMarket && allowedMarkets.has(marketSymbol);
+  // Also allow encoded variant explicitly
+  const decodedAllowed = decodedPath === "market/EUR/USD/candles" || decodedPath === "market/EUR/USD/analysis";
   const getAllowed = new Set([
     "health",
     "predictions",
@@ -37,7 +48,7 @@ export default async function handler(req, res) {
     "market/EUR/USD/analysis",
     "market/EUR/USD/candles"
   ]);
-  if (!(getAllowed.has(path) || isAllowedMarket || (isAutoPrediction && method === "POST") || (reviewMatch && method === "GET") || (reviewMatch && method === "POST"))) {
+  if (!(getAllowed.has(path) || getAllowed.has(decodedPath) || isAllowedMarket || decodedAllowed || (isAutoPrediction && method === "POST") || (reviewMatch && method === "GET") || (reviewMatch && method === "POST"))) {
     res.status(400).json({ error: "Route not allowed" });
     return;
   }
@@ -56,7 +67,9 @@ export default async function handler(req, res) {
     body = typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
   }
   const upstreamBase = "https://vektor-prediction-api-production.up.railway.app/";
-  const upstreamUrl = upstreamBase + path + suffix;
+  // Use decoded path for upstream to avoid %2F in market symbol
+  const upstreamPath = (isMarket && decodedPath.startsWith("market/")) ? decodedPath : path;
+  const upstreamUrl = upstreamBase + upstreamPath + suffix;
   // Retry with timeout + backoff for Railway cold start / 5xx
   for (let attempt = 0; attempt < 3; attempt++) {
     const controller = new AbortController();

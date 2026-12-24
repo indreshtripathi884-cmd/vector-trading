@@ -223,6 +223,8 @@ const AI_HOLD = false; let aiPhase2=null, aiPhase2At=0, aiPhaseFails=0; async fu
 let sharedPred=null, sharedPredAt=0, sharedPollFails=0;
 async function fetchSharedPred(){ try{ let base=(typeof API_BASE!=='undefined'&&API_BASE)||''; let url=(base||'')+'/api/backend?path=predictions/shared&symbol='+encodeURIComponent(pairs[pair])+'&limit=1'; if(!base) url='https://q-trading-bot.vercel.app/api/backend?path=predictions/shared&symbol='+encodeURIComponent(pairs[pair])+'&limit=1'; let r=await fetch(url); if(r.ok){ let j=await r.json(); if(j.latest||j.predictions){ let p=j.latest||j.predictions[0]; sharedPred={...p, king_horizons:j.king_horizons, all_horizons:j.all_horizons, server_time:j.server_time}; sharedPredAt=Date.now(); sharedPollFails=0; } } else sharedPollFails++; }catch(e){ sharedPollFails++; } render(); }
 setInterval(fetchSharedPred, 15000); setTimeout(fetchSharedPred, 1800);
+// Live countdown refresh for shared signal (next signal timer)
+setInterval(()=>{ if(sharedPred && sharedPred.status==='ACTIVE') try{ render(); }catch(e){} }, 1000);
 const LIVE_LIMIT = 1000; // backend max is 1000 ( ~16h 1m candles, ~2-3d needs pagination later)
 let liveStale={}, liveError={}, livePriceCache={};
 
@@ -490,8 +492,12 @@ function signal(){ if(AI_HOLD){ return `<section class="card signal"><div class=
    let entry = sp.entry_price!=null? Number(sp.entry_price).toFixed(5) : '-';
    let prob = Math.round(Math.max(sp.up_probability||0, sp.down_probability||0)*100);
    let durMin = sp.duration_minutes||sp.duration||'?';
-   let expTime = sp.expiry_time? new Date(sp.expiry_time).toLocaleTimeString() : '-';
-   let statusTxt = sp.status==='ACTIVE' ? 'LIVE · Nonstop' : sp.status==='EVALUATED' ? ('Settled · '+ (sp.outcome||'')) : 'Pending';
+   let expTimeRaw = sp.expiry_time? new Date(sp.expiry_time).toLocaleTimeString() : '-';
+   let expMs = sp.expiry_time? new Date(sp.expiry_time).getTime() : 0;
+   let secsLeft = expMs ? Math.max(0, Math.ceil((expMs - Date.now())/1000)) : 0;
+   let countdownLive = secsLeft ? String(Math.floor(secsLeft/60)).padStart(2,'0')+':'+String(secsLeft%60).padStart(2,'0') : '00:00';
+   let expTime = sp.status==='ACTIVE' ? countdownLive + ' · ' + expTimeRaw : expTimeRaw;
+   let statusTxt = sp.status==='ACTIVE' ? 'LIVE · Nonstop · ⏱ '+countdownLive : sp.status==='EVALUATED' ? ('Settled · '+ (sp.outcome||'')) : 'Pending';
    let kingTag = sp.king_horizons && sp.king_horizons.length ? `King ${sp.king_horizons.join('/')}m` : 'King';
    let disabledTag = '';
    if(sp.all_horizons && sp.king_horizons){ let dis=(sp.all_horizons||[]).filter(h=>!(sp.king_horizons||[]).includes(h)); if(dis.length) disabledTag=`<small style="opacity:.6;margin-left:6px">worst ${dis.join('/')}m disabled</small>`; }

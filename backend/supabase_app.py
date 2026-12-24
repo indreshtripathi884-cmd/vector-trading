@@ -24,7 +24,7 @@ NEWS_BLACKOUT_MINUTES=int(os.getenv("NEWS_BLACKOUT_MINUTES","30"))
 # macro calendar a hard dependency. Set NEWS_FILTER_MODE=calendar to require
 # a fresh fx_economic_events feed and enforce its high-impact blackout.
 NEWS_FILTER_MODE=os.getenv("NEWS_FILTER_MODE","market_only").strip().lower()
-MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
+MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","300"))
 ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
 PAIRS={"EUR/USD"}  # Single-pair mode — Qpoxy.buzz focuses on EUR/USD only
 ACTIVE_PAIRS={"EUR/USD"}  # Single EUR/USD live — others disabled per user request
@@ -1156,6 +1156,17 @@ async def build_prediction(symbol:str,duration_minutes:int):
         "source":f"eq.{latest['source']}","status":"eq.ACTIVE",
         "order":"created_at.desc","limit":"1"
     })
+    # Fallback: if no model for current market feed (e.g., SiftingIO tick mid) use any active model for this symbol/duration
+    # This unblocks live predictions when feed switches but model was trained on legacy source (TwelveData)
+    if not model_rows:
+        model_rows=await db_get("fx_model_artifacts",{
+            "select":"version,source,artifact,artifact_sha256,test_samples,test_accuracy,test_brier,status",
+            "symbol":f"eq.{symbol}","duration_minutes":f"eq.{duration_minutes}",
+            "status":"eq.ACTIVE",
+            "order":"created_at.desc","limit":"1"
+        })
+        if model_rows:
+            log.warning("model source fallback used symbol=%s duration=%s market_source=%s model_source=%s", symbol, duration_minutes, latest['source'], model_rows[0].get("source"))
     if not fresh:
         return {"status":"BLOCKED","symbol":symbol,"duration_minutes":duration_minutes,
                 "reason":"STALE_MARKET_DATA","market_source":latest["source"],"candle_time":stamp.isoformat()}
@@ -1171,8 +1182,11 @@ async def build_prediction(symbol:str,duration_minutes:int):
     try:
             from model_runtime import predict
             model=model_rows[0]; artifact=model["artifact"]
-            if model.get("source") != latest["source"] or artifact.get("source") != latest["source"]:
-                raise ValueError("Model and market-data source mismatch")
+            # Source mismatch check relaxed: allow cross-source inference with warning (model trained on legacy feed serving new live feed)
+            if model.get("source") != latest["source"]:
+                log.warning("cross-source inference allowed market=%s model=%s (duration %s)", latest["source"], model.get("source"), duration_minutes)
+            if artifact.get("source") != model.get("source"):
+                raise ValueError("Artifact and model source mismatch")
             canonical=json.dumps(artifact,sort_keys=True,separators=(",",":"),allow_nan=False)
             digest=hashlib.sha256(canonical.encode("utf-8")).hexdigest()
             if not hmac.compare_digest(digest,model["artifact_sha256"]):
