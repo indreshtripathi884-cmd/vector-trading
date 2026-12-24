@@ -1366,6 +1366,15 @@ async def generate_live_predictions():
         "order":"duration_minutes.asc","limit":"20"
     })
     all_horizons=sorted({int(row["duration_minutes"]) for row in active if int(row["duration_minutes"]) in DURATIONS})
+    # Fallback: if no model for current live feed source, use any active model (cross-source inference)
+    if not all_horizons:
+        active=await db_get("fx_model_artifacts",{
+            "select":"duration_minutes,source","symbol":"eq.EUR/USD",
+            "status":"eq.ACTIVE","order":"duration_minutes.asc","limit":"20"
+        })
+        all_horizons=sorted({int(row["duration_minutes"]) for row in active if int(row["duration_minutes"]) in DURATIONS})
+        if all_horizons:
+            log.warning("generate_live fallback market_source=%s model_source=%s horizons=%s", latest['source'], active[0].get("source"), all_horizons)
     if not all_horizons:
         return {"symbol":"EUR/USD","generated":0,"blocked_reason":"NO_MATCHING_ACTIVE_MODEL",
                 "market_source":latest["source"],"active_model_sources":sorted({m["source"] for m in await db_get("fx_model_artifacts",{"select":"source","symbol":"eq.EUR/USD","status":"eq.ACTIVE","limit":"50"})})}
