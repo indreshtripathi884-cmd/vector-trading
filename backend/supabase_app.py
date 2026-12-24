@@ -994,13 +994,33 @@ async def shared_prediction(symbol: str = "EUR/USD", limit: int = Query(10, ge=1
     Includes active/pending signals (not yet expired) plus recently expired with outcome.
     """
     pair_ok(symbol)
-    # Latest predictions (King-filtered) — pending + recent
+    # Only recent predictions — prevents 4-day-old settled (fe72f594) from masquerading as LIVE
+    # First try ACTIVE/pending from last 24h; if none, return empty so frontend shows Phase2/local, not stale
+    since = (now() - timedelta(hours=24)).isoformat()
     rows = await db_get("fx_predictions", {
         "select": "id,symbol,direction,up_probability,down_probability,duration_minutes,entry_price,created_at,expires_at,model_version,source,explanation",
         "symbol": f"eq.{symbol}",
+        "created_at": f"gte.{since}",
         "order": "created_at.desc",
         "limit": str(limit)
     })
+    # Fallback: if no recent, try any ACTIVE (covers edge where clock skew)
+    if not rows:
+        rows = await db_get("fx_predictions", {
+            "select": "id,symbol,direction,up_probability,down_probability,duration_minutes,entry_price,created_at,expires_at,model_version,source,explanation",
+            "symbol": f"eq.{symbol}",
+            "order": "created_at.desc",
+            "limit": str(limit)
+        })
+        # Filter to only ACTIVE — drop old EVALUATED
+        tmp=[]
+        for r in rows:
+            try:
+                exp=parse_time(r["expires_at"])
+                if now() < exp:
+                    tmp.append(r)
+            except: pass
+        rows=tmp[:limit]
     # Attach result if evaluated
     if rows:
         ids = [r["id"] for r in rows]
