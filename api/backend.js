@@ -19,6 +19,8 @@ export default async function handler(req, res) {
   const getAllowed = new Set([
     "health",
     "predictions",
+    "predictions/shared",
+    "predictions/live",
     "predictions/diagnostics",
     "analytics",
     "analytics/by-horizon",
