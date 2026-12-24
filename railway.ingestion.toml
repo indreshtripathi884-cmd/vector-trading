@@ -1,0 +1,9 @@
+# Service-specific Railway config for the historical ingestion worker.
+# Keep root railway.toml for the prediction API service.
+[build]
+builder = "dockerfile"
+dockerfilePath = "Dockerfile.ingestion"
+
+[deploy]
+startCommand = "python scripts/dukascopy_worker.py"
+restartPolicyType = "onFailure"

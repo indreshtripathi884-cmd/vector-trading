@@ -1,0 +1,34 @@
+# Secrets — never commit
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+data/
+google_drive/
+web/Q-bot.html
+web/qbot-source/source/Q-bot.html
+
+node_modules/
+package-lock.json
+package.json
+AAA_QPOXY_1-35_COMPLETE.zip
+Qpoxy_Trading_skill_1-35.zip
+Qpoxy_Trading_skill_1-35_COMPLETE.zip
+Qpoxy_Drive_Instructions.md
+README_1-35*.md
+README_35.md
+
+# Full source ZIPs (generated) — keep Q-BOT-Live-Delivery.zip tracked
+VECTOR-TRADING-*.zip
+Q-BOT-FULL-*.zip

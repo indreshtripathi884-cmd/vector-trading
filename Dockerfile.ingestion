@@ -1,0 +1,40 @@
+# Vektor Forex AI — SiftingIO tick collector + Dukascopy historical backfill
+#
+# Railway service setting: Dockerfile path = Dockerfile.ingestion
+# (This file must stay named exactly "Dockerfile.ingestion" at the repo root.)
+#
+# This image runs ingestion workers. Default: SiftingIO live ticks.
+# Override Railway Start Command to run Dukascopy historical worker:
+#   python scripts/dukascopy_worker.py
+#
+# The website stays on Vercel, untouched.
+
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+# Install dependencies first (better layer caching).
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy workers and pipeline
+COPY ingestion_worker.py .
+COPY scripts/ ./scripts/
+COPY backend/ ./backend/
+
+# Fail the image build if the scheduled TwelveData entrypoint cannot import
+# the shared scripts package from the same filesystem layout used on Railway.
+RUN python -m scripts.twelvedata_backfill --help >/dev/null
+
+# Run as a non-root user.
+RUN useradd --create-home --uid 10001 appuser \
+    && chown appuser:appuser /app
+USER appuser
+
+# SiftingIO live ticks (default). For Dukascopy, set Railway Start Command:
+#   python scripts/dukascopy_worker.py
+CMD ["python", "ingestion_worker.py"]

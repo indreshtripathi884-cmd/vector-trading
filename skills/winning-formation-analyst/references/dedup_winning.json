@@ -1,0 +1,463 @@
+{
+  "unique_wins": [
+    {
+      "dt": "2025-12-01 12:25:00+00:00",
+      "pred": "True",
+      "feat": {
+        "hour": 12,
+        "rsi": 78.8,
+        "vol_bar": 0.85,
+        "body_ratio": 0.2,
+        "dist_ma20": 3.31,
+        "atr": 0.001106,
+        "c": 1.09228,
+        "ma20": 1.08862,
+        "dt": "2025-12-01 12:25:00+00:00",
+        "v": 1990,
+        "vol_avg": 2204
+      },
+      "skills": [
+        "backtest-auditor",
+        "fine-tune",
+        "forex-intraday-risk",
+        "fx-alerts",
+        "fx-budget",
+        "fx-entry",
+        "fx-news",
+        "fx-scanner",
+        "fx-sentiment",
+        "fx-ticket",
+        "pybroker-model-trainer",
+        "pybroker-multi-interval",
+        "pybroker-rotational-trading",
+        "smc-analyst",
+        "trader-backtest",
+        "trader-broker",
+        "trader-budget",
+        "trader-entry",
+        "trader-news",
+        "trader-risk",
+        "trader-scanner",
+        "trader-timemachine"
+      ],
+      "reason": "HTF vol ok + MA20 trend",
+      "cur": 1.09228,
+      "nxt": 1.09286,
+      "count": 22,
+      "fingerprint": [
+        ">75",
+        "0.8-1.0",
+        "0.2-0.4",
+        ">1.5",
+        "EU",
+        "UP",
+        12
+      ]
+    },
+    {
+      "dt": "2025-12-01 22:20:00+00:00",
+      "pred": "True",
+      "feat": {
+        "hour": 22,
+        "rsi": 66.8,
+        "vol_bar": 0.67,
+        "body_ratio": 0.65,
+        "dist_ma20": 2.47,
+        "atr": 0.000535,
+        "c": 1.08921,
+        "ma20": 1.08789,
+        "dt": "2025-12-01 22:20:00+00:00",
+        "v": 1758,
+        "vol_avg": 2047
+      },
+      "skills": [
+        "backtest-auditor",
+        "fine-tune",
+        "forex-intraday-risk",
+        "fx-alerts",
+        "fx-budget",
+        "fx-risk",
+        "fx-scanner",
+        "fx-sentiment",
+        "post-mortem",
+        "pybroker-model-trainer",
+        "pybroker-multi-interval",
+        "pybroker-rotational-trading",
+        "smc-analyst",
+        "trader-backtest",
+        "trader-broker",
+        "trader-budget",
+        "trader-entry",
+        "trader-exit",
+        "trader-news",
+        "trader-risk",
+        "trader-scanner",
+        "trader-timemachine"
+      ],
+      "reason": "HTF vol ok + MA20 trend",
+      "cur": 1.08921,
+      "nxt": 1.08928,
+      "count": 22,
+      "fingerprint": [
+        "65-75",
+        "<0.8",
+        ">0.6 large",
+        ">1.5",
+        "OTHER",
+        "UP",
+        22
+      ]
+    },
+    {
+      "dt": "2025-12-01 02:30:00+00:00",
+      "pred": false,
+      "feat": {
+        "hour": 2,
+        "rsi": 78.1,
+        "vol_bar": 0.89,
+        "body_ratio": 0.18,
+        "dist_ma20": 2.26,
+        "atr": 0.00045,
+        "c": 1.08594,
+        "ma20": 1.08492,
+        "dt": "2025-12-01 02:30:00+00:00",
+        "v": 2226,
+        "vol_avg": 2044
+      },
+      "skills": [
+        "fx-entry",
+        "fx-exit",
+        "fx-news",
+        "fx-risk",
+        "fx-ticket",
+        "post-mortem",
+        "pybroker-indicator-creator",
+        "pybroker-optimize",
+        "trader-alerts"
+      ],
+      "reason": "upper wick 0.30 + cpos<0.40 bearish",
+      "cur": 1.08594,
+      "nxt": 1.08585,
+      "count": 9,
+      "fingerprint": [
+        ">75",
+        "0.8-1.0",
+        "<0.2 doji",
+        ">1.5",
+        "ASIA",
+        "DOWN",
+        2
+      ]
+    },
+    {
+      "dt": "2025-12-01 07:25:00+00:00",
+      "pred": true,
+      "feat": {
+        "hour": 7,
+        "rsi": 36.3,
+        "vol_bar": 0.95,
+        "body_ratio": 0.29,
+        "dist_ma20": -1.86,
+        "atr": 0.000591,
+        "c": 1.08536,
+        "ma20": 1.08646,
+        "dt": "2025-12-01 07:25:00+00:00",
+        "v": 2008,
+        "vol_avg": 2051
+      },
+      "skills": [
+        "fx-exit",
+        "pybroker-indicator-creator",
+        "pybroker-optimize",
+        "pybroker-strategy-creator",
+        "trader-alerts"
+      ],
+      "reason": "BB lower mean revert",
+      "cur": 1.08536,
+      "nxt": 1.08557,
+      "count": 5,
+      "fingerprint": [
+        "35-45",
+        "0.8-1.0",
+        "0.2-0.4",
+        "<-1.5",
+        "EU",
+        "UP",
+        7
+      ]
+    },
+    {
+      "dt": "2025-12-05 12:30:00+00:00",
+      "pred": false,
+      "feat": {
+        "hour": 12,
+        "rsi": 72.2,
+        "vol_bar": 1.4,
+        "body_ratio": 0.03,
+        "dist_ma20": 1.15,
+        "atr": 0.001182,
+        "c": 1.08247,
+        "ma20": 1.08111,
+        "dt": "2025-12-05 12:30:00+00:00",
+        "v": 4028,
+        "vol_avg": 4137
+      },
+      "skills": [
+        "liquidity-reversal-trade-analyst"
+      ],
+      "reason": "sweep/wick bearish RSI>48",
+      "cur": 1.08247,
+      "nxt": 1.08224,
+      "count": 1,
+      "fingerprint": [
+        "65-75",
+        "1.3-1.6",
+        "<0.2 doji",
+        "0.5 to 1.5",
+        "EU",
+        "DOWN",
+        12
+      ]
+    },
+    {
+      "dt": "2025-12-13 08:00:00+00:00",
+      "pred": false,
+      "feat": {
+        "hour": 8,
+        "rsi": 61.9,
+        "vol_bar": 1.17,
+        "body_ratio": 0.04,
+        "dist_ma20": 1.14,
+        "atr": 0.000827,
+        "c": 1.06544,
+        "ma20": 1.0645,
+        "dt": "2025-12-13 08:00:00+00:00",
+        "v": 4049,
+        "vol_avg": 4187
+      },
+      "skills": [
+        "liquidity-reversal-trade-analyst"
+      ],
+      "reason": "sweep/wick bearish RSI>48",
+      "cur": 1.06544,
+      "nxt": 1.06367,
+      "count": 1,
+      "fingerprint": [
+        "55-65",
+        "1.0-1.3",
+        "<0.2 doji",
+        "0.5 to 1.5",
+        "EU",
+        "DOWN",
+        8
+      ]
+    },
+    {
+      "dt": "2025-12-02 03:20:00+00:00",
+      "pred": "True",
+      "feat": {
+        "hour": 3,
+        "rsi": 46.2,
+        "vol_bar": 0.97,
+        "body_ratio": 0.04,
+        "dist_ma20": 0.28,
+        "atr": 0.00054,
+        "c": 1.09096,
+        "ma20": 1.09081,
+        "dt": "2025-12-02 03:20:00+00:00",
+        "v": 2317,
+        "vol_avg": 2092
+      },
+      "skills": [
+        "pybroker-strategy-creator",
+        "trader-exit"
+      ],
+      "reason": "MA20",
+      "cur": 1.09096,
+      "nxt": 1.09141,
+      "count": 2,
+      "fingerprint": [
+        "45-55",
+        "0.8-1.0",
+        "<0.2 doji",
+        "-0.5 to 0.5",
+        "ASIA",
+        "UP",
+        3
+      ]
+    },
+    {
+      "dt": "2025-12-02 05:40:00+00:00",
+      "pred": "False",
+      "feat": {
+        "hour": 5,
+        "rsi": 32.9,
+        "vol_bar": 1.26,
+        "body_ratio": 0.28,
+        "dist_ma20": -1.85,
+        "atr": 0.000861,
+        "c": 1.08886,
+        "ma20": 1.09045,
+        "dt": "2025-12-02 05:40:00+00:00",
+        "v": 3856,
+        "vol_avg": 4183
+      },
+      "skills": [
+        "skill-34",
+        "trader-journal"
+      ],
+      "reason": "MA20",
+      "cur": 1.08886,
+      "nxt": 1.0886,
+      "count": 2,
+      "fingerprint": [
+        "<35",
+        "1.0-1.3",
+        "0.2-0.4",
+        "<-1.5",
+        "ASIA",
+        "DOWN",
+        5
+      ]
+    },
+    {
+      "dt": "2025-12-03 06:20:00+00:00",
+      "pred": "False",
+      "feat": {
+        "hour": 6,
+        "rsi": 42.0,
+        "vol_bar": 1.53,
+        "body_ratio": 0.82,
+        "dist_ma20": -0.83,
+        "atr": 0.000935,
+        "c": 1.07072,
+        "ma20": 1.07149,
+        "dt": "2025-12-03 06:20:00+00:00",
+        "v": 3703,
+        "vol_avg": 4243
+      },
+      "skills": [
+        "skill-34"
+      ],
+      "reason": "MA20",
+      "cur": 1.07072,
+      "nxt": 1.06999,
+      "count": 1,
+      "fingerprint": [
+        "35-45",
+        "1.3-1.6",
+        ">0.6 large",
+        "-1.5 to -0.5",
+        "EU",
+        "DOWN",
+        6
+      ]
+    },
+    {
+      "dt": "2025-12-01 19:40:00+00:00",
+      "pred": true,
+      "feat": {
+        "hour": 19,
+        "rsi": 22.6,
+        "vol_bar": 1.09,
+        "body_ratio": 0.66,
+        "dist_ma20": -1.74,
+        "atr": 0.000997,
+        "c": 1.08957,
+        "ma20": 1.0913,
+        "dt": "2025-12-01 19:40:00+00:00",
+        "v": 3808,
+        "vol_avg": 4109
+      },
+      "skills": [
+        "trader-journal"
+      ],
+      "reason": "2 green + RSI<40 bounce",
+      "cur": 1.08957,
+      "nxt": 1.08974,
+      "count": 1,
+      "fingerprint": [
+        "<35",
+        "1.0-1.3",
+        ">0.6 large",
+        "<-1.5",
+        "OTHER",
+        "UP",
+        19
+      ]
+    }
+  ],
+  "unique_fails_count": 21,
+  "historical_65plus": [
+    {
+      "skill": "trader-alerts",
+      "tf": "3",
+      "acc": 71.7,
+      "correct": 33,
+      "tested": 46
+    },
+    {
+      "skill": "liquidity-reversal-trade-analyst",
+      "tf": "10",
+      "acc": 71.4,
+      "correct": 5,
+      "tested": 7
+    },
+    {
+      "skill": "pybroker-indicator-creator",
+      "tf": "1",
+      "acc": 65.2,
+      "correct": 30,
+      "tested": 46
+    },
+    {
+      "skill": "pybroker-optimize",
+      "tf": "1",
+      "acc": 65.2,
+      "correct": 30,
+      "tested": 46
+    },
+    {
+      "skill": "trader-journal",
+      "tf": "10",
+      "acc": 64.4,
+      "correct": 29,
+      "tested": 45
+    },
+    {
+      "skill": "fx-exit",
+      "tf": "1",
+      "acc": 63.0,
+      "correct": 29,
+      "tested": 46
+    },
+    {
+      "skill": "fx-exit",
+      "tf": "2",
+      "acc": 63.0,
+      "correct": 29,
+      "tested": 46
+    },
+    {
+      "skill": "forex-intraday-risk",
+      "tf": "2",
+      "acc": 60.9,
+      "correct": 28,
+      "tested": 46
+    },
+    {
+      "skill": "post-mortem",
+      "tf": "3",
+      "acc": 60.9,
+      "correct": 28,
+      "tested": 46
+    },
+    {
+      "skill": "skill-34",
+      "tf": "5",
+      "acc": 60.0,
+      "correct": 9,
+      "tested": 15
+    }
+  ]
+}
