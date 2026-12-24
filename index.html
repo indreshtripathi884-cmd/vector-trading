@@ -661,10 +661,11 @@ function flashPanel(){let a=flash,w=flashes.filter(z=>z.win).length,l=flashes.fi
 
 if(!AI_HOLD) flashStart();
 function tick(){let stamp=now(),rolled=false,ended=false; if(LIVE_ENABLED && _connectStart && (stamp - _connectStart > 18000)){ console.warn('[live] auto fallback to demo after 18s'); LIVE_ENABLED=false; _connectStart=0; render(); } if(!AI_HOLD) flashTick(stamp); else if(flash) { /* AI hold: keep flash tick only if flash exists */ flashTick(stamp); }for(let a of Object.values(tickets)){if(stamp>=endOf(a)){settle(a,quotes[a.i]);finished[a.i]=a;delete tickets[a.i];ended=true;seen=false;if(a.i===pair){focusRow=a;if(dlg.open&&($('#activeModal')||$('#activeModalLive')))details(historyRows.indexOf(a))}if(repeat[a.i])setTimeout(()=>{if(repeat[a.i])generate(a.i,true)},2500)}}
-quotes.forEach((v,i)=>{let pairHasLive = !!(book[i] && book[i]._rawLive && book[i]._rawLive.length); let isClosedI = !!liveStale[i] || !isFxMarketOpen(new Date()); let isConnectingI = !pairHasLive && !isClosedI && LIVE_ENABLED;
-  // If market closed, keep demo running but at half speed so candles still form
-  if(LIVE_ENABLED && isConnectingI) return;
-  let useLive = LIVE_ENABLED && pairHasLive && livePriceCache[i]!=null && !liveError[i] && !liveStale[i] && !isClosedI; if(useLive && isFxMarketOpen(new Date())) return; velocity[i]=velocity[i]*.65+(Math.random()-.5)*.45-v*.004;let q=quotes[i]=Math.round((v+velocity[i]+(Math.random()-.5)*.85)*10)/10;
+quotes.forEach((v,i)=>{let isClosedI = !!liveStale[i] || !isFxMarketOpen(new Date());
+  let hasLive = !!(book[i] && book[i]._rawLive && book[i]._rawLive.length);
+  // Never freeze candles — demo keeps painting so chart never looks frozen.
+  // Live overlay (isConnecting) is visual only; useLive skip below handles price freeze.
+  let useLive = LIVE_ENABLED && hasLive && livePriceCache[i]!=null && !liveError[i] && !liveStale[i] && !isClosedI && isFxMarketOpen(new Date()); if(useLive) return; velocity[i]=velocity[i]*.65+(Math.random()-.5)*.45-v*.004;let q=quotes[i]=Math.round((v+velocity[i]+(Math.random()-.5)*.85)*10)/10;
 for(let m of frames){let h=book[i][m],ms=m*60000,t=Math.floor(stamp/ms)*ms,a=h.at(-1);if(a.t<t-320*ms){h.splice(0,h.length,...seed(i,m,stamp));a=h.at(-1)}while(a.t<t){let c=a.c;a={o:c,c,h:c,l:c,t:a.t+ms,vol:1,e:a.e,f:a.f};h.push(a);h.shift();if(i===pair&&m===interval)rolled=true}
 a.h=Math.max(a.h,q);a.l=Math.min(a.l,q);a.c=q;a.vol=Math.min(35,a.vol+Math.abs(q-v)*.35);let prev=h.at(-2);a.e=prev.e+.2*(q-prev.e);a.f=prev.f+(q-prev.f)/11;
 }});
