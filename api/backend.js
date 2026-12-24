@@ -16,6 +16,10 @@ export default async function handler(req, res) {
   const reviewMatch = /^predictions\/[0-9a-fA-F-]{36}\/manual-review$/.test(path);
   const isMarket = path.startsWith("market/") && (path.endsWith("/candles") || path.endsWith("/analysis"));
   const isAutoPrediction = /^predictions\/auto\/[A-Z]{3}\/[A-Z]{3}$/.test(path);
+  // Single-pair mode: only EUR/USD is live on Qpoxy.buzz
+  const allowedMarkets = new Set(["EUR/USD"]);
+  const marketSymbol = isMarket ? decodeURIComponent(path.split("/")[1] + "/" + path.split("/")[2]) : null;
+  const isAllowedMarket = isMarket && allowedMarkets.has(marketSymbol);
   const getAllowed = new Set([
     "health",
     "predictions",
@@ -31,34 +35,9 @@ export default async function handler(req, res) {
     "news/status",
     "ai-signal-config",
     "market/EUR/USD/analysis",
-    "market/EUR/USD/candles",
-    "market/BTC/USD/candles",
-    "market/BTC/USD/analysis",
-    // OTC — keep open while EUR/USD weekend-closed
-    "market/AUD/USD/candles",
-    "market/AUD/USD/analysis",
-    "market/CHF/JPY/candles",
-    "market/CHF/JPY/analysis",
-    "market/EUR/CAD/candles",
-    "market/EUR/CAD/analysis",
-    "market/EUR/GBP/candles",
-    "market/EUR/GBP/analysis",
-    "market/GBP/CHF/candles",
-    "market/GBP/CHF/analysis",
-    "market/GBP/JPY/candles",
-    "market/GBP/JPY/analysis",
-    "market/GBP/NZD/candles",
-    "market/GBP/NZD/analysis",
-    "market/GBP/USD/candles",
-    "market/GBP/USD/analysis",
-    "market/NZD/USD/candles",
-    "market/NZD/USD/analysis",
-    "market/USD/CAD/candles",
-    "market/USD/CAD/analysis",
-    "market/USD/JPY/candles",
-    "market/USD/JPY/analysis"
+    "market/EUR/USD/candles"
   ]);
-  if (!(getAllowed.has(path) || isMarket || (isAutoPrediction && method === "POST") || (reviewMatch && method === "GET") || (reviewMatch && method === "POST"))) {
+  if (!(getAllowed.has(path) || isAllowedMarket || (isAutoPrediction && method === "POST") || (reviewMatch && method === "GET") || (reviewMatch && method === "POST"))) {
     res.status(400).json({ error: "Route not allowed" });
     return;
   }

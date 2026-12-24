@@ -26,8 +26,8 @@ NEWS_BLACKOUT_MINUTES=int(os.getenv("NEWS_BLACKOUT_MINUTES","30"))
 NEWS_FILTER_MODE=os.getenv("NEWS_FILTER_MODE","market_only").strip().lower()
 MAX_CANDLE_AGE_SECONDS=int(os.getenv("MAX_CANDLE_AGE_SECONDS","120"))
 ALLOWED_ORIGINS=[x.strip() for x in os.getenv("CORS_ORIGINS","").split(",") if x.strip()]
-PAIRS={"EUR/USD","GBP/USD","USD/JPY","AUD/USD","USD/CAD","EUR/GBP","GBP/JPY","CHF/JPY","EUR/CAD","GBP/CHF","GBP/NZD","NZD/USD","USD/JPY","BTC/USD"}
-ACTIVE_PAIRS={"EUR/USD","GBP/USD","USD/JPY"}  # Qpoxy forced-off — others return friendly note via PAIRS check, not active trading
+PAIRS={"EUR/USD"}  # Single-pair mode — Qpoxy.buzz focuses on EUR/USD only
+ACTIVE_PAIRS={"EUR/USD"}  # Single EUR/USD live — others disabled per user request
 DURATIONS={3,5,15,30}
 app=FastAPI(title="Vektor Forex Intelligence API",version="1.0.0")
 app.add_middleware(CORSMiddleware,allow_origins=ALLOWED_ORIGINS,allow_credentials=False,allow_methods=["GET","POST"],allow_headers=["Authorization","Content-Type"])
@@ -268,17 +268,24 @@ async def candles(symbol,limit=500):
     rows=await db_get("fx_candles",{"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{symbol}","order":"candle_time.desc","limit":str(bounded)})
     compact=symbol.replace("/","")
     fallback_params={"select":"symbol,candle_time,open,high,low,close,volume,source","symbol":f"eq.{compact}","timeframe":"eq.M1","order":"candle_time.desc"}
-    fallback_head=await db_get("fx_dukascopy_candles",{**fallback_params,"limit":"1"})
+    # Try verified historical table first, fallback to legacy name for backward compat
+    try:
+        fallback_head=await db_get("fx_candles_verified",{**fallback_params,"limit":"1"})
+    except Exception:
+        fallback_head=await db_get("fx_dukascopy_candles",{**fallback_params,"limit":"1"})
     fallback_is_newer=bool(fallback_head and (not rows or fallback_head[0]["candle_time"]>rows[0]["candle_time"]))
     if len(rows)<20 or fallback_is_newer:
-        fallback=await db_get("fx_dukascopy_candles",{**fallback_params,"limit":str(bounded)})
+        try:
+            fallback=await db_get("fx_candles_verified",{**fallback_params,"limit":str(bounded)})
+        except Exception:
+            fallback=await db_get("fx_dukascopy_candles",{**fallback_params,"limit":str(bounded)})
         if fallback:
             # Canonical fx_candles wins duplicate timestamps; the validated
-            # TwelveData/Dukascopy ingestion table may supply newer minutes.
+            # historical ingestion table may supply newer minutes.
             by_time={r["candle_time"]:r for r in fallback}
             by_time.update({r["candle_time"]:r for r in rows})
             rows=sorted(by_time.values(),key=lambda r:r["candle_time"],reverse=True)[:bounded]
-        # Canonicalize the same Twelve Data provider spelling used by validated model artifacts.
+        # Canonicalize provider source spelling for validated artifacts.
     # This is a name normalization only; it does not change candle values or provider provenance.
     for row in rows:
         if row.get("source") == "Twelve Data":
@@ -743,7 +750,7 @@ async def _train_models_from_market_data_unlocked(source: str = "SiftingIO tick 
                 "source":row["source"]
             } for row in batch if _valid_fx_ohlc_values(row.get("o"),row.get("h"),row.get("l"),row.get("c"))])
         else:
-            batch=await db_get("fx_dukascopy_candles",{
+            batch=await db_get("fx_candles_verified",{
                 "select":"candle_time,open,high,low,close,source",
                 "symbol":"eq.EURUSD","timeframe":"eq.M1","source":"eq.TwelveData",
                 "order":"candle_time.asc","limit":str(page),"offset":str(offset)
@@ -1400,7 +1407,7 @@ async def evaluate_expired_internal():
             quotes=await db_get("fx_candles",{"select":"candle_time,close,source","symbol":f"eq.{p['symbol']}","candle_time":f"gte.{expiry.isoformat()}","and":f"(candle_time.lte.{expiry_end})","order":"candle_time.asc","limit":"1"})
             if not quotes:
                 compact=p["symbol"].replace("/","")
-                quotes=await db_get("fx_dukascopy_candles",{"select":"candle_time,close,source","symbol":f"eq.{compact}","timeframe":"eq.M1","candle_time":f"gte.{expiry.isoformat()}","and":f"(candle_time.lte.{expiry_end})","order":"candle_time.asc","limit":"1"})
+                quotes=await db_get("fx_candles_verified",{"select":"candle_time,close,source","symbol":f"eq.{compact}","timeframe":"eq.M1","candle_time":f"gte.{expiry.isoformat()}","and":f"(candle_time.lte.{expiry_end})","order":"candle_time.asc","limit":"1"})
         if not quotes: unresolved+=1; continue
         q=quotes[0]
         model_source=None

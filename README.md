@@ -38,9 +38,9 @@
 
 ## 📸 Preview
 
-> Q Bot UI — dark chart, 12 FX pairs, 43 AI skills, live 10s/1m candles, professional AI processing animation
+> Q Bot UI — dark chart, EUR/USD single-pair focus, 43 AI skills, live 10s/1m candles, professional AI processing animation
 
-- **Frontend:** `index.html` (189 KB) + `web/index.html` — 12 pairs, 43 skills, 15/30/60m durations, confidence + strength meter
+- **Frontend:** `index.html` (189 KB) + `web/index.html` — EUR/USD single pair, 43 skills, 15/30/60m durations, confidence + strength meter
 - **Health:** `/health` → `{"status":"ok"}`, `/api/backend?path=health` via Vercel proxy
 - **Mobile:** responsive 9:16, floating pill dock, no `eval()` — CSP compliant — optimized for phone (Qpoxy.buzz mobile-first)
 - **Chart:** True green/red candlesticks with wicks (broker-style), pip-level price scale, dark plot `#0b0f1a`, Live OTC · Real-time
@@ -84,7 +84,7 @@ Vercel (frontend) — Qpoxy.buzz
 | **Supabase DB** | <span style="color:#00C853">● ACTIVE_HEALTHY</span> | 29 tables, 7797 EURUSD tick bars, last tick `2026-12-18 05:31`, 4 ACTIVE models (EUR/USD 3/5/15/30m) |
 | **Ingestion Worker** | ✅ Running config | `ingestion_worker.py` 20.5 KB, pytest 15 passed, reconnect heartbeat, `SIFTINGIO_API_KEY` via env |
 | **Prediction API** | ✅ 68 endpoints | `backend/supabase_app.py`, FastAPI, Pydantic v2, SQLAlchemy, 105 Python files syntax OK |
-| **Frontend — Qpoxy.buzz** | ✅ Live Production | 12 pairs, 43 skills, History 50, Skills 21-Day, health check, CSP for qpoxy.buzz/supabase.co/railway.app/vercel.app |
+| **Frontend — Qpoxy.buzz** | ✅ Live Production | EUR/USD single pair, 43 skills, History 50, Skills 21-Day, health check, CSP for qpoxy.buzz/supabase.co/railway.app/vercel.app |
 | **Historical pipeline** | ✅ Audited | `fx_candles_verified` unique `(symbol,timeframe,candle_time)`, OHLC constraints, import log, backfill state 12 rows |
 | **Security** | 🔒 No secrets in repo | `.env.example` 12 vars, `.gitignore` blocks `.env`, anon key via `api/config.js` not code |
 
@@ -163,7 +163,7 @@ pytest -q tests/test_ingestion_worker.py
 ## 📁 Project Structure
 
 ```
-index.html / web/index.html     Q Bot frontend (12 pairs, Health, History, Skills) → Qpoxy.buzz
+index.html / web/index.html     Q Bot frontend (EUR/USD single pair, Health, History, Skills) → Qpoxy.buzz
 api/                            Vercel proxies (backend.js → Railway, config.js, ai/[...path].js)
 backend/
   supabase_app.py               Main API (68 endpoints)
