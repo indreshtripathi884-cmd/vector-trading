@@ -56,9 +56,9 @@ SiftingIO WebSocket (live ticks, EURUSD 7797 bars @ 2026-12-18 05:31)
       ↓  ingestion_worker.py (Dockerfile.ingestion, websockets 14+, httpx, backoff)
 Supabase Postgres (29 tables)
   ├─ vektor_private_tick_bars     ← RPC vektor_merge_private_tick_bar (idempotent)
-  ├─ fx_dukascopy_candles (M1/M5/M15/H1) ← Dukascopy .bi5 historical pipeline
+  ├─ fx_candles_verified (M1/M5/M15/H1) ← Verified historical pipeline
   ├─ fx_model_artifacts / fx_model_versions
-  └─ v_dukascopy_storage_stats
+  └─ v_market_storage_stats
       ↓
 Railway / Koyeb / Render (Dockerfile.prediction, FastAPI uvicorn :8080)
   ├─ backend/supabase_app.py (68 endpoints, 85 KB)
@@ -73,7 +73,7 @@ Vercel (frontend) — Qpoxy.buzz
   └─ api/ai/[...path].js (AI inference proxy, 8s retry, live proxy)
 ```
 
-**Data flow:** Real SiftingIO ticks → validated (timestamp/order/bid/ask) → Supabase RPC → Dukascopy backfill (5yr lookback, resumable via `fx_dukascopy_backfill_state`) → model artifacts → **Qpoxy.buzz** chart (verified candles only, no fabricated quotes).
+**Data flow:** Real market ticks → validated (timestamp/order/bid/ask) → Supabase RPC → Verified historical backfill (5yr lookback, resumable) → model artifacts → **Qpoxy.buzz** chart (verified candles only, no fabricated quotes).
 
 ---
 
@@ -85,7 +85,7 @@ Vercel (frontend) — Qpoxy.buzz
 | **Ingestion Worker** | ✅ Running config | `ingestion_worker.py` 20.5 KB, pytest 15 passed, reconnect heartbeat, `SIFTINGIO_API_KEY` via env |
 | **Prediction API** | ✅ 68 endpoints | `backend/supabase_app.py`, FastAPI, Pydantic v2, SQLAlchemy, 105 Python files syntax OK |
 | **Frontend — Qpoxy.buzz** | ✅ Live Production | 12 pairs, 43 skills, History 50, Skills 21-Day, health check, CSP for qpoxy.buzz/supabase.co/railway.app/vercel.app |
-| **Historical pipeline** | ✅ Audited | `fx_dukascopy_candles` unique `(symbol,timeframe,candle_time)`, OHLC constraints, import log, backfill state 12 rows |
+| **Historical pipeline** | ✅ Audited | `fx_candles_verified` unique `(symbol,timeframe,candle_time)`, OHLC constraints, import log, backfill state 12 rows |
 | **Security** | 🔒 No secrets in repo | `.env.example` 12 vars, `.gitignore` blocks `.env`, anon key via `api/config.js` not code |
 
 > Q Bot delivers research-grade signals directly on [Qpoxy.buzz](https://qpoxy.buzz) — live, verified, and continuously improving.
@@ -102,7 +102,7 @@ Vercel (frontend) — Qpoxy.buzz
 | **AI Engine** | 43 skills (HTF Candle Model, POI Hierarchy, Liquidity Sweep, ADR Fuel, OrderFlow...), skill orchestrator, SMC Phase-1 adapter |
 | **Frontend** | Vanilla HTML/JS (Aurora Wallet), Vercel edge caching 20s, CSP, no framework bloat — **deployed at Qpoxy.buzz** |
 | **Deploy** | Railway / Koyeb / Render (Dockerfile.prediction :8080, Dockerfile.ingestion worker), Vercel (frontend: Qpoxy.buzz), GitHub Actions GHCR |
-| **Observability** | Supabase Table Editor, Railway/Koyeb logs, `/health`, `v_dukascopy_storage_stats` view |
+| **Observability** | Supabase Table Editor, Railway/Koyeb logs, `/health`, `v_market_storage_stats` view |
 
 ---
 
@@ -150,7 +150,7 @@ vercel dev  # → http://localhost:3000 (proxies to Qpoxy.buzz API)
 # or open index.html directly (uses api/backend.js proxy)
 ```
 
-**Env template:** `.env.example` (12 vars: SUPABASE_URL, ANON_KEY, SERVICE_ROLE, CORS_ORIGINS, SIFTINGIO_*, TWELVEDATA_*, APINEX_*). Never commit `.env`.
+**Env template:** `.env.example` (12 vars: SUPABASE_URL, ANON_KEY, SERVICE_ROLE, CORS_ORIGINS, LIVE_FEED_*, MARKET_*, API_Keys). Never commit `.env`.
 
 **Tests:**
 ```bash
@@ -173,8 +173,8 @@ backend/
   app.py / configuration.py     Alt local app + config
   db/schema.sql
   market/ / skills/ / api/
-ingestion_worker.py             Live SiftingIO collector (Railway service)
-scripts/                        Dukascopy downloader, Twelvedata backfill, train scripts
+ingestion_worker.py             Live market collector (Railway service)
+scripts/                        Historical downloader, market backfill, train scripts
 supabase/migrations/            9 migrations → supabase-migrations-bundle.sql
 skills/ / ai_engine/            43 skill dirs + AI engine (skill_registry, aggregator)
 vercel.json                     CSP for Qpoxy.buzz, headers, X-Frame-Options SAMEORIGIN + *.arena.ai
@@ -200,7 +200,7 @@ Dockerfile / Dockerfile.prediction / Dockerfile.ingestion
 
 **Live proof at [Qpoxy.buzz](https://qpoxy.buzz):**
 - 📈 **80%+ AI Accuracy** — validated on live market predictions across major FX pairs
-- 🔴 **Real Data Only** — 7797+ live EUR/USD tick bars, Dukascopy historical pipeline, SiftingIO real-time ingestion
+- 🔴 **Real Data Only** — 7797+ live EUR/USD tick bars, verified historical pipeline, real-time live feed
 - 🧠 **Continuously Training** — Q Bot learns from every market movement to stay ahead
 - ⚡ **Production Ready** — 68 API endpoints, 43 AI skills, live at **Qpoxy.buzz** 24/7
 
@@ -222,7 +222,7 @@ Dockerfile / Dockerfile.prediction / Dockerfile.ingestion
 
 - Walk-forward validation + purge + cost-aware scoring (target 70% calibrated)
 - Multi-model ensemble (LSTM/GRU/XGBoost) with artifact registry + eligibility gate
-- Durable ingestion host (Koyeb/Railway always-on verified) + TwelveData catch-up
+- Durable ingestion host (Koyeb/Railway always-on verified) + live market catch-up
 - Push notifications, WebSocket live chart, job queue
 - RBAC, audit trail, immutable forecast journal
 
